@@ -24,12 +24,29 @@ def coverage(inventory, reference, successful):
                            countries=sorted({r.get("country") or "unknown" for r in rows})))
     return report
 
+def quality_summary(rows):
+    from collections import Counter
+    from fractions import Fraction
+    heights=Counter()
+    high_fps=0
+    for r in rows:
+        height=r.get("height")
+        heights["unknown" if not isinstance(height,int) else "2160+" if height>=2160 else "1080+" if height>=1080 else "720+" if height>=720 else "below720"]+=1
+        try:
+            high_fps+=float(Fraction(str(r.get("fps"))))>=49
+        except (ValueError,ZeroDivisionError):
+            pass
+    return dict(samples=len(rows),height_bands=dict(heights),declared_fps_49_plus=high_fps)
+
 def main():
     inventory=json.loads((ROOT/"reports/channel_inventory.json").read_text())
     reference=json.loads((ROOT/"data/sports_reference.json").read_text())
     with sqlite3.connect(ROOT/"data/health.sqlite") as db:
         successful={h for h, in db.execute("SELECT DISTINCT s.url_hash FROM streams s JOIN checks c ON s.id=c.stream_id WHERE c.success=1")}
-    report={"basis":"Metadata family matches, not feed or rights verification","families":coverage(inventory,reference,successful)}
+        latest={}
+        for h,ok,raw in db.execute("SELECT s.url_hash,c.success,c.result FROM streams s JOIN checks c ON s.id=c.stream_id WHERE s.priority='P1' ORDER BY c.checked_at,c.id"):
+            latest[h]=(ok,json.loads(raw))
+    report={"quality":quality_summary([r for ok,r in latest.values() if ok]),"basis":"Metadata family matches, not feed or rights verification","families":coverage(inventory,reference,successful)}
     (ROOT/"reports/sports_coverage.json").write_text(json.dumps(report,indent=2)+"\n")
     print(json.dumps({"sports_coverage":report}))
 if __name__=="__main__":
