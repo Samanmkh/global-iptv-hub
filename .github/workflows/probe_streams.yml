@@ -40,6 +40,13 @@ jobs:
       - run: python scripts/probe_streams.py --limit "$PROBE_LIMIT"
         env:
           PROBE_LIMIT: ${{ inputs.limit || '100' }}
+      - name: Restore runner network after probes
+        if: always()
+        run: |
+          for net in 0.0.0.0/8 10.0.0.0/8 100.64.0.0/10 127.0.0.0/8 169.254.0.0/16 172.16.0.0/12 192.0.0.0/24 192.168.0.0/16 198.18.0.0/15 224.0.0.0/4 240.0.0.0/4; do
+            sudo iptables -D OUTPUT -d "$net" -p tcp -j REJECT || true
+          done
+          sudo ip6tables -D OUTPUT -p tcp -j REJECT || true
       - run: python scripts/build_playlist.py
       - run: python scripts/report_progress.py
       - uses: actions/upload-artifact@v4
@@ -61,5 +68,7 @@ jobs:
           git add -f data/health.sqlite data/progress.json
           if ! git diff --cached --quiet; then
             git commit -m "Update experimental stream health and progress"
-            git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$PUSH_TOKEN" | base64 -w0)" push origin HEAD:main
+            auth=$(printf 'x-access-token:%s' "$PUSH_TOKEN" | base64 -w0)
+            echo "::add-mask::$auth"
+            git -c http.extraheader="AUTHORIZATION: basic $auth" push origin HEAD:main
           fi
