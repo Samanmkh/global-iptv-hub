@@ -1,5 +1,5 @@
 {
-  "version": 4,
+  "version": 5,
   "created_on": "2026-12-09",
   "policy": {
     "default_enabled": false,
@@ -495,6 +495,42 @@
       "priority": "P1",
       "enabled": false,
       "endpoint_status": "untested",
+      "rights_status": "pending"
+    },
+    {
+      "id": "gem_official_channels",
+      "url": "https://www.gemgroup.tv/en/channels",
+      "kind": "broadcaster",
+      "priority": "P1",
+      "enabled": false,
+      "endpoint_status": "web_reference_verified",
+      "rights_status": "pending"
+    },
+    {
+      "id": "persiana_official_channels",
+      "url": "https://persianagroup.com/channels.html",
+      "kind": "broadcaster",
+      "priority": "P1",
+      "enabled": false,
+      "endpoint_status": "web_reference_verified",
+      "rights_status": "pending"
+    },
+    {
+      "id": "persiana_official_schedule",
+      "url": "https://www.persianagroup.tv/schedule.html",
+      "kind": "discovery",
+      "priority": "P1",
+      "enabled": false,
+      "endpoint_status": "web_reference_verified",
+      "rights_status": "pending"
+    },
+    {
+      "id": "voa_persian_official",
+      "url": "https://www.insidevoa.com/p/6425.html",
+      "kind": "broadcaster",
+      "priority": "P1",
+      "enabled": false,
+      "endpoint_status": "web_reference_verified",
       "rights_status": "pending"
     }
   ],
