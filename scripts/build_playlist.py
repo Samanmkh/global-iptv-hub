@@ -13,8 +13,9 @@ ROOT=Path(__file__).resolve().parents[1]
 def clean(value):
     return re.sub(r'[\x00-\x1f\x7f"]',' ',str(value or "")).strip()
 
-def choose(rows, rankings):
-    best={}
+def alternatives(rows, rankings):
+    """Rank authorized healthy alternatives independently for each channel/feed."""
+    pools={}
     for row in rows:
         r=rankings.get(row["id"],{})
         if row.get("status")!="approved" or not eligible(row) or r.get("state")!="healthy_candidate" or not r.get("latest_success"):
@@ -24,10 +25,26 @@ def choose(rows, rankings):
         if not row.get("channel_id") or not row.get("name"):
             continue
         key=(row["channel_id"],row.get("feed_id") or "")
-        score=r.get("score") or 0
-        if key not in best or (score,row["id"])>(best[key][0],best[key][1]["id"]):
-            best[key]=(score,row)
-    return [r for _,r in best.values()]
+        pools.setdefault(key,[]).append((r.get("score") or 0,row))
+    out={}
+    for key,pool in sorted(pools.items()):
+        ordered=sorted(pool,key=lambda x:(-x[0],x[1]["id"]))
+        seen=set()
+        unique=[]
+        for _,row in ordered:
+            if row["url"] not in seen:
+                unique.append(row)
+                seen.add(row["url"])
+        out[key]=unique
+    return out
+
+def choose(rows, rankings):
+    return [pool[0] for pool in alternatives(rows,rankings).values()]
+
+def selection_report(pools, rankings):
+    return [dict(channel_id=key[0],feed_id=key[1],primary_id=pool[0]["id"],
+        backups=[dict(id=r["id"],score=rankings[r["id"]].get("score")) for r in pool[1:]])
+        for key,pool in pools.items()]
 
 def render(rows):
     lines=["#EXTM3U"]
@@ -48,11 +65,12 @@ def main():
                 continue
             checks=[dict(checked_at=t,success=bool(ok),result=json.loads(result)) for t,ok,result in db.execute("SELECT checked_at,success,result FROM checks WHERE stream_id=?",(row["id"],))]
             rankings[row["id"]]=dict(rank(checks),url_hash=current[0])
-    selected=choose(rows,rankings)
+    pools=alternatives(rows,rankings)
+    selected=[pool[0] for pool in pools.values()]
     target=ROOT/"reports"
     target.mkdir(exist_ok=True)
     # Never replace a usable playlist with an empty result.
-    report={"selected":len(selected),"status":"ready_for_review" if selected else "no_eligible_streams","published":False}
+    report={"selected":len(selected),"backup_count":sum(len(p)-1 for p in pools.values()),"channels_with_backups":sum(len(p)>1 for p in pools.values()),"selection":selection_report(pools,rankings),"status":"ready_for_review" if selected else "no_eligible_streams","published":False}
     if selected:
         (target/"preview.m3u").write_text(render(selected),encoding="utf-8")
     (target/"playlist_summary.json").write_text(json.dumps(report)+"\n")
