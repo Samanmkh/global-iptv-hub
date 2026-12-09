@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "created_on": "2026-12-09",
   "policy": {
     "default_enabled": false,
@@ -157,6 +157,157 @@
       "enabled": false,
       "endpoint_status": "untested",
       "rights_status": "pending"
+    },
+    {
+      "id": "free_tv_playlist",
+      "kind": "m3u",
+      "url": "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",
+      "documentation": "https://github.com/Free-TV/IPTV",
+      "related_to": "free_tv",
+      "enabled": false,
+      "endpoint_status": "untested",
+      "rights_status": "pending"
+    },
+    {
+      "id": "coldopen",
+      "kind": "m3u",
+      "url": "https://iptv.coldopen.dev/channels.m3u",
+      "documentation": "https://github.com/searlsco/iptv",
+      "related_to": null,
+      "enabled": false,
+      "endpoint_status": "untested",
+      "rights_status": "pending"
+    },
+    {
+      "id": "tdtchannels",
+      "kind": "m3u",
+      "url": "https://www.tdtchannels.com/lists/tv.m3u8",
+      "documentation": "https://www.tdtchannels.com/listas/",
+      "related_to": null,
+      "enabled": false,
+      "endpoint_status": "untested",
+      "rights_status": "pending"
+    },
+    {
+      "id": "tdtchannels_epg",
+      "kind": "epg",
+      "url": "https://www.tdtchannels.com/epg/TV.xml.gz",
+      "documentation": "https://www.tdtchannels.com/listas/",
+      "related_to": "tdtchannels",
+      "enabled": false,
+      "endpoint_status": "untested",
+      "rights_status": "pending"
+    },
+    {
+      "id": "openiptvitaly",
+      "kind": "discovery",
+      "url": "https://github.com/xN1ckuz/OpenIPTVItaly",
+      "documentation": "https://github.com/xN1ckuz/OpenIPTVItaly",
+      "related_to": null,
+      "enabled": false,
+      "endpoint_status": "untested",
+      "rights_status": "pending"
+    },
+    {
+      "id": "uhf_spain",
+      "kind": "m3u",
+      "url": "https://carlosciller.github.io/uhf-playlist/tv-uhf.m3u8",
+      "documentation": "https://github.com/carlosciller/uhf-playlist",
+      "related_to": "tdtchannels",
+      "enabled": false,
+      "endpoint_status": "untested",
+      "rights_status": "pending"
+    },
+    {
+      "id": "hai_dach",
+      "kind": "discovery",
+      "url": "https://github.com/jbkunama1/hAI.iptv_List",
+      "documentation": "https://github.com/jbkunama1/hAI.iptv_List",
+      "related_to": "iptv_org_global",
+      "enabled": false,
+      "endpoint_status": "untested",
+      "rights_status": "pending"
+    },
+    {
+      "id": "biskyt_live",
+      "kind": "m3u",
+      "url": "https://biskyt.github.io/legalFreeIPTVplaylist/live.m3u",
+      "documentation": "https://github.com/biskyt/legalFreeIPTVplaylist",
+      "related_to": null,
+      "enabled": false,
+      "endpoint_status": "untested",
+      "rights_status": "pending"
+    },
+    {
+      "id": "doubo_full",
+      "kind": "m3u",
+      "url": "https://cdn.jsdelivr.net/gh/streamline-iptv/iptv-playlists@dist/index.m3u",
+      "documentation": "https://github.com/streamline-iptv/iptv-playlists",
+      "related_to": "iptv_org_global",
+      "enabled": false,
+      "endpoint_status": "untested",
+      "rights_status": "pending"
+    },
+    {
+      "id": "nexonic_verified",
+      "kind": "m3u",
+      "url": "https://nexonic-technologies.github.io/nexonic-iptv/playlists/verified.m3u",
+      "documentation": "https://github.com/nexonic-technologies/nexonic-iptv",
+      "related_to": "nexonic",
+      "enabled": false,
+      "endpoint_status": "untested",
+      "rights_status": "pending"
+    },
+    {
+      "id": "nexus_full",
+      "kind": "m3u",
+      "url": "https://dearbulut.github.io/iptv/playlists/index.m3u",
+      "documentation": "https://github.com/dearbulut/iptv",
+      "related_to": "nexus",
+      "enabled": false,
+      "endpoint_status": "untested",
+      "rights_status": "pending"
+    },
+    {
+      "id": "iptv_org_guides",
+      "kind": "metadata",
+      "url": "https://iptv-org.github.io/api/guides.json",
+      "documentation": "https://github.com/iptv-org/api",
+      "related_to": "iptv_org_channels",
+      "enabled": false,
+      "endpoint_status": "untested",
+      "rights_status": "pending"
+    },
+    {
+      "id": "iptv_org_countries",
+      "kind": "metadata",
+      "url": "https://iptv-org.github.io/api/countries.json",
+      "documentation": "https://github.com/iptv-org/api",
+      "related_to": "iptv_org_channels",
+      "enabled": false,
+      "endpoint_status": "untested",
+      "rights_status": "pending"
+    },
+    {
+      "id": "iptv_org_categories",
+      "kind": "metadata",
+      "url": "https://iptv-org.github.io/api/categories.json",
+      "documentation": "https://github.com/iptv-org/api",
+      "related_to": "iptv_org_channels",
+      "enabled": false,
+      "endpoint_status": "untested",
+      "rights_status": "pending"
+    },
+    {
+      "id": "iptv_org_blocklist",
+      "kind": "metadata",
+      "url": "https://iptv-org.github.io/api/blocklist.json",
+      "documentation": "https://github.com/iptv-org/api",
+      "related_to": "iptv_org_channels",
+      "enabled": false,
+      "endpoint_status": "untested",
+      "rights_status": "pending"
     }
-  ]
+  ],
+  "updated_on": "2026-12-09"
 }
