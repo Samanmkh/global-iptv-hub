@@ -1,0 +1,124 @@
+"""Collect candidate metadata; never publish or probe unapproved stream URLs."""
+import concurrent.futures as cf
+import datetime as dt
+import hashlib
+import json
+import re
+import urllib.request
+from collections import Counter, defaultdict
+from urllib.parse import urlsplit
+from validate_sources import ROOT, LIMIT, TIMEOUT, inspect
+
+def digest(value):
+    return hashlib.sha256(value.encode()).hexdigest()
+
+def fetch(source):
+    req = urllib.request.Request(source["url"], headers={"User-Agent":"GlobalIPTVHub-source-validator/1.0","Accept-Encoding":"identity"})
+    with urllib.request.urlopen(req, timeout=TIMEOUT) as response:
+        body = response.read(LIMIT+1)
+    if len(body)>LIMIT:
+        raise ValueError("size limit")
+    fmt, count, status = inspect(body, source["kind"])
+    if status != "valid":
+        raise ValueError(status)
+    if body.startswith(b'\x1f\x8b'):
+        import gzip, io
+        with gzip.GzipFile(fileobj=io.BytesIO(body)) as f:
+            body=f.read(LIMIT+1)
+    return fmt, body.decode("utf-8-sig", errors="replace")
+
+def parse_m3u(text):
+    pending=None
+    for raw in text.splitlines():
+        line=raw.strip()
+        if line.startswith("#EXTINF:"):
+            # Split at first comma outside quoted attributes.
+            match=re.match(r'^#EXTINF:((?:[^",]|"[^"]*")*),(.*)$',line)
+            pending=None
+            if match:
+                attrs=dict(re.findall(r'([\w-]+)="([^"]*)"',match[1]))
+                pending={"title":match[2].strip(),"channel":attrs.get("tvg-id",""),"group":attrs.get("group-title",""),"language":attrs.get("tvg-language",""),"logo":attrs.get("tvg-logo","")}
+        elif line and not line.startswith("#"):
+            if pending and line.startswith(("https://","http://")):
+                yield dict(pending,url=line)
+            pending=None
+
+def identity(row, channels, feeds):
+    raw=str(row.get("channel") or "")
+    channel, sep, feed=raw.partition("@")
+    feed=str(row.get("feed") or feed or "")
+    if channel in channels:
+        if not feed:
+            main=feeds.get(channel,[])
+            if len(main)==1:
+                feed=main[0]
+        return ("id:"+channel+"@"+(feed or "unspecified"), channel, feed)
+    # Do not automatically merge unknown names or regional/language feeds.
+    return ("unresolved:"+digest(row["url"]), "", "")
+
+def safe_url(url):
+    try:
+        u=urlsplit(url)
+        return u.scheme in ("http","https") and bool(u.hostname) and not u.username and not u.password and not re.search(r"(?i)(?:[?&](?:token|key|password|username|auth|sig|signature|access_token)=|/live/[^/]+/[^/]+/)",url)
+    except ValueError:
+        return False
+
+def main():
+    registry=json.loads((ROOT/"config/sources.yml").read_text())
+    selected=[s for s in registry["sources"] if s["kind"]=="m3u" or s["id"] in {"iptv_org_channels","iptv_org_feeds","iptv_org_streams","iptv_org_logos"}]
+    docs={}
+    errors={}
+    with cf.ThreadPoolExecutor(max_workers=4) as pool:
+        futures={pool.submit(fetch,s):s for s in selected}
+        for f in cf.as_completed(futures):
+            s=futures[f]
+            try:
+                docs[s["id"]]=f.result()
+            except Exception as e:
+                errors[s["id"]]=type(e).__name__
+    def data(key):
+        return json.loads(docs[key][1]) if key in docs else []
+    channels={r["id"]:r for r in data("iptv_org_channels") if isinstance(r,dict) and r.get("id")}
+    if not channels:
+        raise SystemExit("Required channel metadata unavailable")
+    feed_rows={(r.get("channel"),r.get("id")):r for r in data("iptv_org_feeds")}
+    mains=defaultdict(list)
+    for (channel,feed),r in feed_rows.items():
+        if r.get("is_main") and feed:
+            mains[channel].append(feed)
+    inventory={}
+    url_sources=defaultdict(set)
+    counts=Counter()
+    skipped=0
+    for source in sorted(docs):
+        fmt,body=docs[source]
+        if fmt=="m3u":
+            rows=parse_m3u(body)
+        elif source=="iptv_org_streams":
+            rows=json.loads(body)
+        else:
+            continue
+        for row in rows:
+            url=row.get("url")
+            if not isinstance(url,str) or not safe_url(url):
+                skipped+=1
+                continue
+            counts[source]+=1
+            key,channel,feed=identity(row,channels,mains)
+            meta=channels.get(channel,{})
+            fm=feed_rows.get((channel,feed),{})
+            langs=fm.get("languages") or []
+            cats=meta.get("categories") or []
+            priority="P1" if set(langs)&{"eng","fas","pes"} else "P2" if set(cats)&{"sports","football"} else "P3"
+            item=inventory.setdefault(key,{"name":meta.get("name") or row.get("title") or "Unknown","channel_id":channel or None,"feed_id":feed or None,"country":meta.get("country"),"languages":langs,"categories":cats,"network":meta.get("network"),"priority":priority,"streams":{},"publication_status":"pending"})
+            h=digest(url)
+            item["streams"].setdefault(h,set()).add(source)
+            url_sources[h].add(source)
+    # Only publish aggregate diagnostics; candidate URLs/credentials are not exported.
+    summary={"checked_at":dt.datetime.now(dt.timezone.utc).isoformat(),"registry_version":registry["version"],"documents_collected":len(docs),"document_errors":errors,"source_entries":dict(counts),"total_entries":sum(counts.values()),"unique_url_hashes":len(url_sources),"candidate_channel_feed_keys":len(inventory),"resolved_keys":sum(bool(r["channel_id"]) for r in inventory.values()),"unresolved_keys":sum(not r["channel_id"] for r in inventory.values()),"skipped_url_entries":skipped,"countries":dict(Counter(r["country"] or "unknown" for r in inventory.values())),"languages":dict(Counter(lang for r in inventory.values() for lang in r["languages"])),"priorities":dict(Counter(r["priority"] for r in inventory.values())),"published_streams":0}
+    target=ROOT/"reports"
+    target.mkdir(exist_ok=True)
+    (target/"collection_summary.json").write_text(json.dumps(summary,indent=2)+"\n")
+    print(json.dumps(summary,ensure_ascii=False))
+if __name__=="__main__":
+    main()
