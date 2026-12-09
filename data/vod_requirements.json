@@ -1,0 +1,59 @@
+{
+  "status": "planned",
+  "requested": "2026-12-10",
+  "goal": "Separate Live TV, Movies and Series experiences",
+  "content_policy": "Public domain, openly licensed and officially authorized on-demand content; no access-control circumvention",
+  "movies": {
+    "metadata": [
+      "title",
+      "original_title",
+      "year",
+      "genres",
+      "languages",
+      "subtitle_languages",
+      "runtime",
+      "poster",
+      "description",
+      "source",
+      "rights_basis"
+    ],
+    "grouping": [
+      "language",
+      "genre",
+      "year"
+    ]
+  },
+  "series": {
+    "metadata": [
+      "series_title",
+      "season_number",
+      "episode_number",
+      "episode_title",
+      "languages",
+      "subtitle_languages",
+      "poster",
+      "source",
+      "rights_basis"
+    ],
+    "grouping": [
+      "series",
+      "season",
+      "episode"
+    ]
+  },
+  "technical": {
+    "separate_catalog": true,
+    "separate_health_checks": true,
+    "smartone_vod_compatibility": "unverified",
+    "delivery": "Determine supported M3U VOD conventions before implementation",
+    "checks": [
+      "seekability",
+      "duration",
+      "video/audio decoding",
+      "availability",
+      "duplicate identity"
+    ]
+  },
+  "priority": "Parallel workstream without delaying live TV",
+  "source_research": "pending"
+}
