@@ -8,7 +8,7 @@ Updated: 2026-12-09
 - Candidate registry `config/sources.yml` v3: 52 distinct entry URLs, including playlists, metadata, EPG and discovery pages. All disabled pending validation. Some share upstream data.
 
 ## Next milestone
-Build the collector and normalized channel/feed inventory using validated source documents, after reviewing publication eligibility. Keep discovery pages separate. Deduplicate URLs and channel/feed identities separately. Source-level success is not proof of playback.
+Run Collect channels on main and inspect collection-summary artifact. Review identity resolution, counts, language coverage and source errors before extending collector.
 
 ## Agreed direction
 - Broad discovery of public free-to-view sources; exclude restricted, encrypted or credentialed streams and require appropriate permission for publication.
@@ -20,7 +20,7 @@ Build the collector and normalized channel/feed inventory using validated source
 - No paid account credentials in the public repository; no always-on VPS required for playlist generation.
 
 ## Not yet implemented
-Collector, stream probes, ranking, playlist generation, EPG merge and scheduled workflows.
+Persistent candidate inventory, stream probes, ranking, playlist generation, EPG merge and scheduled workflows.
 
 ## User priorities (2026-12-09)
 - Persian and English audio worldwide are highest priority, including English-language channels in multilingual countries.
@@ -43,3 +43,9 @@ Collector, stream probes, ranking, playlist generation, EPG merge and scheduled 
 - Australia/New Zealand M3U: 733 entries; US local M3U: 174 entries.
 - All source publication permissions remain pending. No stream playback probes or scheduled updates yet.
 - Runner reported deprecation warnings for Node 20 actions; review action versions before production.
+
+## Collector prototype — 2026-12-09
+- Added scripts/collect_channels.py and .github/workflows/collect_channels.yml; not executed or tested yet.
+- Revalidates M3U and selected metadata/API documents; conservative identity matching using known channel/feed IDs, separate unresolved URL hashes, exact URL deduplication for aggregate reporting.
+- Only aggregate diagnostics are exported. No raw candidate URLs or playable playlist published, no stream probes. Inventory currently in memory, not persistent. Logo matching, aliases, football-specific priority and full language inference remain pending.
+- Next action: run Collect channels workflow manually on main; inspect artifact and logs. Existing source validation remains unchanged.
