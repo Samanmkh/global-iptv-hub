@@ -145,3 +145,7 @@ Persistent candidate inventory, stream probes, ranking, playlist generation, EPG
 
 ## Rotation verified — 2026-12-09
 - Run 48316873857 passed 37/37 tests. 28 documents, zero source errors, 22,437 hashes, 11,707 automatically screened candidates plus six pilots. Scheduler: 11,607 unseen before run, 106 deferred, zero due; selected 100 unseen and zero retries. 55 successful, 10 timeout, 20 metadata_failed, 12 missing_av_stream, 3 decode_failed. 11 Full HD and 11 HD successful. History now 206 tested IDs, 98 with at least one success; 11,507 currently unseen. DB commit a2d5780. No published playlist. Rotation verified for immediate consecutive runs, retry timings covered by unit tests only.
+
+## Scheduled experimental pipeline — 2026-12-09
+- Added compact URL-free progress reporting (43bf4f24), scheduled probe workflow every two hours at minute 17 UTC (84e3088b), restored network after probe and masked push authorization (fa21d29e), added progress regression test (b55b36d8); 38 tests expected, 37 previously verified.
+- 100 probes per scheduled run, 12 nominal runs/day, 25-minute timeout, shared DB writer concurrency, seven-day artifacts. Checkout credentials not persisted. Partial private/reserved IPv4 and all IPv6 TCP blocking during playback only; ingestion and complete network/TLS/redirect isolation still pending. IPv6-only streams may fail. No published playlist. First scheduled or manual run of new pipeline must be verified; no dispatch tool exposed. No claim of successful automatic run yet.
