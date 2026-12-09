@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.10 verification — 2026-12-09
+
+- v0.10 verification: manual run 48329287359 passed 65/65 tests, including all four delivery tests and synthetic AV playback. 28 documents, zero source errors, 22,339 URL hashes, 11,713 eligible, 100 unseen probes, 65 successful (16 HD, 14 FHD), 18 metadata_failed, 8 timeout, 7 missing_av_stream, 2 decode_failed. History 606 tested, 345 ever successful, 11,107 unseen. Logo and EPG coverage unchanged. Delivery staging ran successfully but reported no_snapshot; no nonempty real M3U or public hosting. Progress persisted in 9f43c7a. Cron trigger remains unverified. Next step is a small authorized pilot with a stable delivery URL, then TV acceptance.
+
 ## 0.10 — 2026-12-09
 
 - v0.10: Static delivery staging via scripts/delivery.py, fixed filename reports/delivery/global.m3u, snapshot authorization/hash and nonempty EXTINF/group validation, atomic output, delivery_summary.json. Integrated workflow staging and artifacts in 7bd05e4c; delivery implementation 86aef373; four tests 17914407. 65 tests expected, 61 previously verified. No public hosting configured, approved stream registry remains empty, no nonempty real output or TV test yet. Public accessibility is technical evidence only, not automatic redistribution approval. Next verify delivery tests and assemble a permitted pilot before configuring stable hosting.
