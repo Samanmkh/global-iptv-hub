@@ -10,7 +10,7 @@ import urllib.request
 from collections import Counter, defaultdict
 from urllib.parse import urlsplit
 from validate_sources import ROOT, LIMIT, TIMEOUT, inspect
-from identity import alias_index, resolve, enrich
+from identity import alias_index, resolve, enrich, probe_priority
 from playlist_metadata import logo_index
 
 def digest(value):
@@ -126,7 +126,7 @@ def main():
             for field in ("languages","categories"):
                 item[field]=sorted(set(item[field])|set(info[field]))
             item["football_candidate"]=item["football_candidate"] or info["football_candidate"]
-            item["priority"]="P0" if set(item["languages"])&{"fas","pes"} else "P1" if "eng" in item["languages"] else "P2" if item["football_candidate"] else "P3"
+            item["priority"]=probe_priority(item)
             if not item["network"]:
                 item["network"]=info["network"]
             h=digest(url)
