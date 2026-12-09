@@ -81,6 +81,10 @@ def main():
         return
     rows=json.loads((ROOT/"config/approved_streams.json").read_text())["streams"]
     rows += json.loads((ROOT/"config/pilot_streams.json").read_text())["streams"]
+    runtime=ROOT/"reports/runtime_probe_candidates.json"
+    if runtime.exists():
+        rows+=json.loads(runtime.read_text())["streams"]
+        runtime.unlink()
     selected=[]
     seen=set()
     for r in rows:
