@@ -1,7 +1,6 @@
 """Discover technical candidates from explicitly reviewed broadcaster host rules.
 
-No discovered URL is published or written to an artifact. Host rules require
-review; an empty rule set deliberately admits no new URLs.
+No discovered URL is published or written to an artifact. Explicit host rules are optional in automatic technical screening mode.
 """
 import hashlib
 from urllib.parse import urlsplit
@@ -74,4 +73,4 @@ def select(records, rules, existing, limit=100, automatic=False):
                 seen.add(c["url"])
                 out.append(c)
     out.sort(key=lambda r:(r["priority"],r["id"]))
-    return out[:limit]
+    return out if limit is None else out[:limit]
