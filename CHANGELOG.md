@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9 — 2026-12-09
+
+- v0.9: EPG crosswalk proposals from unique canonical IDs or corroborated related M3U tvg-id, exact stream hash and normalized display-name agreement. Ambiguous feeds and conflicting evidence excluded. Freshness attached; proposals explicitly unapproved. Added epg_mapping_candidates.json workflow artifact. Commits 7341daef, b5270c25, fdc221ab, 53cdec2b. Five additional tests, 61 expected; 56 previously verified. Actual TDTChannels mapping yield and scheduled execution pending verification. No real metadata mappings approved or playlist published.
+
 ## 0.8 verification — 2026-12-09
 
 - v0.8 verification: manual run 48323489441 passed 56/56 tests and synthetic AV. 28 documents, no source errors, 22,436 hashes, 11,713 eligible, 100 new probes, 66 successful (16 FHD, 17 HD), 6 timeout, 12 metadata_failed, 12 missing_av_stream, 4 decode_failed. History 406 tested, 220 ever successful, 11,307 unseen. 1,809 groups; 23,691 memberships. Logo coverage among 11,763 resolved keys: 176 exact feed, 11,312 channel fallback, 275 unmatched. XMLTV Persiana 79 channels, 55 exact matches, 1,564 valid/24 invalid programmes, zero fresh; TDTChannels 190 channels, zero exact matches, 12,061 valid programmes, 175 active/176 upcoming channels. No actual approved mappings or playlist. Health/progress commit f8fd771. Cron trigger not yet verified.
