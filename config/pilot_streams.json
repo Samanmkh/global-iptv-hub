@@ -29,6 +29,36 @@
       "unencrypted": true,
       "priority": "P1",
       "review_evidence": "Public broadcaster: https://ir.voanews.com/ ; endpoint from public listings; live availability and encryption not yet verified."
+    },
+    {
+      "id": "dw-en",
+      "channel_id": "DWEnglish.de",
+      "url": "https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/index.m3u8",
+      "status": "test_only",
+      "public_access": true,
+      "unencrypted": true,
+      "priority": "P1",
+      "review_evidence": "Public live page https://www.dw.com/en/live-tv/channel-english ; candidate URL publicly documented; audio, encryption and availability unverified."
+    },
+    {
+      "id": "aljazeera-en",
+      "channel_id": "AlJazeeraEnglish.qa",
+      "url": "https://live-hls-web-aje.getaj.net/AJE/index.m3u8",
+      "status": "test_only",
+      "public_access": true,
+      "unencrypted": true,
+      "priority": "P1",
+      "review_evidence": "Public live page https://www.aljazeera.com/video/live ; candidate documented at https://database.freetuxtv.net/WebStream/10801 ; unverified."
+    },
+    {
+      "id": "trt-world",
+      "channel_id": "TRTWorld.tr",
+      "url": "https://tv-trtworld.medya.trt.com.tr/master.m3u8",
+      "status": "test_only",
+      "public_access": true,
+      "unencrypted": true,
+      "priority": "P1",
+      "review_evidence": "Public broadcaster TRT World; candidate on broadcaster domain documented in public playlists; unverified."
     }
   ]
 }
