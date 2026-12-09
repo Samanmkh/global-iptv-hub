@@ -126,7 +126,7 @@ def main():
             for field in ("languages","categories"):
                 item[field]=sorted(set(item[field])|set(info[field]))
             item["football_candidate"]=item["football_candidate"] or info["football_candidate"]
-            item["priority"]="P1" if set(item["languages"])&{"eng","fas","pes"} else "P2" if item["football_candidate"] else "P3"
+            item["priority"]="P0" if set(item["languages"])&{"fas","pes"} else "P1" if "eng" in item["languages"] else "P2" if item["football_candidate"] else "P3"
             if not item["network"]:
                 item["network"]=info["network"]
             h=digest(url)
