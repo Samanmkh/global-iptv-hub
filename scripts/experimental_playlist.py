@@ -8,7 +8,7 @@ from build_playlist import clean
 from discovery_queue import public_candidate
 
 ROOT=Path(__file__).resolve().parents[1]
-GROUPS={"P0":"Test - Persian","P1":"Test - English","P2":"Test - Football","P3":"Test - Other"}
+GROUPS={"P0":"Test - Persian","P1":"Test - Sports","P2":"Test - English","P3":"Test - Other"}
 
 def build(rows, db, inventory, authorized, tv=None, stability=None):
     tv=tv or {}
