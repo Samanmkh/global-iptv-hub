@@ -1,5 +1,5 @@
 {
-  "version": 5,
+  "version": 6,
   "created_on": "2026-12-09",
   "policy": {
     "default_enabled": false,
@@ -532,6 +532,196 @@
       "enabled": false,
       "endpoint_status": "web_reference_verified",
       "rights_status": "pending"
+    },
+    {
+      "id": "parsatv_mobile",
+      "url": "https://www.parsatv.com/m/",
+      "kind": "discovery",
+      "priority": "P1",
+      "enabled": false,
+      "endpoint_status": "web_reference_seen",
+      "rights_status": "pending",
+      "purpose": "Channel identity and discovery; no automatic stream extraction or publication"
+    },
+    {
+      "id": "caspianlive_farsi",
+      "url": "https://www.caspianlive.com/language/fas",
+      "kind": "discovery",
+      "priority": "P1",
+      "enabled": false,
+      "endpoint_status": "web_reference_seen",
+      "rights_status": "pending",
+      "purpose": "Channel identity and discovery; no automatic stream extraction or publication"
+    },
+    {
+      "id": "irani_live",
+      "url": "https://www.irani.live/en/about/",
+      "kind": "discovery",
+      "priority": "P1",
+      "enabled": false,
+      "endpoint_status": "web_reference_seen",
+      "rights_status": "pending",
+      "purpose": "Channel identity and discovery; no automatic stream extraction or publication"
+    },
+    {
+      "id": "watream_iran",
+      "url": "https://watream.com/tv/iran/",
+      "kind": "discovery",
+      "priority": "P1",
+      "enabled": false,
+      "endpoint_status": "web_reference_seen",
+      "rights_status": "pending",
+      "purpose": "Channel identity and discovery; no automatic stream extraction or publication"
+    },
+    {
+      "id": "nikoo_directory",
+      "url": "https://nikoo.tv/tv-directory",
+      "kind": "discovery",
+      "priority": "P1",
+      "enabled": false,
+      "endpoint_status": "web_reference_seen",
+      "rights_status": "pending",
+      "purpose": "Channel identity and discovery; no automatic stream extraction or publication"
+    },
+    {
+      "id": "farsitvlive",
+      "url": "https://www.farsitvlive.com/persian-tv",
+      "kind": "discovery",
+      "priority": "P1",
+      "enabled": false,
+      "endpoint_status": "web_reference_seen",
+      "rights_status": "pending",
+      "purpose": "Channel identity and discovery; no automatic stream extraction or publication"
+    },
+    {
+      "id": "persian_telebox",
+      "url": "https://www.persiantelebox.com/",
+      "kind": "discovery",
+      "priority": "P1",
+      "enabled": false,
+      "endpoint_status": "web_reference_seen",
+      "rights_status": "pending",
+      "purpose": "Channel identity and discovery; no automatic stream extraction or publication"
+    },
+    {
+      "id": "fatv",
+      "url": "https://fatv.live/en",
+      "kind": "discovery",
+      "priority": "P1",
+      "enabled": false,
+      "endpoint_status": "web_reference_seen",
+      "rights_status": "pending",
+      "purpose": "Channel identity and discovery; no automatic stream extraction or publication"
+    },
+    {
+      "id": "worldtvchannels_iran",
+      "url": "https://worldtvchannels.com/country/ir",
+      "kind": "discovery",
+      "priority": "P1",
+      "enabled": false,
+      "endpoint_status": "web_reference_seen",
+      "rights_status": "pending",
+      "purpose": "Channel identity and discovery; no automatic stream extraction or publication"
+    },
+    {
+      "id": "livefarsi",
+      "url": "https://www.livefarsi.com/live-tv.html",
+      "kind": "discovery",
+      "priority": "P1",
+      "enabled": false,
+      "endpoint_status": "web_reference_seen",
+      "rights_status": "pending",
+      "purpose": "Channel identity and discovery; no automatic stream extraction or publication"
+    },
+    {
+      "id": "persianity",
+      "url": "https://www.persianity.com/",
+      "kind": "discovery",
+      "priority": "P1",
+      "enabled": false,
+      "endpoint_status": "web_reference_seen",
+      "rights_status": "pending",
+      "purpose": "Channel identity and discovery; no automatic stream extraction or publication"
+    },
+    {
+      "id": "zende_tv",
+      "url": "https://www.zendetv.com/",
+      "kind": "discovery",
+      "priority": "P1",
+      "enabled": false,
+      "endpoint_status": "web_reference_seen",
+      "rights_status": "pending",
+      "purpose": "Channel identity and discovery; no automatic stream extraction or publication"
+    },
+    {
+      "id": "pardeh_tv",
+      "url": "https://pardehtv.com/live-tv",
+      "kind": "discovery",
+      "priority": "P1",
+      "enabled": false,
+      "endpoint_status": "web_reference_seen",
+      "rights_status": "pending",
+      "purpose": "Channel identity and discovery; no automatic stream extraction or publication"
+    },
+    {
+      "id": "iran_live_media",
+      "url": "https://iraniantv.tv/",
+      "kind": "discovery",
+      "priority": "P1",
+      "enabled": false,
+      "endpoint_status": "web_reference_seen",
+      "rights_status": "pending",
+      "purpose": "Channel identity and discovery; no automatic stream extraction or publication"
+    },
+    {
+      "id": "persian_tv_live",
+      "url": "https://www.persiantvlive.com/",
+      "kind": "discovery",
+      "priority": "P1",
+      "enabled": false,
+      "endpoint_status": "web_reference_seen",
+      "rights_status": "pending",
+      "purpose": "Channel identity and discovery; no automatic stream extraction or publication"
+    },
+    {
+      "id": "iranpro_tv",
+      "url": "https://irans.pro/tv",
+      "kind": "discovery",
+      "priority": "P1",
+      "enabled": false,
+      "endpoint_status": "web_reference_seen",
+      "rights_status": "pending",
+      "purpose": "Channel identity and discovery; no automatic stream extraction or publication"
+    },
+    {
+      "id": "telewebion",
+      "url": "https://telewebion.com/",
+      "kind": "broadcaster",
+      "priority": "P1",
+      "enabled": false,
+      "endpoint_status": "web_fetch_unavailable",
+      "rights_status": "pending",
+      "purpose": "Channel identity and discovery; no automatic stream extraction or publication"
+    },
+    {
+      "id": "gem_satellite",
+      "url": "https://www.gemgroup.tv/en/satellite-frequencies",
+      "kind": "discovery",
+      "priority": "P1",
+      "enabled": false,
+      "endpoint_status": "web_reference_seen",
+      "rights_status": "pending",
+      "purpose": "Channel identity and discovery; no automatic stream extraction or publication"
+    },
+    {
+      "id": "kingofsat_p",
+      "url": "https://en.kingofsat.tv/channels_P",
+      "kind": "discovery",
+      "priority": "P1",
+      "enabled": false,
+      "endpoint_status": "web_reference_seen",
+      "rights_status": "pending",
+      "purpose": "Channel identity and discovery; no automatic stream extraction or publication"
     }
   ],
   "updated_on": "2026-12-09",
