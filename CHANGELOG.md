@@ -1,0 +1,10 @@
+# Changelog
+
+## 0.3 — 2026-12-09
+- Automatic technical HLS screening, optional manual rules, runtime-only candidate URLs.
+- Full candidate pool and persistent history-aware scheduling, 24/48h cooldowns, host cap and priority reserves.
+- Verified runs 48315370304 and 48316873857: 200 new probes, 94 successful; 206 historical tested IDs and 98 ever successful. 37 tests passed.
+- Canonical BLUEPRINT.md created; PROJECT_STATUS.md remains detailed evidence ledger. Publication and TV acceptance pending.
+
+## 0.2 — historical project blueprint
+- Source registry v4, identity/grouping/catalog, six-stream pilot, ranking and gated playlist builder. See PROJECT_STATUS.md for earlier milestones.
