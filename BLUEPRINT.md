@@ -1,5 +1,5 @@
 # Global IPTV Hub — Project Blueprint
-**Version 0.5 | 2026-12-09 | Experimental; no public playlist deployed**
+**Version 0.6 | 2026-12-09 | Experimental; no public playlist deployed**
 
 ## Objective and requirements
 Free automatically maintained worldwide M3U for LG webOS 26 / SmartOne IPTV, no VPS, no video proxy or retransmission. Prioritize actual playback and reliability over raw count. Keep paid Novin separate. Persian first, English worldwide and English football, then other languages and countries, including AU/NZ/CA/US/UK/IE. Preserve actual country/language separate from browsing country; Persian networks may be grouped under IR by explicit rule. Group by country+topic and country+network (e.g. IR - GEM Group, IR - Persiana Group, UK - BBC, TR - TRT). English category labels: General, Movies, Series, Sports, Football, Documentary, Entertainment, Music, News, Kids, Cooking, Travel, Lifestyle, Education, Culture, Business, Religious, Others. Intentional cross-group membership allowed, no duplicates within a group. Evidence-based identities and networks, alternate streams, measured quality, matching logos/EPG, no invented schedules or subtitle/dubbing claims. Stable HTTPS M3U with optional smaller country outputs.
@@ -28,6 +28,10 @@ Canonical channel ID, feed ID, aliases, true/browsing country, languages, topics
 ## Primary and backup selection (v0.5)
 
 - Primary/backup selection implemented in e7b5a2d6: approved healthy candidates only, channel/feed isolation, URL deduplication, ranked alternatives and URL-free selection report. Rebuilding selects next healthy alternative when primary fails; no instantaneous player failover. Four additional regression tests, 42 expected total; actual run not yet verified. No approved output yet.
+
+## Last-known-good preview (v0.6)
+
+- v0.6: atomic authorized preview snapshot in data/playlist_snapshot.json, retention on source errors or loss of >20% previous channel/feed identities, empty-output protection, stale flag, permission/URL revocation overrides retention. Commits 09a9d5bd, b616de64, d085eeba. Snapshot persisted by probe workflow; public repository history is not a revocation/erasure mechanism. Retention can preserve temporarily dead streams and must be reported as stale, not healthy. No deployed playlist or actual SmartOne refresh tested. Five additional tests, 47 expected; runtime verification pending.
 
 ## Verified milestones
 2026-12-09: run 48308176661 persisted catalog (22,340 hashes, 24,289 hash/identity associations); run 48313169513 six-stream pilot, four success, 28 tests. Run 48315370304 first 100 automatic candidates: 31 tests, 39 success, 31 timeout, 15 metadata_failed, 10 missing_av_stream, 5 decode_failed. 10 FHD, 13 HD. DB commit c018ef0.
