@@ -1,0 +1,15 @@
+import sys
+import unittest
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
+from report_progress import summarize
+class ProgressTests(unittest.TestCase):
+    def test_counts_and_privacy(self):
+        h=dict(schedule=dict(selected_new=2,selected_retry=1,unseen=7),history=[dict(successes=1),dict(successes=0)],eligible=10,tested=3,successful=1,results=[dict(success=True,url="private"),dict(success=False,error="timeout"),dict(success=False,error="timeout")])
+        c=dict(documents_collected=2,document_errors={},unique_url_hashes=12)
+        s=summarize(h,c,dict(published=False,selected=0))
+        self.assertEqual(s["unseen_remaining"],5)
+        self.assertEqual(s["historical_ever_successful"],1)
+        self.assertEqual(s["failures"],{"timeout":2})
+        self.assertNotIn("private",str(s))
+        self.assertFalse(s["published"])
