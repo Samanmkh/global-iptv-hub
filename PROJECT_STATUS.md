@@ -125,3 +125,7 @@ Persistent candidate inventory, stream probes, ranking, playlist generation, EPG
 
 ## Capacity reconciliation — 2026-12-09
 - Capacity commits ee3335ae, 91eafb53, 1b5fad45: maximum 100 probes, five workers, manual limits 20/50/100, shared database-write concurrency. Not yet exercised. Blueprint v0.2 uploaded to ChatGPT Project by user. Actual queue remains six; no broad testing or public M3U yet.
+
+## Runtime discovery queue integration — 2026-12-09
+- Added discovery_queue.py, config/probe_rules.json, collection --probe-discovery mode and runtime consumption in Probe streams. Candidate URLs are kept in a job-local file, removed after loading, not included in uploaded reports. Exact channel/host/path rules with documented technical permission and unencrypted access required. Rules currently EMPTY; no expanded pool claimed. Existing six pilot entries retained. Added seven regression tests (28 expected) including catalog retention. Workflow test pending.
+- Next: run Probe streams with limit 20 to verify integrated ingestion, tests, and health persistence; then review and populate broadcaster admission rules. ParsaTV adapters, 100 actual streams, redirect/private-network protections, per-host rate limits and public M3U remain pending. Do not publish discovered candidates.
