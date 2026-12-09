@@ -14,8 +14,8 @@ from urllib.parse import urlsplit
 
 ROOT=Path(__file__).resolve().parents[1]
 DB=ROOT/"data/health.sqlite"
-MAX_PROBES=20
-MAX_WORKERS=3
+MAX_PROBES=100
+MAX_WORKERS=5
 
 def run(args, timeout):
     return subprocess.run(args, capture_output=True, text=True, timeout=timeout, check=False)
@@ -66,6 +66,7 @@ def eligible(row):
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--self-test",action="store_true")
+    parser.add_argument("--limit",type=int,choices=range(1,MAX_PROBES+1),default=20)
     args=parser.parse_args()
     if args.self_test:
         with tempfile.TemporaryDirectory() as tmp:
@@ -80,12 +81,18 @@ def main():
         return
     rows=json.loads((ROOT/"config/approved_streams.json").read_text())["streams"]
     rows += json.loads((ROOT/"config/pilot_streams.json").read_text())["streams"]
-    selected=[r for r in rows if eligible(r)]
+    selected=[]
+    seen=set()
+    for r in rows:
+        if eligible(r) and r['url'] not in seen:
+            selected.append(r)
+            seen.add(r['url'])
     selected.sort(key=lambda r: (r.get("priority","P3"),r["id"]))
     DB.parent.mkdir(exist_ok=True)
     with sqlite3.connect(DB) as db:
         db.executescript("""CREATE TABLE IF NOT EXISTS streams(id TEXT PRIMARY KEY, channel_id TEXT, url_hash TEXT, priority TEXT, evidence TEXT);
-        CREATE TABLE IF NOT EXISTS checks(id INTEGER PRIMARY KEY, stream_id TEXT, checked_at TEXT, success INTEGER, result TEXT);""")
+        CREATE TABLE IF NOT EXISTS checks(id INTEGER PRIMARY KEY, stream_id TEXT, checked_at TEXT, success INTEGER, result TEXT);
+        CREATE INDEX IF NOT EXISTS checks_stream_time ON checks(stream_id,checked_at);""")
         for row in selected:
             h=hashlib.sha256(row["url"].encode()).hexdigest()
             prior=db.execute("SELECT url_hash FROM streams WHERE id=?",(row["id"],)).fetchone()
@@ -96,10 +103,10 @@ def main():
             return db.execute("SELECT COALESCE(MAX(checked_at),'') FROM checks WHERE stream_id=?",(row["id"],)).fetchone()[0]
         # Reserve at least one quarter of slots for oldest observations regardless of priority.
         oldest=sorted(selected,key=lambda r:(last(r),r["id"]))
-        batch=oldest[:MAX_PROBES//4]
+        batch=oldest[:max(1,args.limit//4)]
         used={r["id"] for r in batch}
         remaining=sorted((r for r in selected if r["id"] not in used),key=lambda r:(r.get("priority","P3"),last(r),r["id"]))
-        batch+=remaining[:MAX_PROBES-len(batch)]
+        batch+=remaining[:args.limit-len(batch)]
         results=[]
         with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
             for row,result in zip(batch,pool.map(lambda r:probe(r["url"]),batch)):
@@ -111,7 +118,7 @@ def main():
             checks=[dict(checked_at=t,success=bool(ok),result=json.loads(result)) for t,ok,result in db.execute("SELECT checked_at,success,result FROM checks WHERE stream_id=? ORDER BY checked_at DESC",(row["id"],))]
             rankings.append(dict(rank(checks),id=row["id"],channel_id=row.get("channel_id"),priority=row.get("priority","P3")))
         rankings.sort(key=lambda r:(r["state"]!="healthy_candidate",-(r["score"] or 0),r["id"]))
-    report={"eligible":len(selected),"tested":len(results),"successful":sum(r["success"] for r in results),"results":results,"history":history,"rankings":rankings,"status":"completed" if results else "no_approved_streams","published_streams":0}
+    report={"capacity":args.limit,"workers":MAX_WORKERS,"eligible":len(selected),"tested":len(results),"successful":sum(r["success"] for r in results),"results":results,"history":history,"rankings":rankings,"status":"completed" if results else "no_approved_streams","published_streams":0}
     (ROOT/"reports").mkdir(exist_ok=True)
     (ROOT/"reports/health_summary.json").write_text(json.dumps(report,indent=2)+"\n")
     print(json.dumps(report))
