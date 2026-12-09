@@ -25,7 +25,37 @@ def candidate(row, meta, rule):
         status="test_only",public_access=True,unencrypted=True,
         review_evidence=rule["review_evidence"])
 
-def select(records, rules, existing, limit=100):
+def public_candidate(row, meta):
+    """Screen public listing candidates for technical testing, not publication."""
+    import ipaddress
+    import re
+    url=row.get("url","")
+    try:
+        p=urlsplit(url)
+        host=p.hostname or ""
+        if p.scheme!="https" or p.username or p.password or p.query or p.fragment or p.port not in (None,443):
+            return None
+        if "." not in host or host.endswith((".local",".internal",".localhost")):
+            return None
+        try:
+            ipaddress.ip_address(host)
+            return None
+        except ValueError:
+            pass
+        if not re.fullmatch(r"[a-zA-Z0-9.-]+",host) or not p.path.lower().endswith(".m3u8"):
+            return None
+        if re.search(r"(?i)(?:password|token|secret|/get\.php|/live/[^/]+/[^/]+/[^/]+\.ts)",p.path):
+            return None
+        if not meta.get("channel_id"):
+            return None
+    except (ValueError,TypeError):
+        return None
+    return dict(id="discovered-"+hashlib.sha256(url.encode()).hexdigest(),url=url,
+        channel_id=meta["channel_id"],priority=meta.get("priority","P3"),
+        status="test_only",public_access=True,unencrypted=True,
+        review_evidence="Public listing candidate; access and encryption not independently verified; technical test only")
+
+def select(records, rules, existing, limit=100, automatic=False):
     seen={r["url"] for r in existing}
     out=[]
     by_channel={}
@@ -34,6 +64,12 @@ def select(records, rules, existing, limit=100):
     for row,meta in records:
         for rule in by_channel.get(meta.get("channel_id"),[]):
             c=candidate(row,meta,rule)
+            if c and c["url"] not in seen:
+                seen.add(c["url"])
+                out.append(c)
+    if automatic:
+        for row,meta in records:
+            c=public_candidate(row,meta)
             if c and c["url"] not in seen:
                 seen.add(c["url"])
                 out.append(c)
