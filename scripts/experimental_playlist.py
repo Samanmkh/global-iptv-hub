@@ -10,7 +10,9 @@ from discovery_queue import public_candidate
 ROOT=Path(__file__).resolve().parents[1]
 GROUPS={"P0":"Test - Persian","P1":"Test - English","P2":"Test - Football","P3":"Test - Other"}
 
-def build(rows, db, inventory, authorized):
+def build(rows, db, inventory, authorized, tv=None, stability=None):
+    tv=tv or {}
+    stability=stability or {}
     if authorized is not True:
         raise ValueError("Project owner authorization required")
     seen=set()
@@ -36,7 +38,7 @@ def build(rows, db, inventory, authorized):
         cid=row.get("channel_id")
         ok,result=latest[row["id"]]
         group=GROUPS.get(row.get("priority"),"Test - Other") if cid else "Test - Unidentified"
-        if not ok:
+        if not ok or tv.get(h) in ("stalled","no_playback") or stability.get(h) is False:
             group="Test - Recheck"
         name=clean(names.get((cid,h)) or cid or "Unknown "+h[:10])
         name+=" ["+h[:8]+"]"
@@ -53,7 +55,13 @@ def render(rows):
 def publish_test(rows,db):
     policy=json.loads((ROOT/"config/test_playlist_policy.json").read_text())
     inventory=json.loads((ROOT/"reports/channel_inventory.json").read_text())
-    output,report=build(rows,db,inventory,policy.get("owner_authorized"))
+    observations=json.loads((ROOT/"data/tv_observations.json").read_text())["observations"]
+    tv={h:o["status"] for o in observations if o.get("identity_exact") for h in o.get("stream_hashes",[])}
+    stability={h:bool(ok) for h,ok in db.execute("SELECT url_hash,success FROM stability_checks ORDER BY checked_at,id")}
+    output,report=build(rows,db,inventory,policy.get("owner_authorized"),tv,stability)
+    stable=[r for r in output if r[4] and stability.get(r[3]) is True and tv.get(r[3]) not in ("stalled","no_playback")]
+    atomic_write(ROOT/"global-stable-test.m3u",render(stable))
+    report["stable_test_count"]=len(stable)
     atomic_write(ROOT/"global-test.m3u",render(output))
     report["rights_basis"]="Project owner attestation; not independently verified"
     report["path"]="global-test.m3u"
