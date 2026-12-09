@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5 — 2026-12-09
+
+- Primary/backup selection implemented in e7b5a2d6: approved healthy candidates only, channel/feed isolation, URL deduplication, ranked alternatives and URL-free selection report. Rebuilding selects next healthy alternative when primary fails; no instantaneous player failover. Four additional regression tests, 42 expected total; actual run not yet verified. No approved output yet.
+
 ## 0.4 — 2026-12-09
 - Schedule experimental probes every two hours, default 100; keep manual dispatch.
 - Add persistent compact progress and GitHub summary, seven-day artifacts, partial playback egress guard and checkout credential hygiene.
