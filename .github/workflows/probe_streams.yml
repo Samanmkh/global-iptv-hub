@@ -51,6 +51,7 @@ jobs:
       - run: python scripts/compare_reference.py
       - run: python scripts/web_directory.py
       - run: python scripts/group_channels.py
+      - run: python scripts/sports_coverage.py
       - run: python scripts/epg_check.py
       - run: python scripts/build_playlist.py
       - run: python scripts/delivery.py
@@ -66,6 +67,7 @@ jobs:
             reports/test_playlist_summary.json
             reports/playlist_summary.json
             reports/group_summary.json
+            reports/sports_coverage.json
             reports/novin_coverage.json
             reports/web_directory_coverage.json
             reports/collection_summary.json
