@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.13 verification — 2026-12-09
+
+- v0.13 verification: manual run 48338518199 (#15) passed 70/70 unit tests, including all three Novin comparison tests. 28 documents, zero source errors, 22,440 URL hashes, 11,712 eligible, 100 new probes, 59 successful (16 HD, 12 FHD), 21 metadata_failed, 9 timeout, 8 missing_av_stream, 3 decode_failed. History 806 tested, 468 ever successful, 10,906 unseen. Novin sample comparison: 21 matched, 67 missing by current name normalization, 4 uncertain, 1 ambiguous; 3 matched labels with historical successful playback. Missing is not proof of absent channel; aliases and identity resolution need refinement. Delivery retained test pilot; no live snapshot. Progress persisted in 8768fad. TV acceptance and scheduled trigger still unverified. Next inspect row-level comparison and improve Persian aliases; prioritize Persian coverage and verified permitted live pilot rather than more generic synthetic infrastructure.
+
 ## 0.13 — 2026-12-09
 
 - v0.13: partial Novin reference from 25 user screenshots, 80 numbered category rows, lower bound 351 groups; Iran displayed 184 rows, sampled 98 including five separators and 93 stream labels. Uncertain transcription marked; duplicate category labels preserved; no credentials or URLs. Reference data/novin_reference.json commit 7cfe56bd. Name-level comparison scripts/compare_reference.py uses normalized names and quality suffix removal (preserves PLUS), distinct canonical IDs, stream hash intersection with historical successful checks; missing/ambiguous/uncertain separated, no feed/quality or publication inference. Integrated report novin_coverage.json, commits 5c919912, c4596fa5. Three new unit tests, 70 expected, 67 previously verified. Actual comparison results pending workflow run. Sample incomplete; not a full subscription inventory. No new live streams published.
