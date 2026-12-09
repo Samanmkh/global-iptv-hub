@@ -47,6 +47,7 @@ jobs:
             sudo iptables -D OUTPUT -d "$net" -p tcp -j REJECT || true
           done
           sudo ip6tables -D OUTPUT -p tcp -j REJECT || true
+      - run: python scripts/compare_reference.py
       - run: python scripts/group_channels.py
       - run: python scripts/epg_check.py
       - run: python scripts/build_playlist.py
@@ -60,6 +61,7 @@ jobs:
             reports/health_summary.json
             reports/playlist_summary.json
             reports/group_summary.json
+            reports/novin_coverage.json
             reports/logo_candidates.json
             reports/epg_coverage.json
             reports/epg_mapping_candidates.json
