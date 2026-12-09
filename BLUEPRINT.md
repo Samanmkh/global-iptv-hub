@@ -1,5 +1,5 @@
 # Global IPTV Hub — Project Blueprint
-**Version 0.7 | 2026-12-09 | Experimental; no public playlist deployed**
+**Version 0.8 | 2026-12-09 | Experimental; no public playlist deployed**
 
 ## Objective and requirements
 Free automatically maintained worldwide M3U for LG webOS 26 / SmartOne IPTV, no VPS, no video proxy or retransmission. Prioritize actual playback and reliability over raw count. Keep paid Novin separate. Persian first, English worldwide and English football, then other languages and countries, including AU/NZ/CA/US/UK/IE. Preserve actual country/language separate from browsing country; Persian networks may be grouped under IR by explicit rule. Group by country+topic and country+network (e.g. IR - GEM Group, IR - Persiana Group, UK - BBC, TR - TRT). English category labels: General, Movies, Series, Sports, Football, Documentary, Entertainment, Music, News, Kids, Cooking, Travel, Lifestyle, Education, Culture, Business, Religious, Others. Intentional cross-group membership allowed, no duplicates within a group. Evidence-based identities and networks, alternate streams, measured quality, matching logos/EPG, no invented schedules or subtitle/dubbing claims. Stable HTTPS M3U with optional smaller country outputs.
@@ -40,6 +40,10 @@ Canonical channel ID, feed ID, aliases, true/browsing country, languages, topics
 ## Integrated v0.7 verification
 
 - Integrated v0.7 manual run 48320701107 verified on 2026-12-09: 52/52 unit tests passed; synthetic AV decoding passed (200 video/375 audio frames); 28 source documents, zero source errors, 22,340 distinct URL hashes, 11,707 automatic candidates + six pilots. 100 unseen probes, 56 successful, 8 timeout, 17 metadata_failed, 11 missing_av_stream, 8 decode_failed; 9 FHD and 18 HD successful. Historical tested IDs 306, ever successful 154, 11,407 currently unseen. 1,809 groups, 23,684 memberships, 31,534 logo candidate keys (not verified logo matches). Progress and health persisted in 428f15f. Playlist selected zero; no snapshot or publication. Primary/backup, guard and EPG formatting verified with synthetic unit tests only; actual approved playlist and TV acceptance remain pending. Manual workflow verified; cron trigger itself not yet verified.
+
+## EPG and logo coverage diagnostics (v0.8)
+
+- v0.8: XMLTV coverage diagnostics for registered EPG endpoints, bounded fetch, exact canonical ID overlap, duplicate/invalid records, active and upcoming 48-hour schedule coverage. Integrated into probe workflow artifacts. Logo diagnostics now count exact feed and channel-level fallback matches against inventory. Commits 568361f5, abe68d2b, 41f7d15e, e2a8951f. Four additional tests, 56 expected; 52 previously verified. EPG timestamps without explicit numeric offsets and XML DOCTYPE declarations are conservatively rejected; real provider compatibility pending. No automatic publication approval, visual logo verification or actual guide mappings established. No playlist deployed. Next verify v0.8 workflow and inspect source coverage before populating approved mappings.
 
 ## Verified milestones
 2026-12-09: run 48308176661 persisted catalog (22,340 hashes, 24,289 hash/identity associations); run 48313169513 six-stream pilot, four success, 28 tests. Run 48315370304 first 100 automatic candidates: 31 tests, 39 success, 31 timeout, 15 metadata_failed, 10 missing_av_stream, 5 decode_failed. 10 FHD, 13 HD. DB commit c018ef0.
