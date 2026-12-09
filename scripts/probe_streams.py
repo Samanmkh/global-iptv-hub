@@ -1,0 +1,100 @@
+"""Bounded playback pilot for manually reviewed public streams; synthetic self-test."""
+import argparse
+import datetime as dt
+import hashlib
+import json
+import sqlite3
+import subprocess
+import tempfile
+import time
+from pathlib import Path
+from urllib.parse import urlsplit
+
+ROOT=Path(__file__).resolve().parents[1]
+DB=ROOT/"data/health.sqlite"
+MAX_PROBES=20
+
+def run(args, timeout):
+    return subprocess.run(args, capture_output=True, text=True, timeout=timeout, check=False)
+
+def probe(url, local=False):
+    started=time.monotonic()
+    protocols="file" if local else "http,https,tcp,tls,crypto"
+    common=["-v","error","-protocol_whitelist",protocols]
+    result={"success":False,"video":False,"audio":False}
+    try:
+        p=run(["ffprobe",*common,"-rw_timeout","8000000","-analyzeduration","5000000","-probesize","5000000","-show_streams","-of","json",url],20)
+        result["metadata_ms"]=round((time.monotonic()-started)*1000)
+        if p.returncode:
+            result["error"]="metadata_failed"
+            return result
+        streams=json.loads(p.stdout).get("streams",[])
+        video=next((s for s in streams if s.get("codec_type")=="video" and not s.get("disposition",{}).get("attached_pic")),{})
+        audio=next((s for s in streams if s.get("codec_type")=="audio"),{})
+        result.update(width=video.get("width"),height=video.get("height"),video_codec=video.get("codec_name"),audio_codec=audio.get("codec_name"),fps=video.get("avg_frame_rate"))
+        if not video or not audio:
+            result["error"]="missing_av_stream"
+            return result
+        # Frame hashes demonstrate that frames from both streams were actually decoded.
+        p=run(["ffmpeg","-nostdin",*common,"-rw_timeout","8000000","-i",url,"-map","0:v:0","-map","0:a:0","-t","8","-f","framehash","-"],30)
+        frames=[x.split(",") for x in p.stdout.splitlines() if x and not x.startswith("#")]
+        result["video_frames"]=sum(x[0].strip()=="0" for x in frames)
+        result["audio_frames"]=sum(x[0].strip()=="1" for x in frames)
+        result["video"]=result["video_frames"]>0
+        result["audio"]=result["audio_frames"]>0
+        result["success"]=p.returncode==0 and result["video"] and result["audio"] and not p.stderr.strip()
+        if not result["success"]:
+            result["error"]="decode_failed"
+    except subprocess.TimeoutExpired:
+        result["error"]="timeout"
+    except (ValueError,OSError):
+        result["error"]="probe_error"
+    finally:
+        result["elapsed_ms"]=round((time.monotonic()-started)*1000)
+    return result
+
+def eligible(row):
+    u=urlsplit(row.get("url",""))
+    return (row.get("status")=="approved" and row.get("public_access") is True
+        and row.get("unencrypted") is True and bool(row.get("review_evidence"))
+        and u.scheme=="https" and bool(u.hostname) and not u.username and not u.password
+        and not u.query and not u.fragment)
+
+def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--self-test",action="store_true")
+    args=parser.parse_args()
+    if args.self_test:
+        with tempfile.TemporaryDirectory() as tmp:
+            path=str(Path(tmp)/"fixture.mp4")
+            p=run(["ffmpeg","-v","error","-f","lavfi","-i","testsrc2=size=320x180:rate=25","-f","lavfi","-i","sine=frequency=440:sample_rate=48000","-t","9","-c:v","mpeg4","-c:a","aac",path],30)
+            if p.returncode:
+                raise SystemExit("Fixture creation failed")
+            result=probe(path,local=True)
+            print(json.dumps({"synthetic_test":result}))
+            if not result["success"]:
+                raise SystemExit("Synthetic playback test failed")
+        return
+    rows=json.loads((ROOT/"config/approved_streams.json").read_text())["streams"]
+    selected=[r for r in rows if eligible(r)]
+    selected.sort(key=lambda r: (r.get("priority","P3"),r["id"]))
+    DB.parent.mkdir(exist_ok=True)
+    with sqlite3.connect(DB) as db:
+        db.executescript("""CREATE TABLE IF NOT EXISTS streams(id TEXT PRIMARY KEY, channel_id TEXT, url_hash TEXT, priority TEXT, evidence TEXT);
+        CREATE TABLE IF NOT EXISTS checks(id INTEGER PRIMARY KEY, stream_id TEXT, checked_at TEXT, success INTEGER, result TEXT);""")
+        for row in selected:
+            db.execute("INSERT OR REPLACE INTO streams VALUES(?,?,?,?,?)",(row["id"],row.get("channel_id"),hashlib.sha256(row["url"].encode()).hexdigest(),row.get("priority","P3"),row["review_evidence"]))
+        # Oldest-tested first within priority, retaining independent checks.
+        selected.sort(key=lambda r:(r.get("priority","P3"),db.execute("SELECT COALESCE(MAX(checked_at),'') FROM checks WHERE stream_id=?",(r["id"],)).fetchone()[0],r["id"]))
+        results=[]
+        for row in selected[:MAX_PROBES]:
+            result=probe(row["url"])
+            db.execute("INSERT INTO checks(stream_id,checked_at,success,result) VALUES(?,?,?,?)",(row["id"],dt.datetime.now(dt.timezone.utc).isoformat(),int(result["success"]),json.dumps(result)))
+            results.append(dict(result,id=row["id"]))
+        history=[dict(id=r[0],attempts=r[1],successes=r[2]) for r in db.execute("SELECT stream_id,COUNT(*),SUM(success) FROM checks GROUP BY stream_id")]
+    report={"eligible":len(selected),"tested":len(results),"successful":sum(r["success"] for r in results),"results":results,"history":history,"status":"completed" if results else "no_approved_streams","published_streams":0}
+    (ROOT/"reports").mkdir(exist_ok=True)
+    (ROOT/"reports/health_summary.json").write_text(json.dumps(report,indent=2)+"\n")
+    print(json.dumps(report))
+if __name__=="__main__":
+    main()
