@@ -153,3 +153,7 @@ Persistent candidate inventory, stream probes, ranking, playlist generation, EPG
 ## Primary and backup selection — 2026-12-09
 
 - Primary/backup selection implemented in e7b5a2d6: approved healthy candidates only, channel/feed isolation, URL deduplication, ranked alternatives and URL-free selection report. Rebuilding selects next healthy alternative when primary fails; no instantaneous player failover. Four additional regression tests, 42 expected total; actual run not yet verified. No approved output yet.
+
+## Last-known-good preview protection — 2026-12-09
+
+- v0.6: atomic authorized preview snapshot in data/playlist_snapshot.json, retention on source errors or loss of >20% previous channel/feed identities, empty-output protection, stale flag, permission/URL revocation overrides retention. Commits 09a9d5bd, b616de64, d085eeba. Snapshot persisted by probe workflow; public repository history is not a revocation/erasure mechanism. Retention can preserve temporarily dead streams and must be reported as stale, not healthy. No deployed playlist or actual SmartOne refresh tested. Five additional tests, 47 expected; runtime verification pending.
