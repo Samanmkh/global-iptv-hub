@@ -71,3 +71,9 @@ Persistent candidate inventory, stream probes, ranking, playlist generation, EPG
 - English metadata 3,063; Persian fas 217; football keyword candidates 17, English-tagged 6. Football classification is incomplete; P2 changed from broad sports to football, so P2 counts are not comparable to v1.
 - Country keys US 2159, UK 279, CA 151, IR 130, AU 58, NZ 14, IE 17, ZA 29, SG 39.
 - Metadata snapshot is not a durable playable-stream database; no publication permissions approved, no playback probes or published streams yet. Next milestone is eligible stream inventory and probe pilot, with publication review and no restricted streams.
+
+## Health pilot implementation — 2026-12-09
+- Added scripts/probe_streams.py, config/approved_streams.json and .github/workflows/probe_streams.yml. Execution pending.
+- Synthetic local AV fixture self-test; bounded FFprobe metadata and FFmpeg eight-second decoding; max 20 reviewed streams per manual run, prioritizing P1. SQLite history committed by workflow, subject to GitHub write permissions. No schedule or playlist publication.
+- Approved list is empty: zero real streams currently eligible. First run only validates synthetic media and database persistence. Individual stream eligibility review still required; declared unencrypted status is not automated DRM detection. FPS is reported metadata; elapsed timing is not actual playback startup latency. Short decoding is not long-term stability or Turkish LG compatibility.
+- Next action: run Probe streams on main and inspect synthetic test, health report, and database commit. Then review official public broadcaster candidates individually.
