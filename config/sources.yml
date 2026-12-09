@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "created_on": "2026-12-09",
   "policy": {
     "default_enabled": false,
@@ -464,6 +464,33 @@
     {
       "id": "ofc_pro_league",
       "url": "https://www.ofcproleague.com/news/fifaplus-announced-as-broadcast-partner-for-ofc-pro-league/",
+      "kind": "discovery",
+      "priority": "P1",
+      "enabled": false,
+      "endpoint_status": "untested",
+      "rights_status": "pending"
+    },
+    {
+      "id": "parsatv",
+      "url": "https://www.parsatv.com/",
+      "kind": "discovery",
+      "priority": "P1",
+      "enabled": false,
+      "endpoint_status": "untested",
+      "rights_status": "pending"
+    },
+    {
+      "id": "mehrdad_persian",
+      "url": "https://github.com/mehrdad-dd/myiptv",
+      "kind": "discovery",
+      "priority": "P1",
+      "enabled": false,
+      "endpoint_status": "untested",
+      "rights_status": "pending"
+    },
+    {
+      "id": "koms_tv",
+      "url": "https://www.koms.dk/tv.php",
       "kind": "discovery",
       "priority": "P1",
       "enabled": false,
