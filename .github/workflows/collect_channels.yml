@@ -16,10 +16,12 @@ jobs:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -v
       - run: python scripts/collect_channels.py
+      - run: python scripts/group_channels.py
       - uses: actions/upload-artifact@v4
         with:
           name: collection-summary
           path: |
             reports/collection_summary.json
             reports/channel_inventory.json
+            reports/group_summary.json
           if-no-files-found: error
