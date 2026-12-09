@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8 — 2026-12-09
+
+- v0.8: XMLTV coverage diagnostics for registered EPG endpoints, bounded fetch, exact canonical ID overlap, duplicate/invalid records, active and upcoming 48-hour schedule coverage. Integrated into probe workflow artifacts. Logo diagnostics now count exact feed and channel-level fallback matches against inventory. Commits 568361f5, abe68d2b, 41f7d15e, e2a8951f. Four additional tests, 56 expected; 52 previously verified. EPG timestamps without explicit numeric offsets and XML DOCTYPE declarations are conservatively rejected; real provider compatibility pending. No automatic publication approval, visual logo verification or actual guide mappings established. No playlist deployed. Next verify v0.8 workflow and inspect source coverage before populating approved mappings.
+
 ## 0.7 verification — 2026-12-09
 
 - Integrated v0.7 manual run 48320701107 verified on 2026-12-09: 52/52 unit tests passed; synthetic AV decoding passed (200 video/375 audio frames); 28 source documents, zero source errors, 22,340 distinct URL hashes, 11,707 automatic candidates + six pilots. 100 unseen probes, 56 successful, 8 timeout, 17 metadata_failed, 11 missing_av_stream, 8 decode_failed; 9 FHD and 18 HD successful. Historical tested IDs 306, ever successful 154, 11,407 currently unseen. 1,809 groups, 23,684 memberships, 31,534 logo candidate keys (not verified logo matches). Progress and health persisted in 428f15f. Playlist selected zero; no snapshot or publication. Primary/backup, guard and EPG formatting verified with synthetic unit tests only; actual approved playlist and TV acceptance remain pending. Manual workflow verified; cron trigger itself not yet verified.
