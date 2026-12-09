@@ -60,6 +60,7 @@ jobs:
             reports/group_summary.json
             reports/logo_candidates.json
             reports/epg_coverage.json
+            reports/epg_mapping_candidates.json
             reports/preview.m3u
             data/progress.json
           retention-days: 7
