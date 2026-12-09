@@ -5,7 +5,7 @@ from collections import Counter
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
-TOPICS={"news":"News","movies":"Movies","series":"Series","sports":"Sports","football":"Football","documentary":"Documentary","kids":"Kids","music":"Music","travel":"Travel","cooking":"Cooking","education":"Education","entertainment":"Entertainment","general":"General","science":"Science","culture":"Culture","local":"Local TV","lifestyle":"Lifestyle","nature":"Nature & Wildlife","history":"History"}
+TOPICS={"news":"News","movies":"Movies","series":"Series","sports":"Sports","football":"Football","documentary":"Documentary","kids":"Kids","music":"Music","travel":"Travel","cooking":"Cooking","education":"Education","entertainment":"Entertainment","general":"General","science":"Science","culture":"Culture","local":"Local TV","lifestyle":"Lifestyle","nature":"Nature & Wildlife","history":"History","business":"Business","religious":"Religious","shopping":"Shopping","animation":"Animation","weather":"Weather","comedy":"Comedy","auto":"Automotive"}
 
 def groups(row):
     country=(row.get("country") or "UNKNOWN").upper()
@@ -14,6 +14,8 @@ def groups(row):
     if row.get("football_candidate"):
         topics.update(("Football","Sports"))
     out={country+" - "+t for t in topics}
+    if langs&{"fas","pes"}:
+        out.update("IR - "+t for t in topics)
     for prefix, codes in (("EN",{"eng"}),("FA",{"fas","pes"})):
         if langs&codes:
             out.update(prefix+" - "+t for t in topics)
@@ -24,6 +26,7 @@ def groups(row):
             out.add(country+" - "+network+" Group")
             if langs&{"fas","pes"}:
                 out.add("FA - "+network+" Group")
+                out.add("IR - "+network+" Group")
     if "Sports" in topics:
         out.add("WORLD - Sports")
     if "Football" in topics:
