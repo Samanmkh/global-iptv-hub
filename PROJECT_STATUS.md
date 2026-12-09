@@ -8,7 +8,7 @@ Updated: 2026-12-09
 - Candidate registry `config/sources.yml` v3: 52 distinct entry URLs, including playlists, metadata, EPG and discovery pages. All disabled pending validation. Some share upstream data.
 
 ## Next milestone
-Run Collect channels on main and inspect collection-summary artifact. Review identity resolution, counts, language coverage and source errors before extending collector.
+Improve identity and language resolution; implement persistent inventory for eligible streams, then bounded playback probes and historical ranking. Review publication eligibility before exporting any stream URLs.
 
 ## Agreed direction
 - Broad discovery of public free-to-view sources; exclude restricted, encrypted or credentialed streams and require appropriate permission for publication.
@@ -49,3 +49,11 @@ Persistent candidate inventory, stream probes, ranking, playlist generation, EPG
 - Revalidates M3U and selected metadata/API documents; conservative identity matching using known channel/feed IDs, separate unresolved URL hashes, exact URL deduplication for aggregate reporting.
 - Only aggregate diagnostics are exported. No raw candidate URLs or playable playlist published, no stream probes. Inventory currently in memory, not persistent. Logo matching, aliases, football-specific priority and full language inference remain pending.
 - Next action: run Collect channels workflow manually on main; inspect artifact and logs. Existing source validation remains unchanged.
+
+## First collection run — 2026-12-09
+- Run 48277835876 completed successfully; artifact 16271145639 produced. Summary verified from job logs.
+- 28 documents collected, zero document errors; 75,798 accepted stream entries, 4,986 additional entries skipped by URL filter. 22,437 distinct URL hashes; 53,361 repeated URL occurrences among accepted entries (70.4%).
+- 17,139 candidate channel/feed keys: 11,634 resolved to known channel IDs, 5,505 unresolved URL-based keys. Not a unique channel or playable-stream count.
+- Metadata language counts: English 3,005; Persian (fas) 187; P1 3,188, P2 365, P3 13,586. Language counts overlap and are not audio verification. Football-specific detection pending.
+- Known country key counts: US 2,143; UK 275; CA 142; AU 52; NZ 12; IE 17; IR 130. Unresolved records have no country in this prototype.
+- No stream URLs published, no playback tests, no persistent inventory yet. Next: conservative alias/feed matching, country/language enrichment, eligible persistent inventory and probe design.
