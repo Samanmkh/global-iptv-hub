@@ -21,6 +21,8 @@ def compare(reference, inventory, successful):
         if row["kind"]!="stream_label":
             continue
         matches=index.get(label_key(row["label"]),[])
+        # Persian reference must not silently resolve to unrelated same-name channels.
+        matches=[r for r in matches if r.get("country")=="IR" or set(r.get("languages") or []) & {"fas","pes"} or not r.get("country")]
         ids={r["channel_id"] for r in matches}
         state="missing" if not ids else "ambiguous" if len(ids)>1 else "matched"
         if row.get("uncertain"):
