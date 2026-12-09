@@ -99,3 +99,9 @@ Persistent candidate inventory, stream probes, ranking, playlist generation, EPG
 - France24: score 87.99, 2/2 successful, 1080p25, metadata 811ms, total 2887ms. VOA Persian: 80.14, 2/2 successful, 1080p25, metadata 7873ms, total 13466ms. NHK World: 34.54, 0/2 successful, 720p29.97, AV decoded but decode_failed, metadata 5578ms, total 10083ms.
 - France24 and VOA provisional; NHK retry_required. No healthy_candidate yet, no TV compatibility or actual startup measurements, no published streams. Two UTC observation buckets per stream, not proof of long-term stability.
 - Next: expand discovery registry with verified ParsaTV and Persian source documentation; broaden technical pilot with suitable public broadcaster streams, then implement category grouping and playlist eligibility checks. SmartOne support response pending.
+
+## Registry v4 and grouping preview — 2026-12-09
+- Registry expanded from 52 to 55 entries: ParsaTV, mehrdad-dd/myiptv and Koms TV, as discovery references only. No raw streams imported from these references; their endpoint validation and discovery adapters remain pending.
+- Technical-only pilot expanded from 3 to 6 endpoints: DW English, Al Jazeera English, TRT World added; actual availability, encryption and regional compatibility unverified. Existing health history preserved. Approved publication list remains separate and empty.
+- Added scripts/group_channels.py and tests/test_groups.py; Collect channels workflow now generates group_summary.json and uploads it alongside existing reports. Three new grouping tests bring total expected tests to 15. Groups derive from candidate metadata, not verified broadcast audio or playable channels. No M3U emitted.
+- Next user actions: manually run Collect channels and Probe streams on main; inspect logs and artifacts. Changes committed, not yet run. Source validation may be rerun separately. SmartOne support pending; no modifications to existing TV setup.
