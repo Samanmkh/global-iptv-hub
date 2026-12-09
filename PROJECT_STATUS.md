@@ -157,3 +157,7 @@ Persistent candidate inventory, stream probes, ranking, playlist generation, EPG
 ## Last-known-good preview protection — 2026-12-09
 
 - v0.6: atomic authorized preview snapshot in data/playlist_snapshot.json, retention on source errors or loss of >20% previous channel/feed identities, empty-output protection, stale flag, permission/URL revocation overrides retention. Commits 09a9d5bd, b616de64, d085eeba. Snapshot persisted by probe workflow; public repository history is not a revocation/erasure mechanism. Retention can preserve temporarily dead streams and must be reported as stale, not healthy. No deployed playlist or actual SmartOne refresh tested. Five additional tests, 47 expected; runtime verification pending.
+
+## Metadata and browsing groups — 2026-12-09
+
+- v0.7: Added conservative channel/feed logo candidate indexing, explicit approved logo/EPG mappings, M3U tvg-logo/tvg-id/x-tvg-url rendering, inventory metadata enrichment, Persian IR browsing groups alongside true country, expanded categories, automatic group and logo coverage reports. Commits 4f0e1b01, eaa4fc4b, 823f56bb, 70e235bf, 310ceb49, 21036bb3. Five additional tests; 52 expected, not yet verified. Metadata mappings empty; EPG XML acquisition, schedule validity, logo visual and permission review, and LG rendering remain pending. No published playlist. Logo counts represent candidates rather than verified images.
