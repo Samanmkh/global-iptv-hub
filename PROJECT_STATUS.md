@@ -8,7 +8,7 @@ Updated: 2026-12-09
 - Candidate registry `config/sources.yml` v3: 52 distinct entry URLs, including playlists, metadata, EPG and discovery pages. All disabled pending validation. Some share upstream data.
 
 ## Next milestone
-Build a bounded source validator for M3U, JSON, XML/GZIP and discovery sources. Record availability, parse validity, entry counts, upstream provenance and review status. Do not treat source-level success as proof of individual playback.
+Run the newly committed manual Validate sources workflow and inspect its JSON artifact. Correct endpoint and parser failures before building the collector. Source-level success is not proof of playback.
 
 ## Agreed direction
 - Broad discovery of public free-to-view sources; exclude restricted, encrypted or credentialed streams and require appropriate permission for publication.
@@ -20,7 +20,7 @@ Build a bounded source validator for M3U, JSON, XML/GZIP and discovery sources. 
 - No paid account credentials in the public repository; no always-on VPS required for playlist generation.
 
 ## Not yet implemented
-Source validator, collector, stream probes, ranking, playlist generation, EPG merge and scheduled workflows.
+Collector, stream probes, ranking, playlist generation, EPG merge and scheduled workflows.
 
 ## User priorities (2026-12-09)
 - Persian and English audio worldwide are highest priority, including English-language channels in multilingual countries.
@@ -28,3 +28,9 @@ Source validator, collector, stream probes, ranking, playlist generation, EPG me
 - Actively discover local, regional and specialist channels in Australia, New Zealand, Canada, US, UK, Ireland and other English-speaking markets, including Africa, Caribbean, Asia and Oceania.
 - Keep separate country, category and network groups, and English/Persian discovery views; availability and compatibility gates apply equally to every language.
 - Registry v3 contains 52 candidate endpoints; 18 added in this round, including directories and official broadcaster pages. They are not all independent playlists or validated streams. All disabled pending endpoint and publication review.
+
+## Source validation implementation
+- `scripts/validate_sources.py` and `.github/workflows/validate_sources.yml` committed; execution and tests pending.
+- Manual workflow uses read-only repository permissions and uploads `reports/source_validation.json` as an artifact. It does not publish playlists or enable sources.
+- Checks all 52 candidate entries; reports format, status, entry count and timing. Discovery pages are not playlists. Counts are not unique channel counts or playback verification.
+- Next user action: Actions > Validate sources > Run workflow (main). No VPS needed.
