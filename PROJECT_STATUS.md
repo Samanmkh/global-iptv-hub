@@ -8,7 +8,7 @@ Updated: 2026-12-09
 - Candidate registry `config/sources.yml` v3: 52 distinct entry URLs, including playlists, metadata, EPG and discovery pages. All disabled pending validation. Some share upstream data.
 
 ## Next milestone
-Run Collect channels v2 on main; inspect regression tests, identity method counts, football candidates and inventory artifact. Then implement eligible stream inventory and bounded playback probes. Review publication eligibility before exporting any stream URLs.
+Review candidate publication eligibility and implement a persistent eligible-stream inventory with bounded playback probes. Improve football classification and feed identity tests; no access-control bypass or unapproved URL publication.
 
 ## Agreed direction
 - Broad discovery of public free-to-view sources; exclude restricted, encrypted or credentialed streams and require appropriate permission for publication.
@@ -63,3 +63,11 @@ Persistent candidate inventory, stream probes, ranking, playlist generation, EPG
 - Exact unique alias matching with ambiguous names and multiple feeds left unresolved; source language/category hints and network prefixes; football keyword heuristic. These are not verified audio or definitive football classifications.
 - Workflow runs five regression tests before collection and uploads channel_inventory.json (metadata and URL hashes only) alongside collection_summary.json. Artifact snapshot is not a durable playable stream database; raw URLs, eligibility review and history remain pending.
 - Next action: manually run Collect channels on main; compare against v1 (11,634 resolved keys, 5,505 unresolved keys, 22,437 distinct URL hashes). No automatic schedule or playlist publication yet.
+
+## Collection v2 run — 2026-12-09
+- Run 48278521497 succeeded; all five identity regression tests passed. Artifact 16271027196 produced (metadata snapshot and summary); statistics verified from job logs, not individual artifact records.
+- 75,798 accepted entries, 22,437 distinct URL hashes, 4,986 skipped entries, 28 documents, zero document errors.
+- 16,106 candidate identity keys, 11,764 resolved, 4,342 unresolved (v1: 17,139 / 11,634 / 5,505). Reduction of 1,163 unresolved keys does not prove every alias is correct; exact_alias method used on 1,361 entry occurrences.
+- English metadata 3,063; Persian fas 217; football keyword candidates 17, English-tagged 6. Football classification is incomplete; P2 changed from broad sports to football, so P2 counts are not comparable to v1.
+- Country keys US 2159, UK 279, CA 151, IR 130, AU 58, NZ 14, IE 17, ZA 29, SG 39.
+- Metadata snapshot is not a durable playable-stream database; no publication permissions approved, no playback probes or published streams yet. Next milestone is eligible stream inventory and probe pilot, with publication review and no restricted streams.
