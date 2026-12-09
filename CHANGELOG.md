@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.12 verification — 2026-12-09
+
+- v0.12 verification: manual run 48333231822 passed 67/67 tests, including both publish synchronization tests. 28 documents, zero source errors, 22,408 URL hashes, 11,712 eligible, 100 new probes, 64 successful (16 HD, 11 FHD), 11 metadata_failed, 5 decode_failed, 9 timeout, 11 missing_av_stream. History 706 tested, 409 ever successful, 11,006 unseen. Delivery reported retain_test_pilot and no_snapshot; actual nonempty live publication not tested. Progress persisted in 8047fa0. SmartOne support subsequently declined manual linking without original transaction ID and confirmed playlists are not automatically transferred/restored. User confirmed multiple playlists can be added independently. Next collect Novin category/channel names from user screenshots as reference, without subscription credentials; compare against independent sources. Existing subscription untouched. TV playback and scheduled trigger remain unverified.
+
 ## 0.12 — 2026-12-09
 
 - v0.12: guarded synchronization of root global.m3u from validated snapshot, fixed test-only fallback config/test_pilot.m3u on missing/invalid snapshot, no rewrite if identical; integrated with probe workflow and git staging. Commits 3fa2ccfd, 55190666, d476bc0c, e3d1d86f. Two new tests, 67 expected (65 previously verified). Raw URL unchanged. Automatic sync not yet verified in GitHub Actions; actual live approved catalogue still empty. SmartOne support confirmed no export/API currently, license import requires original transaction ID; user no longer has activation email and requested recovery/manual linking. Existing subscription untouched. TV playback pending. No concurrent rebase implemented; push may fail if main changes during run, avoiding unsafe overwrite.
