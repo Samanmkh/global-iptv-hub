@@ -132,7 +132,7 @@ def main():
             h=digest(url)
             item["streams"].setdefault(h,set()).add(source)
             url_sources[h].add(source)
-            if args.probe_discovery and channel:
+            if args.probe_discovery:
                 probe_records.append(({"url":url},{"channel_id":channel,"priority":item["priority"],"inventory_key":key}))
     # Only publish aggregate diagnostics; candidate URLs/credentials are not exported.
     summary={"checked_at":dt.datetime.now(dt.timezone.utc).isoformat(),"registry_version":registry["version"],"documents_collected":len(docs),"document_errors":errors,"source_entries":dict(counts),"total_entries":sum(counts.values()),"unique_url_hashes":len(url_sources),"candidate_channel_feed_keys":len(inventory),"resolved_keys":sum(bool(r["channel_id"]) for r in inventory.values()),"unresolved_keys":sum(not r["channel_id"] for r in inventory.values()),"skipped_url_entries":skipped,"countries":dict(Counter(r["country"] or "unknown" for r in inventory.values())),"languages":dict(Counter(lang for r in inventory.values() for lang in r["languages"])),"priorities":dict(Counter(r["priority"] for r in inventory.values())),"published_streams":0}
@@ -166,6 +166,7 @@ def main():
             meta["priority"]=inventory[meta["inventory_key"]]["priority"]
         probe_records.sort(key=lambda pair:pair[1]["priority"])
         candidates=select_probe_candidates(probe_records,rules,existing,limit=None,automatic=True)
+        summary["unidentified_probe_candidates"]=sum(not r.get("channel_id") for r in candidates)
         summary["probe_priorities"]=dict(Counter(r["priority"] for r in candidates))
         # Runtime-only file, excluded from artifacts and git staging.
         path=target/"runtime_probe_candidates.json"
