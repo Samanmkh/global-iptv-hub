@@ -2,6 +2,7 @@
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 from ranking import rank
+from scheduling import plan
 import datetime as dt
 import hashlib
 import json
@@ -103,14 +104,10 @@ def main():
             if prior and prior[0]!=h:
                 raise ValueError("Changed URL requires a new stream ID")
             db.execute("INSERT OR REPLACE INTO streams VALUES(?,?,?,?,?)",(row["id"],row.get("channel_id"),h,row.get("priority","P3"),row["review_evidence"]))
-        def last(row):
-            return db.execute("SELECT COALESCE(MAX(checked_at),'') FROM checks WHERE stream_id=?",(row["id"],)).fetchone()[0]
-        # Reserve at least one quarter of slots for oldest observations regardless of priority.
-        oldest=sorted(selected,key=lambda r:(last(r),r["id"]))
-        batch=oldest[:max(1,args.limit//4)]
-        used={r["id"] for r in batch}
-        remaining=sorted((r for r in selected if r["id"] not in used),key=lambda r:(r.get("priority","P3"),last(r),r["id"]))
-        batch+=remaining[:args.limit-len(batch)]
+        latest={}
+        for sid,checked,success in db.execute("SELECT stream_id,checked_at,success FROM checks ORDER BY checked_at,id"):
+            latest[sid]=dict(checked_at=checked,success=bool(success))
+        batch,schedule=plan(selected,latest,args.limit)
         results=[]
         with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
             for row,result in zip(batch,pool.map(lambda r:probe(r["url"]),batch)):
@@ -118,11 +115,14 @@ def main():
                 results.append(dict(result,id=row["id"]))
         history=[dict(id=r[0],attempts=r[1],successes=r[2]) for r in db.execute("SELECT stream_id,COUNT(*),SUM(success) FROM checks GROUP BY stream_id")]
         rankings=[]
+        batch_ids={r['id'] for r in batch}
         for row in selected:
+            if row['id'] not in latest and row['id'] not in batch_ids:
+                continue
             checks=[dict(checked_at=t,success=bool(ok),result=json.loads(result)) for t,ok,result in db.execute("SELECT checked_at,success,result FROM checks WHERE stream_id=? ORDER BY checked_at DESC",(row["id"],))]
             rankings.append(dict(rank(checks),id=row["id"],channel_id=row.get("channel_id"),priority=row.get("priority","P3")))
         rankings.sort(key=lambda r:(r["state"]!="healthy_candidate",-(r["score"] or 0),r["id"]))
-    report={"capacity":args.limit,"workers":MAX_WORKERS,"eligible":len(selected),"tested":len(results),"successful":sum(r["success"] for r in results),"results":results,"history":history,"rankings":rankings,"status":"completed" if results else "no_approved_streams","published_streams":0}
+    report={"capacity":args.limit,"schedule":schedule,"workers":MAX_WORKERS,"eligible":len(selected),"tested":len(results),"successful":sum(r["success"] for r in results),"results":results,"history":history,"rankings":rankings,"status":"completed" if results else "no_due_candidates","published_streams":0}
     (ROOT/"reports").mkdir(exist_ok=True)
     (ROOT/"reports/health_summary.json").write_text(json.dumps(report,indent=2)+"\n")
     print(json.dumps(report))
