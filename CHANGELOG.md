@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.16 verification — 2026-12-09
+
+- v0.16 verification: manual run 48355765444 (#18) passed 82/82 tests. 28 M3U/API documents, zero source errors, 22,407 URL hashes. Automatic candidate count rose from 11,705 to 14,506, including 2,801 unidentified, plus six pilots gives 14,512 eligible. Priorities P0 289, P1 3,908, P2 12, P3 10,297. 100 new probes, 59 successes, 11 decode_failed, 15 metadata_failed, 6 timeout, 9 missing_av_stream; 32 unidentified tested, 17 successful. Cumulative 1,106 tested and 633 ever successful, 13,406 unseen. Directory 18/20 accessible, 40 normalized reference names; Novin 19 matched, 70 missing, four uncertain, four matched labels with historical playback success. Progress persisted 68650c9. No live snapshot; public test pilot retained. Unknown identity admission verified; no actual logo/audio recognition yet. Next prioritize playable authorized pilot and identity evidence, not further manual probe-only iterations. Counts represent stream IDs, not distinct channels or sustained availability.
+
 ## 0.16 — 2026-12-09
 
 - v0.15 verified: run 48353892882 (#17), 78/78 tests, 100 new probes, 54 successful, 29 decode_failed, 4 timeout, 2 missing_av_stream, 11 metadata_failed; cumulative 1,006 tested, 574 ever successful, 10,705 unseen. Directory 18/20 fetched, 40 distinct normalized reference names; 19 inventory matched, 4 with historical success. Diagnostics counted 39 other and 1 network class occurrences; examples of decode failures had exit code zero and decoded A/V, cause not established. No live snapshot; progress a5eb27a.
