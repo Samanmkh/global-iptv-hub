@@ -1,5 +1,5 @@
 # Global IPTV Hub — Project Blueprint
-**Version 0.11 | 2026-12-09 | Experimental; no public playlist deployed**
+**Version 0.12 | 2026-12-09 | Experimental; no public playlist deployed**
 
 ## Objective and requirements
 Free automatically maintained worldwide M3U for LG webOS 26 / SmartOne IPTV, no VPS, no video proxy or retransmission. Prioritize actual playback and reliability over raw count. Keep paid Novin separate. Persian first, English worldwide and English football, then other languages and countries, including AU/NZ/CA/US/UK/IE. Preserve actual country/language separate from browsing country; Persian networks may be grouped under IR by explicit rule. Group by country+topic and country+network (e.g. IR - GEM Group, IR - Persiana Group, UK - BBC, TR - TRT). English category labels: General, Movies, Series, Sports, Football, Documentary, Entertainment, Music, News, Kids, Cooking, Travel, Lifestyle, Education, Culture, Business, Religious, Others. Intentional cross-group membership allowed, no duplicates within a group. Evidence-based identities and networks, alternate streams, measured quality, matching logos/EPG, no invented schedules or subtitle/dubbing claims. Stable HTTPS M3U with optional smaller country outputs.
@@ -68,6 +68,10 @@ Canonical channel ID, feed ID, aliases, true/browsing country, languages, topics
 ## Compatibility pilot (v0.11)
 
 - v0.11 pilot: root global.m3u committed in 2573a201, containing two Mux public developer HLS test assets (source https://test-streams.mux.dev/), explicitly labelled TEST, including Big Buck Bunny VOD. Stable intended raw URL https://raw.githubusercontent.com/Samanmkh/global-iptv-hub/main/global.m3u. This is a manually staged compatibility pilot, separate from automated approved live snapshot; raw HTTP reachability, actual playback and SmartOne acceptance not yet verified. No automatic overwrite configured, no EPG or logos in pilot, no regular live channel catalogue released. Next TV acceptance then controlled automatic delivery integration.
+
+## Automatic delivery synchronization (v0.12)
+
+- v0.12: guarded synchronization of root global.m3u from validated snapshot, fixed test-only fallback config/test_pilot.m3u on missing/invalid snapshot, no rewrite if identical; integrated with probe workflow and git staging. Commits 3fa2ccfd, 55190666, d476bc0c, e3d1d86f. Two new tests, 67 expected (65 previously verified). Raw URL unchanged. Automatic sync not yet verified in GitHub Actions; actual live approved catalogue still empty. SmartOne support confirmed no export/API currently, license import requires original transaction ID; user no longer has activation email and requested recovery/manual linking. Existing subscription untouched. TV playback pending. No concurrent rebase implemented; push may fail if main changes during run, avoiding unsafe overwrite.
 
 ## Verified milestones
 2026-12-09: run 48308176661 persisted catalog (22,340 hashes, 24,289 hash/identity associations); run 48313169513 six-stream pilot, four success, 28 tests. Run 48315370304 first 100 automatic candidates: 31 tests, 39 success, 31 timeout, 15 metadata_failed, 10 missing_av_stream, 5 decode_failed. 10 FHD, 13 HD. DB commit c018ef0.
