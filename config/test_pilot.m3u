@@ -1,0 +1,5 @@
+#EXTM3U
+#EXTINF:-1 tvg-id="test.bbb" tvg-name="Big Buck Bunny - HLS test" group-title="TEST | Open video",Big Buck Bunny - HLS test (VOD)
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
+#EXTINF:-1 tvg-id="test.mux001" tvg-name="Mux HLS test 001" group-title="TEST | Player diagnostics",Mux HLS test 001
+https://test-streams.mux.dev/test_001/stream.m3u8
