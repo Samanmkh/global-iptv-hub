@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4 — 2026-12-09
+- Schedule experimental probes every two hours, default 100; keep manual dispatch.
+- Add persistent compact progress and GitHub summary, seven-day artifacts, partial playback egress guard and checkout credential hygiene.
+- 38 tests expected; new scheduled pipeline not yet run. No production publication.
+
 ## 0.3 — 2026-12-09
 - Automatic technical HLS screening, optional manual rules, runtime-only candidate URLs.
 - Full candidate pool and persistent history-aware scheduling, 24/48h cooldowns, host cap and priority reserves.
