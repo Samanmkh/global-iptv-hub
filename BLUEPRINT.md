@@ -1,5 +1,5 @@
 # Global IPTV Hub — Project Blueprint
-**Version 0.8 | 2026-12-09 | Experimental; no public playlist deployed**
+**Version 0.9 | 2026-12-09 | Experimental; no public playlist deployed**
 
 ## Objective and requirements
 Free automatically maintained worldwide M3U for LG webOS 26 / SmartOne IPTV, no VPS, no video proxy or retransmission. Prioritize actual playback and reliability over raw count. Keep paid Novin separate. Persian first, English worldwide and English football, then other languages and countries, including AU/NZ/CA/US/UK/IE. Preserve actual country/language separate from browsing country; Persian networks may be grouped under IR by explicit rule. Group by country+topic and country+network (e.g. IR - GEM Group, IR - Persiana Group, UK - BBC, TR - TRT). English category labels: General, Movies, Series, Sports, Football, Documentary, Entertainment, Music, News, Kids, Cooking, Travel, Lifestyle, Education, Culture, Business, Religious, Others. Intentional cross-group membership allowed, no duplicates within a group. Evidence-based identities and networks, alternate streams, measured quality, matching logos/EPG, no invented schedules or subtitle/dubbing claims. Stable HTTPS M3U with optional smaller country outputs.
@@ -48,6 +48,10 @@ Canonical channel ID, feed ID, aliases, true/browsing country, languages, topics
 ## Verified v0.8 results
 
 - v0.8 verification: manual run 48323489441 passed 56/56 tests and synthetic AV. 28 documents, no source errors, 22,436 hashes, 11,713 eligible, 100 new probes, 66 successful (16 FHD, 17 HD), 6 timeout, 12 metadata_failed, 12 missing_av_stream, 4 decode_failed. History 406 tested, 220 ever successful, 11,307 unseen. 1,809 groups; 23,691 memberships. Logo coverage among 11,763 resolved keys: 176 exact feed, 11,312 channel fallback, 275 unmatched. XMLTV Persiana 79 channels, 55 exact matches, 1,564 valid/24 invalid programmes, zero fresh; TDTChannels 190 channels, zero exact matches, 12,061 valid programmes, 175 active/176 upcoming channels. No actual approved mappings or playlist. Health/progress commit f8fd771. Cron trigger not yet verified.
+
+## EPG crosswalk proposals (v0.9)
+
+- v0.9: EPG crosswalk proposals from unique canonical IDs or corroborated related M3U tvg-id, exact stream hash and normalized display-name agreement. Ambiguous feeds and conflicting evidence excluded. Freshness attached; proposals explicitly unapproved. Added epg_mapping_candidates.json workflow artifact. Commits 7341daef, b5270c25, fdc221ab, 53cdec2b. Five additional tests, 61 expected; 56 previously verified. Actual TDTChannels mapping yield and scheduled execution pending verification. No real metadata mappings approved or playlist published.
 
 ## Verified milestones
 2026-12-09: run 48308176661 persisted catalog (22,340 hashes, 24,289 hash/identity associations); run 48313169513 six-stream pilot, four success, 28 tests. Run 48315370304 first 100 automatic candidates: 31 tests, 39 success, 31 timeout, 15 metadata_failed, 10 missing_av_stream, 5 decode_failed. 10 FHD, 13 HD. DB commit c018ef0.
