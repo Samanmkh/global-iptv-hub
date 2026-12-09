@@ -114,3 +114,5 @@
 
 ## 0.2 — historical project blueprint
 - Source registry v4, identity/grouping/catalog, six-stream pilot, ranking and gated playlist builder. See PROJECT_STATUS.md for earlier milestones.
+
+- Verified manual run #22 (48385901484): all steps succeeded, 98 tests passed, 100 short probes / 59 successful, cumulative 1406 tested / 805 ever successful, 14513 eligible. Sustained checks 12/12 passed server-side, including three exact TV failure hashes (inferred from 12 passes and nine stable subset entries; individual stability result artifact not inspected). Broad experimental playlist 805 entries, three Recheck. Stable test file fetched and verified nine entries, SHA 1c589d003d4169f60cd1ec1de7916cdc0e0f2af7. Server media-duration checks do not reproduce TV failures; real-time freeze/segment continuity diagnostics and client/geography differences require further investigation. No TV failure removed from bank.
