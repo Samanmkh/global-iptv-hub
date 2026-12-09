@@ -4,7 +4,7 @@ import sqlite3
 import hashlib
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
-from test_playlist import build,render
+from experimental_playlist import build,render
 
 class TestPlaylistTests(unittest.TestCase):
     def setUp(self):
