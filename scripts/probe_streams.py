@@ -21,6 +21,15 @@ MAX_WORKERS=5
 def run(args, timeout):
     return subprocess.run(args, capture_output=True, text=True, timeout=timeout, check=False)
 
+def error_diagnostics(stderr, returncode):
+    text=stderr.lower()
+    patterns={"timestamp":("non-monoton","timestamp","invalid dts","invalid pts"),
+        "corrupt_data":("corrupt","invalid data","error while decoding"),
+        "network":("connection","http error","timed out","i/o error"),
+        "codec":("decoder","codec","nal unit","missing picture")}
+    return dict(exit_code=returncode,error_lines=sum(bool(x.strip()) for x in stderr.splitlines()),
+        error_classes=sorted(k for k,terms in patterns.items() if any(t in text for t in terms)) or (["other"] if text.strip() else []))
+
 def probe(url, local=False):
     started=time.monotonic()
     protocols="file" if local else "http,https,tcp,tls"
@@ -30,6 +39,7 @@ def probe(url, local=False):
         p=run(["ffprobe",*common,"-rw_timeout","8000000","-analyzeduration","5000000","-probesize","5000000","-show_streams","-of","json",url],20)
         result["metadata_ms"]=round((time.monotonic()-started)*1000)
         if p.returncode:
+            result.update(error_diagnostics(p.stderr,p.returncode))
             result["error"]="metadata_failed"
             return result
         streams=json.loads(p.stdout).get("streams",[])
@@ -46,6 +56,7 @@ def probe(url, local=False):
         result["audio_frames"]=sum(x[0].strip()=="1" for x in frames)
         result["video"]=result["video_frames"]>0
         result["audio"]=result["audio_frames"]>0
+        result.update(error_diagnostics(p.stderr,p.returncode))
         result["success"]=p.returncode==0 and result["video"] and result["audio"] and not p.stderr.strip()
         if not result["success"]:
             result["error"]="decode_failed"
