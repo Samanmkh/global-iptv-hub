@@ -6,6 +6,7 @@ import re
 from pathlib import Path
 from ranking import rank
 from playlist_guard import save_snapshot, atomic_write
+from playlist_metadata import enrich_metadata, public_metadata_url
 from group_channels import groups
 from probe_streams import eligible
 
@@ -48,16 +49,23 @@ def selection_report(pools, rankings):
         for key,pool in pools.items()]
 
 def render(rows):
-    lines=["#EXTM3U"]
+    epg=sorted({r["epg_url"] for r in rows if public_metadata_url(r.get("epg_url"))})
+    lines=['#EXTM3U x-tvg-url="'+",".join(epg)+'"' if epg else "#EXTM3U"]
     for row in sorted(rows,key=lambda r:(r.get("priority","P3"),r["name"],r["id"])):
         name=clean(row["name"])
-        cid=clean(row["channel_id"])
+        cid=clean(row.get("epg_id") or row["channel_id"])
+        logo=' tvg-logo="'+clean(row["logo_url"])+'"' if public_metadata_url(row.get("logo_url")) else ""
         for group in groups(row):
-            lines.extend([f'#EXTINF:-1 tvg-id="{cid}" tvg-name="{name}" group-title="{clean(group)}",{name}',row["url"]])
+            lines.extend([f'#EXTINF:-1 tvg-id="{cid}" tvg-name="{name}"{logo} group-title="{clean(group)}",{name}',row["url"]])
     return "\n".join(lines)+"\n"
 
 def main():
     rows=json.loads((ROOT/"config/approved_streams.json").read_text())["streams"]
+    target=ROOT/"reports"
+    inv=target/"channel_inventory.json"
+    inventory={(r["channel_id"],r.get("feed_id") or ""):r for r in json.loads(inv.read_text()) if r.get("channel_id")} if inv.exists() else {}
+    mappings={(r["channel_id"],r.get("feed_id") or ""):r for r in json.loads((ROOT/"config/metadata_mappings.json").read_text())["mappings"]}
+    rows=[enrich_metadata(r,inventory,{},mappings) for r in rows]
     rankings={}
     with sqlite3.connect(ROOT/"data/health.sqlite") as db:
         for row in rows:
@@ -71,7 +79,7 @@ def main():
     target=ROOT/"reports"
     target.mkdir(exist_ok=True)
     # Never replace a usable playlist with an empty result.
-    report={"selected":len(selected),"backup_count":sum(len(p)-1 for p in pools.values()),"channels_with_backups":sum(len(p)>1 for p in pools.values()),"selection":selection_report(pools,rankings),"status":"ready_for_review" if selected else "no_eligible_streams","published":False}
+    report={"selected":len(selected),"logo_count":sum(public_metadata_url(r.get("logo_url")) for r in selected),"epg_count":sum(bool(r.get("epg_id") and public_metadata_url(r.get("epg_url"))) for r in selected),"backup_count":sum(len(p)-1 for p in pools.values()),"channels_with_backups":sum(len(p)>1 for p in pools.values()),"selection":selection_report(pools,rankings),"status":"ready_for_review" if selected else "no_eligible_streams","published":False}
     collection=target/"collection_summary.json"
     source_errors=len(json.loads(collection.read_text()).get("document_errors",{})) if collection.exists() else 0
     # Preview snapshot remains a job-local artifact, not a deployed playlist.
