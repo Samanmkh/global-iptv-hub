@@ -9,13 +9,16 @@ from validate_sources import ROOT
 def label_key(label):
     label=re.sub(r"\*+$","",label).strip()
     label=re.sub(r"\s+(?:HD|HEVC|FHD|UHD|4K)$","",label,flags=re.I)
-    return normalize(label)
+    key=normalize(label)
+    key=re.sub(r"\b(tv)\s*(\d+)\b",r"\1 \2",key)
+    return key
 
 def compare(reference, inventory, successful):
     index=defaultdict(list)
     for item in inventory:
         if item.get("channel_id"):
-            index[label_key(item.get("name") or "")].append(item)
+            for name in {label_key(n) for n in [item.get("name") or "",*(item.get("alt_names") or [])] if n}:
+                index[name].append(item)
     results=[]
     for row in reference["iran_rows"]:
         if row["kind"]!="stream_label":
