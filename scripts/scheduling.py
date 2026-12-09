@@ -40,9 +40,10 @@ def plan(rows, history, limit, now=None):
             used.add(r["id"])
             selected.append(r)
             count+=1
+    take([r for r in fresh if r.get("priority")=="P0"],limit//4)
+    take([r for r in fresh if r.get("priority")=="P1"],limit//4)
     take(retry,limit//5)
     take([r for r in fresh if r.get("identity_status")=="unidentified"],limit//10)
-    take([r for r in fresh if r.get("priority")=="P1"],limit//4)
     take([r for r in fresh if r.get("priority","P3") not in ("P0","P1")],limit//10)
     take(fresh,limit-len(selected))
     take(retry,limit-len(selected))
