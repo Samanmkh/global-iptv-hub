@@ -19,7 +19,7 @@ def run(args, timeout):
 
 def probe(url, local=False):
     started=time.monotonic()
-    protocols="file" if local else "http,https,tcp,tls,crypto"
+    protocols="file" if local else "http,https,tcp,tls"
     common=["-v","error","-protocol_whitelist",protocols]
     result={"success":False,"video":False,"audio":False}
     try:
@@ -55,7 +55,7 @@ def probe(url, local=False):
 
 def eligible(row):
     u=urlsplit(row.get("url",""))
-    return (row.get("status")=="approved" and row.get("public_access") is True
+    return (row.get("status") in ("approved","test_only") and row.get("public_access") is True
         and row.get("unencrypted") is True and bool(row.get("review_evidence"))
         and u.scheme=="https" and bool(u.hostname) and not u.username and not u.password
         and not u.query and not u.fragment)
@@ -76,6 +76,7 @@ def main():
                 raise SystemExit("Synthetic playback test failed")
         return
     rows=json.loads((ROOT/"config/approved_streams.json").read_text())["streams"]
+    rows += json.loads((ROOT/"config/pilot_streams.json").read_text())["streams"]
     selected=[r for r in rows if eligible(r)]
     selected.sort(key=lambda r: (r.get("priority","P3"),r["id"]))
     DB.parent.mkdir(exist_ok=True)
