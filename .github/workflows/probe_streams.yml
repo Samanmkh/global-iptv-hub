@@ -50,6 +50,7 @@ jobs:
       - run: python scripts/group_channels.py
       - run: python scripts/epg_check.py
       - run: python scripts/build_playlist.py
+      - run: python scripts/delivery.py
       - run: python scripts/report_progress.py
       - uses: actions/upload-artifact@v4
         with:
@@ -62,6 +63,8 @@ jobs:
             reports/epg_coverage.json
             reports/epg_mapping_candidates.json
             reports/preview.m3u
+            reports/delivery_summary.json
+            reports/delivery/global.m3u
             data/progress.json
           retention-days: 7
           if-no-files-found: error
