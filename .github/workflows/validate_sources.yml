@@ -1,0 +1,20 @@
+name: Validate sources
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/validate_sources.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: source-validation
+          path: reports/source_validation.json
+          if-no-files-found: error
