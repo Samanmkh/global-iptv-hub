@@ -61,6 +61,7 @@ jobs:
           name: health-pilot
           path: |
             reports/health_summary.json
+            reports/stability_summary.json
             reports/content_evidence.json
             reports/test_playlist_summary.json
             reports/playlist_summary.json
