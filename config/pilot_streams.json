@@ -1,0 +1,34 @@
+{
+  "streams": [
+    {
+      "id": "france24-en",
+      "channel_id": "France24.fr",
+      "url": "https://live.france24.com/hls/live/2037218/F24_EN_HI_HLS/master_5000.m3u8",
+      "status": "test_only",
+      "public_access": true,
+      "unencrypted": true,
+      "priority": "P1",
+      "review_evidence": "Public viewing: https://www.france24.com/en/live ; endpoint candidate from iptv-org listings; encryption and regional availability not yet verified."
+    },
+    {
+      "id": "nhk-world",
+      "channel_id": "NHKWorldJapan.jp",
+      "url": "https://masterpl.hls.nhkworld.jp/hls/w/live/master.m3u8",
+      "status": "test_only",
+      "public_access": true,
+      "unencrypted": true,
+      "priority": "P1",
+      "review_evidence": "Public viewing: https://www3.nhk.or.jp/nhkworld/en/live_tv/ ; endpoint candidate from public listings; encryption and regional availability not yet verified."
+    },
+    {
+      "id": "voa-persian",
+      "channel_id": "VOAPersian.us",
+      "url": "https://voa-ingest.akamaized.net/hls/live/2033876/tvmc07/playlist.m3u8",
+      "status": "test_only",
+      "public_access": true,
+      "unencrypted": true,
+      "priority": "P1",
+      "review_evidence": "Public broadcaster: https://ir.voanews.com/ ; endpoint from public listings; live availability and encryption not yet verified."
+    }
+  ]
+}
