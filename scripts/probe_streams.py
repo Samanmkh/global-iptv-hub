@@ -123,7 +123,7 @@ def main():
         with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
             for row,result in zip(batch,pool.map(lambda r:probe(r["url"]),batch)):
                 db.execute("INSERT INTO checks(stream_id,checked_at,success,result) VALUES(?,?,?,?)",(row["id"],dt.datetime.now(dt.timezone.utc).isoformat(),int(result["success"]),json.dumps(result)))
-                results.append(dict(result,id=row["id"]))
+                results.append(dict(result,id=row["id"],identity_status="metadata_only" if row.get("channel_id") else "unidentified",priority=row.get("priority","P3")))
         history=[dict(id=r[0],attempts=r[1],successes=r[2]) for r in db.execute("SELECT stream_id,COUNT(*),SUM(success) FROM checks GROUP BY stream_id")]
         rankings=[]
         batch_ids={r['id'] for r in batch}
@@ -135,6 +135,8 @@ def main():
         rankings.sort(key=lambda r:(r["state"]!="healthy_candidate",-(r["score"] or 0),r["id"]))
     report={"capacity":args.limit,"schedule":schedule,"workers":MAX_WORKERS,"eligible":len(selected),"tested":len(results),"successful":sum(r["success"] for r in results),"results":results,"history":history,"rankings":rankings,"status":"completed" if results else "no_due_candidates","published_streams":0}
     (ROOT/"reports").mkdir(exist_ok=True)
+    (ROOT/"reports/health_summary.json").write_text(json.dumps(report,indent=2)+"\n")
+    report["unidentified"]={"eligible":sum(not r.get("channel_id") for r in selected),"tested_this_run":sum(r["identity_status"]=="unidentified" for r in results),"successful_this_run":sum(r["identity_status"]=="unidentified" and r["success"] for r in results)}
     (ROOT/"reports/health_summary.json").write_text(json.dumps(report,indent=2)+"\n")
     print(json.dumps(report))
 if __name__=="__main__":
