@@ -39,7 +39,7 @@ def resolve(row, channels, feed_rows, aliases):
 LANGS={"english":"eng","en":"eng","eng":"eng","persian":"fas","farsi":"fas","fa":"fas","fas":"fas","pes":"fas","فارسی":"fas"}
 NETWORKS={"gem":"GEM","persiana":"Persiana","ava":"AVA","bbc":"BBC","itv":"ITV","discovery":"Discovery","trt":"TRT","espn":"ESPN","national geographic":"National Geographic"}
 
-SPORTS_NETWORKS={"tnt sports":"TNT Sports","sky sports":"Sky Sports","bein sports":"beIN SPORTS","be in sports":"beIN SPORTS","astro supersport":"Astro Sports","astro arena":"Astro Sports","astro sports":"Astro Sports","supersport":"SuperSport","espn":"ESPN","fox sports":"Fox Sports","sportsnet":"Sportsnet","tsn":"TSN","dazn":"DAZN","eurosport":"Eurosport","sport tv":"Sport TV","premier sports":"Premier Sports","fifa":"FIFA+","sportitalia":"Sportitalia"}
+SPORTS_NETWORKS={"tnt sports":"TNT Sports","sky sports":"Sky Sports","sky sport":"Sky Sports","sky calcio":"Sky Sports","bein sports":"beIN SPORTS","bein sport":"beIN SPORTS","be in sports":"beIN SPORTS","astro supersport":"Astro Sports","astro arena":"Astro Sports","astro sports":"Astro Sports","supersport":"SuperSport","super sport":"SuperSport","espn":"ESPN","fox sports":"Fox Sports","sportsnet":"Sportsnet","tsn":"TSN","dazn":"DAZN","eurosport":"Eurosport","sport tv":"Sport TV","premier sports":"Premier Sports","fifa":"FIFA+","sportitalia":"Sportitalia","movistar deportes":"Movistar Sports","movistar liga de campeones":"Movistar Sports"}
 
 def sports_network(name):
     n=normalize(name)
@@ -75,5 +75,5 @@ def enrich(row, meta, feed):
     if not network:
         n=normalize(name)
         network=next((v for k,v in NETWORKS.items() if n==k or n.startswith(k+" ")),None)
-    priority="P1" if languages & {"eng","fas","pes"} else "P2" if football else "P3"
+    priority=probe_priority(dict(name=name,languages=languages,categories=categories,football_candidate=football))
     return {"name":name,"country":meta.get("country"),"languages":sorted(languages),"categories":sorted(categories),"network":network,"priority":priority,"football_candidate":football,"language_verified":False}
