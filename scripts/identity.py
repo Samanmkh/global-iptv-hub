@@ -45,11 +45,16 @@ def sports_network(name):
     n=normalize(name)
     return next((v for k,v in SPORTS_NETWORKS.items() if n==k or n.startswith(k+" ")),None)
 
+def non_sports_news(name):
+    n=normalize(name)
+    compact=n.replace(" ","")
+    return any(compact.startswith(x) for x in ("france24","trtworld","dwwenglish","dwenglish","voapersian"))
+
 def probe_priority(item):
     languages=set(item.get("languages") or [])
     if languages & {"fas","pes"}:
         return "P0"
-    if item.get("football_candidate") or "sports" in item.get("categories",[]) or sports_network(item.get("name")):
+    if not non_sports_news(item.get("name")) and (item.get("football_candidate") or "sports" in item.get("categories",[]) or sports_network(item.get("name"))):
         return "P1"
     return "P2" if "eng" in languages else "P3"
 
@@ -71,6 +76,10 @@ def enrich(row, meta, feed):
         categories.add("sports")
     if football:
         categories.update(("football","sports"))
+    if non_sports_news(name):
+        categories.difference_update(("sports","football"))
+        categories.add("news")
+        football=False
     network=sport_brand or meta.get("network")
     if not network:
         n=normalize(name)
