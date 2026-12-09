@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.12 — 2026-12-09
+
+- v0.12: guarded synchronization of root global.m3u from validated snapshot, fixed test-only fallback config/test_pilot.m3u on missing/invalid snapshot, no rewrite if identical; integrated with probe workflow and git staging. Commits 3fa2ccfd, 55190666, d476bc0c, e3d1d86f. Two new tests, 67 expected (65 previously verified). Raw URL unchanged. Automatic sync not yet verified in GitHub Actions; actual live approved catalogue still empty. SmartOne support confirmed no export/API currently, license import requires original transaction ID; user no longer has activation email and requested recovery/manual linking. Existing subscription untouched. TV playback pending. No concurrent rebase implemented; push may fail if main changes during run, avoiding unsafe overwrite.
+
 ## 0.11 pilot — 2026-12-09
 
 - v0.11 pilot: root global.m3u committed in 2573a201, containing two Mux public developer HLS test assets (source https://test-streams.mux.dev/), explicitly labelled TEST, including Big Buck Bunny VOD. Stable intended raw URL https://raw.githubusercontent.com/Samanmkh/global-iptv-hub/main/global.m3u. This is a manually staged compatibility pilot, separate from automated approved live snapshot; raw HTTP reachability, actual playback and SmartOne acceptance not yet verified. No automatic overwrite configured, no EPG or logos in pilot, no regular live channel catalogue released. Next TV acceptance then controlled automatic delivery integration.
