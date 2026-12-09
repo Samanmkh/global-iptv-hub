@@ -1,5 +1,7 @@
 """Bounded playback pilot for manually reviewed public streams; synthetic self-test."""
 import argparse
+from concurrent.futures import ThreadPoolExecutor
+from ranking import rank
 import datetime as dt
 import hashlib
 import json
@@ -13,6 +15,7 @@ from urllib.parse import urlsplit
 ROOT=Path(__file__).resolve().parents[1]
 DB=ROOT/"data/health.sqlite"
 MAX_PROBES=20
+MAX_WORKERS=3
 
 def run(args, timeout):
     return subprocess.run(args, capture_output=True, text=True, timeout=timeout, check=False)
@@ -84,16 +87,31 @@ def main():
         db.executescript("""CREATE TABLE IF NOT EXISTS streams(id TEXT PRIMARY KEY, channel_id TEXT, url_hash TEXT, priority TEXT, evidence TEXT);
         CREATE TABLE IF NOT EXISTS checks(id INTEGER PRIMARY KEY, stream_id TEXT, checked_at TEXT, success INTEGER, result TEXT);""")
         for row in selected:
-            db.execute("INSERT OR REPLACE INTO streams VALUES(?,?,?,?,?)",(row["id"],row.get("channel_id"),hashlib.sha256(row["url"].encode()).hexdigest(),row.get("priority","P3"),row["review_evidence"]))
-        # Oldest-tested first within priority, retaining independent checks.
-        selected.sort(key=lambda r:(r.get("priority","P3"),db.execute("SELECT COALESCE(MAX(checked_at),'') FROM checks WHERE stream_id=?",(r["id"],)).fetchone()[0],r["id"]))
+            h=hashlib.sha256(row["url"].encode()).hexdigest()
+            prior=db.execute("SELECT url_hash FROM streams WHERE id=?",(row["id"],)).fetchone()
+            if prior and prior[0]!=h:
+                raise ValueError("Changed URL requires a new stream ID")
+            db.execute("INSERT OR REPLACE INTO streams VALUES(?,?,?,?,?)",(row["id"],row.get("channel_id"),h,row.get("priority","P3"),row["review_evidence"]))
+        def last(row):
+            return db.execute("SELECT COALESCE(MAX(checked_at),'') FROM checks WHERE stream_id=?",(row["id"],)).fetchone()[0]
+        # Reserve at least one quarter of slots for oldest observations regardless of priority.
+        oldest=sorted(selected,key=lambda r:(last(r),r["id"]))
+        batch=oldest[:MAX_PROBES//4]
+        used={r["id"] for r in batch}
+        remaining=sorted((r for r in selected if r["id"] not in used),key=lambda r:(r.get("priority","P3"),last(r),r["id"]))
+        batch+=remaining[:MAX_PROBES-len(batch)]
         results=[]
-        for row in selected[:MAX_PROBES]:
-            result=probe(row["url"])
-            db.execute("INSERT INTO checks(stream_id,checked_at,success,result) VALUES(?,?,?,?)",(row["id"],dt.datetime.now(dt.timezone.utc).isoformat(),int(result["success"]),json.dumps(result)))
-            results.append(dict(result,id=row["id"]))
+        with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
+            for row,result in zip(batch,pool.map(lambda r:probe(r["url"]),batch)):
+                db.execute("INSERT INTO checks(stream_id,checked_at,success,result) VALUES(?,?,?,?)",(row["id"],dt.datetime.now(dt.timezone.utc).isoformat(),int(result["success"]),json.dumps(result)))
+                results.append(dict(result,id=row["id"]))
         history=[dict(id=r[0],attempts=r[1],successes=r[2]) for r in db.execute("SELECT stream_id,COUNT(*),SUM(success) FROM checks GROUP BY stream_id")]
-    report={"eligible":len(selected),"tested":len(results),"successful":sum(r["success"] for r in results),"results":results,"history":history,"status":"completed" if results else "no_approved_streams","published_streams":0}
+        rankings=[]
+        for row in selected:
+            checks=[dict(checked_at=t,success=bool(ok),result=json.loads(result)) for t,ok,result in db.execute("SELECT checked_at,success,result FROM checks WHERE stream_id=? ORDER BY checked_at DESC",(row["id"],))]
+            rankings.append(dict(rank(checks),id=row["id"],channel_id=row.get("channel_id"),priority=row.get("priority","P3")))
+        rankings.sort(key=lambda r:(r["state"]!="healthy_candidate",-(r["score"] or 0),r["id"]))
+    report={"eligible":len(selected),"tested":len(results),"successful":sum(r["success"] for r in results),"results":results,"history":history,"rankings":rankings,"status":"completed" if results else "no_approved_streams","published_streams":0}
     (ROOT/"reports").mkdir(exist_ok=True)
     (ROOT/"reports/health_summary.json").write_text(json.dumps(report,indent=2)+"\n")
     print(json.dumps(report))
