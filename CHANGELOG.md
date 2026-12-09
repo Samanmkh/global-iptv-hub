@@ -126,3 +126,6 @@
 
 ### v0.21 completion before manual run
 - Added data/sports_reference.json from owner screenshots (39 Favorites displayed, incomplete visible list, metadata only). Added sports naming variants and consistent enrich priority. Added scripts/sports_coverage.py, workflow report and three tests. Family-level metadata matching and historical short-success counts only; exact feed identity, rights, regional availability, quality and live event coverage not verified. No new stream sources added. Expected 105 tests, not yet run. Pending first v0.21 workflow and possible legacy test expectation updates.
+
+### Verified run #24 — 2026-12-09 UTC
+- Run 48395388371 completed successfully; 105 tests passed. 100 short probes, 45 successful, cumulative 1606 tested / 909 ever successful, 14513 eligible. Probe priorities P1 85, P2 10, P0 5. Sustained 7/12 passed, historical 25 tested; stable subset 16. Broad playlist 909 entries: Sports 106, English 545, Persian 151, Other 62, Unidentified 36, Recheck 9. Family metadata coverage: Sky 15 candidate hashes / 0 historical successes, ESPN 32/0, beIN 13/2, DAZN 17/0, TNT 6/0, Astro, both SuperSport regions and Movistar zero. Family matches not exact feed or rights verification. Zero successes does not imply all candidates tested. Sports source expansion remains pending.
