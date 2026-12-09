@@ -1,5 +1,7 @@
 """Collect candidate metadata; never publish or probe unapproved stream URLs."""
 import concurrent.futures as cf
+from discovery_queue import select as select_probe_candidates
+import argparse
 import datetime as dt
 import hashlib
 import json
@@ -65,6 +67,10 @@ def safe_url(url):
         return False
 
 def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--probe-discovery",action="store_true")
+    args=parser.parse_args()
+    probe_records=[]
     registry=json.loads((ROOT/"config/sources.yml").read_text())
     selected=[s for s in registry["sources"] if s["kind"]=="m3u" or s["id"] in {"iptv_org_channels","iptv_org_feeds","iptv_org_streams","iptv_org_logos"}]
     docs={}
@@ -125,6 +131,8 @@ def main():
             h=digest(url)
             item["streams"].setdefault(h,set()).add(source)
             url_sources[h].add(source)
+            if args.probe_discovery and channel:
+                probe_records.append(({"url":url},{"channel_id":channel,"priority":item["priority"]}))
     # Only publish aggregate diagnostics; candidate URLs/credentials are not exported.
     summary={"checked_at":dt.datetime.now(dt.timezone.utc).isoformat(),"registry_version":registry["version"],"documents_collected":len(docs),"document_errors":errors,"source_entries":dict(counts),"total_entries":sum(counts.values()),"unique_url_hashes":len(url_sources),"candidate_channel_feed_keys":len(inventory),"resolved_keys":sum(bool(r["channel_id"]) for r in inventory.values()),"unresolved_keys":sum(not r["channel_id"] for r in inventory.values()),"skipped_url_entries":skipped,"countries":dict(Counter(r["country"] or "unknown" for r in inventory.values())),"languages":dict(Counter(lang for r in inventory.values() for lang in r["languages"])),"priorities":dict(Counter(r["priority"] for r in inventory.values())),"published_streams":0}
     target=ROOT/"reports"
@@ -140,6 +148,17 @@ def main():
     for key,item in sorted(inventory.items()):
         records.append(dict(item,key=key,streams={h:sorted(src) for h,src in item["streams"].items()}))
     (target/"channel_inventory.json").write_text(json.dumps(records,ensure_ascii=False)+"\n",encoding="utf-8")
+    if args.probe_discovery:
+        rules=json.loads((ROOT/"config/probe_rules.json").read_text())["rules"]
+        existing=[]
+        for file in ("approved_streams.json","pilot_streams.json"):
+            existing+=json.loads((ROOT/"config"/file).read_text())["streams"]
+        candidates=select_probe_candidates(probe_records,rules,existing)
+        # Runtime-only file, excluded from artifacts and git staging.
+        path=target/"runtime_probe_candidates.json"
+        path.write_text(json.dumps({"streams":candidates}),encoding="utf-8")
+        path.chmod(0o600)
+        summary["discovered_probe_candidates"]=len(candidates)
     print(json.dumps(summary,ensure_ascii=False))
 if __name__=="__main__":
     main()
