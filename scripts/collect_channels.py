@@ -11,6 +11,7 @@ from collections import Counter, defaultdict
 from urllib.parse import urlsplit
 from validate_sources import ROOT, LIMIT, TIMEOUT, inspect
 from identity import alias_index, resolve, enrich
+from playlist_metadata import logo_index
 
 def digest(value):
     return hashlib.sha256(value.encode()).hexdigest()
@@ -148,6 +149,10 @@ def main():
     for key,item in sorted(inventory.items()):
         records.append(dict(item,key=key,streams={h:sorted(src) for h,src in item["streams"].items()}))
     (target/"channel_inventory.json").write_text(json.dumps(records,ensure_ascii=False)+"\n",encoding="utf-8")
+    logos=logo_index(data("iptv_org_logos"))
+    logo_counts=[dict(channel_id=k[0],feed_id=k[1],count=len(v)) for k,v in sorted(logos.items())]
+    (target/"logo_candidates.json").write_text(json.dumps(logo_counts)+"\n")
+    summary["logo_candidate_keys"]=len(logos)
     if args.probe_discovery:
         rules=json.loads((ROOT/"config/probe_rules.json").read_text())["rules"]
         existing=[]
@@ -159,6 +164,7 @@ def main():
         path.write_text(json.dumps({"streams":candidates}),encoding="utf-8")
         path.chmod(0o600)
         summary["discovered_probe_candidates"]=len(candidates)
+    (target/"collection_summary.json").write_text(json.dumps(summary,indent=2)+"\n")
     print(json.dumps(summary,ensure_ascii=False))
 if __name__=="__main__":
     main()
