@@ -45,12 +45,11 @@ def public_candidate(row, meta):
             return None
         if re.search(r"(?i)(?:password|token|secret|/get\.php|/live/[^/]+/[^/]+/[^/]+\.ts)",p.path):
             return None
-        if not meta.get("channel_id"):
-            return None
     except (ValueError,TypeError):
         return None
     return dict(id="discovered-"+hashlib.sha256(url.encode()).hexdigest(),url=url,
-        channel_id=meta["channel_id"],priority=meta.get("priority","P3"),
+        channel_id=meta.get("channel_id") or None,priority=meta.get("priority","P3"),
+        identity_status="metadata_only" if meta.get("channel_id") else "unidentified",
         status="test_only",public_access=True,unencrypted=True,
         review_evidence="Public listing candidate; access and encryption not independently verified; technical test only")
 
@@ -67,7 +66,8 @@ def select(records, rules, existing, limit=100, automatic=False):
                 seen.add(c["url"])
                 out.append(c)
     if automatic:
-        for row,meta in records:
+        # Prefer a resolved identity when the same URL appears in both pools.
+        for row,meta in sorted(records,key=lambda pair:not bool(pair[1].get("channel_id"))):
             c=public_candidate(row,meta)
             if c and c["url"] not in seen:
                 seen.add(c["url"])
