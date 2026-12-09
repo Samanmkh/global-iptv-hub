@@ -77,3 +77,8 @@ Persistent candidate inventory, stream probes, ranking, playlist generation, EPG
 - Synthetic local AV fixture self-test; bounded FFprobe metadata and FFmpeg eight-second decoding; max 20 reviewed streams per manual run, prioritizing P1. SQLite history committed by workflow, subject to GitHub write permissions. No schedule or playlist publication.
 - Approved list is empty: zero real streams currently eligible. First run only validates synthetic media and database persistence. Individual stream eligibility review still required; declared unencrypted status is not automated DRM detection. FPS is reported metadata; elapsed timing is not actual playback startup latency. Short decoding is not long-term stability or Turkish LG compatibility.
 - Next action: run Probe streams on main and inspect synthetic test, health report, and database commit. Then review official public broadcaster candidates individually.
+
+## First health pilot run — 2026-12-09
+- Run 48279285976 completed successfully; synthetic fixture decoded 200 video frames and 375 audio frames, 320x180, 25 FPS, MPEG4/AAC; metadata 38 ms and total local probe 155 ms.
+- Approved list empty; zero real streams tested or published. SQLite persistence step succeeded and created data/health.sqlite (commit short SHA 1a83040).
+- Next: review official broadcaster stream candidates and populate evidence-based approved list; run a bounded real-stream pilot. Synthetic timings are not network playback latency. Node action deprecation warnings remain.
