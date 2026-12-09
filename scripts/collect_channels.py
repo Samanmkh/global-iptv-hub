@@ -8,6 +8,7 @@ import urllib.request
 from collections import Counter, defaultdict
 from urllib.parse import urlsplit
 from validate_sources import ROOT, LIMIT, TIMEOUT, inspect
+from identity import alias_index, resolve, enrich
 
 def digest(value):
     return hashlib.sha256(value.encode()).hexdigest()
@@ -86,7 +87,9 @@ def main():
     for (channel,feed),r in feed_rows.items():
         if r.get("is_main") and feed:
             mains[channel].append(feed)
+    aliases=alias_index(channels,feed_rows)
     inventory={}
+    methods=Counter()
     url_sources=defaultdict(set)
     counts=Counter()
     skipped=0
@@ -104,13 +107,21 @@ def main():
                 skipped+=1
                 continue
             counts[source]+=1
-            key,channel,feed=identity(row,channels,mains)
+            channel,feed,method=resolve(row,channels,feed_rows,aliases)
+            if channel and not feed and len(mains.get(channel,[]))==1:
+                feed=mains[channel][0]
+            key="id:"+channel+"@"+(feed or "unspecified") if channel else "unresolved:"+digest(url)
+            methods[method]+=1
             meta=channels.get(channel,{})
             fm=feed_rows.get((channel,feed),{})
-            langs=fm.get("languages") or []
-            cats=meta.get("categories") or []
-            priority="P1" if set(langs)&{"eng","fas","pes"} else "P2" if set(cats)&{"sports","football"} else "P3"
-            item=inventory.setdefault(key,{"name":meta.get("name") or row.get("title") or "Unknown","channel_id":channel or None,"feed_id":feed or None,"country":meta.get("country"),"languages":langs,"categories":cats,"network":meta.get("network"),"priority":priority,"streams":{},"publication_status":"pending"})
+            info=enrich(row,meta,fm)
+            item=inventory.setdefault(key,dict(info,channel_id=channel or None,feed_id=feed or None,streams={},publication_status="pending"))
+            for field in ("languages","categories"):
+                item[field]=sorted(set(item[field])|set(info[field]))
+            item["football_candidate"]=item["football_candidate"] or info["football_candidate"]
+            item["priority"]="P1" if set(item["languages"])&{"eng","fas","pes"} else "P2" if item["football_candidate"] else "P3"
+            if not item["network"]:
+                item["network"]=info["network"]
             h=digest(url)
             item["streams"].setdefault(h,set()).add(source)
             url_sources[h].add(source)
@@ -119,6 +130,16 @@ def main():
     target=ROOT/"reports"
     target.mkdir(exist_ok=True)
     (target/"collection_summary.json").write_text(json.dumps(summary,indent=2)+"\n")
+    summary["identity_methods"]=dict(methods)
+    summary["football_candidates"]=sum(r["football_candidate"] for r in inventory.values())
+    summary["english_football_candidates"]=sum(r["football_candidate"] and "eng" in r["languages"] for r in inventory.values())
+    summary["networks"]=dict(Counter(r["network"] for r in inventory.values() if r["network"]))
+    (target/"collection_summary.json").write_text(json.dumps(summary,indent=2)+"\n")
+    # Persistent metadata snapshot, with hashes only; raw URLs remain unexported.
+    records=[]
+    for key,item in sorted(inventory.items()):
+        records.append(dict(item,key=key,streams={h:sorted(src) for h,src in item["streams"].items()}))
+    (target/"channel_inventory.json").write_text(json.dumps(records,ensure_ascii=False)+"\n",encoding="utf-8")
     print(json.dumps(summary,ensure_ascii=False))
 if __name__=="__main__":
     main()
