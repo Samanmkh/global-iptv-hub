@@ -140,7 +140,7 @@ def main():
             rankings.append(dict(rank(checks),id=row["id"],channel_id=row.get("channel_id"),priority=row.get("priority","P3")))
         rankings.sort(key=lambda r:(r["state"]!="healthy_candidate",-(r["score"] or 0),r["id"]))
     # Reuse the runtime candidate addresses before the runner discards them.
-    from test_playlist import publish_test
+    from experimental_playlist import publish_test
     with sqlite3.connect(DB) as db:
         publish_test(selected,db)
     report={"capacity":args.limit,"schedule":schedule,"workers":MAX_WORKERS,"eligible":len(selected),"tested":len(results),"successful":sum(r["success"] for r in results),"results":results,"history":history,"rankings":rankings,"status":"completed" if results else "no_due_candidates","published_streams":0}
