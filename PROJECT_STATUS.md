@@ -82,3 +82,8 @@ Persistent candidate inventory, stream probes, ranking, playlist generation, EPG
 - Run 48279285976 completed successfully; synthetic fixture decoded 200 video frames and 375 audio frames, 320x180, 25 FPS, MPEG4/AAC; metadata 38 ms and total local probe 155 ms.
 - Approved list empty; zero real streams tested or published. SQLite persistence step succeeded and created data/health.sqlite (commit short SHA 1a83040).
 - Next: review official broadcaster stream candidates and populate evidence-based approved list; run a bounded real-stream pilot. Synthetic timings are not network playback latency. Node action deprecation warnings remain.
+
+## Real-stream technical pilot — 2026-12-09
+- Added config/pilot_streams.json with three public broadcaster endpoint candidates (France 24 English, NHK World Japan, VOA Persian). Updated probe engine to accept test_only entries separately from publication-approved entries; removed crypto protocol from network probe allowlist.
+- Public viewing and candidate endpoint evidence are recorded, but live availability, encryption and regional accessibility have not been independently established. VOA official live page indicated unavailable at search time. No publication permission inferred; approved_streams.json remains unchanged.
+- Next: manually run Probe streams on main, inspect technical results and database history. No real pilot run yet; no playlist publication.
