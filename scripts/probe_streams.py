@@ -46,12 +46,18 @@ def probe(url, local=False):
         video=next((s for s in streams if s.get("codec_type")=="video" and not s.get("disposition",{}).get("attached_pic")),{})
         audio=next((s for s in streams if s.get("codec_type")=="audio"),{})
         result.update(width=video.get("width"),height=video.get("height"),video_codec=video.get("codec_name"),audio_codec=audio.get("codec_name"),fps=video.get("avg_frame_rate"))
+        # Track declarations are hints, not speech recognition.
+        result["audio_language_tags"]=sorted({v.lower() for track in streams if track.get("codec_type")=="audio" for v in [track.get("tags",{}).get("language","")] if isinstance(v,str) and v.isascii() and v.isalpha() and len(v) in (2,3) and v.lower()!="und"})
         if not video or not audio:
             result["error"]="missing_av_stream"
             return result
         # Frame hashes demonstrate that frames from both streams were actually decoded.
         p=run(["ffmpeg","-nostdin",*common,"-rw_timeout","8000000","-i",url,"-map","0:v:0","-map","0:a:0","-t","8","-f","framehash","-"],30)
         frames=[x.split(",") for x in p.stdout.splitlines() if x and not x.startswith("#")]
+        # Exact decoded frame hashes can corroborate identical content, never identity.
+        # Retain only bounded hash samples, not copyrighted frames or audio.
+        from content_evidence import sample_hashes
+        result["content_evidence"]=sample_hashes(frames)
         result["video_frames"]=sum(x[0].strip()=="0" for x in frames)
         result["audio_frames"]=sum(x[0].strip()=="1" for x in frames)
         result["video"]=result["video_frames"]>0
