@@ -1,5 +1,5 @@
 # Global IPTV Hub — Project Blueprint
-**Version 0.9 | 2026-12-09 | Experimental; no public playlist deployed**
+**Version 0.10 | 2026-12-09 | Experimental; no public playlist deployed**
 
 ## Objective and requirements
 Free automatically maintained worldwide M3U for LG webOS 26 / SmartOne IPTV, no VPS, no video proxy or retransmission. Prioritize actual playback and reliability over raw count. Keep paid Novin separate. Persian first, English worldwide and English football, then other languages and countries, including AU/NZ/CA/US/UK/IE. Preserve actual country/language separate from browsing country; Persian networks may be grouped under IR by explicit rule. Group by country+topic and country+network (e.g. IR - GEM Group, IR - Persiana Group, UK - BBC, TR - TRT). English category labels: General, Movies, Series, Sports, Football, Documentary, Entertainment, Music, News, Kids, Cooking, Travel, Lifestyle, Education, Culture, Business, Religious, Others. Intentional cross-group membership allowed, no duplicates within a group. Evidence-based identities and networks, alternate streams, measured quality, matching logos/EPG, no invented schedules or subtitle/dubbing claims. Stable HTTPS M3U with optional smaller country outputs.
@@ -56,6 +56,10 @@ Canonical channel ID, feed ID, aliases, true/browsing country, languages, topics
 ## Verified v0.9 results
 
 - v0.9 verification: manual run 48325978983 passed 61/61 unit tests and synthetic AV playback. 28 documents, zero source errors, 22,339 distinct URL hashes, 11,713 eligible, 100 unseen probes, 60 successful (17 HD, 13 FHD, 1 UHD), 10 timeout, 21 metadata_failed, 5 missing_av_stream, 4 decode_failed. History 506 tested, 280 ever successful, 11,207 currently unseen. 1,809 groups and 23,679 memberships. Logo coverage unchanged: 176 exact feed and 11,312 fallback of 11,763 resolved keys. Persiana 55 proposed mappings, none fresh; TDTChannels eight corroborated mapping proposals, all fresh, previously zero exact ID matches. Proposals remain unapproved. Health/progress persisted in 457cd90. No eligible approved playlist or snapshot. Cron trigger not yet verified. Next prioritize a permitted nonempty pilot, end-to-end M3U validation and stable delivery before TV acceptance.
+
+## Static M3U delivery staging (v0.10)
+
+- v0.10: Static delivery staging via scripts/delivery.py, fixed filename reports/delivery/global.m3u, snapshot authorization/hash and nonempty EXTINF/group validation, atomic output, delivery_summary.json. Integrated workflow staging and artifacts in 7bd05e4c; delivery implementation 86aef373; four tests 17914407. 65 tests expected, 61 previously verified. No public hosting configured, approved stream registry remains empty, no nonempty real output or TV test yet. Public accessibility is technical evidence only, not automatic redistribution approval. Next verify delivery tests and assemble a permitted pilot before configuring stable hosting.
 
 ## Verified milestones
 2026-12-09: run 48308176661 persisted catalog (22,340 hashes, 24,289 hash/identity associations); run 48313169513 six-stream pilot, four success, 28 tests. Run 48315370304 first 100 automatic candidates: 31 tests, 39 success, 31 timeout, 15 metadata_failed, 10 missing_av_stream, 5 decode_failed. 10 FHD, 13 HD. DB commit c018ef0.
