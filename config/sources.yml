@@ -1,0 +1,162 @@
+{
+  "version": 1,
+  "created_on": "2026-12-09",
+  "policy": {
+    "default_enabled": false,
+    "publication": "Only verified public free-to-view streams with appropriate permission; no restricted or credentialed streams."
+  },
+  "sources": [
+    {
+      "id": "iptv_org_channels",
+      "kind": "metadata",
+      "url": "https://iptv-org.github.io/api/channels.json",
+      "enabled": false,
+      "endpoint_status": "untested",
+      "rights_status": "pending"
+    },
+    {
+      "id": "iptv_org_feeds",
+      "kind": "metadata",
+      "url": "https://iptv-org.github.io/api/feeds.json",
+      "enabled": false,
+      "endpoint_status": "untested",
+      "rights_status": "pending"
+    },
+    {
+      "id": "iptv_org_logos",
+      "kind": "metadata",
+      "url": "https://iptv-org.github.io/api/logos.json",
+      "enabled": false,
+      "endpoint_status": "untested",
+      "rights_status": "pending"
+    },
+    {
+      "id": "iptv_org_streams",
+      "kind": "discovery",
+      "url": "https://iptv-org.github.io/api/streams.json",
+      "enabled": false,
+      "endpoint_status": "untested",
+      "rights_status": "pending"
+    },
+    {
+      "id": "iptv_org_global",
+      "kind": "m3u",
+      "url": "https://iptv-org.github.io/iptv/index.country.m3u",
+      "enabled": false,
+      "endpoint_status": "untested",
+      "rights_status": "pending"
+    },
+    {
+      "id": "iptv_org_persian",
+      "kind": "m3u",
+      "url": "https://iptv-org.github.io/iptv/languages/fas.m3u",
+      "enabled": false,
+      "endpoint_status": "untested",
+      "rights_status": "pending"
+    },
+    {
+      "id": "shayanline",
+      "kind": "m3u",
+      "url": "https://raw.githubusercontent.com/shayanline/iptv-iran/main/playlists/iran.m3u",
+      "enabled": false,
+      "endpoint_status": "untested",
+      "rights_status": "pending"
+    },
+    {
+      "id": "shayanline_compat",
+      "kind": "m3u",
+      "url": "https://raw.githubusercontent.com/shayanline/iptv-iran/main/playlists/iran-compat.m3u",
+      "enabled": false,
+      "endpoint_status": "untested",
+      "rights_status": "pending"
+    },
+    {
+      "id": "vidarco",
+      "kind": "m3u",
+      "url": "https://raw.githubusercontent.com/Vidarco/IPTV/main/output/iran-persian.m3u",
+      "enabled": false,
+      "endpoint_status": "untested",
+      "rights_status": "pending"
+    },
+    {
+      "id": "persiana",
+      "kind": "m3u",
+      "url": "https://raw.githubusercontent.com/Samhouston010/persiana-tv-epg/main/final.m3u",
+      "enabled": false,
+      "endpoint_status": "untested",
+      "rights_status": "pending"
+    },
+    {
+      "id": "persiana_epg",
+      "kind": "epg",
+      "url": "https://raw.githubusercontent.com/Samhouston010/persiana-tv-epg/main/final.xml.gz",
+      "enabled": false,
+      "endpoint_status": "untested",
+      "rights_status": "pending"
+    },
+    {
+      "id": "doubo_football",
+      "kind": "m3u",
+      "url": "https://doubo.tv/m3u/topics/football.m3u",
+      "enabled": false,
+      "endpoint_status": "untested",
+      "rights_status": "pending"
+    },
+    {
+      "id": "doubo_official",
+      "kind": "m3u",
+      "url": "https://doubo.tv/assets/m3u/official-tv.m3u",
+      "enabled": false,
+      "endpoint_status": "untested",
+      "rights_status": "pending"
+    },
+    {
+      "id": "freecasthub",
+      "kind": "m3u",
+      "url": "https://raw.githubusercontent.com/freecasthub/public-iptv/main/playlist.m3u",
+      "enabled": false,
+      "endpoint_status": "untested",
+      "rights_status": "pending"
+    },
+    {
+      "id": "nexonic",
+      "kind": "m3u",
+      "url": "https://nexonic-technologies.github.io/nexonic-iptv/playlists/all.m3u",
+      "enabled": false,
+      "endpoint_status": "untested",
+      "rights_status": "pending"
+    },
+    {
+      "id": "nexus",
+      "kind": "m3u",
+      "url": "https://dearbulut.github.io/iptv/playlists/best.m3u",
+      "enabled": false,
+      "endpoint_status": "untested",
+      "rights_status": "pending"
+    },
+    {
+      "id": "streamline_sports",
+      "kind": "m3u",
+      "url": "https://cdn.jsdelivr.net/gh/streamline-iptv/iptv-playlists@dist/categories/sports.m3u",
+      "enabled": false,
+      "endpoint_status": "untested",
+      "rights_status": "pending"
+    },
+    {
+      "id": "broadcast_atlas",
+      "kind": "m3u",
+      "url": "https://broadcastatlas.com/official.m3u",
+      "enabled": false,
+      "endpoint_status": "untested",
+      "rights_status": "pending"
+    },
+    {
+      "id": "free_tv",
+      "kind": "discovery",
+      "url": "https://github.com/Free-TV/IPTV",
+      "enabled": false,
+      "endpoint_status": "untested",
+      "rights_status": "pending"
+    }
+  ]
+}
