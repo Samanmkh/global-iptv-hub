@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "created_on": "2026-12-09",
   "policy": {
     "default_enabled": false,
@@ -307,7 +307,184 @@
       "enabled": false,
       "endpoint_status": "untested",
       "rights_status": "pending"
+    },
+    {
+      "id": "m3uplayerpro_english",
+      "url": "https://m3uplayerpro.com/free-streams/en",
+      "kind": "discovery",
+      "priority": "P1",
+      "enabled": false,
+      "endpoint_status": "untested",
+      "rights_status": "pending"
+    },
+    {
+      "id": "mjh_nzau",
+      "url": "https://i.mjh.nz/nzau/raw.m3u8",
+      "kind": "m3u",
+      "priority": "P1",
+      "enabled": false,
+      "endpoint_status": "untested",
+      "rights_status": "pending"
+    },
+    {
+      "id": "mjh_australia_docs",
+      "url": "https://www.matthuisman.nz/2017/07/australia-iptv-epg-files.html",
+      "kind": "discovery",
+      "priority": "P1",
+      "enabled": false,
+      "endpoint_status": "untested",
+      "rights_status": "pending"
+    },
+    {
+      "id": "ctvplus_au",
+      "url": "https://ctvplus.org.au/stream/",
+      "kind": "broadcaster",
+      "priority": "P1",
+      "enabled": false,
+      "endpoint_status": "untested",
+      "rights_status": "pending"
+    },
+    {
+      "id": "aussietv",
+      "url": "https://aussietv.app/live-tv/",
+      "kind": "discovery",
+      "priority": "P1",
+      "enabled": false,
+      "endpoint_status": "untested",
+      "rights_status": "pending"
+    },
+    {
+      "id": "ceres_us",
+      "url": "https://CeresLabX.github.io/us-tv/playlist.m3u",
+      "kind": "m3u",
+      "priority": "P1",
+      "enabled": false,
+      "endpoint_status": "untested",
+      "rights_status": "pending"
+    },
+    {
+      "id": "iptv_org_us_local",
+      "url": "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/us_local.m3u",
+      "kind": "m3u",
+      "priority": "P1",
+      "enabled": false,
+      "endpoint_status": "untested",
+      "rights_status": "pending"
+    },
+    {
+      "id": "iptv_org_subdivision_index",
+      "url": "https://github.com/iptv-org/iptv/blob/master/PLAYLISTS.md",
+      "kind": "discovery",
+      "priority": "P1",
+      "enabled": false,
+      "endpoint_status": "untested",
+      "rights_status": "pending"
+    },
+    {
+      "id": "iptv_org_subdivision_metadata",
+      "url": "https://iptv-org.github.io/api/subdivisions.json",
+      "kind": "metadata",
+      "priority": "P1",
+      "enabled": false,
+      "endpoint_status": "untested",
+      "rights_status": "pending"
+    },
+    {
+      "id": "iptv_org_cities",
+      "url": "https://iptv-org.github.io/api/cities.json",
+      "kind": "metadata",
+      "priority": "P1",
+      "enabled": false,
+      "endpoint_status": "untested",
+      "rights_status": "pending"
+    },
+    {
+      "id": "patchtv",
+      "url": "https://patchtv.com/browse",
+      "kind": "discovery",
+      "priority": "P2",
+      "enabled": false,
+      "endpoint_status": "untested",
+      "rights_status": "pending"
+    },
+    {
+      "id": "cactus_ca",
+      "url": "https://www.cactusmedia.ca/organizations",
+      "kind": "discovery",
+      "priority": "P1",
+      "enabled": false,
+      "endpoint_status": "untested",
+      "rights_status": "pending"
+    },
+    {
+      "id": "ireland_regulator",
+      "url": "https://www.cnam.ie/industry-and-professionals/broadcasting-on-demand-digital/tv/",
+      "kind": "discovery",
+      "priority": "P1",
+      "enabled": false,
+      "endpoint_status": "untested",
+      "rights_status": "pending"
+    },
+    {
+      "id": "ireland_worldradiotv",
+      "url": "https://www.worldradiotv.com/en/tv/country/ie/",
+      "kind": "discovery",
+      "priority": "P1",
+      "enabled": false,
+      "endpoint_status": "untested",
+      "rights_status": "pending"
+    },
+    {
+      "id": "caribbean_kulcha",
+      "url": "https://kulchaflo.com/",
+      "kind": "discovery",
+      "priority": "P1",
+      "enabled": false,
+      "endpoint_status": "untested",
+      "rights_status": "pending"
+    },
+    {
+      "id": "bizz_tv",
+      "url": "https://bizzmedia.biz/",
+      "kind": "broadcaster",
+      "priority": "P1",
+      "enabled": false,
+      "endpoint_status": "untested",
+      "rights_status": "pending"
+    },
+    {
+      "id": "fifa_free_matches",
+      "url": "https://www.fifa.com/en/articles/watch-100s-of-live-matches-on-fifa",
+      "kind": "discovery",
+      "priority": "P1",
+      "enabled": false,
+      "endpoint_status": "untested",
+      "rights_status": "pending"
+    },
+    {
+      "id": "ofc_pro_league",
+      "url": "https://www.ofcproleague.com/news/fifaplus-announced-as-broadcast-partner-for-ofc-pro-league/",
+      "kind": "discovery",
+      "priority": "P1",
+      "enabled": false,
+      "endpoint_status": "untested",
+      "rights_status": "pending"
     }
   ],
-  "updated_on": "2026-12-09"
+  "updated_on": "2026-12-09",
+  "discovery_priorities": {
+    "P1": [
+      "Persian audio",
+      "English audio worldwide",
+      "English football",
+      "local and specialist channels in English-speaking countries"
+    ],
+    "P2": [
+      "football in other languages"
+    ],
+    "P3": [
+      "all other countries and languages"
+    ],
+    "exclude_by_language": false
+  }
 }
