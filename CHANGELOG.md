@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.17 verification — 2026-12-09
+
+- v0.17 verification: run 48357786880 (#19) passed 86/86 tests. 14,512 eligible, 100 new probes, 57 successful, 10 timeout, 12 missing_av_stream, 18 metadata_failed, 3 decode_failed. Cumulative 1,206 tested, 690 ever successful, 13,306 unseen. 20 unidentified tested, three successful (20 successes across runs #18 and #19). Both video/audio hashes captured for 60 results, 57 successful sampled streams in content report, 13 with declared audio language tags, one shared-content review pair; not proof of identical network or spoken language. Directory 18/20 accessible, 40 normalized reference names; 19 inventory matched, four with historical success. 28 source documents, zero errors, 22,407 URL hashes. Progress persisted 9902b8c; delivery retained test pilot, no approved live output. Next inspect content pair evidence, prioritize actual playable permitted live output and perceptual identity evidence; avoid repeated manual probe-only iterations. Logo recognition and speech detection remain unimplemented.
+
 ## 0.17 — 2026-12-09
 
 - v0.17: retain up to 64 unique sampled SHA-256 decoded frame hashes each for video/audio per probe and declared audio language tags; no raw media retained. New content_evidence.py generates review-only candidate pairs from at least five shared exact video and audio hashes within 120 seconds of recorded check times, excluding highly common video hashes. Exact matching is sensitive to re-encoding, timing and sampling, cannot establish network identity; no automatic merging or speech-language recognition. Workflow includes content_evidence.json. Four new tests (86 expected, 82 verified). Commits e298d9a, c8558a9, c6fd534, 7f9448e. Existing public test playlist remains; no approved live streams added, no logo recognition yet. Next verify integrated run and review permitted live pilot candidates.
