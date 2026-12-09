@@ -153,7 +153,7 @@ def main():
         existing=[]
         for file in ("approved_streams.json","pilot_streams.json"):
             existing+=json.loads((ROOT/"config"/file).read_text())["streams"]
-        candidates=select_probe_candidates(probe_records,rules,existing,automatic=True)
+        candidates=select_probe_candidates(probe_records,rules,existing,limit=None,automatic=True)
         # Runtime-only file, excluded from artifacts and git staging.
         path=target/"runtime_probe_candidates.json"
         path.write_text(json.dumps({"streams":candidates}),encoding="utf-8")
