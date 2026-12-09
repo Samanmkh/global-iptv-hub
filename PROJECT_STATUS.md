@@ -132,3 +132,8 @@ Persistent candidate inventory, stream probes, ranking, playlist generation, EPG
 
 ## Runtime discovery integration verification — 2026-12-09
 - Probe run 48313169513 succeeded: 28/28 unit tests, 28 source documents, zero source errors, 75,804 entries, 22,340 distinct hashes, 16,100 identity keys (11,764 resolved; 4,336 unresolved). Capacity 20, five workers. Runtime discovery admitted zero new candidates because rules are empty. Six tested; four succeeded. France24 5/5, VOA Persian 5/5, TRT 3/3, DW 3/3 (270p); NHK 0/5 and Al Jazeera 0/3. Independent observation counts remain insufficient; no eligible M3U. History commit 3ae060d.
+
+## First automatic 100-stream technical batch — 2026-12-09
+- Automatic public HLS candidate screening implemented in b000ef78, activated in 79ee7561, regression tests added in 07e526e7. No publication permission inferred from technical access.
+- Probe run 48315370304 succeeded; 31/31 tests, 28 source documents, zero source errors, 22,437 hashes. 100 new candidates admitted; 106 eligible including six previous pilot streams. 100 new streams tested, 39 successful, 31 timeout, 15 metadata_failed, 10 missing_av_stream, 5 decode_failed. Success resolutions: 1080p 10, 720p 13, 576p 5, 480p 1, 360p 6, 240p 3, unknown 1. DB commit c018ef0. No approved M3U output.
+- Batch selection currently truncates the discovered pool before health scheduling; next improvement must rotate through the larger candidate pool and avoid repeatedly testing the same first 100. Validate source provenance, safe network access and actual unencrypted playback; technical success is not publication approval. Preserve old observations and prioritize Persian/English/football without excluding other regions.
