@@ -33,8 +33,9 @@ class DirectoryParser(HTMLParser):
 def matches(html, labels):
     p=DirectoryParser()
     p.feed(html)
-    index={normalize(x) for x in p.labels}
-    return sorted({x for x in labels if normalize(x) in index})
+    from compare_reference import label_key
+    index={label_key(x) for x in p.labels}
+    return sorted({x for x in labels if label_key(x) in index})
 
 def check(source, labels):
     out=dict(source_id=source["id"],status="error",matched_labels=[])
