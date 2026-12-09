@@ -2,6 +2,7 @@
 import json
 import re
 import urllib.request
+import urllib.error
 from html.parser import HTMLParser
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import urlsplit
@@ -14,16 +15,28 @@ class DirectoryParser(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.labels=set()
         self.anchor=None
+        self.heading=None
     def handle_starttag(self,tag,attrs):
         attrs=dict(attrs)
+        if tag in ("h2","h3","h4"):
+            self.heading=[]
+        if tag=="img" and attrs.get("alt"):
+            self.labels.add(attrs["alt"][:100])
         if tag=="a":
             self.anchor=[]
         if self.anchor is not None and tag=="img":
             self.anchor.append(attrs.get("alt") or "")
     def handle_data(self,data):
+        if self.heading is not None:
+            self.heading.append(data)
         if self.anchor is not None:
             self.anchor.append(data)
     def handle_endtag(self,tag):
+        if tag in ("h2","h3","h4") and self.heading is not None:
+            label=" ".join(" ".join(self.heading).split())
+            if 1<=len(label)<=100:
+                self.labels.add(label)
+            self.heading=None
         if tag=="a" and self.anchor is not None:
             label=" ".join(" ".join(self.anchor).split())
             if 1<=len(label)<=100:
@@ -44,12 +57,17 @@ def check(source, labels):
         with urllib.request.urlopen(req,timeout=12) as r:
             if urlsplit(r.geturl()).scheme!="https":
                 raise ValueError("non HTTPS response")
+            out["http_status"]=r.status
             body=r.read(LIMIT+1)
         if len(body)>LIMIT:
             raise ValueError("size limit")
         out.update(status="ok",matched_labels=matches(body.decode("utf-8",errors="replace"),labels))
     except Exception as exc:
         out["error"]=type(exc).__name__
+        if isinstance(exc,urllib.error.HTTPError):
+            out["http_status"]=exc.code
+        elif isinstance(exc,urllib.error.URLError):
+            out["reason_type"]=type(exc.reason).__name__
     return out
 
 def main():
@@ -60,7 +78,7 @@ def main():
     labels=sorted({label_key(x) for x in labels})
     with ThreadPoolExecutor(max_workers=4) as pool:
         results=list(pool.map(lambda s:check(s,labels),[s for s in sources if s["id"] in ids]))
-    report=dict(sources=results,matched_reference_names=len({x for r in results for x in r["matched_labels"]}),note="Visible anchor metadata only; no playback or publication inference.")
+    report=dict(sources=results,matched_reference_names=len({x for r in results for x in r["matched_labels"]}),note="Visible anchor, image alt and heading metadata only; no playback or publication inference.")
     (ROOT/"reports/web_directory_coverage.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n")
     print(json.dumps(dict(sources=len(results),ok=sum(r["status"]=="ok" for r in results),matched_reference_names=report["matched_reference_names"])))
 if __name__=="__main__":
