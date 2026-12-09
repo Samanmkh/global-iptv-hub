@@ -47,6 +47,7 @@ jobs:
             sudo iptables -D OUTPUT -d "$net" -p tcp -j REJECT || true
           done
           sudo ip6tables -D OUTPUT -p tcp -j REJECT || true
+      - run: python scripts/content_evidence.py
       - run: python scripts/compare_reference.py
       - run: python scripts/web_directory.py
       - run: python scripts/group_channels.py
@@ -60,6 +61,7 @@ jobs:
           name: health-pilot
           path: |
             reports/health_summary.json
+            reports/content_evidence.json
             reports/playlist_summary.json
             reports/group_summary.json
             reports/novin_coverage.json
