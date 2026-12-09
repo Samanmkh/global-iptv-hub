@@ -153,6 +153,9 @@ def main():
     logo_counts=[dict(channel_id=k[0],feed_id=k[1],count=len(v)) for k,v in sorted(logos.items())]
     (target/"logo_candidates.json").write_text(json.dumps(logo_counts)+"\n")
     summary["logo_candidate_keys"]=len(logos)
+    resolved=[r for r in records if r.get("channel_id")]
+    summary["logo_exact_feed_matches"]=sum(bool(logos.get((r["channel_id"],r.get("feed_id") or ""))) for r in resolved)
+    summary["logo_channel_fallback_matches"]=sum(bool(not logos.get((r["channel_id"],r.get("feed_id") or "")) and logos.get((r["channel_id"],""))) for r in resolved)
     if args.probe_discovery:
         rules=json.loads((ROOT/"config/probe_rules.json").read_text())["rules"]
         existing=[]
