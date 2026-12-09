@@ -133,7 +133,7 @@ def main():
             item["streams"].setdefault(h,set()).add(source)
             url_sources[h].add(source)
             if args.probe_discovery and channel:
-                probe_records.append(({"url":url},{"channel_id":channel,"priority":item["priority"]}))
+                probe_records.append(({"url":url},{"channel_id":channel,"priority":item["priority"],"inventory_key":key}))
     # Only publish aggregate diagnostics; candidate URLs/credentials are not exported.
     summary={"checked_at":dt.datetime.now(dt.timezone.utc).isoformat(),"registry_version":registry["version"],"documents_collected":len(docs),"document_errors":errors,"source_entries":dict(counts),"total_entries":sum(counts.values()),"unique_url_hashes":len(url_sources),"candidate_channel_feed_keys":len(inventory),"resolved_keys":sum(bool(r["channel_id"]) for r in inventory.values()),"unresolved_keys":sum(not r["channel_id"] for r in inventory.values()),"skipped_url_entries":skipped,"countries":dict(Counter(r["country"] or "unknown" for r in inventory.values())),"languages":dict(Counter(lang for r in inventory.values() for lang in r["languages"])),"priorities":dict(Counter(r["priority"] for r in inventory.values())),"published_streams":0}
     target=ROOT/"reports"
@@ -147,7 +147,7 @@ def main():
     # Persistent metadata snapshot, with hashes only; raw URLs remain unexported.
     records=[]
     for key,item in sorted(inventory.items()):
-        records.append(dict(item,key=key,streams={h:sorted(src) for h,src in item["streams"].items()}))
+        records.append(dict(item,key=key,alt_names=channels.get(item["channel_id"],{}).get("alt_names") or [],streams={h:sorted(src) for h,src in item["streams"].items()}))
     (target/"channel_inventory.json").write_text(json.dumps(records,ensure_ascii=False)+"\n",encoding="utf-8")
     logos=logo_index(data("iptv_org_logos"))
     logo_counts=[dict(channel_id=k[0],feed_id=k[1],count=len(v)) for k,v in sorted(logos.items())]
@@ -161,7 +161,12 @@ def main():
         existing=[]
         for file in ("approved_streams.json","pilot_streams.json"):
             existing+=json.loads((ROOT/"config"/file).read_text())["streams"]
+        # Finalize priority after all source metadata has been merged.
+        for _,meta in probe_records:
+            meta["priority"]=inventory[meta["inventory_key"]]["priority"]
+        probe_records.sort(key=lambda pair:pair[1]["priority"])
         candidates=select_probe_candidates(probe_records,rules,existing,limit=None,automatic=True)
+        summary["probe_priorities"]=dict(Counter(r["priority"] for r in candidates))
         # Runtime-only file, excluded from artifacts and git staging.
         path=target/"runtime_probe_candidates.json"
         path.write_text(json.dumps({"streams":candidates}),encoding="utf-8")
