@@ -149,3 +149,7 @@ Persistent candidate inventory, stream probes, ranking, playlist generation, EPG
 ## Scheduled experimental pipeline — 2026-12-09
 - Added compact URL-free progress reporting (43bf4f24), scheduled probe workflow every two hours at minute 17 UTC (84e3088b), restored network after probe and masked push authorization (fa21d29e), added progress regression test (b55b36d8); 38 tests expected, 37 previously verified.
 - 100 probes per scheduled run, 12 nominal runs/day, 25-minute timeout, shared DB writer concurrency, seven-day artifacts. Checkout credentials not persisted. Partial private/reserved IPv4 and all IPv6 TCP blocking during playback only; ingestion and complete network/TLS/redirect isolation still pending. IPv6-only streams may fail. No published playlist. First scheduled or manual run of new pipeline must be verified; no dispatch tool exposed. No claim of successful automatic run yet.
+
+## Primary and backup selection — 2026-12-09
+
+- Primary/backup selection implemented in e7b5a2d6: approved healthy candidates only, channel/feed isolation, URL deduplication, ranked alternatives and URL-free selection report. Rebuilding selects next healthy alternative when primary fails; no instantaneous player failover. Four additional regression tests, 42 expected total; actual run not yet verified. No approved output yet.
