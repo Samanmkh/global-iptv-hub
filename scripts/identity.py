@@ -39,6 +39,20 @@ def resolve(row, channels, feed_rows, aliases):
 LANGS={"english":"eng","en":"eng","eng":"eng","persian":"fas","farsi":"fas","fa":"fas","fas":"fas","pes":"fas","فارسی":"fas"}
 NETWORKS={"gem":"GEM","persiana":"Persiana","ava":"AVA","bbc":"BBC","itv":"ITV","discovery":"Discovery","trt":"TRT","espn":"ESPN","national geographic":"National Geographic"}
 
+SPORTS_NETWORKS={"tnt sports":"TNT Sports","sky sports":"Sky Sports","bein sports":"beIN SPORTS","be in sports":"beIN SPORTS","astro supersport":"Astro Sports","astro arena":"Astro Sports","astro sports":"Astro Sports","supersport":"SuperSport","espn":"ESPN","fox sports":"Fox Sports","sportsnet":"Sportsnet","tsn":"TSN","dazn":"DAZN","eurosport":"Eurosport","sport tv":"Sport TV","premier sports":"Premier Sports","fifa":"FIFA+","sportitalia":"Sportitalia"}
+
+def sports_network(name):
+    n=normalize(name)
+    return next((v for k,v in SPORTS_NETWORKS.items() if n==k or n.startswith(k+" ")),None)
+
+def probe_priority(item):
+    languages=set(item.get("languages") or [])
+    if languages & {"fas","pes"}:
+        return "P0"
+    if item.get("football_candidate") or "sports" in item.get("categories",[]) or sports_network(item.get("name")):
+        return "P1"
+    return "P2" if "eng" in languages else "P3"
+
 def enrich(row, meta, feed):
     languages=set(feed.get("languages") or [])
     # Source claims are hints, never verified audio.
@@ -52,9 +66,12 @@ def enrich(row, meta, feed):
         if c in group.split():
             categories.add(c)
     football=bool(re.search(r"\b(football|soccer|fifa|golazo|solocalcio)\b",normalize(name)+" "+group))
+    sport_brand=sports_network(name)
+    if sport_brand:
+        categories.add("sports")
     if football:
-        categories.add("football")
-    network=meta.get("network")
+        categories.update(("football","sports"))
+    network=sport_brand or meta.get("network")
     if not network:
         n=normalize(name)
         network=next((v for k,v in NETWORKS.items() if n==k or n.startswith(k+" ")),None)
