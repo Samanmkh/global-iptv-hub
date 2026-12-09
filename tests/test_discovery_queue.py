@@ -33,3 +33,14 @@ class DiscoveryTests(unittest.TestCase):
             self.assertEqual(db.execute("SELECT COUNT(*) FROM candidates").fetchone()[0],2)
             ingest(db,[row],"2026-12-09T14:00:00Z")
             self.assertEqual(db.execute("SELECT first_seen,last_seen FROM candidates WHERE identity_key='a'").fetchone(),("2026-12-09T12:00:00Z","2026-12-09T14:00:00Z"))
+
+    def test_automatic_without_rules(self):
+        result=select([(self.row,self.meta)],[],[],automatic=True)
+        self.assertEqual(len(result),1)
+        self.assertEqual(result[0]["status"],"test_only")
+    def test_automatic_rejects_credentials_and_local_targets(self):
+        for url in ("https://example.org/public/live.m3u8?token=x","https://user:pass@example.org/public/live.m3u8","https://127.0.0.1/live.m3u8","https://service.local/live.m3u8"):
+            self.assertEqual(select([(dict(url=url),self.meta)],[],[],automatic=True),[])
+    def test_automatic_limit(self):
+        rows=[(dict(url="https://example.org/public/"+str(i)+".m3u8"),self.meta) for i in range(12)]
+        self.assertEqual(len(select(rows,[],[],limit=5,automatic=True)),5)
