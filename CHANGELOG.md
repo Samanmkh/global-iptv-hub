@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7 verification — 2026-12-09
+
+- Integrated v0.7 manual run 48320701107 verified on 2026-12-09: 52/52 unit tests passed; synthetic AV decoding passed (200 video/375 audio frames); 28 source documents, zero source errors, 22,340 distinct URL hashes, 11,707 automatic candidates + six pilots. 100 unseen probes, 56 successful, 8 timeout, 17 metadata_failed, 11 missing_av_stream, 8 decode_failed; 9 FHD and 18 HD successful. Historical tested IDs 306, ever successful 154, 11,407 currently unseen. 1,809 groups, 23,684 memberships, 31,534 logo candidate keys (not verified logo matches). Progress and health persisted in 428f15f. Playlist selected zero; no snapshot or publication. Primary/backup, guard and EPG formatting verified with synthetic unit tests only; actual approved playlist and TV acceptance remain pending. Manual workflow verified; cron trigger itself not yet verified.
+
 ## 0.7 — 2026-12-09
 
 - v0.7: Added conservative channel/feed logo candidate indexing, explicit approved logo/EPG mappings, M3U tvg-logo/tvg-id/x-tvg-url rendering, inventory metadata enrichment, Persian IR browsing groups alongside true country, expanded categories, automatic group and logo coverage reports. Commits 4f0e1b01, eaa4fc4b, 823f56bb, 70e235bf, 310ceb49, 21036bb3. Five additional tests; 52 expected, not yet verified. Metadata mappings empty; EPG XML acquisition, schedule validity, logo visual and permission review, and LG rendering remain pending. No published playlist. Logo counts represent candidates rather than verified images.
