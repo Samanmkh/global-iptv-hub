@@ -139,6 +139,10 @@ def main():
             checks=[dict(checked_at=t,success=bool(ok),result=json.loads(result)) for t,ok,result in db.execute("SELECT checked_at,success,result FROM checks WHERE stream_id=? ORDER BY checked_at DESC",(row["id"],))]
             rankings.append(dict(rank(checks),id=row["id"],channel_id=row.get("channel_id"),priority=row.get("priority","P3")))
         rankings.sort(key=lambda r:(r["state"]!="healthy_candidate",-(r["score"] or 0),r["id"]))
+    # Reuse the runtime candidate addresses before the runner discards them.
+    from test_playlist import publish_test
+    with sqlite3.connect(DB) as db:
+        publish_test(selected,db)
     report={"capacity":args.limit,"schedule":schedule,"workers":MAX_WORKERS,"eligible":len(selected),"tested":len(results),"successful":sum(r["success"] for r in results),"results":results,"history":history,"rankings":rankings,"status":"completed" if results else "no_due_candidates","published_streams":0}
     (ROOT/"reports").mkdir(exist_ok=True)
     (ROOT/"reports/health_summary.json").write_text(json.dumps(report,indent=2)+"\n")
