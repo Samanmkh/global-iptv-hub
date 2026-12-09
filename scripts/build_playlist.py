@@ -5,6 +5,7 @@ import sqlite3
 import re
 from pathlib import Path
 from ranking import rank
+from playlist_guard import save_snapshot, atomic_write
 from group_channels import groups
 from probe_streams import eligible
 
@@ -71,8 +72,17 @@ def main():
     target.mkdir(exist_ok=True)
     # Never replace a usable playlist with an empty result.
     report={"selected":len(selected),"backup_count":sum(len(p)-1 for p in pools.values()),"channels_with_backups":sum(len(p)>1 for p in pools.values()),"selection":selection_report(pools,rankings),"status":"ready_for_review" if selected else "no_eligible_streams","published":False}
-    if selected:
-        (target/"preview.m3u").write_text(render(selected),encoding="utf-8")
+    collection=target/"collection_summary.json"
+    source_errors=len(json.loads(collection.read_text()).get("document_errors",{})) if collection.exists() else 0
+    # Preview snapshot remains a job-local artifact, not a deployed playlist.
+    snapshot=ROOT/"data/playlist_snapshot.json"
+    approved=[r for r in rows if r.get("status")=="approved" and eligible(r)]
+    report.update(save_snapshot(snapshot,selected,approved,render,source_errors))
+    preview=target/"preview.m3u"
+    if snapshot.exists():
+        atomic_write(preview,json.loads(snapshot.read_text())["m3u"])
+    else:
+        preview.unlink(missing_ok=True)
     (target/"playlist_summary.json").write_text(json.dumps(report)+"\n")
     print(json.dumps(report))
 if __name__=="__main__":
