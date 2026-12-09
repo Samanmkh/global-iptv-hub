@@ -41,7 +41,7 @@ def plan(rows, history, limit, now=None):
             selected.append(r)
             count+=1
     take(retry,limit//5)
-    take([r for r in fresh if r.get("priority","P3")!="P1"],limit//10)
+    take([r for r in fresh if r.get("priority","P3") not in ("P0","P1")],limit//10)
     take(fresh,limit-len(selected))
     take(retry,limit-len(selected))
     return selected,dict(unseen=len(fresh),due=len(retry),deferred=deferred,selected_new=sum(r["id"] not in history for r in selected),selected_retry=sum(r["id"] in history for r in selected))
