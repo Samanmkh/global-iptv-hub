@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.13 — 2026-12-09
+
+- v0.13: partial Novin reference from 25 user screenshots, 80 numbered category rows, lower bound 351 groups; Iran displayed 184 rows, sampled 98 including five separators and 93 stream labels. Uncertain transcription marked; duplicate category labels preserved; no credentials or URLs. Reference data/novin_reference.json commit 7cfe56bd. Name-level comparison scripts/compare_reference.py uses normalized names and quality suffix removal (preserves PLUS), distinct canonical IDs, stream hash intersection with historical successful checks; missing/ambiguous/uncertain separated, no feed/quality or publication inference. Integrated report novin_coverage.json, commits 5c919912, c4596fa5. Three new unit tests, 70 expected, 67 previously verified. Actual comparison results pending workflow run. Sample incomplete; not a full subscription inventory. No new live streams published.
+
 ## 0.12 verification — 2026-12-09
 
 - v0.12 verification: manual run 48333231822 passed 67/67 tests, including both publish synchronization tests. 28 documents, zero source errors, 22,408 URL hashes, 11,712 eligible, 100 new probes, 64 successful (16 HD, 11 FHD), 11 metadata_failed, 5 decode_failed, 9 timeout, 11 missing_av_stream. History 706 tested, 409 ever successful, 11,006 unseen. Delivery reported retain_test_pilot and no_snapshot; actual nonempty live publication not tested. Progress persisted in 8047fa0. SmartOne support subsequently declined manual linking without original transaction ID and confirmed playlists are not automatically transferred/restored. User confirmed multiple playlists can be added independently. Next collect Novin category/channel names from user screenshots as reference, without subscription credentials; compare against independent sources. Existing subscription untouched. TV playback and scheduled trigger remain unverified.
