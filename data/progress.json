@@ -1,23 +1,23 @@
 {
-  "eligible": 11711,
+  "eligible": 14512,
   "tested_this_run": 100,
-  "successful_this_run": 54,
+  "successful_this_run": 59,
   "new_this_run": 100,
   "retries_this_run": 0,
-  "unseen_remaining": 10705,
-  "historical_tested": 1006,
-  "historical_ever_successful": 574,
+  "unseen_remaining": 13406,
+  "historical_tested": 1106,
+  "historical_ever_successful": 633,
   "failures": {
-    "decode_failed": 29,
-    "timeout": 4,
-    "missing_av_stream": 2,
-    "metadata_failed": 11
+    "decode_failed": 11,
+    "metadata_failed": 15,
+    "timeout": 6,
+    "missing_av_stream": 9
   },
   "source_documents": 28,
   "source_errors": 0,
   "unique_url_hashes": 22407,
   "published": false,
   "playlist_selected": 0,
-  "run_id": "48353892882",
-  "checked_at": "2026-12-09T16:49:53.340679+00:00"
+  "run_id": "48355765444",
+  "checked_at": "2026-12-09T17:00:32.246878+00:00"
 }
