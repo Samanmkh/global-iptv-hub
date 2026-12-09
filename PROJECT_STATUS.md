@@ -8,7 +8,7 @@ Updated: 2026-12-09
 - Candidate registry `config/sources.yml` v3: 52 distinct entry URLs, including playlists, metadata, EPG and discovery pages. All disabled pending validation. Some share upstream data.
 
 ## Next milestone
-Run the newly committed manual Validate sources workflow and inspect its JSON artifact. Correct endpoint and parser failures before building the collector. Source-level success is not proof of playback.
+Build the collector and normalized channel/feed inventory using validated source documents, after reviewing publication eligibility. Keep discovery pages separate. Deduplicate URLs and channel/feed identities separately. Source-level success is not proof of playback.
 
 ## Agreed direction
 - Broad discovery of public free-to-view sources; exclude restricted, encrypted or credentialed streams and require appropriate permission for publication.
@@ -34,3 +34,12 @@ Collector, stream probes, ranking, playlist generation, EPG merge and scheduled 
 - Manual workflow uses read-only repository permissions and uploads `reports/source_validation.json` as an artifact. It does not publish playlists or enable sources.
 - Checks all 52 candidate entries; reports format, status, entry count and timing. Discovery pages are not playlists. Counts are not unique channel counts or playback verification.
 - Next user action: Actions > Validate sources > Run workflow (main). No VPS needed.
+
+## First validation run — 2026-12-09
+- Run 48276555792, conclusion success; Python execution approximately 7.4 seconds.
+- Artifact 16270021442 downloaded and JSON inspected: 52 entries, 36 valid (24 M3U, 9 metadata, 2 EPG, 1 JSON discovery), 15 discovery pages, 1 HTTP error.
+- M3U total 61,739 entries before deduplication; IPTV-org stream API 19,045 entries; channel metadata 32,069 records. These are not unique or verified playable channel counts.
+- AussieTV returned HTTP 403; retain disabled, do not bypass access restriction.
+- Australia/New Zealand M3U: 733 entries; US local M3U: 174 entries.
+- All source publication permissions remain pending. No stream playback probes or scheduled updates yet.
+- Runner reported deprecation warnings for Node 20 actions; review action versions before production.
