@@ -29,6 +29,8 @@ def groups(row):
                 out.add("IR - "+network+" Group")
     if "Sports" in topics:
         out.add("WORLD - Sports")
+        if network and isinstance(network,str):
+            out.add("WORLD - Sports - "+network)
     if "Football" in topics:
         out.add("WORLD - Football")
     return sorted(out)
