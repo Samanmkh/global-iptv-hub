@@ -189,3 +189,7 @@ Persistent candidate inventory, stream probes, ranking, playlist generation, EPG
 ## v0.10 verification — 2026-12-09
 
 - v0.10 verification: manual run 48329287359 passed 65/65 tests, including all four delivery tests and synthetic AV playback. 28 documents, zero source errors, 22,339 URL hashes, 11,713 eligible, 100 unseen probes, 65 successful (16 HD, 14 FHD), 18 metadata_failed, 8 timeout, 7 missing_av_stream, 2 decode_failed. History 606 tested, 345 ever successful, 11,107 unseen. Logo and EPG coverage unchanged. Delivery staging ran successfully but reported no_snapshot; no nonempty real M3U or public hosting. Progress persisted in 9f43c7a. Cron trigger remains unverified. Next step is a small authorized pilot with a stable delivery URL, then TV acceptance.
+
+## Compatibility pilot — 2026-12-09
+
+- v0.11 pilot: root global.m3u committed in 2573a201, containing two Mux public developer HLS test assets (source https://test-streams.mux.dev/), explicitly labelled TEST, including Big Buck Bunny VOD. Stable intended raw URL https://raw.githubusercontent.com/Samanmkh/global-iptv-hub/main/global.m3u. This is a manually staged compatibility pilot, separate from automated approved live snapshot; raw HTTP reachability, actual playback and SmartOne acceptance not yet verified. No automatic overwrite configured, no EPG or logos in pilot, no regular live channel catalogue released. Next TV acceptance then controlled automatic delivery integration.
