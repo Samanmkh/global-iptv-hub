@@ -8,7 +8,7 @@ Updated: 2026-12-09
 - Candidate registry `config/sources.yml` v3: 52 distinct entry URLs, including playlists, metadata, EPG and discovery pages. All disabled pending validation. Some share upstream data.
 
 ## Next milestone
-Improve identity and language resolution; implement persistent inventory for eligible streams, then bounded playback probes and historical ranking. Review publication eligibility before exporting any stream URLs.
+Run Collect channels v2 on main; inspect regression tests, identity method counts, football candidates and inventory artifact. Then implement eligible stream inventory and bounded playback probes. Review publication eligibility before exporting any stream URLs.
 
 ## Agreed direction
 - Broad discovery of public free-to-view sources; exclude restricted, encrypted or credentialed streams and require appropriate permission for publication.
@@ -57,3 +57,9 @@ Persistent candidate inventory, stream probes, ranking, playlist generation, EPG
 - Metadata language counts: English 3,005; Persian (fas) 187; P1 3,188, P2 365, P3 13,586. Language counts overlap and are not audio verification. Football-specific detection pending.
 - Known country key counts: US 2,143; UK 275; CA 142; AU 52; NZ 12; IE 17; IR 130. Unresolved records have no country in this prototype.
 - No stream URLs published, no playback tests, no persistent inventory yet. Next: conservative alias/feed matching, country/language enrichment, eligible persistent inventory and probe design.
+
+## Collector v2 — 2026-12-09
+- Added scripts/identity.py and tests/test_identity.py; updated collector and manual workflow. All four writes succeeded; execution pending.
+- Exact unique alias matching with ambiguous names and multiple feeds left unresolved; source language/category hints and network prefixes; football keyword heuristic. These are not verified audio or definitive football classifications.
+- Workflow runs five regression tests before collection and uploads channel_inventory.json (metadata and URL hashes only) alongside collection_summary.json. Artifact snapshot is not a durable playable stream database; raw URLs, eligibility review and history remain pending.
+- Next action: manually run Collect channels on main; compare against v1 (11,634 resolved keys, 5,505 unresolved keys, 22,437 distinct URL hashes). No automatic schedule or playlist publication yet.
