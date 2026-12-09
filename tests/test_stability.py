@@ -3,7 +3,7 @@ import unittest
 import hashlib
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
-from stability import evaluate,choose
+from stability import evaluate,choose,playback_metrics
 
 class StabilityTests(unittest.TestCase):
     def test_complete(self):
@@ -23,3 +23,12 @@ class StabilityTests(unittest.TestCase):
         rows=[dict(url=f"https://example.org/{i}.m3u8") for i in range(10)]
         hashes={hashlib.sha256(r["url"].encode()).hexdigest() for r in rows}
         self.assertEqual(len(choose(rows,hashes,{},[])),3)
+
+    def test_realtime_regular(self):
+        self.assertTrue(playback_metrics([(i,float(i)) for i in range(1,121)],120)["realtime_ok"])
+    def test_realtime_stall(self):
+        self.assertFalse(playback_metrics([(1,1),(2,2),(25,3),(120,120)],120)["realtime_ok"])
+    def test_realtime_fast_download(self):
+        self.assertFalse(playback_metrics([(1,1),(8,120)],8)["realtime_ok"])
+    def test_realtime_no_progress(self):
+        self.assertFalse(playback_metrics([],120)["realtime_ok"])
