@@ -1,5 +1,30 @@
 {
-  "entries": [],
+  "entries": [
+    {
+      "id": "bbb-open",
+      "kind": "movie",
+      "title": "Big Buck Bunny (2008)",
+      "source": "https://peach.blender.org/download/",
+      "rights_basis": "CC BY 3.0; © 2008 Blender Foundation / www.bigbuckbunny.org",
+      "url": "https://download.blender.org/demo/movies/BBB/bbb_sunflower_1080p_30fps_normal.mp4",
+      "group": "Open Movies",
+      "approved": true
+    },
+    {
+      "id": "caminandes-2",
+      "kind": "serie",
+      "title": "Gran Dillama",
+      "series_id": "caminandes",
+      "series_title": "Caminandes",
+      "season": 1,
+      "episode": 2,
+      "source": "https://commons.wikimedia.org/wiki/File:Caminandes_-_Gran_Dillama_-_Blender_Foundation%27s_new_Open_Movie.webm",
+      "rights_basis": "CC BY-SA 3.0; Blender Institute",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Caminandes_-_Gran_Dillama_-_Blender_Foundation%27s_new_Open_Movie.webm",
+      "group": "Open Series",
+      "approved": true
+    }
+  ],
   "candidates": [
     {
       "title": "Big Buck Bunny",
@@ -19,5 +44,5 @@
       "approved": false
     }
   ],
-  "note": "Direct media URLs not verified yet; candidates excluded from output."
+  "note": "Reviewed pilot source attribution; endpoint and playback still require probe. No archive candidate automatically approved."
 }
