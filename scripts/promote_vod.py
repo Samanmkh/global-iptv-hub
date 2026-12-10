@@ -24,6 +24,8 @@ def classify(record):
         return "unknown_duration"
     if CLIP.search(" ".join(str(c.get(k,"")) for k in ("title","archive_id","url"))):
         return "clip_or_trailer"
+    if c.get("kind")=="series_review":
+        return "series_identity_review"
     if duration<2400:
         return "short_or_episode_review"
     if duration>18000:
