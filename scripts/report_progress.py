@@ -13,6 +13,8 @@ def summarize(health, collection, playlist):
         retries_this_run=schedule["selected_retry"],
         unseen_remaining=max(0,schedule["unseen"]-schedule["selected_new"]),
         historical_tested=len(history),historical_ever_successful=sum(r["successes"]>0 for r in history),
+        queue_by_priority=schedule.get("inventory_by_priority",{}),
+        source_candidate_priorities=collection.get("probe_priorities",{}),
         successful_rechecks=schedule.get("selected_success_recheck",0),
         by_priority={p:{"tested":sum(r.get("priority","P3")==p for r in health["results"]),"passed":sum(r.get("priority","P3")==p and r["success"] for r in health["results"])} for p in ("P0","P1","P2","P3")},
         failures=dict(Counter(r.get("error","unknown") for r in health["results"] if not r["success"])),
