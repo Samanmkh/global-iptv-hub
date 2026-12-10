@@ -1,44 +1,44 @@
 {
   "eligible": 14467,
   "tested_this_run": 100,
-  "successful_this_run": 64,
+  "successful_this_run": 68,
   "new_this_run": 80,
   "retries_this_run": 20,
-  "unseen_remaining": 12346,
-  "historical_tested": 2126,
-  "historical_ever_successful": 1181,
+  "unseen_remaining": 12266,
+  "historical_tested": 2206,
+  "historical_ever_successful": 1230,
   "queue_by_priority": {
     "P0": {
       "eligible": 289,
       "unseen": 0,
-      "due": 144,
-      "deferred": 145,
+      "due": 124,
+      "deferred": 165,
       "selected": 20,
       "host_blocked": 8
     },
     "P1": {
       "eligible": 525,
-      "unseen": 54,
+      "unseen": 49,
       "due": 107,
-      "deferred": 364,
+      "deferred": 369,
       "selected": 5,
-      "host_blocked": 49
+      "host_blocked": 44
     },
     "P2": {
       "eligible": 3591,
-      "unseen": 2521,
+      "unseen": 2456,
       "due": 518,
-      "deferred": 552,
+      "deferred": 617,
       "selected": 65,
-      "host_blocked": 326
+      "host_blocked": 349
     },
     "P3": {
       "eligible": 10062,
-      "unseen": 9851,
+      "unseen": 9841,
       "due": 80,
-      "deferred": 131,
+      "deferred": 141,
       "selected": 10,
-      "host_blocked": 28
+      "host_blocked": 32
     }
   },
   "source_candidate_priorities": {
@@ -55,21 +55,21 @@
     },
     "P1": {
       "tested": 5,
-      "passed": 1
+      "passed": 0
     },
     "P2": {
       "tested": 65,
-      "passed": 37
+      "passed": 43
     },
     "P3": {
       "tested": 10,
-      "passed": 7
+      "passed": 6
     }
   },
   "failures": {
-    "metadata_failed": 16,
-    "timeout": 4,
-    "missing_av_stream": 13,
+    "timeout": 9,
+    "metadata_failed": 13,
+    "missing_av_stream": 7,
     "decode_failed": 3
   },
   "source_documents": 28,
@@ -80,13 +80,14 @@
   "iran_stability": {
     "iran_duration": 300,
     "iran_tested": 4,
-    "iran_passed": 1,
+    "iran_passed": 2,
+    "iran_paired_targets_tested": 4,
     "diagnostics": {
-      "receive_ok_playback_failed": 3,
-      "playback_passed": 1
+      "both_passed": 2,
+      "unpaced_only_realtime_rate": 2
     }
   },
   "trigger": "workflow_dispatch",
-  "run_id": "48639199431",
-  "checked_at": "2026-12-10T20:23:33.988900+00:00"
+  "run_id": "48645338948",
+  "checked_at": "2026-12-10T20:55:38.279972+00:00"
 }
