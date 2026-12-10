@@ -1,6 +1,7 @@
 """Playback and seek checks for reviewed VOD pilots only."""
 import json
 import re
+import time
 import subprocess
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -8,7 +9,7 @@ from playlist_guard import atomic_write
 from build_vod import render
 
 ROOT=Path(__file__).resolve().parents[1]
-HOSTS={"download.blender.org","commons.wikimedia.org","storage.googleapis.com"}
+HOSTS={"download.blender.org","commons.wikimedia.org","storage.googleapis.com","raw.githubusercontent.com","archive.org"}
 
 def diagnostics(r):
     err=r.stderr.lower()
@@ -54,6 +55,7 @@ def main():
         if row.get("approved") is not True:
             continue
         result=probe(row)
+        time.sleep(3)
         results[row["id"]]=result
         if result["success"]:
             passed.append(row)
