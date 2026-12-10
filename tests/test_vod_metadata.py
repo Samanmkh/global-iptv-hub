@@ -23,3 +23,10 @@ class VODMetadataTests(unittest.TestCase):
         result=refresh({"ia:film":{}},{},fetch)
         self.assertEqual(result["last_report"]["successful"],0)
         self.assertEqual(result["items"]["ia:film"]["status"],"metadata_error")
+
+    def test_prioritize_license_hint_and_general_slot(self):
+        candidates={f"ia:a{i}":{} for i in range(8)}
+        candidates.update({f"ia:z{i}":{"source_license":"https://creativecommons.org/licenses/by/4.0/"} for i in range(8)})
+        result=refresh(candidates,{},lambda key:{"files":[]},limit=4)
+        self.assertEqual(sum(k.startswith("ia:z") for k in result["items"]),3)
+        self.assertEqual(sum(k.startswith("ia:a") for k in result["items"]),1)
