@@ -159,3 +159,7 @@
 
 ### VOD pilot diagnostics and alternate endpoints — 2026-12-10
 - Added sanitized FFmpeg error categories, frame counts at start/midpoint, audio codec reporting and missing-audio detection. Added two alternate open-film MP4 pilot endpoints on Google sample bucket; endpoint availability not yet verified. Four total pilot entries, including two versions of Big Buck Bunny. Last-good state retains exact previously successful approved IDs/URLs during failures and removes revoked entries; retained entries may be temporarily unavailable and are counted separately. No expiry or multi-file transactional publication yet. Three additional unit tests added (14 VOD expected); execution pending. Archive promotion, additional source integration and TV validation remain pending.
+
+## 2026-12-10 — VOD diagnostic control
+- Run #5 verified 14 tests and 1197 discovery records; 0/4 remote pilots passed.
+- Added explicit framehash encoders, sanitized diagnostic signatures, two tests and synthetic local MP4 control. Execution pending.
