@@ -185,3 +185,6 @@ Read this blueprint, PROJECT_STATUS.md and live code/logs at each new session. U
 
 ### VOD pilot diagnostics and alternate endpoints — 2026-12-10
 - Added sanitized FFmpeg error categories, frame counts at start/midpoint, audio codec reporting and missing-audio detection. Added two alternate open-film MP4 pilot endpoints on Google sample bucket; endpoint availability not yet verified. Four total pilot entries, including two versions of Big Buck Bunny. Last-good state retains exact previously successful approved IDs/URLs during failures and removes revoked entries; retained entries may be temporarily unavailable and are counted separately. No expiry or multi-file transactional publication yet. Three additional unit tests added (14 VOD expected); execution pending. Archive promotion, additional source integration and TV validation remain pending.
+
+### VOD validation refinement (2026-12-10)
+Use a locally generated H.264/AAC MP4 control before remote probes to distinguish local decoding/encoding failures from remote delivery problems. Explicit rawvideo single-thread and PCM output for framehash; retain only fixed diagnostic categories. The control does not establish SmartOne compatibility or remote availability. Run #5 had zero successful remote pilots; next run verifies revised implementation. See PROJECT_STATUS.md for exact counts.
