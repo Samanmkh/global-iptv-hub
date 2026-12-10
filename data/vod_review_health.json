@@ -1097,12 +1097,422 @@
       "success": false,
       "reason": "probe_exception",
       "error_type": "TimeoutExpired"
+    },
+    "123d4806a8c977f789af64fbb479850300fdc567eeddbcbe740fab464e7a8ade": {
+      "candidate": {
+        "id": "123d4806a8c977f789af64fbb479850300fdc567eeddbcbe740fab464e7a8ade",
+        "archive_id": "ia:1944publicdomainanimation",
+        "title": "1944",
+        "kind": "movie",
+        "url": "https://archive.org/download/1944publicdomainanimation/1944.03%20-%20Snafuperman.mp4",
+        "source": "https://archive.org/details/1944publicdomainanimation",
+        "license_claim": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "approved": false
+      },
+      "checked_at": "2026-12-10T16:52:59.285327+00:00",
+      "success": true,
+      "start_ok": true,
+      "midpoint_ok": true,
+      "duration": 277.997667,
+      "width": 1462,
+      "height": 1080,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "checks": [
+        {
+          "position": 0,
+          "video_frames": 119,
+          "audio_frames": 235,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        },
+        {
+          "position": 138,
+          "video_frames": 119,
+          "audio_frames": 236,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        }
+      ]
+    },
+    "1f935196b2196c2bd18a579ad3a00a427a3986eb636380a3f858ed1e5bd29ccb": {
+      "candidate": {
+        "id": "1f935196b2196c2bd18a579ad3a00a427a3986eb636380a3f858ed1e5bd29ccb",
+        "archive_id": "ia:1949publicdomainanimation",
+        "title": "1949",
+        "kind": "movie",
+        "url": "https://archive.org/download/1949publicdomainanimation/1949.05.28%20-%20Meet%20King%20Joe.mp4",
+        "source": "https://archive.org/details/1949publicdomainanimation",
+        "license_claim": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "approved": false
+      },
+      "checked_at": "2026-12-10T16:53:21.555868+00:00",
+      "success": true,
+      "start_ok": true,
+      "midpoint_ok": true,
+      "duration": 563.9306,
+      "width": 1440,
+      "height": 1080,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "checks": [
+        {
+          "position": 0,
+          "video_frames": 150,
+          "audio_frames": 236,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        },
+        {
+          "position": 281,
+          "video_frames": 150,
+          "audio_frames": 236,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        }
+      ]
+    },
+    "34d08705972c51c9eb6913db03f1c551cc395d97fc4b4f141730fc2fe3015694": {
+      "candidate": {
+        "id": "34d08705972c51c9eb6913db03f1c551cc395d97fc4b4f141730fc2fe3015694",
+        "archive_id": "ia:1944FrontierOutlaws",
+        "title": "1944 Frontier Outlaws",
+        "kind": "movie",
+        "url": "https://archive.org/download/1944FrontierOutlaws/1944%20Frontier%20Outlaws.mp4",
+        "source": "https://archive.org/details/1944FrontierOutlaws",
+        "license_claim": "http://creativecommons.org/licenses/by/3.0/",
+        "approved": false
+      },
+      "checked_at": "2026-12-10T16:53:30.587286+00:00",
+      "success": true,
+      "start_ok": true,
+      "midpoint_ok": true,
+      "duration": 3431.769977,
+      "width": 476,
+      "height": 360,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "checks": [
+        {
+          "position": 0,
+          "video_frames": 150,
+          "audio_frames": 216,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        },
+        {
+          "position": 1715,
+          "video_frames": 150,
+          "audio_frames": 217,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        }
+      ]
+    },
+    "4381babb518ea1419107aa922c24bc709f44fb5b9dfec11f6a4eeb08ad42e5f1": {
+      "candidate": {
+        "id": "4381babb518ea1419107aa922c24bc709f44fb5b9dfec11f6a4eeb08ad42e5f1",
+        "archive_id": "ia:1939publicdomainanimation",
+        "title": "1939",
+        "kind": "movie",
+        "url": "https://archive.org/download/1939publicdomainanimation/1939.02.25%20-%20Gold%20Rush%20Daze%20%28TV%29.mp4",
+        "source": "https://archive.org/details/1939publicdomainanimation",
+        "license_claim": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "approved": false
+      },
+      "checked_at": "2026-12-10T16:53:57.305461+00:00",
+      "success": true,
+      "start_ok": true,
+      "midpoint_ok": true,
+      "duration": 428.842667,
+      "width": 1920,
+      "height": 1080,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "checks": [
+        {
+          "position": 0,
+          "video_frames": 300,
+          "audio_frames": 235,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        },
+        {
+          "position": 214,
+          "video_frames": 299,
+          "audio_frames": 235,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        }
+      ]
+    },
+    "6ab10f39274d0cf37bc57a279965116d88f3817fc7a29d727f6bc0fe5d202cc3": {
+      "candidate": {
+        "id": "6ab10f39274d0cf37bc57a279965116d88f3817fc7a29d727f6bc0fe5d202cc3",
+        "archive_id": "ia:16FathomsDeep",
+        "title": "16 Fathoms Deep",
+        "kind": "movie",
+        "url": "https://archive.org/download/16FathomsDeep/16%20Fathoms%20Deep.mp4",
+        "source": "https://archive.org/details/16FathomsDeep",
+        "license_claim": "http://creativecommons.org/publicdomain/mark/1.0/",
+        "approved": false
+      },
+      "checked_at": "2026-12-10T16:54:12.312250+00:00",
+      "success": true,
+      "start_ok": true,
+      "midpoint_ok": true,
+      "duration": 4725.72517,
+      "width": 640,
+      "height": 480,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "checks": [
+        {
+          "position": 0,
+          "video_frames": 149,
+          "audio_frames": 216,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        },
+        {
+          "position": 2362,
+          "video_frames": 149,
+          "audio_frames": 217,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        }
+      ]
+    },
+    "6b134ca7ca0db20bd84d528a1455bd048322274583dc90a3e2fc3d81a3ee33e9": {
+      "candidate": {
+        "id": "6b134ca7ca0db20bd84d528a1455bd048322274583dc90a3e2fc3d81a3ee33e9",
+        "archive_id": "ia:1943publicdomainanimation",
+        "title": "1943",
+        "kind": "movie",
+        "url": "https://archive.org/download/1943publicdomainanimation/1943.06.05%20-%20Yankee%20Doodle%20Daffy.mp4",
+        "source": "https://archive.org/details/1943publicdomainanimation",
+        "license_claim": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "approved": false
+      },
+      "checked_at": "2026-12-10T16:54:28.240897+00:00",
+      "success": true,
+      "start_ok": true,
+      "midpoint_ok": true,
+      "duration": 403.498667,
+      "width": 1920,
+      "height": 1080,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "checks": [
+        {
+          "position": 0,
+          "video_frames": 119,
+          "audio_frames": 235,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        },
+        {
+          "position": 201,
+          "video_frames": 120,
+          "audio_frames": 236,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        }
+      ]
+    },
+    "6d896887b5870ba389144fcc45f66e8daf7648641cb4b271d61a2e02ea73fe34": {
+      "candidate": {
+        "id": "6d896887b5870ba389144fcc45f66e8daf7648641cb4b271d61a2e02ea73fe34",
+        "archive_id": "ia:1951publicdomainanimation",
+        "title": "1951",
+        "kind": "movie",
+        "url": "https://archive.org/download/1951publicdomainanimation/1951%20-%20Let%27s%20All%20go%20to%20the%20Lobby%21.mp4",
+        "source": "https://archive.org/details/1951publicdomainanimation",
+        "license_claim": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "approved": false
+      },
+      "checked_at": "2026-12-10T16:54:44.471329+00:00",
+      "success": true,
+      "start_ok": true,
+      "midpoint_ok": true,
+      "duration": 39.590023,
+      "width": 1920,
+      "height": 1080,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "checks": [
+        {
+          "position": 0,
+          "video_frames": 119,
+          "audio_frames": 216,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        },
+        {
+          "position": 19,
+          "video_frames": 119,
+          "audio_frames": 216,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        }
+      ]
+    },
+    "6ec3e8ea81715e2750abe92b98a2b3bce70e8a8eed01ba59dcfc07168aa63dcd": {
+      "candidate": {
+        "id": "6ec3e8ea81715e2750abe92b98a2b3bce70e8a8eed01ba59dcfc07168aa63dcd",
+        "archive_id": "ia:1907ALittleGirlWhoDidNotBelieveInSantaClaus",
+        "title": "1907 A Little Girl Who Did Not Believe In Santa Claus",
+        "kind": "movie",
+        "url": "https://archive.org/download/1907ALittleGirlWhoDidNotBelieveInSantaClaus/1907%20A%20Little%20Girl%20Who%20Did%20Not%20Believe%20in%20Santa%20Claus.mp4",
+        "source": "https://archive.org/details/1907ALittleGirlWhoDidNotBelieveInSantaClaus",
+        "license_claim": "http://creativecommons.org/licenses/by/3.0/",
+        "approved": false
+      },
+      "checked_at": "2026-12-10T16:54:53.344308+00:00",
+      "success": true,
+      "start_ok": true,
+      "midpoint_ok": true,
+      "duration": 838.0,
+      "width": 640,
+      "height": 360,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "checks": [
+        {
+          "position": 0,
+          "video_frames": 125,
+          "audio_frames": 216,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        },
+        {
+          "position": 419,
+          "video_frames": 125,
+          "audio_frames": 217,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        }
+      ]
+    },
+    "7394d7c87eb05b2283a20f5c8d2af45fa95d1f5c335f5cebdf1447d4b8d17206": {
+      "candidate": {
+        "id": "7394d7c87eb05b2283a20f5c8d2af45fa95d1f5c335f5cebdf1447d4b8d17206",
+        "archive_id": "ia:1894WilliamK.L.DicksonWilliamHeiseBuckingBronco.3gp",
+        "title": "1894 William K. L. Dickson, William Heise Bucking Bronco. 3gp",
+        "kind": "movie",
+        "url": "https://archive.org/download/1894WilliamK.L.DicksonWilliamHeiseBuckingBronco.3gp/1894%20William%20K.%20L.%20Dickson%2C%20William%20Heise%20-%20Bucking%20Bronco.mp4",
+        "source": "https://archive.org/details/1894WilliamK.L.DicksonWilliamHeiseBuckingBronco.3gp",
+        "license_claim": "http://creativecommons.org/licenses/by/3.0/",
+        "approved": false
+      },
+      "checked_at": "2026-12-10T16:55:02.733587+00:00",
+      "success": true,
+      "start_ok": true,
+      "midpoint_ok": true,
+      "duration": 29.171669,
+      "width": 640,
+      "height": 480,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "checks": [
+        {
+          "position": 0,
+          "video_frames": 42,
+          "audio_frames": 216,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        },
+        {
+          "position": 14,
+          "video_frames": 42,
+          "audio_frames": 217,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        }
+      ]
+    },
+    "74c9294734f6d0cfa5a70a77ce288714d38ab19c47e6e90cf06cc153e6cf7a27": {
+      "candidate": {
+        "id": "74c9294734f6d0cfa5a70a77ce288714d38ab19c47e6e90cf06cc153e6cf7a27",
+        "archive_id": "ia:1896DirectorUnknownUpTheRiver.3gp_201601",
+        "title": "1896: Director Unknown - Up The River. 3gp",
+        "kind": "movie",
+        "url": "https://archive.org/download/1896DirectorUnknownUpTheRiver.3gp_201601/1896%20%20Director%20Unknown%20-%20Up%20The%20River.mp4",
+        "source": "https://archive.org/details/1896DirectorUnknownUpTheRiver.3gp_201601",
+        "license_claim": "http://creativecommons.org/licenses/by/3.0/",
+        "approved": false
+      },
+      "checked_at": "2026-12-10T16:55:10.875266+00:00",
+      "success": true,
+      "start_ok": true,
+      "midpoint_ok": true,
+      "duration": 61.115011,
+      "width": 640,
+      "height": 480,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "checks": [
+        {
+          "position": 0,
+          "video_frames": 42,
+          "audio_frames": 216,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        },
+        {
+          "position": 30,
+          "video_frames": 42,
+          "audio_frames": 217,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        }
+      ]
     }
   },
   "last_report": {
     "tested": 10,
-    "passed": 8,
-    "total": 28,
+    "passed": 10,
+    "total": 38,
     "published": 0
   }
 }
