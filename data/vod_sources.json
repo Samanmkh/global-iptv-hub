@@ -97,6 +97,62 @@
       "url": "https://developer.themoviedb.org/docs/getting-started",
       "type": "metadata_api",
       "ingestion_enabled": false
+    },
+    {
+      "name": "Library of Congress Public Domain Films",
+      "url": "https://www.loc.gov/free-to-use/public-domain-films-from-the-national-film-registry/",
+      "type": "media_archive",
+      "ingestion_enabled": false,
+      "review": "Public web research; direct media and item-specific terms not validated"
+    },
+    {
+      "name": "National Screening Room",
+      "url": "https://www.loc.gov/collections/national-screening-room/about-this-collection/",
+      "type": "media_archive",
+      "ingestion_enabled": false,
+      "review": "Public web research; direct media and item-specific terms not validated"
+    },
+    {
+      "name": "Cinetimes",
+      "url": "https://cinetimes.org/en/sources/",
+      "type": "catalog",
+      "ingestion_enabled": false,
+      "review": "Public web research; direct media and item-specific terms not validated"
+    },
+    {
+      "name": "Teleora",
+      "url": "https://teleora.cc/about",
+      "type": "catalog",
+      "ingestion_enabled": false,
+      "review": "Public web research; direct media and item-specific terms not validated"
+    },
+    {
+      "name": "OS Video",
+      "url": "https://www.thestudio.io/osvideo/",
+      "type": "open_media",
+      "ingestion_enabled": false,
+      "review": "Public web research; direct media and item-specific terms not validated"
+    },
+    {
+      "name": "Blender Studio Films",
+      "url": "https://studio.blender.org/films/",
+      "type": "open_media",
+      "ingestion_enabled": false,
+      "review": "Public web research; direct media and item-specific terms not validated"
+    },
+    {
+      "name": "Library of Congress Digital Collections",
+      "url": "https://guides.loc.gov/moving-image-research/collections/digital",
+      "type": "archive_directory",
+      "ingestion_enabled": false,
+      "review": "Public web research; direct media and item-specific terms not validated"
+    },
+    {
+      "name": "Library of Congress Film Registry Online",
+      "url": "https://www.loc.gov/programs/national-film-preservation-board/film-registry/watch-films-on-the-national-film-registry/",
+      "type": "archive_directory",
+      "ingestion_enabled": false,
+      "review": "Public web research; direct media and item-specific terms not validated"
     }
   ],
   "notes": [
