@@ -1,86 +1,98 @@
 {
-  "tested": 4,
-  "passed": 0,
+  "tested": 3,
+  "passed": 3,
   "retained_unverified": 0,
-  "delivered": 0,
+  "delivered": 3,
   "results": {
-    "bbb-open": {
-      "success": false,
-      "reason": "metadata_failed",
-      "diagnostics": {
-        "exit_code": 1,
-        "error_lines": 1,
-        "signatures": [
-          "http_404"
-        ],
-        "classes": [
-          "other"
-        ]
-      }
-    },
-    "caminandes-2": {
-      "success": false,
-      "start_ok": false,
-      "midpoint_ok": false,
-      "duration": 146.126,
-      "width": 1920,
-      "height": 1080,
-      "codec": "vp8",
-      "audio_codec": "vorbis",
+    "bbb-clip-480": {
+      "success": true,
+      "start_ok": true,
+      "midpoint_ok": true,
+      "duration": 30.0,
+      "width": 854,
+      "height": 480,
+      "codec": "h264",
+      "audio_codec": "aac",
       "checks": [
         {
           "position": 0,
-          "video_frames": 0,
-          "audio_frames": 0,
+          "video_frames": 120,
+          "audio_frames": 235,
           "exit_code": 0,
-          "error_lines": 1,
+          "error_lines": 0,
           "signatures": [],
-          "classes": [
-            "other"
-          ]
+          "classes": []
         },
         {
-          "position": 73,
-          "video_frames": 0,
-          "audio_frames": 0,
-          "exit_code": 8,
-          "error_lines": 3,
-          "signatures": [
-            "http_429"
-          ],
-          "classes": [
-            "other"
-          ]
+          "position": 15,
+          "video_frames": 120,
+          "audio_frames": 235,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
         }
       ]
     },
-    "bbb-mp4-alt": {
-      "success": false,
-      "reason": "metadata_failed",
-      "diagnostics": {
-        "exit_code": 1,
-        "error_lines": 1,
-        "signatures": [
-          "http_403"
-        ],
-        "classes": [
-          "other"
-        ]
-      }
+    "bbb-clip-1080": {
+      "success": true,
+      "start_ok": true,
+      "midpoint_ok": true,
+      "duration": 30.0,
+      "width": 1920,
+      "height": 1080,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "checks": [
+        {
+          "position": 0,
+          "video_frames": 300,
+          "audio_frames": 235,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        },
+        {
+          "position": 15,
+          "video_frames": 300,
+          "audio_frames": 235,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        }
+      ]
     },
-    "elephants-dream-mp4": {
-      "success": false,
-      "reason": "metadata_failed",
-      "diagnostics": {
-        "exit_code": 1,
-        "error_lines": 1,
-        "signatures": [
-          "http_403"
-        ],
-        "classes": [
-          "other"
-        ]
-      }
+    "bbb-archive-full": {
+      "success": true,
+      "start_ok": true,
+      "midpoint_ok": true,
+      "duration": 596.48,
+      "width": 640,
+      "height": 360,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "checks": [
+        {
+          "position": 0,
+          "video_frames": 120,
+          "audio_frames": 216,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        },
+        {
+          "position": 298,
+          "video_frames": 120,
+          "audio_frames": 217,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        }
+      ]
     }
   }
 }
