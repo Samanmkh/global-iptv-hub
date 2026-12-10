@@ -29,8 +29,8 @@ QUERIES={
     "series_candidate":"mediatype:movies AND collection:classic_tv",
     "documentary_candidate":"mediatype:movies AND collection:documentary_films",
     "animation_candidate":"mediatype:movies AND collection:animationandcartoons",
-    "open_movie_candidate":'mediatype:movies AND collection:feature_films AND (licenseurl:*creativecommons.org/licenses/by/* OR licenseurl:*creativecommons.org/licenses/by-sa/* OR licenseurl:*creativecommons.org/publicdomain/*)',
-    "open_animation_candidate":'mediatype:movies AND collection:animationandcartoons AND (licenseurl:*creativecommons.org/licenses/by/* OR licenseurl:*creativecommons.org/licenses/by-sa/* OR licenseurl:*creativecommons.org/publicdomain/*)',
+    "open_movie_candidate":'mediatype:movies AND collection:feature_films AND licenseurl:[* TO *]',
+    "open_animation_candidate":'mediatype:movies AND collection:animationandcartoons AND licenseurl:[* TO *]',
 }
 PAGE_SIZE=100
 
@@ -41,7 +41,10 @@ def fetch_page(query,page,sort):
         body=response.read(4_000_001)
         if len(body)>4_000_000:
             raise ValueError("Response too large")
-    payload=json.loads(body)["response"]
+    document=json.loads(body)
+    if "response" not in document:
+        raise ValueError("Archive search returned no response object")
+    payload=document["response"]
     return payload["docs"],int(payload["numFound"])
 
 def next_page(page,total):
