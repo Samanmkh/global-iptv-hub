@@ -8,6 +8,7 @@ def plan(rows, history, limit, now=None):
     fresh=[]
     retry=[]
     deferred=0
+    deferred_by_priority=Counter()
     for r in rows:
         h=history.get(r["id"])
         if not h:
@@ -19,12 +20,14 @@ def plan(rows, history, limit, now=None):
             retry.append(r)
         else:
             deferred+=1
+            deferred_by_priority[r.get("priority","P3")]+=1
     key=lambda r:(r.get("priority","P3"),r["id"])
     fresh.sort(key=key)
     retry.sort(key=lambda r:(history[r["id"]]["checked_at"],*key(r)))
     selected=[]
     used=set()
     hosts=Counter()
+    host_blocked=set()
     # Spread traffic across origins; preserve capacity for lower priorities.
     def take(pool,n):
         count=0
@@ -35,6 +38,7 @@ def plan(rows, history, limit, now=None):
                 continue
             host=urlsplit(r["url"]).hostname
             if hosts[host]>=5:
+                host_blocked.add(r["id"])
                 continue
             hosts[host]+=1
             used.add(r["id"])
@@ -49,4 +53,5 @@ def plan(rows, history, limit, now=None):
     take([r for r in fresh if r.get("priority","P3") not in ("P0","P1")],limit//10)
     take(fresh,limit-len(selected))
     take(retry,limit-len(selected))
-    return selected,dict(unseen=len(fresh),due=len(retry),deferred=deferred,selected_new=sum(r["id"] not in history for r in selected),selected_retry=sum(r["id"] in history for r in selected),selected_success_recheck=sum(r["id"] in history and history[r["id"]]["success"] for r in selected),selected_by_priority=dict(Counter(r.get("priority","P3") for r in selected)))
+    inventory={p:dict(eligible=sum(r.get("priority","P3")==p for r in rows),unseen=sum(r.get("priority","P3")==p for r in fresh),due=sum(r.get("priority","P3")==p for r in retry),deferred=deferred_by_priority[p],selected=sum(r.get("priority","P3")==p for r in selected),host_blocked=sum(r.get("priority","P3")==p and r["id"] in host_blocked and r["id"] not in used for r in rows)) for p in ("P0","P1","P2","P3")}
+    return selected,dict(inventory_by_priority=inventory,unseen=len(fresh),due=len(retry),deferred=deferred,selected_new=sum(r["id"] not in history for r in selected),selected_retry=sum(r["id"] in history for r in selected),selected_success_recheck=sum(r["id"] in history and history[r["id"]]["success"] for r in selected),selected_by_priority=dict(Counter(r.get("priority","P3") for r in selected)))
