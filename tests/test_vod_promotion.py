@@ -1,0 +1,32 @@
+import sys
+import unittest
+import hashlib
+from pathlib import Path
+from datetime import datetime, timezone, timedelta
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
+from promote_vod import classify, select
+
+class PromotionTests(unittest.TestCase):
+    def setUp(self):
+        self.now=datetime.now(timezone.utc)
+        self.url="https://archive.org/download/film/film.mp4"
+        self.key=hashlib.sha256(self.url.encode()).hexdigest()
+        self.record=dict(success=True,duration=3600,codec="h264",audio_codec="aac",checked_at=self.now.isoformat(),candidate=dict(title="Film",url=self.url,source="https://archive.org/details/film",license_claim="https://creativecommons.org/licenses/by/4.0/"))
+        self.approval=dict(approved=True,url=self.url,title="Film",work_id="film-1",rights_basis="Reviewed test fixture",identity_reference="Test fixture")
+    def test_classification(self):
+        self.assertEqual(classify(self.record),"feature_length_candidate")
+        self.assertEqual(classify(dict(self.record,duration=81)),"short_or_episode_review")
+        self.record["candidate"]["title"]="Film Trailer"
+        self.assertEqual(classify(self.record),"clip_or_trailer")
+    def test_explicit_gate(self):
+        h={self.key:self.record}
+        self.assertEqual(select(h,{},self.now)[0],[])
+        self.assertEqual(len(select(h,{self.key:self.approval},self.now)[0]),1)
+        self.approval["url"]+="x"
+        self.assertEqual(select(h,{self.key:self.approval},self.now)[0],[])
+    def test_stale_or_failed(self):
+        a={self.key:self.approval}
+        self.record["checked_at"]=(self.now-timedelta(days=8)).isoformat()
+        self.assertEqual(select({self.key:self.record},a,self.now)[0],[])
+        self.record["success"]=False
+        self.assertEqual(classify(self.record),"technical_failure")
