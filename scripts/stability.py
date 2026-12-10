@@ -16,6 +16,12 @@ ROOT=Path(__file__).resolve().parents[1]
 DURATION=120
 LIMIT=12
 WORKERS=4
+IRAN_DURATION=300
+IRAN_LIMIT=4
+
+def is_iran(row):
+    return row.get('country')=='IR' or str(row.get('channel_id') or '').endswith('.ir')
+
 
 def evaluate(stdout, exit_code, duration=DURATION):
     progress=[]
@@ -46,7 +52,7 @@ def playback_metrics(samples, elapsed, duration=DURATION):
                 realtime_ok=bool(advances) and elapsed>=duration-3
                     and advances[0]<=30 and max(gaps,default=elapsed)<=12)
 
-def check(url):
+def check(url,duration=DURATION):
     start=time.monotonic()
     samples=[]
     lines=[]
@@ -54,7 +60,7 @@ def check(url):
         with tempfile.TemporaryFile(mode="w+b") as errors:
             p=subprocess.Popen(["ffmpeg","-nostdin","-v","info","-protocol_whitelist","http,https,tcp,tls",
                 "-rw_timeout","10000000","-re","-i",url,"-map","0:v:0","-map","0:a:0",
-                "-vf","freezedetect=n=-60dB:d=5","-t",str(DURATION),
+                "-vf","freezedetect=n=-60dB:d=5","-t",str(duration),
                 "-progress","pipe:1","-stats_period","1","-nostats","-f","null","-"],
                 stdout=subprocess.PIPE,stderr=errors,text=True,bufsize=1)
             def read_progress():
@@ -69,7 +75,7 @@ def check(url):
             reader.start()
             timed_out=False
             try:
-                p.wait(timeout=180)
+                p.wait(timeout=duration+90)
             except subprocess.TimeoutExpired:
                 timed_out=True
                 p.kill()
@@ -79,14 +85,14 @@ def check(url):
             elapsed=time.monotonic()-start
             errors.seek(0)
             log=errors.read().decode(errors="replace")
-            result=evaluate("".join(lines),p.returncode)
-            metrics=playback_metrics(samples,elapsed)
+            result=evaluate("".join(lines),p.returncode,duration)
+            metrics=playback_metrics(samples,elapsed,duration)
             result.update(metrics)
             freezes=[float(x) for x in re.findall(r"lavfi\.freezedetect\.freeze_duration: ([0-9.]+)",log)]
             starts=len(re.findall(r"lavfi\.freezedetect\.freeze_start:",log))
             result.update(freeze_events=starts,max_completed_freeze_seconds=max(freezes,default=0),
-                          freeze_review=starts>0,timeout=timed_out,method="realtime_v2")
-            result["success"]=result["success"] and metrics["realtime_ok"] and not timed_out
+                          freeze_review=starts>0,timeout=timed_out,method="realtime_v2",duration=duration)
+            result["success"]=result["success"] and metrics["realtime_ok"] and not timed_out and (duration!=IRAN_DURATION or not starts)
     except OSError:
         result=dict(success=False,error="process_error",method="realtime_v2")
     result["elapsed_seconds"]=round(time.monotonic()-start,2)
@@ -101,7 +107,7 @@ def choose(rows, passed, prior, observations, limit=LIMIT):
         if h not in passed:
             continue
         old=prior.get(h)
-        if old and old.get("method")=="realtime_v2" and (now-dt.datetime.fromisoformat(old["checked_at"])).total_seconds()<86400:
+        if old and old.get("method")=="realtime_v2" and old.get("duration",DURATION)>=(IRAN_DURATION if is_iran(r) else DURATION) and (now-dt.datetime.fromisoformat(old["checked_at"])).total_seconds()<86400:
             continue
         candidates.append((r,h))
     def key(pair):
@@ -111,7 +117,10 @@ def choose(rows, passed, prior, observations, limit=LIMIT):
                 prior.get(h,{}).get("checked_at",""),r.get("priority","P3"),h)
     hosts=Counter()
     out=[]
-    for r,h in sorted(candidates,key=key):
+    ordered=sorted(candidates,key=key)
+    iran=[pair for pair in ordered if is_iran(pair[0])][:min(IRAN_LIMIT,limit)]
+    reserved={h for _,h in iran}
+    for r,h in iran+[pair for pair in ordered if pair[1] not in reserved and not is_iran(pair[0])]:
         host=urlsplit(r["url"]).hostname
         if hosts[host]>=3:
             continue
@@ -126,16 +135,16 @@ def run_stability(rows,db):
     passed={r[0] for r in db.execute("SELECT DISTINCT s.url_hash FROM streams s JOIN checks c ON s.id=c.stream_id WHERE c.success=1")}
     prior={}
     for h,t,ok,raw in db.execute("SELECT url_hash,checked_at,success,result FROM stability_checks ORDER BY checked_at,id"):
-        prior[h]=dict(checked_at=t,success=bool(ok),method=json.loads(raw).get("method"))
+        prior[h]=dict(checked_at=t,success=bool(ok),method=json.loads(raw).get("method"),duration=json.loads(raw).get("duration",DURATION))
     observations=json.loads((ROOT/"data/tv_observations.json").read_text())["observations"]
     batch=choose(rows,passed,prior,observations)
     results=[]
     with concurrent.futures.ThreadPoolExecutor(max_workers=WORKERS) as pool:
-        for (_,h),result in zip(batch,pool.map(lambda pair:check(pair[0]["url"]),batch)):
+        for (_,h),result in zip(batch,pool.map(lambda pair:check(pair[0]["url"],IRAN_DURATION if is_iran(pair[0]) else DURATION),batch)):
             t=dt.datetime.now(dt.timezone.utc).isoformat()
             db.execute("INSERT INTO stability_checks(url_hash,checked_at,success,result) VALUES(?,?,?,?)",(h,t,int(result["success"]),json.dumps(result)))
-            prior[h]=dict(checked_at=t,success=result["success"],method=result.get("method"))
+            prior[h]=dict(checked_at=t,success=result["success"],method=result.get("method"),duration=result.get("duration",DURATION))
             results.append(dict(url_hash=h,**result))
-    report=dict(duration=DURATION,tested=len(results),successful=sum(r["success"] for r in results),historical_tested=len(prior),latest_successful=sum(r["success"] for r in prior.values()),results=results)
+    report=dict(iran_duration=IRAN_DURATION,iran_tested=sum(r.get("duration")==IRAN_DURATION for r in results),iran_passed=sum(r.get("duration")==IRAN_DURATION and r["success"] for r in results),duration=DURATION,tested=len(results),successful=sum(r["success"] for r in results),historical_tested=len(prior),latest_successful=sum(r["success"] for r in prior.values()),results=results)
     (ROOT/"reports/stability_summary.json").write_text(json.dumps(report,indent=2)+"\n")
     print(json.dumps({"stability":report}))
