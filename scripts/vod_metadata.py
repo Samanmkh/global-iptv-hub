@@ -6,7 +6,7 @@ from datetime import datetime, timezone
 from urllib.request import urlopen
 from playlist_guard import atomic_write
 ROOT=Path(__file__).resolve().parents[1]
-LIMIT=20
+LIMIT=40
 
 def extract(payload):
     meta=payload.get("metadata",{})
@@ -37,8 +37,15 @@ def refresh(candidates,prior,fetcher=fetch,limit=LIMIT):
         if not old:
             return True
         return (now-datetime.fromisoformat(old["checked_at"])).total_seconds()>=7*86400
-    keys=sorted((k for k in candidates if k.startswith("ia:") and due(k)),
-                key=lambda k:(k in items,items.get(k,{}).get("checked_at",""),k))[:limit]
+    from vod_review_queue import license_hint
+    eligible=[k for k in candidates if k.startswith("ia:") and due(k)]
+    def rank(k):
+        return (not license_hint(candidates[k].get("source_license")),k in items,items.get(k,{}).get("checked_at",""),k)
+    # Reserve a quarter for general discovery so missing license metadata is not ignored.
+    preferred=sorted(eligible,key=rank)[:max(0,limit*3//4)]
+    chosen=set(preferred)
+    general=sorted((k for k in eligible if k not in chosen),key=lambda k:(k in items,items.get(k,{}).get("checked_at",""),k))
+    keys=preferred+general[:max(0,limit-len(preferred))]
     ok=0
     for key in keys:
         try:
