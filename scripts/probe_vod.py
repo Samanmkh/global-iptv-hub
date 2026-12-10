@@ -7,7 +7,12 @@ from playlist_guard import atomic_write
 from build_vod import render
 
 ROOT=Path(__file__).resolve().parents[1]
-HOSTS={"download.blender.org","commons.wikimedia.org"}
+HOSTS={"download.blender.org","commons.wikimedia.org","storage.googleapis.com"}
+
+def diagnostics(r):
+    err=r.stderr.lower()
+    terms={"network":("http error","connection","timed out","i/o error"),"audio_missing":("matches no streams",),"decode":("error while decoding","invalid data"),"seek":("could not seek","seek failed"),"protocol":("whitelist","protocol not found")}
+    return dict(exit_code=r.returncode,error_lines=len(r.stderr.splitlines()),classes=[k for k,v in terms.items() if any(t in err for t in v)] or (["other"] if err.strip() else []))
 def probe(row):
     url=row["url"]
     p=urlsplit(url)
@@ -17,20 +22,25 @@ def probe(row):
     try:
         result=subprocess.run(["ffprobe",*common,"-show_streams","-show_format","-of","json",url],capture_output=True,text=True,timeout=35)
         if result.returncode:
-            return {"success":False,"reason":"metadata_failed"}
+            return {"success":False,"reason":"metadata_failed","diagnostics":diagnostics(result)}
         meta=json.loads(result.stdout)
         duration=float(meta["format"]["duration"])
         video=next(s for s in meta["streams"] if s["codec_type"]=="video")
         if duration<20:
             return {"success":False,"reason":"too_short"}
+        audio=next((s for s in meta["streams"] if s["codec_type"]=="audio"),None)
+        if not audio:
+            return {"success":False,"reason":"missing_audio","duration":duration}
         checks=[]
+        details=[]
         for position in (0,int(duration/2)):
             r=subprocess.run(["ffmpeg","-nostdin",*common,"-ss",str(position),"-i",url,"-map","0:v:0","-map","0:a:0","-t","5","-f","framehash","-"],capture_output=True,text=True,timeout=45)
             frames=[s for s in r.stdout.splitlines() if s and not s.startswith("#")]
+            details.append(dict(position=position,video_frames=sum(s.split(",")[0].strip()=="0" for s in frames),audio_frames=sum(s.split(",")[0].strip()=="1" for s in frames),**diagnostics(r)))
             checks.append(r.returncode==0 and not r.stderr.strip() and any(s.split(",")[0].strip()=="0" for s in frames) and any(s.split(",")[0].strip()=="1" for s in frames))
-        return dict(success=all(checks),start_ok=checks[0],midpoint_ok=checks[1],duration=duration,width=video.get("width"),height=video.get("height"),codec=video.get("codec_name"))
-    except (OSError,ValueError,KeyError,StopIteration,subprocess.TimeoutExpired):
-        return {"success":False,"reason":"probe_exception"}
+        return dict(success=all(checks),start_ok=checks[0],midpoint_ok=checks[1],duration=duration,width=video.get("width"),height=video.get("height"),codec=video.get("codec_name"),audio_codec=audio.get("codec_name"),checks=details)
+    except (OSError,ValueError,KeyError,StopIteration,subprocess.TimeoutExpired) as e:
+        return {"success":False,"reason":"probe_exception","error_type":type(e).__name__}
 
 def main():
     rows=json.loads((ROOT/"data/vod_catalog.json").read_text())["entries"]
@@ -43,10 +53,17 @@ def main():
         results[row["id"]]=result
         if result["success"]:
             passed.append(row)
+    # Retain previous successes only when the exact reviewed ID and URL remain approved.
+    state_path=ROOT/"data/vod_last_good.json"
+    previous=json.loads(state_path.read_text()) if state_path.exists() else {}
+    current={r["id"]:r for r in rows if r.get("approved") is True}
+    retained=[current[k] for k,v in previous.items() if k in current and current[k]["url"]==v and k not in {r["id"] for r in passed}]
+    delivery=passed+retained
+    atomic_write(state_path,json.dumps({r["id"]:r["url"] for r in delivery},indent=2)+"\n")
     for kind,name in (("movie","movies-test.m3u"),("serie","series-test.m3u")):
-        atomic_write(ROOT/name,render(passed,kind))
-    atomic_write(ROOT/"vod-test.m3u",render(passed,"movie")+render(passed,"serie").split("\n",1)[1])
-    report={"tested":len(results),"passed":len(passed),"results":results}
+        atomic_write(ROOT/name,render(delivery,kind))
+    atomic_write(ROOT/"vod-test.m3u",render(delivery,"movie")+render(delivery,"serie").split("\n",1)[1])
+    report={"tested":len(results),"passed":len(passed),"retained_unverified":len(retained),"delivered":len(delivery),"results":results}
     atomic_write(ROOT/"data/vod_pilot_health.json",json.dumps(report,indent=2)+"\n")
     print(json.dumps({"vod_pilot":report}))
 if __name__=="__main__":
