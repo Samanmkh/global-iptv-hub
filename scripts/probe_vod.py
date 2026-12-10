@@ -1,5 +1,6 @@
 """Playback and seek checks for reviewed VOD pilots only."""
 import json
+import re
 import subprocess
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -11,14 +12,17 @@ HOSTS={"download.blender.org","commons.wikimedia.org","storage.googleapis.com"}
 
 def diagnostics(r):
     err=r.stderr.lower()
+    # Keep only fixed diagnostic labels; never emit remote URLs or response text.
+    signatures = {"http_403": r"\b403\b|forbidden", "http_404": r"\b404\b|not found", "http_429": r"\b429\b", "http_5xx": r"http[^\n]*\b5\d\d\b", "tls": r"certificate|tls|ssl", "dns": r"resolve hostname|name resolution|name or service not known", "encoder": r"encoder|frame threading", "muxer": r"muxer|writing header|output file", "range": r"range|partial file|stream ends prematurely", "permission": r"permission denied", "eof": r"end of file", "option": r"option not found|unrecognized option", "resource": r"resource temporarily unavailable|cannot allocate memory"}
+    codes=[k for k,v in signatures.items() if re.search(v,err)]
     terms={"network":("http error","connection","timed out","i/o error"),"audio_missing":("matches no streams",),"decode":("error while decoding","invalid data"),"seek":("could not seek","seek failed"),"protocol":("whitelist","protocol not found")}
-    return dict(exit_code=r.returncode,error_lines=len(r.stderr.splitlines()),classes=[k for k,v in terms.items() if any(t in err for t in v)] or (["other"] if err.strip() else []))
+    return dict(exit_code=r.returncode,error_lines=len(r.stderr.splitlines()),signatures=codes,classes=[k for k,v in terms.items() if any(t in err for t in v)] or (["other"] if err.strip() else []))
 def probe(row):
     url=row["url"]
     p=urlsplit(url)
     if p.scheme!="https" or p.hostname not in HOSTS or p.username or p.password or p.query or p.fragment:
         return {"success":False,"reason":"outside_pilot_hosts"}
-    common=["-v","error","-protocol_whitelist","http,https,tcp,tls","-rw_timeout","10000000"]
+    common=["-v","error","-protocol_whitelist","http,https,tcp,tls,crypto","-rw_timeout","10000000"]
     try:
         result=subprocess.run(["ffprobe",*common,"-show_streams","-show_format","-of","json",url],capture_output=True,text=True,timeout=35)
         if result.returncode:
@@ -34,7 +38,7 @@ def probe(row):
         checks=[]
         details=[]
         for position in (0,int(duration/2)):
-            r=subprocess.run(["ffmpeg","-nostdin",*common,"-ss",str(position),"-i",url,"-map","0:v:0","-map","0:a:0","-t","5","-f","framehash","-"],capture_output=True,text=True,timeout=45)
+            r=subprocess.run(["ffmpeg","-nostdin",*common,"-ss",str(position),"-i",url,"-map","0:v:0","-map","0:a:0","-t","5","-c:v","rawvideo","-threads:v","1","-c:a","pcm_s16le","-f","framehash","pipe:1"],capture_output=True,text=True,timeout=45)
             frames=[s for s in r.stdout.splitlines() if s and not s.startswith("#")]
             details.append(dict(position=position,video_frames=sum(s.split(",")[0].strip()=="0" for s in frames),audio_frames=sum(s.split(",")[0].strip()=="1" for s in frames),**diagnostics(r)))
             checks.append(r.returncode==0 and not r.stderr.strip() and any(s.split(",")[0].strip()=="0" for s in frames) and any(s.split(",")[0].strip()=="1" for s in frames))
