@@ -36,7 +36,13 @@ def select(history, approvals, now):
     selected=[]
     report={}
     seen=set()
-    for key,record in sorted(history.items()):
+    def quality(item):
+        key,record=item
+        def dimension(name):
+            value=record.get(name)
+            return value if isinstance(value,(int,float)) and math.isfinite(value) else 0
+        return (-dimension("height"),-dimension("width"),key)
+    for key,record in sorted(history.items(),key=quality):
         status=classify(record)
         approval=approvals.get(key,{})
         c=record.get("candidate",{})
