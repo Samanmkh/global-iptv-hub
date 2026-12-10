@@ -6,6 +6,7 @@ from pathlib import Path
 from urllib.parse import quote, urlsplit
 from datetime import datetime, timezone, timedelta
 from playlist_guard import atomic_write
+from episode_identity import episode_hint
 
 ROOT=Path(__file__).resolve().parents[1]
 LIMIT=10
@@ -66,7 +67,8 @@ def choose(candidates,items,history,now,limit=LIMIT):
             except (KeyError,ValueError,TypeError):
                 pass
         out.append(dict(id=ident,archive_id=key,title=title[:300],kind="series_review" if is_series else "movie",url=url,
-                        source=candidate.get("source"),license_claim=item["license_claim"],approved=False))
+                        source=candidate.get("source"),license_claim=item["license_claim"],approved=False,
+                        episode_hint=episode_hint(title,key,name) if is_series else None))
     out.sort(key=lambda r:(r["id"] in history,history.get(r["id"],{}).get("checked_at",""),r["id"]))
     cap=max(0,min(limit,LIMIT))
     series=sorted((r for r in out if r["kind"]=="series_review"),key=series_rank)[:cap//3]
