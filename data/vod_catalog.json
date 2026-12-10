@@ -8,7 +8,8 @@
       "rights_basis": "CC BY 3.0; © 2008 Blender Foundation / www.bigbuckbunny.org",
       "url": "https://download.blender.org/demo/movies/BBB/bbb_sunflower_1080p_30fps_normal.mp4",
       "group": "Open Movies",
-      "approved": true
+      "approved": false,
+      "review_note": "Paused after run 6: 404"
     },
     {
       "id": "caminandes-2",
@@ -22,7 +23,8 @@
       "rights_basis": "CC BY-SA 3.0; Blender Institute",
       "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Caminandes_-_Gran_Dillama_-_Blender_Foundation%27s_new_Open_Movie.webm",
       "group": "Open Series",
-      "approved": true
+      "approved": false,
+      "review_note": "Paused after run 6: 429 and initial decode failure"
     },
     {
       "id": "bbb-mp4-alt",
@@ -31,8 +33,9 @@
       "url": "https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
       "source": "https://peach.blender.org/about/",
       "rights_basis": "CC BY 3.0; Blender Foundation",
-      "approved": true,
-      "group": "Open Movies"
+      "approved": false,
+      "group": "Open Movies",
+      "review_note": "Paused after run 6: 403"
     },
     {
       "id": "elephants-dream-mp4",
@@ -41,8 +44,39 @@
       "url": "https://storage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4",
       "source": "https://orange.blender.org/",
       "rights_basis": "CC BY 2.5; Blender Foundation",
-      "approved": true,
-      "group": "Open Movies"
+      "approved": false,
+      "group": "Open Movies",
+      "review_note": "Paused after run 6: 403"
+    },
+    {
+      "id": "bbb-clip-480",
+      "kind": "movie",
+      "title": "Big Buck Bunny (30s test clip)",
+      "source": "https://github.com/bower-media-samples/big-buck-bunny-480p-30s",
+      "rights_basis": "CC BY 3.0; © 2008 Blender Foundation / www.bigbuckbunny.org",
+      "url": "https://raw.githubusercontent.com/bower-media-samples/big-buck-bunny-480p-30s/master/video.mp4",
+      "group": "Open Movies",
+      "approved": true
+    },
+    {
+      "id": "bbb-clip-1080",
+      "kind": "movie",
+      "title": "Big Buck Bunny (1080p 30s test clip)",
+      "source": "https://github.com/bower-media-samples/big-buck-bunny-1080p-60fps-30s",
+      "rights_basis": "CC BY 3.0; © 2008 Blender Foundation / www.bigbuckbunny.org",
+      "url": "https://raw.githubusercontent.com/bower-media-samples/big-buck-bunny-1080p-60fps-30s/master/video.mp4",
+      "group": "Open Movies",
+      "approved": true
+    },
+    {
+      "id": "bbb-archive-full",
+      "kind": "movie",
+      "title": "Big Buck Bunny (2008)",
+      "source": "https://archive.org/details/BigBuckBunny_124",
+      "rights_basis": "CC BY 3.0; Blender Foundation",
+      "url": "https://archive.org/download/BigBuckBunny_124/Content/big_buck_bunny_720p_surround.mp4",
+      "group": "Open Movies",
+      "approved": true
     }
   ],
   "candidates": [
