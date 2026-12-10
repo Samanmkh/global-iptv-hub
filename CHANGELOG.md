@@ -138,3 +138,6 @@
 
 ### Scope expansion — 2026-12-10
 - Owner requested Movies and Series VOD in addition to Live TV, as in existing paid SmartOne playlist. Requirements recorded in data/vod_requirements.json. Separate catalog, movie metadata, season/episode organization, availability/duration/seek checks, authorized sources, and SmartOne delivery compatibility investigation planned. No VOD collector, sources or playable entries implemented yet. Live discovery v0.23 remains in progress.
+
+### VOD research — 2026-12-10
+- Registered 16 research references in data/vod_sources.json, including open media, catalog/API, official player and metadata sources. SmartOne official supported-tags documentation confirms tvg-type live/movie/serie, tvg-serie, tvg-season, serie-title, tvg-logo and tvg-tmdb. Device compatibility not tested. All ingestion disabled pending individual review. MyMoviz private integration deferred; no credentials stored. No VOD entries generated or direct media verified. Live v0.23 discovery remains pending integration.
