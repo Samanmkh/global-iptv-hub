@@ -32,3 +32,15 @@ class StabilityTests(unittest.TestCase):
         self.assertFalse(playback_metrics([(1,1),(8,120)],8)["realtime_ok"])
     def test_realtime_no_progress(self):
         self.assertFalse(playback_metrics([],120)["realtime_ok"])
+
+    def test_iran_reserved_and_host_cap(self):
+        rows=[dict(url=f"https://same.example.org/{i}.m3u8",channel_id=f"IR{i}.ir") for i in range(8)]
+        rows+=[dict(url="https://other.example.org/live.m3u8",channel_id="Other.ir")]
+        rows+=[dict(url=f"https://host{i}.example.org/live.m3u8",channel_id=f"Other{i}.us") for i in range(12)]
+        hashes={hashlib.sha256(r["url"].encode()).hexdigest() for r in rows}
+        batch=choose(rows,hashes,{},[])
+        self.assertEqual(len(batch),12)
+        self.assertEqual(sum(r["channel_id"].endswith(".ir") for r,h in batch),4)
+    def test_five_minute_completion(self):
+        self.assertFalse(evaluate("out_time_us=120000000\nprogress=end\n",0,300)["success"])
+        self.assertTrue(evaluate("out_time_us=300000000\nprogress=end\n",0,300)["success"])
