@@ -13,3 +13,11 @@ class ProgressTests(unittest.TestCase):
         self.assertEqual(s["failures"],{"timeout":2})
         self.assertNotIn("private",str(s))
         self.assertFalse(s["published"])
+
+    def test_priority_counts(self):
+        h=dict(schedule=dict(selected_new=1,selected_retry=1,unseen=2,selected_success_recheck=1),history=[],eligible=3,tested=2,successful=1,results=[dict(success=True,priority="P0"),dict(success=False,priority="P1",error="timeout")])
+        c=dict(documents_collected=1,document_errors={},unique_url_hashes=3)
+        s=summarize(h,c,{})
+        self.assertEqual(s["successful_rechecks"],1)
+        self.assertEqual(s["by_priority"]["P0"],{"tested":1,"passed":1})
+        self.assertEqual(s["by_priority"]["P1"],{"tested":1,"passed":0})
