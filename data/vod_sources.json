@@ -153,6 +153,55 @@
       "type": "archive_directory",
       "ingestion_enabled": false,
       "review": "Public web research; direct media and item-specific terms not validated"
+    },
+    {
+      "name": "Internet Archive Developer APIs",
+      "url": "https://doc-tools.readthedocs.io/en/ia-test-gsod/index-apis.html",
+      "type": "api_documentation",
+      "ingestion_enabled": false,
+      "review": "Research reference; direct playback unverified"
+    },
+    {
+      "name": "Wikimedia Commons Video",
+      "url": "https://commons.wikimedia.org/wiki/Commons:Video",
+      "type": "media_archive",
+      "ingestion_enabled": false,
+      "review": "Research reference; direct playback unverified"
+    },
+    {
+      "name": "National Film Board",
+      "url": "https://www.nfb.ca/",
+      "type": "official_player",
+      "ingestion_enabled": false,
+      "review": "Research reference; direct playback unverified"
+    },
+    {
+      "name": "European Film Gateway",
+      "url": "https://www.europeanfilmgateway.eu/",
+      "type": "archive_directory",
+      "ingestion_enabled": false,
+      "review": "Research reference; direct playback unverified"
+    },
+    {
+      "name": "American Archive of Public Broadcasting",
+      "url": "https://americanarchive.org/",
+      "type": "archive_directory",
+      "ingestion_enabled": false,
+      "review": "Research reference; direct playback unverified"
+    },
+    {
+      "name": "National Archives moving images",
+      "url": "https://www.archives.gov/research/motion-pictures",
+      "type": "archive_directory",
+      "ingestion_enabled": false,
+      "review": "Research reference; direct playback unverified"
+    },
+    {
+      "name": "UCLA open access film guide",
+      "url": "https://guides.library.ucla.edu/videocollections/internet",
+      "type": "archive_directory",
+      "ingestion_enabled": false,
+      "review": "Research reference; direct playback unverified"
     }
   ],
   "notes": [
