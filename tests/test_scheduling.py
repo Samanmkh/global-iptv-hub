@@ -61,3 +61,13 @@ class SchedulingTests(unittest.TestCase):
         batch,s=plan(rows,h,100,NOW)
         self.assertEqual(s["inventory_by_priority"]["P0"],dict(eligible=9,unseen=8,due=0,deferred=1,selected=5,host_blocked=3))
         self.assertEqual(s["inventory_by_priority"]["P1"]["due"],1)
+
+    def test_persian_retry_when_discovery_exhausted(self):
+        rows=[row(i,"P0") for i in range(40)]+[row(i,"P1") for i in range(40,180)]
+        h={str(i):check(25,True) for i in range(10)}
+        h.update({str(i):check(50,False) for i in range(10,40)})
+        batch,s=plan(rows,h,100,NOW)
+        self.assertEqual(len(batch),100)
+        self.assertEqual(s["selected_by_priority"]["P0"],35)
+        self.assertEqual(s["selected_success_recheck"],10)
+        self.assertEqual(s["inventory_by_priority"]["P0"]["unseen"],0)
