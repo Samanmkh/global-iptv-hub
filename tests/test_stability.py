@@ -3,7 +3,10 @@ import unittest
 import hashlib
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
-from stability import evaluate,choose,playback_metrics
+from stability import evaluate,choose,playback_metrics,diagnostic_args,diagnostic_class,IRAN_METHOD,receive_diagnostic
+from unittest.mock import patch
+import subprocess
+import datetime as dt
 
 class StabilityTests(unittest.TestCase):
     def test_complete(self):
@@ -44,3 +47,29 @@ class StabilityTests(unittest.TestCase):
     def test_five_minute_completion(self):
         self.assertFalse(evaluate("out_time_us=120000000\nprogress=end\n",0,300)["success"])
         self.assertTrue(evaluate("out_time_us=300000000\nprogress=end\n",0,300)["success"])
+
+    def test_unpaced_diagnostic_command(self):
+        args=diagnostic_args("https://example.org/live.m3u8")
+        self.assertNotIn("-re",args)
+        self.assertEqual(args[args.index("-c")+1],"copy")
+        self.assertEqual(args[args.index("-t")+1],"60")
+    def test_diagnostic_classification(self):
+        receive=dict(success=True,media_wall_ratio=1.1)
+        self.assertEqual(diagnostic_class(receive,dict(success=False)),"receive_ok_playback_failed")
+        self.assertEqual(diagnostic_class(receive,dict(success=False,freeze_events=1)),"freeze_detected")
+        self.assertEqual(diagnostic_class(dict(success=False),dict(success=False)),"receive_incomplete")
+        self.assertEqual(diagnostic_class(dict(success=True,media_wall_ratio=.8),dict(success=False)),"receive_below_realtime")
+        self.assertEqual(diagnostic_class(receive,dict(success=True)),"playback_passed")
+    def test_receive_timeout_preserves_partial_progress(self):
+        with patch("stability.subprocess.run",side_effect=subprocess.TimeoutExpired("ffmpeg",90,output=b"out_time_us=42000000\n")):
+            result=receive_diagnostic("https://example.org/live.m3u8")
+        self.assertTrue(result["timeout"])
+        self.assertFalse(result["success"])
+        self.assertEqual(result["media_seconds"],42)
+    def test_old_iran_method_eligible_for_dual_recheck(self):
+        row=dict(url="https://example.org/live.m3u8",channel_id="Example.ir")
+        h=hashlib.sha256(row["url"].encode()).hexdigest()
+        old=dict(method="realtime_v2",duration=300,checked_at=dt.datetime.now(dt.timezone.utc).isoformat())
+        self.assertEqual(len(choose([row],{h},{h:old},[])),1)
+        old["method"]=IRAN_METHOD
+        self.assertEqual(choose([row],{h},{h:old},[]),[])
