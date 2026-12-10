@@ -26,6 +26,9 @@ def main():
     reports=ROOT/"reports"
     result=summarize(*(json.loads((reports/name).read_text()) for name in
         ("health_summary.json","collection_summary.json","playlist_summary.json")))
+    stability=json.loads((reports/"stability_summary.json").read_text())
+    result["iran_stability"]={k:stability.get(k,0) for k in ("iran_duration","iran_tested","iran_passed")}
+    result["trigger"]=os.getenv("RUN_TRIGGER","local")
     result["run_id"]=os.getenv("GITHUB_RUN_ID","local")
     result["checked_at"]=json.loads((reports/"collection_summary.json").read_text())["checked_at"]
     path=ROOT/"data/progress.json"
