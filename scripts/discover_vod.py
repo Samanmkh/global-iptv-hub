@@ -1,4 +1,4 @@
-"""Discover public-domain-labelled film candidates via Internet Archive.
+"""Discover archival video metadata via Internet Archive.
 Labels are source claims; candidates never become published entries automatically.
 """
 import json
@@ -11,7 +11,7 @@ from playlist_guard import atomic_write
 
 ROOT=Path(__file__).resolve().parents[1]
 API="https://archive.org/advancedsearch.php"
-def parse_items(docs):
+def parse_items(docs, category='movie_candidate'):
     result={}
     for d in docs:
         ident=d.get("identifier")
@@ -21,26 +21,71 @@ def parse_items(docs):
         if not isinstance(title,str) or not title.strip():
             continue
         result["ia:"+ident]=dict(id="ia:"+ident,title=title[:300],source="https://archive.org/details/"+ident,
-            kind="movie_candidate",source_license=d.get("licenseurl"),approved=False,
+            kind=category,source_license=d.get("licenseurl"),approved=False,
             year=d.get("year"),language=d.get("language"))
     return result
-def main():
-    path=ROOT/"data/vod_discovery.json"
-    prior=json.loads(path.read_text()) if path.exists() else {"candidates":{}}
-    params=[("q",'mediatype:movies AND collection:feature_films AND (licenseurl:"*publicdomain*" OR licenseurl:"*creativecommons.org/licenses/by/*")'),
-            ("rows","100"),("page","1"),("sort[]","publicdate desc"),("output","json")]
+QUERIES={
+    "movie_candidate":"mediatype:movies AND collection:feature_films",
+    "series_candidate":"mediatype:movies AND collection:classic_tv",
+    "documentary_candidate":"mediatype:movies AND collection:documentary_films",
+    "animation_candidate":"mediatype:movies AND collection:animationandcartoons",
+}
+PAGE_SIZE=100
+
+def fetch_page(query,page,sort):
+    params=[("q",query),("rows",str(PAGE_SIZE)),("page",str(page)),("sort[]",sort),("output","json")]
     params += [("fl[]",x) for x in ("identifier","title","year","language","licenseurl")]
-    with urlopen(API+"?"+urlencode(params),timeout=35) as response:
+    with urlopen(API+"?"+urlencode(params),timeout=25) as response:
         body=response.read(4_000_001)
         if len(body)>4_000_000:
             raise ValueError("Response too large")
-    docs=json.loads(body)["response"]["docs"]
-    found=parse_items(docs)
-    old=prior["candidates"]
-    added=len(set(found)-set(old))
-    old.update(found)
-    prior.update(last_success=datetime.now(timezone.utc).isoformat(),last_new=added,last_seen=len(found))
-    atomic_write(path,json.dumps(prior,ensure_ascii=False,indent=2)+"\n")
-    print(json.dumps({"vod_discovery":{"new":added,"total":len(old),"seen":len(found)}}))
+    payload=json.loads(body)["response"]
+    return payload["docs"],int(payload["numFound"])
+
+def next_page(page,total):
+    return page+1 if page*PAGE_SIZE<total else 1
+
+def refresh(prior,fetch=fetch_page):
+    old=prior.setdefault("candidates",{})
+    cursors=prior.setdefault("pages",{})
+    report={}
+    initial=len(old)
+    successes=0
+    for category,query in QUERIES.items():
+        page=max(1,int(cursors.get(category,1)))
+        summary={"backfill_page":page,"requests_ok":0,"seen":0,"errors":[]}
+        matched=set()
+        for mode,p,sort in (("recent",1,"publicdate desc"),("backfill",page,"identifier asc")):
+            try:
+                docs,total=fetch(query,p,sort)
+                items=parse_items(docs,category)
+                for ident,item in items.items():
+                    previous=old.get(ident,{})
+                    item["discovered_categories"]=sorted(set(previous.get("discovered_categories",[]))|{category})
+                    old[ident]=item
+                matched.update(items)
+                summary[mode+"_total"]=total
+                summary[mode+"_returned"]=len(docs)
+                summary["requests_ok"]+=1
+                successes+=1
+                if mode=="backfill":
+                    cursors[category]=next_page(page,total)
+            except (OSError,ValueError,KeyError,TypeError) as exc:
+                summary["errors"].append({"mode":mode,"type":type(exc).__name__})
+        summary["seen"]=len(matched)
+        report[category]=summary
+    if not successes:
+        raise RuntimeError("All archive metadata requests failed; previous catalog preserved")
+    prior.update(last_success=datetime.now(timezone.utc).isoformat(),last_new=len(old)-initial,
+                 last_report=report,partial=successes<2*len(QUERIES))
+    return prior
+
+def main():
+    path=ROOT/"data/vod_discovery.json"
+    prior=json.loads(path.read_text()) if path.exists() else {"candidates":{}}
+    result=refresh(prior)
+    atomic_write(path,json.dumps(result,ensure_ascii=False,indent=2)+"\n")
+    print(json.dumps({"vod_discovery":{"new":result["last_new"],"total":len(result["candidates"]),
+         "partial":result["partial"],"categories":result["last_report"]}}))
 if __name__=="__main__":
     main()
