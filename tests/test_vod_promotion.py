@@ -45,3 +45,14 @@ class PromotionTests(unittest.TestCase):
         self.record["candidate"]["kind"]="series_review"
         self.assertEqual(classify(self.record),"series_identity_review")
         self.assertEqual(select({self.key:self.record},{self.key:self.approval},self.now)[0],[])
+
+    def test_reviewed_episode_publication(self):
+        self.record["candidate"].update(kind="series_review",episode_hint={"season":1,"episode":2})
+        self.record["duration"]=1200
+        self.approval.update(kind="serie",series_id="show",series_title="Show",season=1,episode=2)
+        rows,_=select({self.key:self.record},{self.key:self.approval},self.now)
+        self.assertEqual(len(rows),1)
+        self.assertEqual(rows[0]["kind"],"serie")
+        self.assertEqual(rows[0]["episode"],2)
+        self.approval["episode"]=3
+        self.assertEqual(select({self.key:self.record},{self.key:self.approval},self.now)[0],[])
