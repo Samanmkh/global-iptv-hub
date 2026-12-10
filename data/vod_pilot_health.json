@@ -1,10 +1,19 @@
 {
-  "tested": 2,
+  "tested": 4,
   "passed": 0,
+  "retained_unverified": 0,
+  "delivered": 0,
   "results": {
     "bbb-open": {
       "success": false,
-      "reason": "metadata_failed"
+      "reason": "metadata_failed",
+      "diagnostics": {
+        "exit_code": 1,
+        "error_lines": 1,
+        "classes": [
+          "other"
+        ]
+      }
     },
     "caminandes-2": {
       "success": false,
@@ -13,7 +22,52 @@
       "duration": 146.126,
       "width": 1920,
       "height": 1080,
-      "codec": "vp8"
+      "codec": "vp8",
+      "audio_codec": "vorbis",
+      "checks": [
+        {
+          "position": 0,
+          "video_frames": 0,
+          "audio_frames": 0,
+          "exit_code": 0,
+          "error_lines": 1,
+          "classes": [
+            "other"
+          ]
+        },
+        {
+          "position": 73,
+          "video_frames": 0,
+          "audio_frames": 0,
+          "exit_code": 8,
+          "error_lines": 3,
+          "classes": [
+            "other"
+          ]
+        }
+      ]
+    },
+    "bbb-mp4-alt": {
+      "success": false,
+      "reason": "metadata_failed",
+      "diagnostics": {
+        "exit_code": 1,
+        "error_lines": 1,
+        "classes": [
+          "other"
+        ]
+      }
+    },
+    "elephants-dream-mp4": {
+      "success": false,
+      "reason": "metadata_failed",
+      "diagnostics": {
+        "exit_code": 1,
+        "error_lines": 1,
+        "classes": [
+          "other"
+        ]
+      }
     }
   }
 }
