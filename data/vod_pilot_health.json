@@ -1,8 +1,8 @@
 {
-  "tested": 3,
-  "passed": 3,
+  "tested": 5,
+  "passed": 5,
   "retained_unverified": 0,
-  "delivered": 3,
+  "delivered": 5,
   "results": {
     "bbb-clip-480": {
       "success": true,
@@ -87,6 +87,66 @@
           "position": 298,
           "video_frames": 120,
           "audio_frames": 217,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        }
+      ]
+    },
+    "caminandes-archive-1": {
+      "success": true,
+      "start_ok": true,
+      "midpoint_ok": true,
+      "duration": 90.000544,
+      "width": 1920,
+      "height": 1080,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "checks": [
+        {
+          "position": 0,
+          "video_frames": 120,
+          "audio_frames": 216,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        },
+        {
+          "position": 45,
+          "video_frames": 120,
+          "audio_frames": 217,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        }
+      ]
+    },
+    "caminandes-archive-2": {
+      "success": true,
+      "start_ok": true,
+      "midpoint_ok": true,
+      "duration": 146.041667,
+      "width": 1920,
+      "height": 1080,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "checks": [
+        {
+          "position": 0,
+          "video_frames": 120,
+          "audio_frames": 235,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        },
+        {
+          "position": 73,
+          "video_frames": 120,
+          "audio_frames": 236,
           "exit_code": 0,
           "error_lines": 0,
           "signatures": [],
