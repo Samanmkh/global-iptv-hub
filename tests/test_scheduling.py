@@ -52,3 +52,12 @@ class SchedulingTests(unittest.TestCase):
         self.assertEqual(len(batch),100)
         self.assertGreaterEqual(s["selected_success_recheck"],20)
         self.assertEqual(s["selected_by_priority"]["P0"],100)
+
+    def test_priority_inventory_and_host_block(self):
+        rows=[row(i,"P0",host="same.example.org") for i in range(8)]
+        rows.append(row(9,"P0"))
+        rows.append(row(10,"P1"))
+        h={"9":check(1,True),"10":check(50,False)}
+        batch,s=plan(rows,h,100,NOW)
+        self.assertEqual(s["inventory_by_priority"]["P0"],dict(eligible=9,unseen=8,due=0,deferred=1,selected=5,host_blocked=3))
+        self.assertEqual(s["inventory_by_priority"]["P1"]["due"],1)
