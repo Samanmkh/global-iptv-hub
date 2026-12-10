@@ -1,0 +1,45 @@
+{
+  "status": "design",
+  "live": {
+    "existing_schedule": "17 */2 * * *",
+    "schedule_execution_verified": false,
+    "discover": true,
+    "retry_failed": true,
+    "preserve_last_good": true
+  },
+  "vod": {
+    "proposed_schedule": "37 */6 * * *",
+    "discover_new": true,
+    "incremental_cursor": true,
+    "full_reconciliation_days": 7,
+    "recheck_unavailable": true,
+    "preserve_last_good": true,
+    "never_publish_unvalidated": true
+  },
+  "sources": {
+    "review_new_references": true,
+    "proposed_review_days": 1
+  },
+  "identity": {
+    "movies": [
+      "source_id",
+      "title",
+      "year"
+    ],
+    "series": [
+      "series_id",
+      "season",
+      "episode"
+    ],
+    "retain_alternate_versions": true
+  },
+  "privacy": {
+    "private_subscription_sources": "separate from public GitHub",
+    "credentials_in_public_files": false
+  },
+  "delivery": {
+    "atomic_updates": true,
+    "client_refresh_verified": false
+  },
+  "notes": "Proposed schedules for VOD and source review are not activated. No guaranteed availability of newly released commercial titles."
+}
