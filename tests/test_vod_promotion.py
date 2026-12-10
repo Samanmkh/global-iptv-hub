@@ -40,3 +40,8 @@ class PromotionTests(unittest.TestCase):
         rows,report=select({self.key:self.record,other_key:other},approvals,self.now)
         self.assertEqual([r["id"] for r in rows],[other_key])
         self.assertEqual(report[self.key],"duplicate_or_missing_identity")
+
+    def test_unmapped_series_not_movie(self):
+        self.record["candidate"]["kind"]="series_review"
+        self.assertEqual(classify(self.record),"series_identity_review")
+        self.assertEqual(select({self.key:self.record},{self.key:self.approval},self.now)[0],[])
