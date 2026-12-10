@@ -179,3 +179,6 @@ Read this blueprint, PROJECT_STATUS.md and live code/logs at each new session. U
 
 ### VOD run #3 failure and dependency fix — 2026-12-10
 - Manual run 48443101053: all 11 VOD unit tests passed; discovery reported 300 new / 897 total and metadata inspection 20/20 successful with video files. Job failed at command availability check for FFmpeg/FFprobe; playback and persistence skipped, so these new discovery results were not committed. Added conditional apt installation and version checks. Node.js deprecation was a warning, not the failure cause. Fix requires a new run; pilot playback and TV compatibility remain unverified.
+
+### Verified VOD run #4 — 2026-12-10
+- Run 48443409427 completed successfully, all 11 VOD tests passed, FFmpeg installation succeeded. Discovery 300 new / 897 total; 20/20 metadata inspections successful with video files. Pilot playback 0/2: Big Buck Bunny metadata_failed; Caminandes duration 146.126s, 1920x1080 VP8, start and midpoint decode checks failed. Generated VOD playlist has no playable entries. Exact media failure causes not established; sanitized diagnostic reporting and alternate reviewed pilot sources needed. Scheduled execution remains unverified.
