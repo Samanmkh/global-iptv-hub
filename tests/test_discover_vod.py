@@ -2,7 +2,7 @@ import sys
 import unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
-from discover_vod import parse_items
+from discover_vod import parse_items,refresh,next_page,QUERIES
 from build_vod import render
 
 class VODTests(unittest.TestCase):
@@ -20,3 +20,27 @@ class VODTests(unittest.TestCase):
         result=render([row],"serie")
         self.assertIn('tvg-episode="2"',result)
         self.assertIn("Series S01E02",result)
+
+    def test_page_rotation(self):
+        self.assertEqual(next_page(1,250),2)
+        self.assertEqual(next_page(3,250),1)
+    def test_refresh_preserves_old_and_categories(self):
+        prior={"candidates":{"old":{"title":"Old"}}}
+        result=refresh(prior,lambda q,p,s:([{"identifier":"new","title":"New"}],250))
+        self.assertIn("old",result["candidates"])
+        self.assertEqual(result["last_new"],1)
+        self.assertEqual(len(result["candidates"]["ia:new"]["discovered_categories"]),len(QUERIES))
+        self.assertTrue(all(p==2 for p in result["pages"].values()))
+    def test_partial_failure(self):
+        def fetch(q,p,s):
+            if s=="identifier asc":
+                raise OSError("fixture")
+            return [{"identifier":"new","title":"New"}],1
+        result=refresh({},fetch)
+        self.assertTrue(result["partial"])
+        self.assertEqual(result["pages"],{})
+    def test_total_failure(self):
+        def fetch(q,p,s):
+            raise OSError("fixture")
+        with self.assertRaises(RuntimeError):
+            refresh({},fetch)
