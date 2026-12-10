@@ -75,7 +75,7 @@ def check(url,duration=DURATION):
             reader.start()
             timed_out=False
             try:
-                p.wait(timeout=duration+90)
+                p.wait(timeout=duration+(90 if duration==IRAN_DURATION else 60))
             except subprocess.TimeoutExpired:
                 timed_out=True
                 p.kill()
@@ -94,7 +94,7 @@ def check(url,duration=DURATION):
                           freeze_review=starts>0,timeout=timed_out,method="realtime_v2",duration=duration)
             result["success"]=result["success"] and metrics["realtime_ok"] and not timed_out and (duration!=IRAN_DURATION or not starts)
     except OSError:
-        result=dict(success=False,error="process_error",method="realtime_v2")
+        result=dict(success=False,error="process_error",method="realtime_v2",duration=duration)
     result["elapsed_seconds"]=round(time.monotonic()-start,2)
     return result
 
@@ -118,14 +118,18 @@ def choose(rows, passed, prior, observations, limit=LIMIT):
     hosts=Counter()
     out=[]
     ordered=sorted(candidates,key=key)
-    iran=[pair for pair in ordered if is_iran(pair[0])][:min(IRAN_LIMIT,limit)]
-    reserved={h for _,h in iran}
-    for r,h in iran+[pair for pair in ordered if pair[1] not in reserved and not is_iran(pair[0])]:
+    iran_count=0
+    for r,h in [pair for pair in ordered if is_iran(pair[0])]+[pair for pair in ordered if not is_iran(pair[0])]:
+        if len(out)>=limit:
+            break
+        if is_iran(r) and iran_count>=IRAN_LIMIT:
+            continue
         host=urlsplit(r["url"]).hostname
         if hosts[host]>=3:
             continue
         hosts[host]+=1
         out.append((r,h))
+        iran_count+=int(is_iran(r))
         if len(out)>=limit:
             break
     return out
