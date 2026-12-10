@@ -30,3 +30,13 @@ class PromotionTests(unittest.TestCase):
         self.assertEqual(select({self.key:self.record},a,self.now)[0],[])
         self.record["success"]=False
         self.assertEqual(classify(self.record),"technical_failure")
+
+    def test_prefer_higher_resolution(self):
+        other_url="https://archive.org/download/film/hd.mp4"
+        other_key=hashlib.sha256(other_url.encode()).hexdigest()
+        self.record["height"]=480
+        other=dict(self.record,height=1080,candidate=dict(self.record["candidate"],url=other_url))
+        approvals={self.key:self.approval,other_key:dict(self.approval,url=other_url)}
+        rows,report=select({self.key:self.record,other_key:other},approvals,self.now)
+        self.assertEqual([r["id"] for r in rows],[other_key])
+        self.assertEqual(report[self.key],"duplicate_or_missing_identity")
