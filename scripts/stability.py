@@ -18,6 +18,9 @@ LIMIT=12
 WORKERS=4
 IRAN_DURATION=300
 IRAN_LIMIT=4
+IRAN_DIAGNOSTIC_DURATION=60
+IRAN_DIAGNOSTIC_TIMEOUT=90
+IRAN_METHOD="realtime_v3_dual"
 
 def is_iran(row):
     return row.get('country')=='IR' or str(row.get('channel_id') or '').endswith('.ir')
@@ -52,7 +55,47 @@ def playback_metrics(samples, elapsed, duration=DURATION):
                 realtime_ok=bool(advances) and elapsed>=duration-3
                     and advances[0]<=30 and max(gaps,default=elapsed)<=12)
 
+def diagnostic_args(url):
+    return ["ffmpeg","-nostdin","-v","error","-protocol_whitelist","http,https,tcp,tls",
+            "-rw_timeout","10000000","-i",url,"-map","0:v:0","-map","0:a:0",
+            "-c","copy","-t",str(IRAN_DIAGNOSTIC_DURATION),"-progress","pipe:1",
+            "-stats_period","1","-nostats","-f","null","-"]
+
+def receive_diagnostic(url):
+    """Measure unpaced demux/copy throughput, not decoded playback."""
+    start=time.monotonic()
+    timed_out=False
+    try:
+        p=subprocess.run(diagnostic_args(url),capture_output=True,text=True,timeout=IRAN_DIAGNOSTIC_TIMEOUT)
+        result=evaluate(p.stdout,p.returncode,IRAN_DIAGNOSTIC_DURATION)
+    except subprocess.TimeoutExpired as exc:
+        timed_out=True
+        output=exc.stdout or ""
+        if isinstance(output,bytes):
+            output=output.decode(errors="replace")
+        result=evaluate(output,-9,IRAN_DIAGNOSTIC_DURATION)
+    except OSError:
+        result=dict(success=False,media_seconds=0,error="process_error")
+    elapsed=time.monotonic()-start
+    result.update(elapsed_seconds=round(elapsed,2),timeout=timed_out,
+                  media_wall_ratio=round(result.get("media_seconds",0)/max(elapsed,0.001),3))
+    return result
+
+def diagnostic_class(receive, playback):
+    if playback.get("success"):
+        return "playback_passed"
+    if receive.get("error")=="process_error" or playback.get("error")=="process_error":
+        return "runner_error"
+    if not receive.get("success"):
+        return "receive_incomplete"
+    if playback.get("freeze_events",0):
+        return "freeze_detected"
+    if receive.get("media_wall_ratio",0)<0.95:
+        return "receive_below_realtime"
+    return "receive_ok_playback_failed"
+
 def check(url,duration=DURATION):
+    receive=receive_diagnostic(url) if duration==IRAN_DURATION else None
     start=time.monotonic()
     samples=[]
     lines=[]
@@ -96,6 +139,9 @@ def check(url,duration=DURATION):
     except OSError:
         result=dict(success=False,error="process_error",method="realtime_v2",duration=duration)
     result["elapsed_seconds"]=round(time.monotonic()-start,2)
+    result["media_wall_ratio"]=round(result.get("media_seconds",0)/max(result["elapsed_seconds"],0.001),3)
+    if receive is not None:
+        result.update(method=IRAN_METHOD,receive=receive,diagnostic=diagnostic_class(receive,result))
     return result
 
 def choose(rows, passed, prior, observations, limit=LIMIT):
@@ -107,13 +153,13 @@ def choose(rows, passed, prior, observations, limit=LIMIT):
         if h not in passed:
             continue
         old=prior.get(h)
-        if old and old.get("method")=="realtime_v2" and old.get("duration",DURATION)>=(IRAN_DURATION if is_iran(r) else DURATION) and (now-dt.datetime.fromisoformat(old["checked_at"])).total_seconds()<86400:
+        if old and old.get("method")== (IRAN_METHOD if is_iran(r) else "realtime_v2") and old.get("duration",DURATION)>=(IRAN_DURATION if is_iran(r) else DURATION) and (now-dt.datetime.fromisoformat(old["checked_at"])).total_seconds()<86400:
             continue
         candidates.append((r,h))
     def key(pair):
         r,h=pair
         state=tv.get(h)
-        return (prior.get(h,{}).get("method")=="realtime_v2",0 if state in ("stalled","no_playback") else 1 if state=="played" else 2,
+        return (prior.get(h,{}).get("method")== (IRAN_METHOD if is_iran(r) else "realtime_v2"),0 if state in ("stalled","no_playback") else 1 if state=="played" else 2,
                 prior.get(h,{}).get("checked_at",""),r.get("priority","P3"),h)
     hosts=Counter()
     out=[]
@@ -149,6 +195,6 @@ def run_stability(rows,db):
             db.execute("INSERT INTO stability_checks(url_hash,checked_at,success,result) VALUES(?,?,?,?)",(h,t,int(result["success"]),json.dumps(result)))
             prior[h]=dict(checked_at=t,success=result["success"],method=result.get("method"),duration=result.get("duration",DURATION))
             results.append(dict(url_hash=h,**result))
-    report=dict(iran_duration=IRAN_DURATION,iran_tested=sum(r.get("duration")==IRAN_DURATION for r in results),iran_passed=sum(r.get("duration")==IRAN_DURATION and r["success"] for r in results),duration=DURATION,tested=len(results),successful=sum(r["success"] for r in results),historical_tested=len(prior),latest_successful=sum(r["success"] for r in prior.values()),results=results)
+    report=dict(iran_diagnostics=dict(Counter(r.get("diagnostic","unknown") for r in results if r.get("duration")==IRAN_DURATION)),iran_duration=IRAN_DURATION,iran_tested=sum(r.get("duration")==IRAN_DURATION for r in results),iran_passed=sum(r.get("duration")==IRAN_DURATION and r["success"] for r in results),duration=DURATION,tested=len(results),successful=sum(r["success"] for r in results),historical_tested=len(prior),latest_successful=sum(r["success"] for r in prior.values()),results=results)
     (ROOT/"reports/stability_summary.json").write_text(json.dumps(report,indent=2)+"\n")
     print(json.dumps({"stability":report}))
