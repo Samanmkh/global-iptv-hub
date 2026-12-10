@@ -10,6 +10,9 @@
       "diagnostics": {
         "exit_code": 1,
         "error_lines": 1,
+        "signatures": [
+          "http_404"
+        ],
         "classes": [
           "other"
         ]
@@ -31,6 +34,7 @@
           "audio_frames": 0,
           "exit_code": 0,
           "error_lines": 1,
+          "signatures": [],
           "classes": [
             "other"
           ]
@@ -41,6 +45,9 @@
           "audio_frames": 0,
           "exit_code": 8,
           "error_lines": 3,
+          "signatures": [
+            "http_429"
+          ],
           "classes": [
             "other"
           ]
@@ -53,6 +60,9 @@
       "diagnostics": {
         "exit_code": 1,
         "error_lines": 1,
+        "signatures": [
+          "http_403"
+        ],
         "classes": [
           "other"
         ]
@@ -64,6 +74,9 @@
       "diagnostics": {
         "exit_code": 1,
         "error_lines": 1,
+        "signatures": [
+          "http_403"
+        ],
         "classes": [
           "other"
         ]
