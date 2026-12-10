@@ -9,6 +9,7 @@ from playlist_guard import atomic_write
 
 ROOT=Path(__file__).resolve().parents[1]
 LIMIT=10
+RECHECK_LIMIT=3
 
 def license_hint(value):
     # A source claim is evidence for review, not proof of authorization.
@@ -25,8 +26,7 @@ def choose(candidates,items,history,now,limit=LIMIT):
         if not license_hint(item.get("license_claim")):
             continue
         candidate=candidates.get(key,{})
-        if candidate.get("kind")=="series_candidate":
-            continue # Episode identities need explicit mapping.
+        is_series=bool({"series_candidate","open_series_candidate"} & set(candidate.get("discovered_categories",[]) + [candidate.get("kind")]))
         title=item.get("title") or candidate.get("title")
         if not isinstance(title,str) or not title.strip():
             continue
@@ -56,10 +56,28 @@ def choose(candidates,items,history,now,limit=LIMIT):
                     continue
             except (KeyError,ValueError,TypeError):
                 pass
-        out.append(dict(id=ident,archive_id=key,title=title[:300],kind="movie",url=url,
+        out.append(dict(id=ident,archive_id=key,title=title[:300],kind="series_review" if is_series else "movie",url=url,
                         source=candidate.get("source"),license_claim=item["license_claim"],approved=False))
     out.sort(key=lambda r:(r["id"] in history,history.get(r["id"],{}).get("checked_at",""),r["id"]))
-    return out[:max(0,min(limit,LIMIT))]
+    cap=max(0,min(limit,LIMIT))
+    series=[r for r in out if r["kind"]=="series_review"][:cap//3]
+    used={r["id"] for r in series}
+    return series+[r for r in out if r["id"] not in used][:cap-len(series)]
+
+def approved_due(history, approvals, now, limit=RECHECK_LIMIT):
+    rows=[]
+    for key, approval in approvals.items():
+        record=history.get(key,{})
+        row=record.get("candidate",{})
+        if approval.get("approved") is not True or not row.get("url") or approval.get("url")!=row["url"] or hashlib.sha256(row["url"].encode()).hexdigest()!=key:
+            continue
+        try:
+            age=now-datetime.fromisoformat(record["checked_at"])
+        except (KeyError,ValueError,TypeError):
+            continue
+        if age>=timedelta(days=5 if record.get("success") else 1):
+            rows.append((record["checked_at"],key,row))
+    return [r for _,_,r in sorted(rows)[:limit]]
 
 def main():
     from probe_vod import probe
@@ -70,14 +88,17 @@ def main():
     state=json.loads(path.read_text()) if path.exists() else {"history":{}}
     history=state["history"]
     now=datetime.now(timezone.utc)
-    queue=choose(candidates,items,history,now)
+    approvals=json.loads((ROOT/"config/vod_publication_approvals.json").read_text())["entries"]
+    renew=approved_due(history,approvals,now)
+    renewal_ids={r["id"] for r in renew}
+    queue=renew+[r for r in choose(candidates,items,history,now) if r["id"] not in renewal_ids][:LIMIT-len(renew)]
     passed=0
     for row in queue:
         result=probe(row)
         passed+=bool(result.get("success"))
         history[row["id"]]=dict(candidate=row,checked_at=datetime.now(timezone.utc).isoformat(),**result)
         time.sleep(3)
-    state["last_report"]=dict(tested=len(queue),passed=passed,total=len(history),published=0)
+    state["last_report"]=dict(tested=len(queue),passed=passed,total=len(history),approved_rechecks=len(renew),series_review=sum(r.get("kind")=="series_review" for r in queue),published=0)
     atomic_write(path,json.dumps(state,ensure_ascii=False,indent=2)+"\n")
     print(json.dumps({"vod_review":state["last_report"]}))
 
