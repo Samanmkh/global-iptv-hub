@@ -48,7 +48,8 @@ def select(history, approvals, now):
         status=classify(record)
         approval=approvals.get(key,{})
         c=record.get("candidate",{})
-        if status=="feature_length_candidate" and approval.get("approved") is True:
+        episode_mode=status=="series_identity_review"
+        if (status=="feature_length_candidate" or episode_mode) and approval.get("approved") is True:
             url=c.get("url","")
             p=urlsplit(url)
             try:
@@ -58,11 +59,25 @@ def select(history, approvals, now):
                 fresh=False
             if not (fresh and p.scheme=="https" and p.hostname=="archive.org" and p.path.startswith("/download/") and not any((p.query,p.fragment,p.username,p.password)) and hashlib.sha256(url.encode()).hexdigest()==key and approval.get("url")==url and approval.get("title") and approval.get("rights_basis") and approval.get("identity_reference") and license_hint(c.get("license_claim"))):
                 status="approval_or_freshness_mismatch"
-            elif approval.get("work_id") in seen or not approval.get("work_id"):
+            elif episode_mode and not (
+                approval.get("kind")=="serie" and approval.get("series_id") and approval.get("series_title")
+                and type(approval.get("season")) is int and type(approval.get("episode")) is int
+                and 1<=approval["season"]<=99 and 1<=approval["episode"]<=999
+                and 20<=record["duration"]<=10800 and record.get("codec")=="h264" and record.get("audio_codec")=="aac"
+                and (not c.get("episode_hint") or c["episode_hint"]=={"season":approval["season"],"episode":approval["episode"]})
+            ):
+                status="episode_mapping_mismatch"
+            elif not episode_mode and approval.get("kind","movie")!="movie":
+                status="approval_kind_mismatch"
+            elif (("serie",approval["series_id"],approval["season"],approval["episode"]) if episode_mode else ("movie",approval.get("work_id"))) in seen or not approval.get("work_id"):
                 status="duplicate_or_missing_identity"
             else:
-                seen.add(approval["work_id"])
-                selected.append(dict(id=key,kind="movie",title=approval["title"],url=url,source=c["source"],rights_basis=approval["rights_basis"],group="Classic Movies",approved=True))
+                identity=("serie",approval["series_id"],approval["season"],approval["episode"]) if episode_mode else ("movie",approval["work_id"])
+                seen.add(identity)
+                row=dict(id=key,kind="serie" if episode_mode else "movie",title=approval["title"],url=url,source=c["source"],rights_basis=approval["rights_basis"],group="Classic Series" if episode_mode else "Classic Movies",approved=True)
+                if episode_mode:
+                    row.update({k:approval[k] for k in ("series_id","series_title","season","episode")})
+                selected.append(row)
                 status="selected"
         report[key]=status
     return selected,report
@@ -72,14 +87,15 @@ def main():
     approvals=json.loads((ROOT/"config/vod_publication_approvals.json").read_text())["entries"]
     rows,report=select(history,approvals,datetime.now(timezone.utc))
     # Rebuild only the generated supplement; original pilot outputs are independently maintained.
-    supplement=render(rows,"movie")
-    for name in ("movies-test.m3u","vod-test.m3u"):
+    movie=render(rows,"movie").split("\n",1)[1]
+    series=render(rows,"serie").split("\n",1)[1]
+    for name,supplement in (("movies-test.m3u",movie),("series-test.m3u",series),("vod-test.m3u",movie+series)):
         path=ROOT/name
         original=path.read_text(encoding="utf-8")
         if not original.startswith("#EXTM3U\n"):
             raise ValueError("Invalid pilot output")
-        atomic_write(path,original.rstrip("\n")+"\n"+supplement.split("\n",1)[1])
-    summary=dict(selected=len(rows),classifications=report)
+        atomic_write(path,original.rstrip("\n")+"\n"+supplement)
+    summary=dict(selected=len(rows),movies=sum(r["kind"]=="movie" for r in rows),episodes=sum(r["kind"]=="serie" for r in rows),classifications=report)
     atomic_write(ROOT/"data/vod_promotion_report.json",json.dumps(summary,indent=2)+"\n")
     print(json.dumps({"vod_promotion":summary}))
 
