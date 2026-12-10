@@ -163,3 +163,6 @@
 ## 2026-12-10 — VOD diagnostic control
 - Run #5 verified 14 tests and 1197 discovery records; 0/4 remote pilots passed.
 - Added explicit framehash encoders, sanitized diagnostic signatures, two tests and synthetic local MP4 control. Execution pending.
+
+### VOD run #6 and alternate pilot batch — 2026-12-10
+Run 48445183889 succeeded: 16 tests passed, local MP4 audiovisual control passed at start/midpoint, 298 new / 1495 discovery records, 20/20 new metadata inspections, 58/60 records with video files. Remote 0/4: Blender 404, Google two 403, Caminandes midpoint 429 and initial failure unspecified. Persisted 5329cc5. Commits e76a03b and a6bf87c pause the four failed pilots (retain registry), add two explicitly labeled 30-second open movie clips and one full-film archive candidate, add two reviewed hostnames and three seconds spacing between pilot checks. No circumvention of access restrictions. New endpoints not verified, no playable VOD or series yet; redirect safety and persistent retry scheduling remain pending. Next manual VOD run #7; live unchanged.
