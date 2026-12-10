@@ -31,6 +31,19 @@ jobs:
           fi
           ffmpeg -version
           ffprobe -version
+      - name: Local audiovisual control (no network)
+        run: |
+          set -e
+          tmp=$(mktemp -d)
+          trap 'rm -rf "$tmp"' EXIT
+          ffmpeg -v error -f lavfi -i testsrc2=size=320x180:rate=25 -f lavfi -i sine=frequency=1000:sample_rate=48000 -t 24 -c:v libx264 -threads:v 1 -c:a aac "$tmp/control.mp4"
+          ffprobe -v error -show_streams -show_format -of json "$tmp/control.mp4" > "$tmp/meta.json"
+          for pos in 0 12; do
+            ffmpeg -nostdin -v error -ss "$pos" -i "$tmp/control.mp4" -map 0:v:0 -map 0:a:0 -t 5 -c:v rawvideo -threads:v 1 -c:a pcm_s16le -f framehash pipe:1 > "$tmp/frames.txt"
+            grep -Eq '^0 *,' "$tmp/frames.txt"
+            grep -Eq '^1 *,' "$tmp/frames.txt"
+          done
+          echo "Local audiovisual control passed at start and midpoint"
       - run: python scripts/probe_vod.py
       - name: Persist discovery catalog
         env:
