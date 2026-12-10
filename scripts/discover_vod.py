@@ -29,6 +29,7 @@ QUERIES={
     "series_candidate":"mediatype:movies AND collection:classic_tv",
     "documentary_candidate":"mediatype:movies AND collection:documentary_films",
     "animation_candidate":"mediatype:movies AND collection:animationandcartoons",
+    "open_series_candidate":'mediatype:movies AND collection:classic_tv AND licenseurl:[* TO *]',
     "open_movie_candidate":'mediatype:movies AND collection:feature_films AND licenseurl:[* TO *]',
     "open_animation_candidate":'mediatype:movies AND collection:animationandcartoons AND licenseurl:[* TO *]',
 }
