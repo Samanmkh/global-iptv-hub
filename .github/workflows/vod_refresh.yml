@@ -23,7 +23,14 @@ jobs:
       - run: python -m unittest discover -s tests -p test_*vod*.py -v
       - run: python scripts/discover_vod.py
       - run: python scripts/vod_metadata.py
-      - run: command -v ffmpeg && command -v ffprobe
+      - name: Ensure FFmpeg and FFprobe are installed
+        run: |
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y ffmpeg
+          fi
+          ffmpeg -version
+          ffprobe -version
       - run: python scripts/probe_vod.py
       - name: Persist discovery catalog
         env:
