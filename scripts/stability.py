@@ -20,7 +20,8 @@ IRAN_DURATION=300
 IRAN_LIMIT=4
 IRAN_DIAGNOSTIC_DURATION=60
 IRAN_DIAGNOSTIC_TIMEOUT=90
-IRAN_METHOD="realtime_v3_dual"
+IRAN_METHOD="realtime_v4_paired"
+PAIR_HASHES={"405ab427442acc28b16ca3ba4eb6eebdf924929aeae8b7e5974b441101d498b0","81abbd33071e0e6e936ec2c2b934a8a7c2fb13f38081066597cf255bc727015e","3c0b8bf77c4a26102b898c308fc46f9df39852122258934dc969833a9a178559","66ca3d8500430c97a4ddbf05a8402c3d1186820f92b9a5f9ccf4cbdad4a4ed33"}
 
 def is_iran(row):
     return row.get('country')=='IR' or str(row.get('channel_id') or '').endswith('.ir')
@@ -94,15 +95,14 @@ def diagnostic_class(receive, playback):
         return "receive_below_realtime"
     return "receive_ok_playback_failed"
 
-def check(url,duration=DURATION):
-    receive=receive_diagnostic(url) if duration==IRAN_DURATION else None
+def decode_check(url,duration=DURATION,paced=True):
     start=time.monotonic()
     samples=[]
     lines=[]
     try:
         with tempfile.TemporaryFile(mode="w+b") as errors:
             p=subprocess.Popen(["ffmpeg","-nostdin","-v","info","-protocol_whitelist","http,https,tcp,tls",
-                "-rw_timeout","10000000","-re","-i",url,"-map","0:v:0","-map","0:a:0",
+                "-rw_timeout","10000000",*(["-re"] if paced else []),"-i",url,"-map","0:v:0","-map","0:a:0",
                 "-vf","freezedetect=n=-60dB:d=5","-t",str(duration),
                 "-progress","pipe:1","-stats_period","1","-nostats","-f","null","-"],
                 stdout=subprocess.PIPE,stderr=errors,text=True,bufsize=1)
@@ -135,14 +135,33 @@ def check(url,duration=DURATION):
             starts=len(re.findall(r"lavfi\.freezedetect\.freeze_start:",log))
             result.update(freeze_events=starts,max_completed_freeze_seconds=max(freezes,default=0),
                           freeze_review=starts>0,timeout=timed_out,method="realtime_v2",duration=duration)
-            result["success"]=result["success"] and metrics["realtime_ok"] and not timed_out and (duration!=IRAN_DURATION or not starts)
+            result["success"]=result["success"] and (metrics["realtime_ok"] if paced else True) and not timed_out and (duration!=IRAN_DURATION or not starts)
     except OSError:
         result=dict(success=False,error="process_error",method="realtime_v2",duration=duration)
     result["elapsed_seconds"]=round(time.monotonic()-start,2)
     result["media_wall_ratio"]=round(result.get("media_seconds",0)/max(result["elapsed_seconds"],0.001),3)
-    if receive is not None:
-        result.update(method=IRAN_METHOD,receive=receive,diagnostic=diagnostic_class(receive,result))
     return result
+
+def paired_class(paced,unpaced):
+    if paced.get("success") and unpaced.get("success"):
+        return "both_passed"
+    if paced.get("success"):
+        return "paced_only_passed"
+    if unpaced.get("success") and unpaced.get("media_wall_ratio",0)>=0.95:
+        return "unpaced_only_realtime_rate"
+    if unpaced.get("success"):
+        return "unpaced_only_slow"
+    return "both_failed"
+
+def check(url,duration=DURATION):
+    if duration!=IRAN_DURATION:
+        return decode_check(url,duration)
+    receive=receive_diagnostic(url)
+    paced=decode_check(url,duration,True)
+    unpaced=decode_check(url,duration,False)
+    paced.update(method=IRAN_METHOD,receive=receive,unpaced=unpaced,
+                 diagnostic=paired_class(paced,unpaced))
+    return paced
 
 def choose(rows, passed, prior, observations, limit=LIMIT):
     tv={h:o["status"] for o in observations if o.get("identity_exact") for h in o.get("stream_hashes",[])}
@@ -159,7 +178,7 @@ def choose(rows, passed, prior, observations, limit=LIMIT):
     def key(pair):
         r,h=pair
         state=tv.get(h)
-        return (prior.get(h,{}).get("method")== (IRAN_METHOD if is_iran(r) else "realtime_v2"),0 if state in ("stalled","no_playback") else 1 if state=="played" else 2,
+        return (not (h in PAIR_HASHES and prior.get(h,{}).get("method")!=IRAN_METHOD),prior.get(h,{}).get("method")== (IRAN_METHOD if is_iran(r) else "realtime_v2"),0 if state in ("stalled","no_playback") else 1 if state=="played" else 2,
                 prior.get(h,{}).get("checked_at",""),r.get("priority","P3"),h)
     hosts=Counter()
     out=[]
@@ -195,6 +214,6 @@ def run_stability(rows,db):
             db.execute("INSERT INTO stability_checks(url_hash,checked_at,success,result) VALUES(?,?,?,?)",(h,t,int(result["success"]),json.dumps(result)))
             prior[h]=dict(checked_at=t,success=result["success"],method=result.get("method"),duration=result.get("duration",DURATION))
             results.append(dict(url_hash=h,**result))
-    report=dict(iran_diagnostics=dict(Counter(r.get("diagnostic","unknown") for r in results if r.get("duration")==IRAN_DURATION)),iran_duration=IRAN_DURATION,iran_tested=sum(r.get("duration")==IRAN_DURATION for r in results),iran_passed=sum(r.get("duration")==IRAN_DURATION and r["success"] for r in results),duration=DURATION,tested=len(results),successful=sum(r["success"] for r in results),historical_tested=len(prior),latest_successful=sum(r["success"] for r in prior.values()),results=results)
+    report=dict(iran_paired_targets_tested=sum(r["url_hash"] in PAIR_HASHES for r in results),iran_diagnostics=dict(Counter(r.get("diagnostic","unknown") for r in results if r.get("duration")==IRAN_DURATION)),iran_duration=IRAN_DURATION,iran_tested=sum(r.get("duration")==IRAN_DURATION for r in results),iran_passed=sum(r.get("duration")==IRAN_DURATION and r["success"] for r in results),duration=DURATION,tested=len(results),successful=sum(r["success"] for r in results),historical_tested=len(prior),latest_successful=sum(r["success"] for r in prior.values()),results=results)
     (ROOT/"reports/stability_summary.json").write_text(json.dumps(report,indent=2)+"\n")
     print(json.dumps({"stability":report}))
