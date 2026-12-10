@@ -18,6 +18,13 @@ def license_hint(value):
     p=urlsplit(value.strip())
     return p.scheme in ("https","http") and p.hostname=="creativecommons.org" and bool(re.fullmatch(r"/(?:licenses/by(?:-sa)?/(?:2\.0|2\.5|3\.0|4\.0)|publicdomain/(?:zero|mark)/1\.0)/?",p.path)) and not p.query and not p.fragment
 
+SERIES_EXCLUDE=re.compile(r"(?i)\b(?:commercials?|promos?|trailers?|teasers?|clips?|excerpts?|roller[ -]derby|advertisements?)\b")
+EPISODE_HINT=re.compile(r"(?i)(?:\bS\d{1,2}[ ._-]*E\d{1,3}\b|\bseason\s*\d{1,2}\b|\bepisode\s*\d{1,3}\b|\b\d{1,2}x\d{1,3}\b)")
+
+def series_rank(row):
+    text=row.get("title","")+" "+row.get("archive_id","")
+    return 0 if EPISODE_HINT.search(text) else 1
+
 def choose(candidates,items,history,now,limit=LIMIT):
     out=[]
     for key,item in items.items():
@@ -29,6 +36,8 @@ def choose(candidates,items,history,now,limit=LIMIT):
         is_series=bool({"series_candidate","open_series_candidate"} & set(candidate.get("discovered_categories",[]) + [candidate.get("kind")]))
         title=item.get("title") or candidate.get("title")
         if not isinstance(title,str) or not title.strip():
+            continue
+        if is_series and SERIES_EXCLUDE.search(title+" "+key):
             continue
         files=[]
         for f in item.get("files",[]):
@@ -60,7 +69,7 @@ def choose(candidates,items,history,now,limit=LIMIT):
                         source=candidate.get("source"),license_claim=item["license_claim"],approved=False))
     out.sort(key=lambda r:(r["id"] in history,history.get(r["id"],{}).get("checked_at",""),r["id"]))
     cap=max(0,min(limit,LIMIT))
-    series=[r for r in out if r["kind"]=="series_review"][:cap//3]
+    series=sorted((r for r in out if r["kind"]=="series_review"),key=series_rank)[:cap//3]
     used={r["id"] for r in series}
     return series+[r for r in out if r["id"] not in used][:cap-len(series)]
 
