@@ -1,23 +1,42 @@
 {
-  "eligible": 14469,
+  "eligible": 14467,
   "tested_this_run": 100,
-  "successful_this_run": 44,
-  "new_this_run": 100,
-  "retries_this_run": 0,
-  "unseen_remaining": 12668,
-  "historical_tested": 1806,
-  "historical_ever_successful": 1009,
+  "successful_this_run": 59,
+  "new_this_run": 80,
+  "retries_this_run": 20,
+  "unseen_remaining": 12586,
+  "historical_tested": 1886,
+  "historical_ever_successful": 1050,
+  "successful_rechecks": 20,
+  "by_priority": {
+    "P0": {
+      "tested": 3,
+      "passed": 2
+    },
+    "P1": {
+      "tested": 64,
+      "passed": 34
+    },
+    "P2": {
+      "tested": 23,
+      "passed": 18
+    },
+    "P3": {
+      "tested": 10,
+      "passed": 5
+    }
+  },
   "failures": {
-    "timeout": 11,
-    "metadata_failed": 30,
-    "missing_av_stream": 12,
-    "decode_failed": 3
+    "metadata_failed": 25,
+    "timeout": 7,
+    "missing_av_stream": 7,
+    "decode_failed": 2
   },
   "source_documents": 28,
   "source_errors": 0,
-  "unique_url_hashes": 22258,
+  "unique_url_hashes": 22316,
   "published": false,
   "playlist_selected": 0,
-  "run_id": "48476841537",
-  "checked_at": "2026-12-10T05:05:49.459298+00:00"
+  "run_id": "48627301176",
+  "checked_at": "2026-12-10T19:22:50.649816+00:00"
 }
