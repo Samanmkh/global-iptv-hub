@@ -3,7 +3,7 @@ import unittest
 import hashlib
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
-from stability import evaluate,choose,playback_metrics,diagnostic_args,diagnostic_class,IRAN_METHOD,receive_diagnostic
+from stability import evaluate,choose,playback_metrics,diagnostic_args,diagnostic_class,IRAN_METHOD,receive_diagnostic,paired_class,check,PAIR_HASHES
 from unittest.mock import patch
 import subprocess
 import datetime as dt
@@ -73,3 +73,24 @@ class StabilityTests(unittest.TestCase):
         self.assertEqual(len(choose([row],{h},{h:old},[])),1)
         old["method"]=IRAN_METHOD
         self.assertEqual(choose([row],{h},{h:old},[]),[])
+
+    def test_paired_classification(self):
+        self.assertEqual(paired_class(dict(success=False),dict(success=True,media_wall_ratio=1.0)),"unpaced_only_realtime_rate")
+        self.assertEqual(paired_class(dict(success=False),dict(success=True,media_wall_ratio=.8)),"unpaced_only_slow")
+        self.assertEqual(paired_class(dict(success=True),dict(success=True)),"both_passed")
+        self.assertEqual(paired_class(dict(success=False),dict(success=False)),"both_failed")
+    def test_paired_same_url_and_no_automatic_promotion(self):
+        url="https://example.org/live.m3u8"
+        with patch("stability.receive_diagnostic",return_value=dict(success=True)), patch("stability.decode_check",side_effect=[dict(success=False),dict(success=True,media_wall_ratio=1.0)]) as decode:
+            result=check(url,300)
+        self.assertEqual([c.args for c in decode.call_args_list],[(url,300,True),(url,300,False)])
+        self.assertFalse(result["success"])
+        self.assertEqual(result["diagnostic"],"unpaced_only_realtime_rate")
+    def test_pair_cohort_priority(self):
+        url="https://example.org/live.m3u8"
+        row=dict(url=url,channel_id="Example.ir")
+        other=dict(url="https://other.example.org/live.m3u8",channel_id="Other.ir")
+        h=hashlib.sha256(url.encode()).hexdigest()
+        h2=hashlib.sha256(other["url"].encode()).hexdigest()
+        with patch("stability.PAIR_HASHES",{h}):
+            self.assertEqual(choose([other,row],{h,h2},{h:dict(method="realtime_v3_dual",checked_at=dt.datetime.now(dt.timezone.utc).isoformat())},[],1)[0][1],h)
