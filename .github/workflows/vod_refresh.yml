@@ -11,7 +11,7 @@ concurrency:
 jobs:
   discover:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with:
@@ -23,13 +23,15 @@ jobs:
       - run: python -m unittest discover -s tests -p test_*vod*.py -v
       - run: python scripts/discover_vod.py
       - run: python scripts/vod_metadata.py
+      - run: command -v ffmpeg && command -v ffprobe
+      - run: python scripts/probe_vod.py
       - name: Persist discovery catalog
         env:
           PUSH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f data/vod_discovery.json data/vod_metadata.json
+          git add -f data/vod_discovery.json data/vod_metadata.json data/vod_pilot_health.json movies-test.m3u series-test.m3u vod-test.m3u
           if ! git diff --cached --quiet; then
             git commit -m "Refresh VOD discovery catalog"
             auth=$(printf 'x-access-token:%s' "$PUSH_TOKEN" | base64 -w0)
