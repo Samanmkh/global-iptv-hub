@@ -1,0 +1,123 @@
+{
+  "status": "research_only",
+  "date": "2026-12-10",
+  "sources": [
+    {
+      "name": "Internet Archive",
+      "url": "https://archive.org/details/movies",
+      "type": "media_archive",
+      "ingestion_enabled": false
+    },
+    {
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/Category:Films_in_the_public_domain",
+      "type": "media_archive",
+      "ingestion_enabled": false
+    },
+    {
+      "name": "Archive Watch",
+      "url": "https://archivewatch.org/",
+      "type": "catalog",
+      "ingestion_enabled": false
+    },
+    {
+      "name": "AMODB",
+      "url": "https://amodb.dev/streams/",
+      "type": "api_candidate",
+      "ingestion_enabled": false
+    },
+    {
+      "name": "WebSooty",
+      "url": "https://websooty.tech/",
+      "type": "open_media",
+      "ingestion_enabled": false
+    },
+    {
+      "name": "24Video",
+      "url": "https://www.24video.tv/pages/browse",
+      "type": "catalog",
+      "ingestion_enabled": false
+    },
+    {
+      "name": "Blender Studio",
+      "url": "https://studio.blender.org/",
+      "type": "open_media",
+      "ingestion_enabled": false
+    },
+    {
+      "name": "Parsimondo",
+      "url": "https://parsimondo.de/en/persian-movies/",
+      "type": "official_embed_directory",
+      "ingestion_enabled": false
+    },
+    {
+      "name": "YouTube",
+      "url": "https://support.google.com/youtube/answer/16618963",
+      "type": "official_player",
+      "ingestion_enabled": false
+    },
+    {
+      "name": "Plex",
+      "url": "https://www.plex.tv/",
+      "type": "official_player",
+      "ingestion_enabled": false
+    },
+    {
+      "name": "Tubi",
+      "url": "https://tubitv.com/",
+      "type": "official_player",
+      "ingestion_enabled": false
+    },
+    {
+      "name": "Pluto TV",
+      "url": "https://pluto.tv/",
+      "type": "official_player",
+      "ingestion_enabled": false
+    },
+    {
+      "name": "Rakuten TV",
+      "url": "https://www.rakuten.tv/",
+      "type": "official_player",
+      "ingestion_enabled": false
+    },
+    {
+      "name": "puhutv",
+      "url": "https://puhutv.com/",
+      "type": "official_player",
+      "ingestion_enabled": false
+    },
+    {
+      "name": "tabii",
+      "url": "https://www.tabii.com/",
+      "type": "official_player",
+      "ingestion_enabled": false
+    },
+    {
+      "name": "TMDB",
+      "url": "https://developer.themoviedb.org/docs/getting-started",
+      "type": "metadata_api",
+      "ingestion_enabled": false
+    }
+  ],
+  "notes": [
+    "Direct media playback, individual licensing, regional availability and API terms require review.",
+    "Official player references are not direct M3U endpoints.",
+    "MyMoviz private integration deferred. No credentials stored."
+  ],
+  "smartone": {
+    "documentation": "https://smartone-iptv.com/fr/plugin/support_manager/knowledgebase/view/53/supported-tags-in-m3u-playlist/5/dmca-policy",
+    "types": [
+      "live",
+      "movie",
+      "serie"
+    ],
+    "tags": [
+      "tvg-logo",
+      "tvg-serie",
+      "tvg-season",
+      "serie-title",
+      "tvg-tmdb"
+    ],
+    "device_test": "pending"
+  }
+}
