@@ -21,3 +21,11 @@ class ProgressTests(unittest.TestCase):
         self.assertEqual(s["successful_rechecks"],1)
         self.assertEqual(s["by_priority"]["P0"],{"tested":1,"passed":1})
         self.assertEqual(s["by_priority"]["P1"],{"tested":1,"passed":0})
+
+    def test_queue_diagnostics(self):
+        inventory={"P0":{"eligible":9,"unseen":8,"due":0,"deferred":1,"selected":5,"host_blocked":3}}
+        h=dict(schedule=dict(selected_new=5,selected_retry=0,unseen=8,inventory_by_priority=inventory),history=[],eligible=9,tested=5,successful=0,results=[])
+        c=dict(documents_collected=1,document_errors={},unique_url_hashes=9,probe_priorities={"P0":9})
+        s=summarize(h,c,{})
+        self.assertEqual(s["queue_by_priority"],inventory)
+        self.assertEqual(s["source_candidate_priorities"],{"P0":9})
