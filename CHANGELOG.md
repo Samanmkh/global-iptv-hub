@@ -178,3 +178,6 @@ Owner supplied television photo showing all three movie pilot entries and poster
 
 ### Series pilot — 2026-12-10
 Commit 3bd3235 registers Caminandes episodes 1 and 2 as season 1 of one series, using public Internet Archive MP4 candidate endpoints from indexed references. Endpoint availability, actual resolution, decoding and TV season grouping not yet verified. Existing three movie pilots retained. Next execute VOD workflow, verify merge regression tests and generated unified playlist, then test Series on SmartOne. No change to live source coverage or TV URL.
+
+### Series pilot verification — 2026-12-10
+Run 48556370555 (#8) succeeded: 18/18 VOD tests including merge regression tests, local audiovisual control passed, 299 new / 2094 discovery records, 20/20 new metadata inspections, 97/100 records with video files. Five of five remote pilots passed start and midpoint audio/video decoding; Caminandes S01E01 and S01E02 both 1920x1080 H.264/AAC, durations 90 and 146 seconds. Persisted 01e6717. Next refresh existing unified SmartOne playlist and verify series grouping, episode playback and seeking. Full-duration stability and live workflow merge execution not established.
