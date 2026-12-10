@@ -45,10 +45,15 @@ def plan(rows, history, limit, now=None):
             selected.append(r)
             count+=1
     # Refresh previously successful streams before the discovery queue fills the batch.
-    take([r for r in retry if history[r["id"]]["success"]],limit//5)
+    good=[r for r in retry if history[r["id"]]["success"]]
+    bad=[r for r in retry if not history[r["id"]]["success"]]
+    take(sorted(good,key=lambda r:r.get("priority","P3")!="P0"),limit//5)
+    before=len(selected)
     take([r for r in fresh if r.get("priority")=="P0"],limit//4)
+    # Reuse unused Persian discovery capacity for due Persian retries.
+    take([r for r in bad if r.get("priority")=="P0"],max(0,limit//4-(len(selected)-before)))
     take([r for r in fresh if r.get("priority")=="P1"],limit//4)
-    take([r for r in retry if not history[r["id"]]["success"]],limit//5)
+    take(bad,max(0,limit//5-sum(r["id"] in history and not history[r["id"]]["success"] for r in selected)))
     take([r for r in fresh if r.get("identity_status")=="unidentified"],limit//10)
     take([r for r in fresh if r.get("priority","P3") not in ("P0","P1")],limit//10)
     take(fresh,limit-len(selected))
