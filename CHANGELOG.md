@@ -169,3 +169,6 @@ Run 48445183889 succeeded: 16 tests passed, local MP4 audiovisual control passed
 
 ### First successful remote VOD pilot — 2026-12-10
 Run 48445755286 (#7) passed 16/16 VOD tests and local audiovisual control; 300 new / 1795 discovery records; 19/20 new metadata inspections successful, 80 inspected total, 77 with video files. All three remote pilots passed five-second start and midpoint audio/video decoding: 480p 30s clip, 1080p 30s clip (300 video frames per 5s), and 640x360 full film 596.48s (not 720p despite URL name). All H.264/AAC. Persisted f008564. Verified vod-test.m3u and movies-test.m3u each contain three entries, series-test.m3u empty. No TV compatibility or full-duration playback established. Next: separate SmartOne VOD import and seek test; expand reviewed public source coverage and episode pilots. No live changes.
+
+### Unified TV playlist — 2026-12-10
+Owner requests one TV URL for Live TV, Movies and Series. Existing global-test.m3u updated in aea1364: 965 live entries tagged tvg-type=live and three verified movie pilot entries; zero series. Both live and VOD workflows now invoke idempotent merge_vod.py under existing shared concurrency; separate VOD files are internal/debug outputs. Two new tests added, not yet executed in CI. TV refresh and category/seek behavior pending. Production and stable-only outputs unchanged.
