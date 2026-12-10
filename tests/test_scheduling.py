@@ -43,3 +43,12 @@ class SchedulingTests(unittest.TestCase):
         batch,s=plan([row(1)],{"1":check(1,False)},100,NOW)
         self.assertEqual(batch,[])
         self.assertEqual(s["deferred"],1)
+
+    def test_successful_recheck_reserve(self):
+        rows=[row(i,"P0") for i in range(150)]
+        h={str(i):check(25,True) for i in range(30)}
+        h.update({str(i):check(50,False) for i in range(30,60)})
+        batch,s=plan(rows,h,100,NOW)
+        self.assertEqual(len(batch),100)
+        self.assertGreaterEqual(s["selected_success_recheck"],20)
+        self.assertEqual(s["selected_by_priority"]["P0"],100)
