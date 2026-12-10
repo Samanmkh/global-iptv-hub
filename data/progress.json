@@ -1,42 +1,82 @@
 {
   "eligible": 14467,
   "tested_this_run": 100,
-  "successful_this_run": 59,
+  "successful_this_run": 60,
   "new_this_run": 80,
   "retries_this_run": 20,
-  "unseen_remaining": 12586,
-  "historical_tested": 1886,
-  "historical_ever_successful": 1050,
+  "unseen_remaining": 12506,
+  "historical_tested": 1966,
+  "historical_ever_successful": 1091,
+  "queue_by_priority": {
+    "P0": {
+      "eligible": 289,
+      "unseen": 0,
+      "due": 162,
+      "deferred": 127,
+      "selected": 4,
+      "host_blocked": 0
+    },
+    "P1": {
+      "eligible": 525,
+      "unseen": 108,
+      "due": 67,
+      "deferred": 350,
+      "selected": 50,
+      "host_blocked": 59
+    },
+    "P2": {
+      "eligible": 3591,
+      "unseen": 2607,
+      "due": 487,
+      "deferred": 497,
+      "selected": 36,
+      "host_blocked": 271
+    },
+    "P3": {
+      "eligible": 10062,
+      "unseen": 9871,
+      "due": 69,
+      "deferred": 122,
+      "selected": 10,
+      "host_blocked": 15
+    }
+  },
+  "source_candidate_priorities": {
+    "P0": 289,
+    "P1": 519,
+    "P2": 3591,
+    "P3": 10062
+  },
   "successful_rechecks": 20,
   "by_priority": {
     "P0": {
-      "tested": 3,
-      "passed": 2
+      "tested": 4,
+      "passed": 4
     },
     "P1": {
-      "tested": 64,
-      "passed": 34
+      "tested": 50,
+      "passed": 24
     },
     "P2": {
-      "tested": 23,
-      "passed": 18
+      "tested": 36,
+      "passed": 26
     },
     "P3": {
       "tested": 10,
-      "passed": 5
+      "passed": 6
     }
   },
   "failures": {
-    "metadata_failed": 25,
-    "timeout": 7,
-    "missing_av_stream": 7,
-    "decode_failed": 2
+    "timeout": 6,
+    "metadata_failed": 24,
+    "missing_av_stream": 9,
+    "decode_failed": 1
   },
   "source_documents": 28,
   "source_errors": 0,
   "unique_url_hashes": 22316,
   "published": false,
   "playlist_selected": 0,
-  "run_id": "48627301176",
-  "checked_at": "2026-12-10T19:22:50.649816+00:00"
+  "run_id": "48630706513",
+  "checked_at": "2026-12-10T19:40:10.264770+00:00"
 }
