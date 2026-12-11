@@ -145,6 +145,7 @@ def main():
     with sqlite3.connect(DB) as db:
         run_stability(selected,db)
         sustained={h:bool(ok) for h,ok in db.execute("SELECT url_hash,success FROM stability_checks ORDER BY checked_at,id")}
+        sustained_dates={h:t for h,t in db.execute("SELECT url_hash,checked_at FROM stability_checks ORDER BY checked_at,id")}
     # Reuse the runtime candidate addresses before the runner discards them.
     from experimental_playlist import publish_test
     with sqlite3.connect(DB) as db:
@@ -166,6 +167,25 @@ def main():
             host=urlsplit(row["url"]).hostname or ""
             h=hashlib.sha256(row["url"].encode()).hexdigest()
             by_id[cid].append(dict(candidate,host_key=hashlib.sha256(host.encode()).hexdigest()[:16],stability=sustained.get(h),tv_status=tv.get(h)))
+    from ranking import quality_preview
+    now=dt.datetime.now(dt.timezone.utc)
+    tv_document=json.loads((ROOT/"data/tv_observations.json").read_text())
+    tv_date=dt.date.fromisoformat(tv_document["date"])
+    tv_fresh=0<=(now.date()-tv_date).days<=14
+    quality_groups=defaultdict(list)
+    for candidate in rankings:
+        row=row_by_id[candidate["id"]]
+        if not row.get("channel_id"):
+            continue
+        h=hashlib.sha256(row["url"].encode()).hexdigest()
+        t=sustained_dates.get(h)
+        fresh=bool(t and 0<=(now-dt.datetime.fromisoformat(t)).total_seconds()<=48*3600)
+        stability=sustained.get(h) if fresh else None
+        tv_status=tv.get(h) if tv_fresh or tv.get(h) in ("stalled","no_playback") else None
+        q=quality_preview(candidate,stability,tv_status)
+        host=urlsplit(row["url"]).hostname or ""
+        quality_groups[(row["channel_id"],row.get("feed_id") or "")].append(dict(candidate,score=q["score"],quality=q,stability=stability,tv_status=tv_status,host_key=hashlib.sha256(host.encode()).hexdigest()[:16] if host else ""))
+    report["quality_preview"]=[dict(channel_id=cid,feed_id=feed,options=choose_hosts(pool)[:3],candidate_scores=[dict(id=x["id"],**x["quality"]) for x in pool],independent_origins_verified=False) for (cid,feed),pool in sorted(quality_groups.items())]
     backup_preview={}
     for cid,candidates in by_id.items():
         distinct=choose_hosts(candidates)
