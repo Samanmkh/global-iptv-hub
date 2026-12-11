@@ -7,6 +7,7 @@ from urllib.parse import quote, urlsplit
 from datetime import datetime, timezone, timedelta
 from playlist_guard import atomic_write
 from episode_identity import episode_hint
+from vod_year_policy import release_year
 
 ROOT=Path(__file__).resolve().parents[1]
 LIMIT=10
@@ -34,6 +35,9 @@ def choose(candidates,items,history,now,limit=LIMIT):
         if not license_hint(item.get("license_claim")):
             continue
         candidate=candidates.get(key,{})
+        year=release_year(item.get("year"),now.year)
+        if year is None or (candidate.get("year") is not None and release_year(candidate.get("year"),now.year)!=year):
+            continue
         is_series=bool({"series_candidate","open_series_candidate"} & set(candidate.get("discovered_categories",[]) + [candidate.get("kind")]))
         title=item.get("title") or candidate.get("title")
         if not isinstance(title,str) or not title.strip():
@@ -67,11 +71,11 @@ def choose(candidates,items,history,now,limit=LIMIT):
             except (KeyError,ValueError,TypeError):
                 pass
         out.append(dict(id=ident,archive_id=key,title=title[:300],kind="series_review" if is_series else "movie",url=url,
-                        source=candidate.get("source"),license_claim=item["license_claim"],approved=False,
+                        year=year,source=candidate.get("source"),license_claim=item["license_claim"],approved=False,
                         episode_hint=episode_hint(title,key,name) if is_series else None))
-    out.sort(key=lambda r:(r["id"] in history,history.get(r["id"],{}).get("checked_at",""),r["id"]))
+    out.sort(key=lambda r:(-r["year"],r["id"] in history,history.get(r["id"],{}).get("checked_at",""),r["id"]))
     cap=max(0,min(limit,LIMIT))
-    series=sorted((r for r in out if r["kind"]=="series_review"),key=series_rank)[:cap//3]
+    series=sorted((r for r in out if r["kind"]=="series_review"),key=lambda r:(-r["year"],series_rank(r)))[:cap//3]
     used={r["id"] for r in series}
     return series+[r for r in out if r["id"] not in used][:cap-len(series)]
 
@@ -80,7 +84,7 @@ def approved_due(history, approvals, now, limit=RECHECK_LIMIT):
     for key, approval in approvals.items():
         record=history.get(key,{})
         row=record.get("candidate",{})
-        if approval.get("approved") is not True or not row.get("url") or approval.get("url")!=row["url"] or hashlib.sha256(row["url"].encode()).hexdigest()!=key:
+        if release_year(approval.get("year"),now.year) is None or approval.get("approved") is not True or not row.get("url") or approval.get("url")!=row["url"] or hashlib.sha256(row["url"].encode()).hexdigest()!=key:
             continue
         try:
             age=now-datetime.fromisoformat(record["checked_at"])
