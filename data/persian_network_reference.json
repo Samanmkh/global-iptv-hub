@@ -125,7 +125,22 @@
     "iFilm Persian",
     "TV ITN",
     "Iran TV Network",
-    "ARAX"
+    "ARAX",
+    "247 Box TV",
+    "4U Family",
+    "4U TV",
+    "Afra Film",
+    "Arax TV",
+    "Cafe Film",
+    "Classic TV",
+    "FX 1",
+    "Gold Star",
+    "Grand Cinema",
+    "Maah TV",
+    "Meta Film TV",
+    "Persiana China",
+    "SL 1",
+    "SL 2"
   ],
   "official_references": [
     "https://gemgroup.tv/en/channels",
@@ -140,5 +155,40 @@
       "BLUEPRINT.md owner priorities"
     ],
     "note": "Target labels and aliases, not unique channels or verified lineups. ARAX is a family-level search hint."
+  },
+  "persian_tv_reference": {
+    "playlist_display_name": "Persian TV",
+    "group": "Satellite · Film & Series",
+    "observed_labels": [
+      "247 Box TV",
+      "4U Family",
+      "4U TV",
+      "Afra Film",
+      "Arax TV",
+      "AVA Family",
+      "AVA Series",
+      "Cafe Film",
+      "Classic TV",
+      "FX 1",
+      "Gold Star",
+      "Grand Cinema",
+      "Maah TV",
+      "MBC Persia",
+      "Meta Film TV",
+      "Persiana China",
+      "Persiana Cinema",
+      "Persiana Comedy",
+      "Persiana Family",
+      "Persiana Iranian",
+      "Persiana Korea",
+      "Persiana Medical",
+      "Persiana Plus",
+      "Persiana Series",
+      "Persiana Turkiye",
+      "SL 1",
+      "SL 2"
+    ],
+    "evidence": "Owner SmartOne screenshots; list presence only, no source URL or playback verification",
+    "priority": "P0"
   }
 }
