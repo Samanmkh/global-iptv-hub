@@ -73,10 +73,10 @@ def main():
     candidates=[]
     programme_rows=[]
     media_rows=[]
-    from media_recency import extract, summarize
+    from media_recency import extract, summarize, eligible_media_ids
     now=dt.datetime.now(dt.timezone.utc)
     sports_ids={r["channel_id"] for r in inv if r.get("channel_id") and (r.get("football_candidate") or set(r.get("categories") or []) & {"sports","football"})}
-    media_ids={r['channel_id'] for r in inv if r.get('channel_id') and set(r.get('categories') or []) & {'movies','series','film','cinema'}}
+    media_ids=eligible_media_ids(inv)
     sources={r['id']:r for r in registry['sources']}
     by_hash=defaultdict(set)
     for r in inv:
