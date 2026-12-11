@@ -160,13 +160,13 @@ def main():
     report["review_agenda"]=review_agenda(matches,now)
     report["competition_coverage"]=competition_coverage(config["competitions"],report["mapped_available"],matches,report["supplemental"])
     print(json.dumps({"review_agenda_count":len(report["review_agenda"]),"competition_coverage":report["competition_coverage"]}))
-    from football_evidence import schedule_evidence
+    from football_evidence import schedule_evidence, fresh_inventory
     evidence_path=ROOT/"data/football_schedule_evidence.json"
-    inventory_path=ROOT/"reports/channel_inventory.json"
+    inventory_path=ROOT/"data/football_channel_snapshot.json"
     records=json.loads(evidence_path.read_text())["records"] if evidence_path.exists() else []
-    inventory=json.loads(inventory_path.read_text()) if inventory_path.exists() else []
+    inventory=fresh_inventory(json.loads(inventory_path.read_text()),now) if inventory_path.exists() else []
     report["schedule_evidence"]=schedule_evidence(matches,records,inventory,now)
-    report["evidence_inventory_available"]=inventory_path.exists()
+    report["evidence_inventory_available"]=bool(inventory)
     print(json.dumps({"reviewed_schedule_records":len(report["schedule_evidence"]),"evidence_inventory_available":report["evidence_inventory_available"]}))
     path=ROOT/"reports/football_fixtures.json"
     path.parent.mkdir(exist_ok=True)
