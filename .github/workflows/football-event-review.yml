@@ -19,10 +19,10 @@ jobs:
         with:
           python-version: '3.12'
       - name: Find latest successful fixture artifact
-        id: fixture
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          rm -f reports/football_fixtures.json
           run_id=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/football-fixtures.yml/runs?branch=main&status=success&per_page=5" --jq '.workflow_runs[0].id // empty')
           if [ -n "$run_id" ]; then
             mkdir -p reports
@@ -31,6 +31,8 @@ jobs:
               rm -f reports/football_fixtures.json
             fi
           fi
+      - name: Test fixture and cached review engine
+        run: python -m unittest discover -s tests -p test_football_fixtures.py -v
       - run: python scripts/football_event_review.py
       - uses: actions/upload-artifact@v4
         with:
