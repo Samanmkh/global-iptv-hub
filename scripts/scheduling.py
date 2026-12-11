@@ -3,6 +3,20 @@ from datetime import datetime, timedelta, timezone
 from collections import Counter
 from urllib.parse import urlsplit
 
+# Exact channel IDs only; unresolved names do not receive core priority.
+CORE_IDS = frozenset(x.casefold() for x in (
+    "IRIBTV1.ir", "IRIBTV2.ir", "IRIBTV3.ir", "IRIBTV4.ir", "IRIBTV5.ir",
+    "IRIBNews.ir", "IRIBTV6.ir", "iFilm.ir", "iFilmPersian.ir", "NasimTV.ir",
+    "TamashaTV.ir", "VarzeshTV.ir", "BBCPersian.uk", "IranInternational.uk",
+    "ManotoTV.uk", "Manoto.uk", "VOAPersian.us", "RadioFarda.us"
+))
+
+def persian_rank(row):
+    cid = str(row.get("channel_id") or "").casefold()
+    if cid in CORE_IDS:
+        return 0
+    return 1
+
 def plan(rows, history, limit, now=None):
     now=now or datetime.now(timezone.utc)
     fresh=[]
@@ -21,7 +35,7 @@ def plan(rows, history, limit, now=None):
         else:
             deferred+=1
             deferred_by_priority[r.get("priority","P3")]+=1
-    key=lambda r:(r.get("priority","P3"),r["id"])
+    key=lambda r:(r.get("priority","P3"),persian_rank(r) if r.get("priority")=="P0" else 1,r["id"])
     fresh.sort(key=key)
     retry.sort(key=lambda r:(history[r["id"]]["checked_at"],*key(r)))
     selected=[]
@@ -47,11 +61,11 @@ def plan(rows, history, limit, now=None):
     # Refresh previously successful streams before the discovery queue fills the batch.
     good=[r for r in retry if history[r["id"]]["success"]]
     bad=[r for r in retry if not history[r["id"]]["success"]]
-    take(sorted(good,key=lambda r:r.get("priority","P3")!="P0"),limit//5)
+    take(sorted(good,key=lambda r:(r.get("priority","P3")!="P0",persian_rank(r) if r.get("priority")=="P0" else 1)),limit//5)
     before=len(selected)
     take([r for r in fresh if r.get("priority")=="P0"],limit//4)
     # Reuse unused Persian discovery capacity for due Persian retries.
-    take([r for r in bad if r.get("priority")=="P0"],max(0,limit//4-(len(selected)-before)))
+    take(sorted((r for r in bad if r.get("priority")=="P0"),key=persian_rank),max(0,limit//4-(len(selected)-before)))
     take([r for r in fresh if r.get("priority")=="P1"],limit//4)
     take(bad,max(0,limit//5-sum(r["id"] in history and not history[r["id"]]["success"] for r in selected)))
     take([r for r in fresh if r.get("identity_status")=="unidentified"],limit//10)
