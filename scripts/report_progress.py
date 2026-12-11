@@ -29,6 +29,10 @@ def main():
     stability=json.loads((reports/"stability_summary.json").read_text())
     result["iran_stability"]={k:stability.get(k,0) for k in ("iran_duration","iran_tested","iran_passed","iran_paired_targets_tested")}
     result["iran_stability"]["diagnostics"]=stability.get("iran_diagnostics",{})
+    inventory=json.loads((reports/"channel_inventory.json").read_text())
+    from scheduling import CORE_IDS
+    found={str(item.get("channel_id") or "").casefold() for item in inventory}
+    result["core_identity_coverage"]={"catalogued_ids":sorted(CORE_IDS & found),"not_catalogued_ids":sorted(CORE_IDS-found),"note":"Exact ID inventory only; aliases may represent the same channel; not proof of playback."}
     result["trigger"]=os.getenv("RUN_TRIGGER","local")
     result["run_id"]=os.getenv("GITHUB_RUN_ID","local")
     result["checked_at"]=json.loads((reports/"collection_summary.json").read_text())["checked_at"]
