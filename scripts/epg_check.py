@@ -120,7 +120,7 @@ def main():
     (ROOT/"data/football_epg_snapshot.json").write_text(json.dumps(dict(version=1,checked_at=now.isoformat(),programmes=programme_rows[:5000]),ensure_ascii=False,separators=(",",":"))+"\n")
     print(json.dumps(dict(football_epg_programmes=min(len(programme_rows),5000))))
     media=summarize(media_rows,now.year)
-    (ROOT/"reports/media_recency.json").write_text(json.dumps(dict(checked_at=now.isoformat(),channels=media),indent=2)+"\n")
+    (ROOT/"data/media_recency.json").write_text(json.dumps(dict(checked_at=now.isoformat(),channels=media),indent=2)+"\n")
     print(json.dumps(dict(media_feeds=len(media),recent_candidates=sum(x["status"]=="recent_schedule_candidate" for x in media))))
     print(json.dumps(report))
 if __name__=="__main__":
