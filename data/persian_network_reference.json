@@ -140,7 +140,9 @@
     "Meta Film TV",
     "Persiana China",
     "SL 1",
-    "SL 2"
+    "SL 2",
+    "Datis TV",
+    "Royal TV"
   ],
   "official_references": [
     "https://gemgroup.tv/en/channels",
@@ -201,6 +203,33 @@
       "priority": "P0",
       "preferred_group": "Persian - Movies & Series",
       "evidence": "Owner TV screenshot shows OXIR branding and a programme; owner identifies movie content. Source and sustained playback not verified."
+    },
+    "Arax TV": {
+      "aliases": [
+        "ARAX",
+        "Arax TV"
+      ],
+      "priority": "P0",
+      "preferred_group": "Persian channels; exact category/feed pending verification",
+      "evidence": "Owner explicit request; identity, source and playback not verified"
+    },
+    "Datis TV": {
+      "aliases": [
+        "Datis",
+        "Datis TV"
+      ],
+      "priority": "P0",
+      "preferred_group": "Persian channels; exact category/feed pending verification",
+      "evidence": "Owner explicit request; identity, source and playback not verified"
+    },
+    "Royal TV": {
+      "aliases": [
+        "RoyalTV",
+        "Royal TV"
+      ],
+      "priority": "P0",
+      "preferred_group": "Persian channels; exact category/feed pending verification",
+      "evidence": "Owner explicit request; identity, source and playback not verified"
     }
   }
 }
