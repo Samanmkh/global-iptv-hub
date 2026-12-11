@@ -42,6 +42,8 @@ def main():
             for group in groups(item):
                 memberships[group].add(cid)
     result["group_identity_counts"]={g:len(ids) for g,ids in sorted(memberships.items())}
+    backups=json.loads((reports/"health_summary.json").read_text()).get("backup_preview",{})
+    result["backup_preview_summary"]={"identities_tested":len(backups),"with_primary":sum(bool(v["primary_candidate"]) for v in backups.values()),"with_two_backup_hosts":sum(len(v["backup_candidates"])>=2 for v in backups.values()),"core":{cid:v for cid,v in backups.items() if cid.casefold() in CORE_IDS},"note":"Host diversity is not proof of independent origin or identical feed; preview only."}
     result["trigger"]=os.getenv("RUN_TRIGGER","local")
     result["run_id"]=os.getenv("GITHUB_RUN_ID","local")
     result["checked_at"]=json.loads((reports/"collection_summary.json").read_text())["checked_at"]
