@@ -22,6 +22,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
@@ -100,5 +101,30 @@ jobs:
             git commit -m "Update experimental stream health and progress"
             auth=$(printf 'x-access-token:%s' "$PUSH_TOKEN" | base64 -w0)
             echo "::add-mask::$auth"
-            git -c http.extraheader="AUTHORIZATION: basic $auth" push origin HEAD:main
+            # Retry only when remote changes do not overlap generated outputs.
+            base=$(git rev-parse HEAD^)
+            for attempt in 1 2 3; do
+              git -c http.extraheader="AUTHORIZATION: basic $auth" fetch origin main
+              remote=$(git rev-parse FETCH_HEAD)
+              if ! git merge-base --is-ancestor "$base" "$remote"; then
+                echo "Remote history diverged; refusing to overwrite"
+                exit 1
+              fi
+              overlap=$(comm -12 <(git diff --name-only "$base" HEAD | sort -u) <(git diff --name-only "$base" "$remote" | sort -u))
+              if [ -n "$overlap" ]; then
+                echo "Generated outputs changed remotely; fresh run required"
+                exit 1
+              fi
+              if ! git rebase "$remote"; then
+                git rebase --abort || true
+                exit 1
+              fi
+              base="$remote"
+              if git -c http.extraheader="AUTHORIZATION: basic $auth" push origin HEAD:main; then
+                exit 0
+              fi
+              sleep 2
+            done
+            echo "Could not persist safely after three attempts"
+            exit 1
           fi
