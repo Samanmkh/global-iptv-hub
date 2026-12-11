@@ -274,26 +274,38 @@ def browsing_group(item, priority):
         return GROUPS.get(priority,"Test - Other")
     country=str(item.get("country") or "UNKNOWN").upper()
     persian=priority=="P0" or bool(set(item.get("languages") or []) & {"fas","pes"})
-    network=str(item.get("network") or "").strip()
-    if persian and network.casefold() in {"gem","persiana","ava"}:
-        return "Iran - "+network+" Group"
+    from identity import normalize
     from group_channels import TOPICS
     categories=set(item.get("categories") or [])
+    cid=str(item.get("channel_id") or "").casefold()
+    name=normalize(item.get("name"))
+    network=normalize(item.get("network"))
+    # Explicit IRIB identity, not merely the country or language of a channel.
+    national={"nasim.ir","nasimtv.ir","tamasha.ir","tamashatv.ir","ifilm.ir","ifilmpersian.ir","varzeshtv.ir","pooyatv.ir","nahaltv.ir","ofoghtv.ir","shomatv.ir","salamat tv.ir"}
+    if cid in national or (cid.endswith(".ir") and cid.startswith("irib")) or network=="irib":
+        return "Iran - IRIB"
     if persian:
-        cid=str(item.get("channel_id") or "").casefold()
-        national={"irib1.ir","irib2.ir","irib3.ir","irib4.ir","irib5.ir","irib6.ir","nasim.ir","tamasha.ir","iribmostanad.ir","iribomid.ir","ifilmpersian.ir","varzeshtv.ir"}
-        if cid in national:
-            return "Iran - National"
-        if "local" in categories and country=="IR":
-            return "Iran - Regional"
-    if not persian and (item.get("football_candidate") or "football" in categories):
+        for brand,label in (("gem","GEM"),("persiana","Persiana"),("ava","AVA"),("arax","ARAX")):
+            if network==brand or name==brand or name.startswith(brand+" "):
+                return "Persian - "+label
+        if "football" in categories or "sports" in categories or item.get("football_candidate"):
+            return "Persian - Sports"
+        if "news" in categories:
+            return "Persian - News"
+        if categories & {"movies","series"}:
+            return "Persian - Movies & Series"
+        for c in ("documentary","kids","music","entertainment"):
+            if c in categories:
+                return "Persian - "+TOPICS[c]
+        if country=="IR" and "local" in categories:
+            return "Persian - Unclassified"
+        return "Persian - General"
+    if item.get("football_candidate") or "football" in categories:
         return "Football - English" if "eng" in (item.get("languages") or []) else "Football - International"
-    prefix="Iran" if persian else country_name(country)
+    prefix=country_name(country)
     for c in ("football","sports","news","movies","series","documentary","kids","music","entertainment","general"):
         if c in categories:
             return prefix+" - "+TOPICS[c]
-    if persian and country!="IR" and country!="UNKNOWN":
-        return "Iran - Persian International"
     return prefix+" - General"
 
 def build(rows, db, inventory, authorized, tv=None, stability=None, grouped=False):
