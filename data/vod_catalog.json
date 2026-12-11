@@ -9,7 +9,9 @@
       "url": "https://download.blender.org/demo/movies/BBB/bbb_sunflower_1080p_30fps_normal.mp4",
       "group": "Open Movies",
       "approved": false,
-      "review_note": "Paused after run 6: 404"
+      "review_note": "Paused after run 6: 404",
+      "year": 2008,
+      "year_reference": "https://peach.blender.org/about/"
     },
     {
       "id": "caminandes-2",
@@ -35,7 +37,9 @@
       "rights_basis": "CC BY 3.0; Blender Foundation",
       "approved": false,
       "group": "Open Movies",
-      "review_note": "Paused after run 6: 403"
+      "review_note": "Paused after run 6: 403",
+      "year": 2008,
+      "year_reference": "https://peach.blender.org/about/"
     },
     {
       "id": "elephants-dream-mp4",
@@ -46,7 +50,9 @@
       "rights_basis": "CC BY 2.5; Blender Foundation",
       "approved": false,
       "group": "Open Movies",
-      "review_note": "Paused after run 6: 403"
+      "review_note": "Paused after run 6: 403",
+      "year": 2006,
+      "year_reference": "https://orange.blender.org/"
     },
     {
       "id": "bbb-clip-480",
@@ -56,7 +62,10 @@
       "rights_basis": "CC BY 3.0; © 2008 Blender Foundation / www.bigbuckbunny.org",
       "url": "https://raw.githubusercontent.com/bower-media-samples/big-buck-bunny-480p-30s/master/video.mp4",
       "group": "Open Movies",
-      "approved": true
+      "approved": true,
+      "year": 2008,
+      "year_reference": "https://peach.blender.org/about/",
+      "test_clip": true
     },
     {
       "id": "bbb-clip-1080",
@@ -66,7 +75,10 @@
       "rights_basis": "CC BY 3.0; © 2008 Blender Foundation / www.bigbuckbunny.org",
       "url": "https://raw.githubusercontent.com/bower-media-samples/big-buck-bunny-1080p-60fps-30s/master/video.mp4",
       "group": "Open Movies",
-      "approved": true
+      "approved": true,
+      "year": 2008,
+      "year_reference": "https://peach.blender.org/about/",
+      "test_clip": true
     },
     {
       "id": "bbb-archive-full",
@@ -76,7 +88,9 @@
       "rights_basis": "CC BY 3.0; Blender Foundation",
       "url": "https://archive.org/download/BigBuckBunny_124/Content/big_buck_bunny_720p_surround.mp4",
       "group": "Open Movies",
-      "approved": true
+      "approved": true,
+      "year": 2008,
+      "year_reference": "https://peach.blender.org/about/"
     },
     {
       "id": "caminandes-archive-1",
