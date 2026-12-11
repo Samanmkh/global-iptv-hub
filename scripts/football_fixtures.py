@@ -69,6 +69,20 @@ def due_windows(matches,now):
                     action="review_broadcaster_evidence",completed=False))
     return out
 
+def broadcaster_review(matches, windows, sources):
+    """Competition references only; never imply a fixture is confirmed on a channel."""
+    by_id={m["id"]:m for m in matches}
+    out=[]
+    for window in windows:
+        match=by_id[window["match_id"]]
+        references=[{"name":r["name"],"url":r["url"],"kind":r["kind"]}
+                    for r in sources if r.get("competition")==match["competition"]]
+        out.append(dict(event_key=window["event_key"],match_id=match["id"],
+                        competition=match["competition"],home=match["home"],away=match["away"],
+                        kickoff_istanbul=match["kickoff_istanbul"],phase=window["phase"],
+                        references=references,broadcast_verified=False,playback_verified=False))
+    return out
+
 def main():
     token=os.environ.get("FOOTBALL_DATA_API_TOKEN")
     if not token:
@@ -90,6 +104,7 @@ def main():
        not_confirmed=sorted(set(config["competitions"])-{TARGETS[c] for c in codes}),
        matches=matches,due_windows=due_windows(matches,now),
        note="Schedule metadata only. Status may be delayed. Windows are pending review, not executed tests.")
+    report["broadcaster_review"]=broadcaster_review(matches,report["due_windows"],config["sources"])
     path=ROOT/"reports/football_fixtures.json"
     path.parent.mkdir(exist_ok=True)
     path.write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
