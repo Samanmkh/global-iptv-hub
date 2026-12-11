@@ -38,13 +38,14 @@ def refresh(candidates,prior,fetcher=fetch,limit=LIMIT):
             return True
         return (now-datetime.fromisoformat(old["checked_at"])).total_seconds()>=7*86400
     from vod_review_queue import license_hint
-    eligible=[k for k in candidates if k.startswith("ia:") and due(k)]
+    from vod_year_policy import release_year
+    eligible=[k for k in candidates if k.startswith("ia:") and due(k) and release_year(candidates[k].get("year"),now.year) is not None]
     def rank(k):
-        return (not license_hint(candidates[k].get("source_license")),k in items,items.get(k,{}).get("checked_at",""),k)
+        return (-release_year(candidates[k]["year"],now.year),not license_hint(candidates[k].get("source_license")),k in items,items.get(k,{}).get("checked_at",""),k)
     # Reserve a quarter for general discovery so missing license metadata is not ignored.
     preferred=sorted(eligible,key=rank)[:max(0,limit*3//4)]
     chosen=set(preferred)
-    general=sorted((k for k in eligible if k not in chosen),key=lambda k:(k in items,items.get(k,{}).get("checked_at",""),k))
+    general=sorted((k for k in eligible if k not in chosen),key=rank)
     keys=preferred+general[:max(0,limit-len(preferred))]
     ok=0
     for key in keys:
