@@ -185,3 +185,21 @@ class FixtureTests(unittest.TestCase):
         self.assertEqual(review_candidates(matches,windows,rows,False)["tasks"][0]["state"],"inventory_unavailable")
         self.assertEqual(review_candidates(matches,windows,[],True)["tasks"][0]["state"],"schedule_missing")
         self.assertEqual(review_candidates(matches,windows,rows,True,limit=0)["deferred"],1)
+
+    def test_epg_proposal_requires_exact_teams_time_and_fresh_mapping(self):
+        from football_epg import proposals
+        matches=normalize_matches([self.fixture()])
+        now=dt.datetime(2026,12,11,19,35,tzinfo=dt.timezone.utc)
+        p=dict(channel_id="Example.uk",source_id="guide",mapping_method="exact_id",
+               title="Home v Away",start="2026-12-11T20:00:00+00:00",
+               stop="2026-12-11T22:00:00+00:00",checked_at=now.isoformat())
+        rows=proposals(matches,[p,p],now)["proposals"]
+        self.assertEqual(len(rows),1)
+        self.assertFalse(rows[0]["broadcast_verified"])
+        self.assertFalse(rows[0]["schedule_evidence_reviewed"])
+        for changes in ({"title":"Home v Away replay"},{"title":"Home v Away highlights"},
+                        {"title":"Homestead v Away"},{"mapping_method":"name_only"},
+                        {"checked_at":"2026-12-10T19:35:00+00:00"},
+                        {"start":"2026-12-11T21:00:00+00:00"}):
+            self.assertEqual(proposals(matches,[dict(p,**changes)],now)["total"],0)
+        self.assertEqual(proposals(matches+[dict(matches[0],id="43")],[p],now)["total"],0)
