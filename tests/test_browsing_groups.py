@@ -15,3 +15,8 @@ class BrowsingGroupsTests(unittest.TestCase):
         self.assertEqual(browsing_group({"country":"IR","categories":["local"]},"P0"),"IR - Regional")
     def test_missing(self):
         self.assertEqual(browsing_group(None,"P0"),"Test - Persian")
+
+    def test_football_english(self):
+        self.assertEqual(browsing_group({"country":"US","football_candidate":True,"languages":["eng"]},"P1"),"Football - English")
+    def test_football_international(self):
+        self.assertEqual(browsing_group({"country":"BR","categories":["football"]},"P1"),"Football - International")
