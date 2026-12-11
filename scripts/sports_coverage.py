@@ -42,6 +42,25 @@ def football_readiness(inventory, latest_success, stable_success):
                    verified_live_matches=0,verified_commentary=0)
             for k in ("english_metadata","other_or_unknown")}
 
+# Explicit reference-label crosswalk; reporting only, never merges stream/feed IDs.
+PERSIAN_REFERENCE_IDS = {
+    **{f"irib tv {n}": f"irib{n}.ir" for n in range(1, 5)},
+    **{f"irib tv{n}": f"irib{n}.ir" for n in range(1, 5)},
+    "irib nasim tv": "nasim.ir",
+    "irib varzesh": "varzeshtv.ir",
+    "ifilm persian": "ifilmpersian.ir",
+    "tv itn": "tvitn.ir",
+}
+
+def reference_matches(index, inventory, label, key):
+    matches=list(index.get(key(label), []))
+    cid=PERSIAN_REFERENCE_IDS.get(key(label))
+    if cid:
+        for row in inventory:
+            if str(row.get("channel_id") or "").casefold()==cid and row not in matches:
+                matches.append(row)
+    return matches
+
 def persian_lineup_coverage(inventory, reference, latest_success, stable_success):
     """Exact names and aliases restricted to Persian metadata, no fuzzy feed merges."""
     from collections import defaultdict
@@ -57,7 +76,7 @@ def persian_lineup_coverage(inventory, reference, latest_success, stable_success
                 index[key(name)].append(row)
     output=[]
     for label in reference["labels"]:
-        rows=index.get(key(label),[])
+        rows=[r for r in reference_matches(index, inventory, label, key) if r.get('channel_id') and set(r.get('languages') or []) & {'fas','pes'}]
         ids={r["channel_id"] for r in rows}
         hashes={h for r in rows for h in r.get("streams",{})}
         output.append(dict(label=label,identity_count=len(ids),status="missing" if not ids else "ambiguous" if len(ids)>1 else "matched",
@@ -78,7 +97,7 @@ def persian_discovery_gaps(inventory, reference, eligible, tested, latest_succes
                 index[key(name)].append(row)
     rows=[]
     for label in reference["labels"]:
-        matches=index.get(key(label),[])
+        matches=reference_matches(index, inventory, label, key)
         resolved=[r for r in matches if r.get("channel_id") and set(r.get("languages") or []) & {"fas","pes"}]
         ids={r["channel_id"] for r in resolved}
         hashes={h for r in resolved for h in r.get("streams",{})}
