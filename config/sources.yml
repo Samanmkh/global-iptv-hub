@@ -1,5 +1,5 @@
 {
-  "version": 7,
+  "version": 8,
   "created_on": "2026-12-09",
   "policy": {
     "default_enabled": false,
@@ -782,6 +782,36 @@
       "endpoint_status": "research_reference",
       "rights_status": "pending",
       "note": "Historical directory; current lineup unverified"
+    },
+    {
+      "id": "gem_official_gemtv",
+      "url": "https://www.gemgroup.tv/en/channel-details/gem-tv",
+      "kind": "broadcaster",
+      "priority": "P0",
+      "enabled": false,
+      "endpoint_status": "web_reference_verified",
+      "rights_status": "pending",
+      "note": "Official broadcaster metadata/contact; no verified direct media or external playback permission"
+    },
+    {
+      "id": "gem_official_classic",
+      "url": "https://www.gemgroup.tv/en/channel-details/gem-classic",
+      "kind": "broadcaster",
+      "priority": "P0",
+      "enabled": false,
+      "endpoint_status": "web_reference_verified",
+      "rights_status": "pending",
+      "note": "Official broadcaster metadata/contact; no verified direct media or external playback permission"
+    },
+    {
+      "id": "gem_official_contact",
+      "url": "https://gemgroup.tv/en/contact",
+      "kind": "broadcaster",
+      "priority": "P0",
+      "enabled": false,
+      "endpoint_status": "web_reference_verified",
+      "rights_status": "pending",
+      "note": "Official broadcaster metadata/contact; no verified direct media or external playback permission"
     }
   ],
   "updated_on": "2026-12-09",
