@@ -253,3 +253,7 @@ Never permanently discard a candidate solely on a failed playback test. Keep his
 
 ### Recovery and stability integration — 2026-12-11
 Short probe scheduler now receives historical successful-check counts from SQLite, enabling the six-hour recovery eligibility rule. Sustained checks require media/wall ratio >= 0.95 for both paced and unpaced acceptance; raw paced success retained separately. Five regression tests added (two scheduling, three stability). CI not yet run; historical results unchanged. Existing experimental playlist and VOD URL unchanged. Core ID coverage remains provisional; no new source or publication approvals.
+
+
+### ITN and alternate-source priority — 2026-12-11
+User explicitly prioritizes ITN recovery and independent backup feeds for major Persian channels. Added TVITN.ir and IranTVNetwork.us to exact core IDs without merging them. Added config/itn_discovery.json with seven broadcaster/directory/viewing references, discovery-only; direct playback URLs, origin independence, feed equivalence and publication permission not verified. Aim for three independent origins where legitimately available, not a guaranteed count. Preserve all historical checks; one failure never permanently discards a candidate. Proposed primary/backup selection and country/category/network grouping remain pending implementation and CI verification. Existing playlist unchanged.
