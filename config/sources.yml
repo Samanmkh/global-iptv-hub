@@ -862,6 +862,26 @@
       "endpoint_status": "web_reference_seen",
       "rights_status": "pending",
       "purpose": "Visible channel names only; no media extraction, playback approval or access bypass"
+    },
+    {
+      "id": "oxir_viewing_reference",
+      "url": "https://oxir.live/",
+      "kind": "broadcaster",
+      "priority": "P0",
+      "enabled": false,
+      "endpoint_status": "pending_review",
+      "rights_status": "pending",
+      "purpose": "Previously identified viewing-page lead; operator identity and permitted direct playback unverified."
+    },
+    {
+      "id": "arax_viewing_reference",
+      "url": "https://arax.wns.live/",
+      "kind": "broadcaster",
+      "priority": "P0",
+      "enabled": false,
+      "endpoint_status": "pending_review",
+      "rights_status": "pending",
+      "purpose": "Previously identified viewing-page lead; operator identity and permitted direct playback unverified."
     }
   ],
   "updated_on": "2026-12-09",
