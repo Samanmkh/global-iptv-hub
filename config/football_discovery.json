@@ -1,0 +1,65 @@
+{
+  "checked": "2026-12-11",
+  "purpose": "Discovery of competition broadcast schedules; not direct playback authorization or verified TV playback",
+  "sources": [
+    {
+      "name": "UEFA Champions League",
+      "url": "https://www.uefa.com/uefachampionsleague/news/0253-0d82037aaedd-f371c464f919-1000--where-to-watch-the-champions-league-tv-broadcast-partners-streams/",
+      "kind": "official territorial rights"
+    },
+    {
+      "name": "Football4Free",
+      "url": "https://www.football4free.com/en/",
+      "kind": "fixture broadcaster directory"
+    },
+    {
+      "name": "MatchSloter",
+      "url": "https://matchsloter.com/en/tv-rights/champions-league",
+      "kind": "secondary rights directory"
+    },
+    {
+      "name": "FIFA+ on DAZN",
+      "url": "https://www.dazn.com/en-BD/help/articles/36029102113053-fifa-on-dazn-everything-you-need-to-know",
+      "kind": "official service information"
+    },
+    {
+      "name": "TRT",
+      "url": "https://www.trthaber.com/haber/spor/sampiyonlar-ligi-avrupa-ligi-ve-konferans-ligi-trtde-832018.html",
+      "kind": "official rights announcement"
+    }
+  ],
+  "competitions": [
+    "UEFA Champions League",
+    "Premier League",
+    "La Liga",
+    "Serie A",
+    "Bundesliga",
+    "Ligue 1",
+    "UEFA Europa League",
+    "UEFA Conference League",
+    "FA Cup",
+    "Copa del Rey",
+    "Coppa Italia",
+    "FIFA World Cup",
+    "UEFA EURO",
+    "Copa America",
+    "Iran Persian Gulf Pro League",
+    "AFC Champions League Elite",
+    "Primeira Liga",
+    "Eredivisie",
+    "Super Lig",
+    "Saudi Pro League",
+    "Argentina Primera Division",
+    "Brasileirao",
+    "MLS",
+    "Liga MX",
+    "Copa Libertadores",
+    "FIFA Club World Cup",
+    "World Cup qualifying"
+  ],
+  "verification": {
+    "event_live": false,
+    "commentary_verified": false,
+    "playback_verified": false
+  }
+}
