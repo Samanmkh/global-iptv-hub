@@ -26,16 +26,18 @@ class VODTests(unittest.TestCase):
         self.assertEqual(next_page(3,250),1)
     def test_refresh_preserves_old_and_categories(self):
         prior={"candidates":{"old":{"title":"Old"}}}
-        result=refresh(prior,lambda q,p,s:([{"identifier":"new","title":"New"}],250))
+        result=refresh(prior,lambda q,p,s:([{"identifier":"new","title":"New","year":2025}],250))
         self.assertIn("old",result["candidates"])
         self.assertEqual(result["last_new"],1)
         self.assertEqual(len(result["candidates"]["ia:new"]["discovered_categories"]),len(QUERIES))
         self.assertTrue(all(p==2 for p in result["pages"].values()))
     def test_partial_failure(self):
+        calls=[]
         def fetch(q,p,s):
-            if s=="identifier asc":
+            calls.append((q,p,s))
+            if len(calls)%2==0:
                 raise OSError("fixture")
-            return [{"identifier":"new","title":"New"}],1
+            return [{"identifier":"new","title":"New","year":2025}],1
         result=refresh({},fetch)
         self.assertTrue(result["partial"])
         self.assertEqual(result["pages"],{})
@@ -44,3 +46,10 @@ class VODTests(unittest.TestCase):
             raise OSError("fixture")
         with self.assertRaises(RuntimeError):
             refresh({},fetch)
+
+    def test_release_year_policy(self):
+        from vod_year_policy import release_year
+        for value in (None,1999,2027,"2001-02-03",True):
+            self.assertIsNone(release_year(value,2026))
+        self.assertEqual(release_year("2000",2026),2000)
+        self.assertEqual(release_year(2026,2026),2026)
