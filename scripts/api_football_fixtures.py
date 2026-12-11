@@ -78,17 +78,18 @@ def normalize(rows):
             status=status,provider="api-football",broadcast_verified=False,playback_verified=False)
     return sorted(result.values(),key=lambda r:(r["kickoff_utc"],r["id"]))
 
-def collect(key,now):
+def collect(key,now,include_tomorrow=True):
     # Account status before spending quota; keep 20 requests in reserve.
     status=request("status",key)
     requests=status.get("requests") or {}
     remaining=int(requests.get("limit_day",0))-int(requests.get("current",0))
-    if remaining<23:
+    offsets=(0,1) if include_tomorrow else (0,)
+    if remaining<21+len(offsets):
         return [],dict(status="quota_reserve",remaining=remaining)
     rows=[]
     errors=[]
     day_results=[]
-    for offset in (0,1):
+    for offset in offsets:
         day=(now.astimezone(ZoneInfo("Europe/Istanbul")).date()+dt.timedelta(days=offset)).isoformat()
         try:
             daily=request("fixtures",key,{"date":day,"timezone":"Europe/Istanbul"})
@@ -104,5 +105,5 @@ def collect(key,now):
                 break
     matches=normalize(rows)
     return matches,dict(status="partial_or_error" if errors else "ok",errors=errors,
-        remaining_before=remaining,day_results=day_results,observed_competitions=sorted({r["competition"] for r in matches}),
+        remaining_before=remaining,day_results=day_results,requested_day_offsets=list(offsets),observed_competitions=sorted({r["competition"] for r in matches}),
         note="Observed fixtures only; absent competitions may be idle or restricted. Mapping IDs provisional until verified against league catalogue.")
