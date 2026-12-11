@@ -94,3 +94,19 @@ class StabilityTests(unittest.TestCase):
         h2=hashlib.sha256(other["url"].encode()).hexdigest()
         with patch("stability.PAIR_HASHES",{h}):
             self.assertEqual(choose([other,row],{h,h2},{h:dict(method="realtime_v3_dual",checked_at=dt.datetime.now(dt.timezone.utc).isoformat())},[],1)[0][1],h)
+
+    def test_qualified_unpaced_recovery(self):
+        with patch("stability.receive_diagnostic",return_value=dict(success=True)), patch("stability.decode_check",side_effect=[dict(success=False),dict(success=True,media_wall_ratio=1.0,realtime_ok=True,freeze_review=False)]):
+            result=check("https://example.org/live.m3u8",300)
+        self.assertTrue(result["success"])
+        self.assertTrue(result["accepted_unpaced"])
+
+    def test_slow_paced_rejected(self):
+        with patch("stability.receive_diagnostic",return_value=dict(success=True)), patch("stability.decode_check",side_effect=[dict(success=True,media_wall_ratio=.77),dict(success=False)]):
+            result=check("https://example.org/live.m3u8",300)
+        self.assertFalse(result["success"])
+        self.assertTrue(result["paced_success"])
+
+    def test_ordinary_freeze_rejected(self):
+        with patch("stability.decode_check",return_value=dict(success=True,media_wall_ratio=1.0,freeze_review=True)):
+            self.assertFalse(check("https://example.org/live.m3u8")["success"])
