@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "policy": "Metadata references only. No automatic stream approval. Verify release year, title identity and permitted access independently. Live movie channel recency requires dated programme evidence.",
+  "policy": "Metadata references only. No automatic stream approval. Verify release year, title identity and permitted access independently. Live movie channel recency requires dated programme evidence. Owner clarification: recent-release programming preference applies only to non-Persian live channels. Persian-language live channels remain P0 comprehensive discovery targets regardless of programme age or genre. VOD release-year policy is separate.",
   "vod": [
     {
       "id": "blender_studio",
@@ -31,7 +31,8 @@
         "Persiana Family"
       ],
       "status": "schedule_review",
-      "recent_release_verified": false
+      "recent_release_verified": false,
+      "recency_priority_applicable": false
     },
     {
       "family": "GEM",
@@ -41,7 +42,8 @@
         "GEM Onyx"
       ],
       "status": "channel_reference",
-      "recent_release_verified": false
+      "recent_release_verified": false,
+      "recency_priority_applicable": false
     }
   ]
 }
