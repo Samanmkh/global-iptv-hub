@@ -1,5 +1,5 @@
 {
-  "version": 6,
+  "version": 7,
   "created_on": "2026-12-09",
   "policy": {
     "default_enabled": false,
@@ -722,6 +722,66 @@
       "endpoint_status": "web_reference_seen",
       "rights_status": "pending",
       "purpose": "Channel identity and discovery; no automatic stream extraction or publication"
+    },
+    {
+      "id": "gem_official_live",
+      "url": "https://gemgroup.tv/en/live/gem/gemtv",
+      "kind": "broadcaster",
+      "priority": "P0",
+      "enabled": false,
+      "endpoint_status": "research_reference",
+      "rights_status": "pending",
+      "note": "Official navigation link; fetch not confirmed"
+    },
+    {
+      "id": "ava_family_viewing",
+      "url": "https://avafamily.avatv.live/",
+      "kind": "broadcaster",
+      "priority": "P0",
+      "enabled": false,
+      "endpoint_status": "research_reference",
+      "rights_status": "pending",
+      "note": "Viewing page; broadcaster attribution pending"
+    },
+    {
+      "id": "irani_regional_directory",
+      "url": "https://www.irani.live/en/category/regional/",
+      "kind": "discovery",
+      "priority": "P0",
+      "enabled": false,
+      "endpoint_status": "research_reference",
+      "rights_status": "pending",
+      "note": "Regional metadata directory"
+    },
+    {
+      "id": "irani_movies_directory",
+      "url": "https://www.irani.live/en/category/movies-series/",
+      "kind": "discovery",
+      "priority": "P0",
+      "enabled": false,
+      "endpoint_status": "research_reference",
+      "rights_status": "pending",
+      "note": "Persian movie channel metadata"
+    },
+    {
+      "id": "irib_kgkaku_reference",
+      "url": "https://github.com/kgkaku/IRIB-Live-Channels-Playlist",
+      "kind": "discovery",
+      "priority": "P0",
+      "enabled": false,
+      "endpoint_status": "research_reference",
+      "rights_status": "pending",
+      "note": "Community metadata reference; likely overlaps Telewebion"
+    },
+    {
+      "id": "panjere_channel_directory",
+      "url": "https://panjeretv.com/index.php/2025/03/17/panjere-tv-live-channels/",
+      "kind": "discovery",
+      "priority": "P0",
+      "enabled": false,
+      "endpoint_status": "research_reference",
+      "rights_status": "pending",
+      "note": "Historical directory; current lineup unverified"
     }
   ],
   "updated_on": "2026-12-09",
