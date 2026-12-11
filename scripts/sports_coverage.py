@@ -24,6 +24,24 @@ def coverage(inventory, reference, successful):
                            countries=sorted({r.get("country") or "unknown" for r in rows})))
     return report
 
+def football_readiness(inventory, latest_success, stable_success):
+    """Metadata candidates, not evidence that a particular match is live."""
+    from collections import defaultdict
+    groups=defaultdict(set)
+    ids=defaultdict(set)
+    for row in inventory:
+        if not (row.get("football_candidate") or "football" in (row.get("categories") or [])):
+            continue
+        group="english_metadata" if "eng" in (row.get("languages") or []) else "other_or_unknown"
+        groups[group].update(row.get("streams") or {})
+        if row.get("channel_id"):
+            ids[group].add(row["channel_id"])
+    return {k:dict(identities=len(ids[k]),candidate_hashes=len(groups[k]),
+                   latest_short_success=len(groups[k]&latest_success),
+                   latest_short_and_stable_success=len(groups[k]&latest_success&stable_success),
+                   verified_live_matches=0,verified_commentary=0)
+            for k in ("english_metadata","other_or_unknown")}
+
 def quality_summary(rows):
     from collections import Counter
     from fractions import Fraction
@@ -43,10 +61,15 @@ def main():
     reference=json.loads((ROOT/"data/sports_reference.json").read_text())
     with sqlite3.connect(ROOT/"data/health.sqlite") as db:
         successful={h for h, in db.execute("SELECT DISTINCT s.url_hash FROM streams s JOIN checks c ON s.id=c.stream_id WHERE c.success=1")}
+        all_latest={}
+        for h,ok in db.execute("SELECT s.url_hash,c.success FROM streams s JOIN checks c ON s.id=c.stream_id ORDER BY c.checked_at,c.id"):
+            all_latest[h]=bool(ok)
+        stable={h:bool(ok) for h,ok in db.execute("SELECT url_hash,success FROM stability_checks ORDER BY checked_at,id")}
         latest={}
         for h,ok,raw in db.execute("SELECT s.url_hash,c.success,c.result FROM streams s JOIN checks c ON s.id=c.stream_id WHERE s.priority='P1' ORDER BY c.checked_at,c.id"):
             latest[h]=(ok,json.loads(raw))
     report={"quality":quality_summary([r for ok,r in latest.values() if ok]),"basis":"Metadata family matches, not feed or rights verification","families":coverage(inventory,reference,successful)}
+    report["football_readiness"]=football_readiness(inventory,{h for h,ok in all_latest.items() if ok},{h for h,ok in stable.items() if ok})
     (ROOT/"reports/sports_coverage.json").write_text(json.dumps(report,indent=2)+"\n")
     print(json.dumps({"sports_coverage":report}))
 if __name__=="__main__":
