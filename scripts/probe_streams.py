@@ -64,7 +64,10 @@ def probe(url, local=False):
         result["audio"]=result["audio_frames"]>0
         result.update(error_diagnostics(p.stderr,p.returncode))
         result["success"]=p.returncode==0 and result["video"] and result["audio"] and not p.stderr.strip()
-        if not result["success"]:
+        if result["success"]:
+            from ranking import decoded_frame_rate
+            result["measured_fps"]=decoded_frame_rate(p.stdout)
+        else:
             result["error"]="decode_failed"
     except subprocess.TimeoutExpired:
         result["error"]="timeout"
@@ -182,7 +185,7 @@ def main():
         fresh=bool(t and 0<=(now-dt.datetime.fromisoformat(t)).total_seconds()<=48*3600)
         stability=sustained.get(h) if fresh else None
         tv_status=tv.get(h) if tv_fresh or tv.get(h) in ("stalled","no_playback") else None
-        q=quality_preview(candidate,stability,tv_status)
+        q=quality_preview(candidate,stability,tv_status,measured_fps=candidate.get("measured_fps"))
         host=urlsplit(row["url"]).hostname or ""
         quality_groups[(row["channel_id"],row.get("feed_id") or "")].append(dict(candidate,score=q["score"],quality=q,stability=stability,tv_status=tv_status,host_key=hashlib.sha256(host.encode()).hexdigest()[:16] if host else ""))
     report["quality_preview"]=[dict(channel_id=cid,feed_id=feed,options=choose_hosts(pool)[:3],candidate_scores=[dict(id=x["id"],**x["quality"]) for x in pool],independent_origins_verified=False) for (cid,feed),pool in sorted(quality_groups.items())]
