@@ -125,13 +125,12 @@ def main():
     report={"quality":quality_summary([r for ok,r in latest.values() if ok]),"basis":"Metadata family matches, not feed or rights verification","families":coverage(inventory,reference,successful)}
     report["football_readiness"]=football_readiness(inventory,{h for h,ok in all_latest.items() if ok},{h for h,ok in stable.items() if ok})
     lineup=json.loads((ROOT/"data/persian_network_reference.json").read_text())
-    runtime=ROOT/"reports/runtime_probe_candidates.json"
+    runtime=ROOT/"reports/eligible_candidate_hashes.json"
     if runtime.exists():
-        import hashlib
-        eligible={hashlib.sha256(s["url"].encode()).hexdigest() for s in json.loads(runtime.read_text())["streams"]}
+        eligible=set(json.loads(runtime.read_text()))
         report["persian_discovery_gaps"]=persian_discovery_gaps(inventory,lineup,eligible,set(all_latest),{h for h,ok in all_latest.items() if ok},{h for h,ok in stable.items() if ok})
     else:
-        report["persian_discovery_gaps"]={"status":"runtime_candidates_unavailable"}
+        report["persian_discovery_gaps"]={"status":"eligibility_snapshot_unavailable"}
     report["persian_lineup"]=persian_lineup_coverage(inventory,lineup,{h for h,ok in all_latest.items() if ok},{h for h,ok in stable.items() if ok})
     (ROOT/"reports/sports_coverage.json").write_text(json.dumps(report,indent=2)+"\n")
     print(json.dumps({"sports_coverage":report}))
