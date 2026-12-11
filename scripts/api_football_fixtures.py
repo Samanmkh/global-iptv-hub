@@ -16,6 +16,12 @@ STATUS={"NS":"TIMED","1H":"IN_PLAY","2H":"IN_PLAY","HT":"PAUSED","ET":"EXTRA_TIM
 "P":"PENALTY_SHOOTOUT","FT":"FINISHED","AET":"FINISHED","PEN":"FINISHED",
 "PST":"POSTPONED","CANC":"CANCELLED","ABD":"ABANDONED","SUSP":"SUSPENDED"}
 
+class ProviderResponseError(ValueError):
+    def __init__(self, reason, details=None):
+        super().__init__(reason)
+        self.reason=reason
+        self.details=details or {}
+
 def request(resource,key,params=None):
     url="https://v3.football.api-sports.io/"+resource
     if params:
@@ -24,13 +30,29 @@ def request(resource,key,params=None):
     with urllib.request.urlopen(req,timeout=30) as response:
         raw=response.read(12_000_001)
     if len(raw)>12_000_000:
-        raise ValueError("response size")
-    data=json.loads(raw)
+        raise ProviderResponseError("response_size_limit")
+    try:
+        data=json.loads(raw)
+    except ValueError:
+        raise ProviderResponseError("invalid_json") from None
+    if not isinstance(data,dict):
+        raise ProviderResponseError("invalid_envelope")
     if data.get("errors"):
-        raise ValueError("provider returned errors")
-    if int((data.get("paging") or {}).get("total",1))>1:
-        raise ValueError("paginated response not complete")
-    return data["response"]
+        # Only fixed categories, never log arbitrary provider text or secrets.
+        known={"plan","requests","rateLimit","token","date","timezone","season","league","access","page"}
+        errors=data["errors"]
+        categories=sorted(set(errors)&known) if isinstance(errors,dict) else []
+        raise ProviderResponseError("provider_error",{"categories":categories})
+    try:
+        pages=int((data.get("paging") or {}).get("total",1))
+    except (TypeError,ValueError):
+        raise ProviderResponseError("invalid_paging") from None
+    if pages>1:
+        raise ProviderResponseError("paginated_response",{"pages":pages})
+    payload=data.get("response")
+    if not isinstance(payload,dict if resource=="status" else list):
+        raise ProviderResponseError("invalid_payload")
+    return payload
 
 def normalize(rows):
     result={}
@@ -65,14 +87,22 @@ def collect(key,now):
         return [],dict(status="quota_reserve",remaining=remaining)
     rows=[]
     errors=[]
+    day_results=[]
     for offset in (0,1):
         day=(now.astimezone(ZoneInfo("Europe/Istanbul")).date()+dt.timedelta(days=offset)).isoformat()
         try:
-            rows.extend(request("fixtures",key,{"date":day,"timezone":"Europe/Istanbul"}))
+            daily=request("fixtures",key,{"date":day,"timezone":"Europe/Istanbul"})
+            rows.extend(daily)
+            day_results.append(dict(date=day,status="ok",rows=len(daily)))
         except Exception as exc:
-            errors.append(type(exc).__name__)
-            break
+            reason=exc.reason if isinstance(exc,ProviderResponseError) else type(exc).__name__
+            errors.append(reason)
+            day_results.append(dict(date=day,status="error",reason=reason,
+                details=exc.details if isinstance(exc,ProviderResponseError) else {}))
+            # No retry or pagination requests. A failed day must not erase a good day.
+            if isinstance(exc,ProviderResponseError) and reason=="provider_error" and set(exc.details.get("categories",[]))&{"requests","rateLimit","token","access"}:
+                break
     matches=normalize(rows)
     return matches,dict(status="partial_or_error" if errors else "ok",errors=errors,
-        remaining_before=remaining,observed_competitions=sorted({r["competition"] for r in matches}),
+        remaining_before=remaining,day_results=day_results,observed_competitions=sorted({r["competition"] for r in matches}),
         note="Observed fixtures only; absent competitions may be idle or restricted. Mapping IDs provisional until verified against league catalogue.")
