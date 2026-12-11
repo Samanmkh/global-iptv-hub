@@ -83,3 +83,10 @@ class SchedulingTests(unittest.TestCase):
         rows[-1]["channel_id"]="IRIBTV3.ir"
         batch,_=plan(rows,{},20,NOW)
         self.assertEqual(batch[0]["id"],"99")
+
+    def test_sports_retry_when_discovery_exhausted(self):
+        rows=[row(i,"P1") for i in range(40)]+[row(i,"P2") for i in range(40,180)]
+        h={str(i):check(50,False) for i in range(40)}
+        batch,summary=plan(rows,h,100,NOW)
+        self.assertGreaterEqual(summary["selected_by_priority"]["P1"],25)
+        self.assertEqual(len(batch),100)
