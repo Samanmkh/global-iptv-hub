@@ -166,3 +166,22 @@ class FixtureTests(unittest.TestCase):
         self.assertEqual(fresh_inventory(snapshot,now+dt.timedelta(hours=7)),[])
         self.assertEqual(fresh_inventory(snapshot,now-dt.timedelta(minutes=1)),[])
         self.assertEqual(fresh_inventory(dict(snapshot,version=2),now),[])
+
+    def test_review_queue_ranks_and_limits_candidates(self):
+        from football_evidence import review_candidates
+        matches=normalize_matches([self.fixture()])
+        now=dt.datetime(2026,12,11,19,35,tzinfo=dt.timezone.utc)
+        windows=due_windows(matches,now)
+        rows=[dict(match_id="42",kickoff_utc=matches[0]["kickoff_utc"],
+                   channel_id=cid,territory="TR",commentary_metadata=lang,
+                   eligible_candidates=eligible,latest_short_success=short,
+                   latest_stable_success=stable)
+              for cid,lang,eligible,short,stable in [
+                  ("A","eng",1,1,0),("B","eng",1,1,1),("C","tur",1,1,1),
+                  ("D","eng",0,0,0),("E","tur",1,0,0)]]
+        result=review_candidates(matches,windows,rows,True)
+        self.assertEqual([x["channel_id"] for x in result["tasks"][0]["candidates"]],["B","A","C"])
+        self.assertFalse(result["tasks"][0]["playback_verified"])
+        self.assertEqual(review_candidates(matches,windows,rows,False)["tasks"][0]["state"],"inventory_unavailable")
+        self.assertEqual(review_candidates(matches,windows,[],True)["tasks"][0]["state"],"schedule_missing")
+        self.assertEqual(review_candidates(matches,windows,rows,True,limit=0)["deferred"],1)
