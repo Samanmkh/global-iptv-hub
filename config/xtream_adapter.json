@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "status": "planned_not_deployed",
+  "catalog": "global-test.m3u",
+  "deployment": "separate Cloudflare Worker",
+  "authentication": "Worker secrets; no credentials committed",
+  "transport": "redirect to reviewed original sources only; no media proxy",
+  "endpoints": [
+    "player_api.php",
+    "get.php",
+    "live",
+    "movie",
+    "series"
+  ],
+  "actions": [
+    "get_live_categories",
+    "get_live_streams",
+    "get_vod_categories",
+    "get_vod_streams",
+    "get_vod_info",
+    "get_series_categories",
+    "get_series",
+    "get_series_info"
+  ],
+  "compatibility": "LG IPTV Smarters Pro requires device validation, including redirect handling",
+  "preserve_existing_playlist": true
+}
