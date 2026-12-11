@@ -80,7 +80,7 @@ def select(history, approvals, now):
             else:
                 identity=("serie",approval["series_id"],approval["season"],approval["episode"]) if episode_mode else ("movie",approval["work_id"])
                 seen.add(identity)
-                row=dict(id=key,kind="serie" if episode_mode else "movie",title=approval["title"],url=url,source=c["source"],rights_basis=approval["rights_basis"],year=year,group="Series" if episode_mode else "Movies",approved=True)
+                row=dict(id=key,kind="serie" if episode_mode else "movie",title=approval["title"],url=url,source=c["source"],rights_basis=approval["rights_basis"],year=year,year_reference=approval["year_reference"],group="Series" if episode_mode else "Movies",approved=True)
                 if episode_mode:
                     row.update({k:approval[k] for k in ("series_id","series_title","season","episode")})
                 selected.append(row)
