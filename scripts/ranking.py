@@ -38,7 +38,7 @@ def rank(checks, now=None):
         state="stale"
     elif len(recent)>=5 and rate>=0.8:
         state="healthy_candidate"
-    return {"score":score,"state":state,"observations":len(recent),"success_rate":round(rate,4),"latest_success":bool(latest["success"]),"height":height,"tv_compatibility":"untested","startup_latency":"unmeasured","publication_approved":False}
+    return {"score":score,"state":state,"observations":len(recent),"success_rate":round(rate,4),"latest_success":bool(latest["success"]),"height":height,"measured_fps":data.get("measured_fps") if latest["success"] and age<=48*3600 else None,"tv_compatibility":"untested","startup_latency":"unmeasured","publication_approved":False}
 
 def quality_preview(base, stability=None, tv_status=None, startup_ms=None, measured_fps=None):
     """Provisional weighted score. Unknown observations contribute no points."""
