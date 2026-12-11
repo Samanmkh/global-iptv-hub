@@ -8,7 +8,8 @@ CORE_IDS = frozenset(x.casefold() for x in (
     "IRIBTV1.ir", "IRIBTV2.ir", "IRIBTV3.ir", "IRIBTV4.ir", "IRIBTV5.ir",
     "IRIBNews.ir", "IRIBTV6.ir", "iFilm.ir", "iFilmPersian.ir", "NasimTV.ir",
     "TamashaTV.ir", "VarzeshTV.ir", "BBCPersian.uk", "IranInternational.uk",
-    "ManotoTV.uk", "Manoto.uk", "VOAPersian.us", "RadioFarda.us"
+    "ManotoTV.uk", "Manoto.uk", "VOAPersian.us", "RadioFarda.us",
+    "TVITN.ir", "IranTVNetwork.us"
 ))
 
 def persian_rank(row):
