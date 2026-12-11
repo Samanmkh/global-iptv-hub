@@ -69,6 +69,35 @@ def due_windows(matches,now):
                     action="review_broadcaster_evidence",completed=False))
     return out
 
+def review_agenda(matches, now, horizon_hours=24):
+    """Upcoming review deadlines; not executed tasks or verified broadcasts."""
+    end=now+dt.timedelta(hours=horizon_hours)
+    out=[]
+    for match in matches:
+        if match["status"] not in ACTIVE:
+            continue
+        kickoff=dt.datetime.fromisoformat(match["kickoff_utc"])
+        for phase,offset,grace in WINDOWS:
+            start=kickoff+dt.timedelta(minutes=offset)
+            expires=start+dt.timedelta(minutes=grace)
+            if expires<=now or start>=end:
+                continue
+            out.append(dict(event_key=match["id"]+":"+match["kickoff_utc"]+":"+phase,
+                match_id=match["id"],competition=match["competition"],phase=phase,
+                due_utc=start.isoformat(),expires_utc=expires.isoformat(),
+                state="conditional_on_finished" if phase=="post_match" else "due" if start<=now else "upcoming",
+                completed=False))
+    return sorted(out,key=lambda r:(r["due_utc"],r["event_key"]))
+
+def competition_coverage(targets, mapped_primary, matches):
+    """Distinguish mapping from observed fixtures; absence is not lack of entitlement."""
+    from collections import Counter
+    counts=Counter(m["competition"] for m in matches)
+    return [dict(competition=name,primary_mapping_available=name in mapped_primary,
+                 observed_fixtures=counts[name],
+                 observed_providers=sorted({m["provider"] for m in matches if m["competition"]==name}),
+                 broadcast_verified=False) for name in targets]
+
 def broadcaster_review(matches, windows, sources):
     """Competition references only; never imply a fixture is confirmed on a channel."""
     by_id={m["id"]:m for m in matches}
@@ -76,7 +105,7 @@ def broadcaster_review(matches, windows, sources):
     for window in windows:
         match=by_id[window["match_id"]]
         references=[{"name":r["name"],"url":r["url"],"kind":r["kind"]}
-                    for r in sources if r.get("competition")==match["competition"]]
+                    for r in sources if r.get("competition")==match["competition"] or match["competition"] in r.get("competitions",[])]
         out.append(dict(event_key=window["event_key"],match_id=match["id"],
                         competition=match["competition"],home=match["home"],away=match["away"],
                         kickoff_istanbul=match["kickoff_istanbul"],phase=window["phase"],
@@ -123,6 +152,9 @@ def main():
         report["supplemental"]={"status":"missing_secret"}
     print(json.dumps({"supplemental":report["supplemental"]}))
     report["broadcaster_review"]=broadcaster_review(matches,report["due_windows"],config["sources"])
+    report["review_agenda"]=review_agenda(matches,now)
+    report["competition_coverage"]=competition_coverage(config["competitions"],report["mapped_available"],matches)
+    print(json.dumps({"review_agenda_count":len(report["review_agenda"]),"competition_coverage":report["competition_coverage"]}))
     path=ROOT/"reports/football_fixtures.json"
     path.parent.mkdir(exist_ok=True)
     path.write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
