@@ -80,6 +80,30 @@ def main():
     target.mkdir(exist_ok=True)
     # Never replace a usable playlist with an empty result.
     report={"selected":len(selected),"logo_count":sum(public_metadata_url(r.get("logo_url")) for r in selected),"epg_count":sum(bool(r.get("epg_id") and public_metadata_url(r.get("epg_url"))) for r in selected),"backup_count":sum(len(p)-1 for p in pools.values()),"channels_with_backups":sum(len(p)>1 for p in pools.values()),"selection":selection_report(pools,rankings),"status":"ready_for_review" if selected else "no_eligible_streams","published":False}
+    # Compare the stricter selection against the current release path without changing it.
+    from backup_ranking import reviewed_selection
+    from urllib.parse import urlsplit
+    quality_path=target/"health_summary.json"
+    quality=json.loads(quality_path.read_text()).get("quality_preview",[]) if quality_path.exists() else []
+    # Quality score alone cannot recover stability or TV evidence; use explicit components.
+    by_feed={(x["channel_id"],x["feed_id"]):{c["id"]:c for c in x["candidate_scores"]} for x in quality}
+    origin_path=ROOT/"config/origin_reviews.json"
+    origins=json.loads(origin_path.read_text()).get("reviews",{}) if origin_path.exists() else {}
+    strict=[]
+    for key,pool in pools.items():
+        candidates=[]
+        for row in pool:
+            q=by_feed.get(key,{}).get(row["id"],{})
+            components=q.get("components",{})
+            host=urlsplit(row["url"]).hostname
+            candidates.append(dict(rankings[row["id"]],id=row["id"],status=row["status"],
+                channel_id=key[0],feed_id=key[1],host_key=host,score=q.get("score",0),
+                stability=True if components.get("sustained")==35 else False if "sustained" in components else None,
+                tv_status="played" if components.get("tv")==10 else "stalled" if "tv" in components else None))
+        strict.append(dict(channel_id=key[0],feed_id=key[1],**reviewed_selection(candidates,origins)))
+    report["reviewed_selection_preview"]=strict
+    report["reviewed_selection_active"]=False
+    report["approved_stream_count"]=len(rows)
     collection=target/"collection_summary.json"
     source_errors=len(json.loads(collection.read_text()).get("document_errors",{})) if collection.exists() else 0
     # Preview snapshot remains a job-local artifact, not a deployed playlist.
