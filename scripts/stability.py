@@ -9,6 +9,7 @@ import re
 import tempfile
 import time
 from collections import Counter
+from scheduling import persian_rank
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -155,12 +156,19 @@ def paired_class(paced,unpaced):
 
 def check(url,duration=DURATION):
     if duration!=IRAN_DURATION:
-        return decode_check(url,duration)
+        result=decode_check(url,duration)
+        result["success"]=result["success"] and not result.get("freeze_review",False)
+        return result
     receive=receive_diagnostic(url)
     paced=decode_check(url,duration,True)
     unpaced=decode_check(url,duration,False)
     paced.update(method=IRAN_METHOD,receive=receive,unpaced=unpaced,
                  diagnostic=paired_class(paced,unpaced))
+    # Preserve paired diagnostics; accept unpaced only with real-time throughput and bounded gaps.
+    unpaced_qualified = (unpaced.get("success") and unpaced.get("media_wall_ratio",0)>=0.95
+                         and unpaced.get("realtime_ok") and not unpaced.get("freeze_review"))
+    paced["accepted_unpaced"] = bool(unpaced_qualified and not paced["success"])
+    paced["success"] = bool(paced["success"] or unpaced_qualified)
     return paced
 
 def choose(rows, passed, prior, observations, limit=LIMIT):
@@ -179,7 +187,7 @@ def choose(rows, passed, prior, observations, limit=LIMIT):
         r,h=pair
         state=tv.get(h)
         return (not (h in PAIR_HASHES and prior.get(h,{}).get("method")!=IRAN_METHOD),prior.get(h,{}).get("method")== (IRAN_METHOD if is_iran(r) else "realtime_v2"),0 if state in ("stalled","no_playback") else 1 if state=="played" else 2,
-                prior.get(h,{}).get("checked_at",""),r.get("priority","P3"),h)
+                persian_rank(r) if r.get("priority")=="P0" else 2,prior.get(h,{}).get("checked_at",""),r.get("priority","P3"),h)
     hosts=Counter()
     out=[]
     ordered=sorted(candidates,key=key)
