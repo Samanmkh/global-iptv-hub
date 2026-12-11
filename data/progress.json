@@ -1,44 +1,44 @@
 {
   "eligible": 14379,
   "tested_this_run": 100,
-  "successful_this_run": 68,
+  "successful_this_run": 67,
   "new_this_run": 79,
   "retries_this_run": 21,
-  "unseen_remaining": 11789,
-  "historical_tested": 2601,
-  "historical_ever_successful": 1451,
+  "unseen_remaining": 11710,
+  "historical_tested": 2680,
+  "historical_ever_successful": 1498,
   "queue_by_priority": {
     "P0": {
       "eligible": 289,
       "unseen": 0,
-      "due": 30,
-      "deferred": 259,
-      "selected": 11,
-      "host_blocked": 19
+      "due": 20,
+      "deferred": 269,
+      "selected": 6,
+      "host_blocked": 14
     },
     "P1": {
       "eligible": 521,
-      "unseen": 24,
-      "due": 182,
-      "deferred": 315,
-      "selected": 12,
-      "host_blocked": 20
+      "unseen": 19,
+      "due": 175,
+      "deferred": 327,
+      "selected": 7,
+      "host_blocked": 15
     },
     "P2": {
       "eligible": 3568,
-      "unseen": 2119,
-      "due": 526,
-      "deferred": 923,
-      "selected": 67,
-      "host_blocked": 448
+      "unseen": 2055,
+      "due": 523,
+      "deferred": 990,
+      "selected": 77,
+      "host_blocked": 458
     },
     "P3": {
       "eligible": 10001,
-      "unseen": 9725,
+      "unseen": 9715,
       "due": 88,
-      "deferred": 188,
+      "deferred": 198,
       "selected": 10,
-      "host_blocked": 44
+      "host_blocked": 47
     }
   },
   "source_candidate_priorities": {
@@ -50,27 +50,27 @@
   "successful_rechecks": 20,
   "by_priority": {
     "P0": {
-      "tested": 11,
-      "passed": 10
+      "tested": 6,
+      "passed": 5
     },
     "P1": {
-      "tested": 12,
-      "passed": 7
+      "tested": 7,
+      "passed": 2
     },
     "P2": {
-      "tested": 67,
-      "passed": 45
+      "tested": 77,
+      "passed": 55
     },
     "P3": {
       "tested": 10,
-      "passed": 6
+      "passed": 5
     }
   },
   "failures": {
-    "metadata_failed": 18,
-    "timeout": 7,
-    "missing_av_stream": 5,
-    "decode_failed": 2
+    "metadata_failed": 13,
+    "timeout": 8,
+    "missing_av_stream": 9,
+    "decode_failed": 3
   },
   "source_documents": 28,
   "source_errors": 0,
@@ -1990,9 +1990,9 @@
     "ZW - Religious": 1
   },
   "backup_preview_summary": {
-    "identities_tested": 1582,
-    "with_primary": 926,
-    "with_two_backup_hosts": 61,
+    "identities_tested": 1615,
+    "with_primary": 946,
+    "with_two_backup_hosts": 66,
     "core": {
       "VOAPersian.us": {
         "tested_variants": 1,
@@ -2013,9 +2013,11 @@
       "IRIB2.ir": {
         "tested_variants": 2,
         "latest_success_variants": 2,
-        "distinct_success_hosts": 1,
+        "distinct_success_hosts": 2,
         "primary_candidate": "discovered-982cd92133be6caa68a21921384f7ab69788954ab34d5f254b7403bae0b7a1cc",
-        "backup_candidates": []
+        "backup_candidates": [
+          "discovered-14c430259ea8d38637b00df127d596105960a4c7f6374c2b092718bef3f415e3"
+        ]
       },
       "IRIBOmid.ir": {
         "tested_variants": 2,
@@ -2036,9 +2038,11 @@
       "Tamasha.ir": {
         "tested_variants": 2,
         "latest_success_variants": 2,
-        "distinct_success_hosts": 0,
-        "primary_candidate": null,
-        "backup_candidates": []
+        "distinct_success_hosts": 2,
+        "primary_candidate": "discovered-1d063343944b8a4c7a809beaac2ecd777c3de523854d52915d67135f3e959dbc",
+        "backup_candidates": [
+          "discovered-34f566b3fdf0db5080897627076873afc476120dd79345a604b222ecf24995fa"
+        ]
       },
       "Nasim.ir": {
         "tested_variants": 2,
@@ -2057,8 +2061,8 @@
       "IRIBMostanad.ir": {
         "tested_variants": 2,
         "latest_success_variants": 2,
-        "distinct_success_hosts": 0,
-        "primary_candidate": null,
+        "distinct_success_hosts": 1,
+        "primary_candidate": "discovered-159629f7d5b8c362a1c3c1399a8fbc807daf8131f99dfb9867ff36b8c51907b2",
         "backup_candidates": []
       },
       "IranInternational.uk": {
@@ -2127,7 +2131,7 @@
     },
     "note": "Host diversity is not proof of independent origin or identical feed; preview only."
   },
-  "trigger": "workflow_dispatch",
-  "run_id": "48758428323",
-  "checked_at": "2026-12-11T09:54:18.580402+00:00"
+  "trigger": "schedule",
+  "run_id": "48768600689",
+  "checked_at": "2026-12-11T10:59:00.356718+00:00"
 }
