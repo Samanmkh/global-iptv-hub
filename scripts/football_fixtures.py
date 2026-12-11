@@ -166,6 +166,12 @@ def main():
     records=json.loads(evidence_path.read_text())["records"] if evidence_path.exists() else []
     inventory=fresh_inventory(json.loads(inventory_path.read_text()),now) if inventory_path.exists() else []
     report["schedule_evidence"]=schedule_evidence(matches,records,inventory,now)
+    from football_epg import proposals
+    epg_path=ROOT/"data/football_epg_snapshot.json"
+    epg=json.loads(epg_path.read_text()) if epg_path.exists() else {}
+    report["epg_match_proposals"]=proposals(matches,epg.get("programmes",[]) if epg.get("version")==1 else [],now)
+    report["football_content_policy"]={"outside_target_match":"football_replays_and_programmes_allowed","during_target_match":"prioritize_exact_live_fixture","epg_proposals_are_not_live_verification":True}
+    print(json.dumps({"epg_match_proposals":report["epg_match_proposals"]["total"]}))
     report["evidence_inventory_available"]=bool(inventory)
     report["review_queue"]=review_candidates(matches,report["due_windows"],report["schedule_evidence"],bool(inventory))
     print(json.dumps({"review_queue_total":report["review_queue"]["total"],"review_queue_deferred":report["review_queue"]["deferred"]}))
