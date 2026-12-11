@@ -157,7 +157,7 @@ def paired_class(paced,unpaced):
 def check(url,duration=DURATION):
     if duration!=IRAN_DURATION:
         result=decode_check(url,duration)
-        result["success"]=result["success"] and not result.get("freeze_review",False)
+        result["success"]=bool(result["success"] and not result.get("freeze_review",False) and result.get("media_wall_ratio",0)>=0.95)
         return result
     receive=receive_diagnostic(url)
     paced=decode_check(url,duration,True)
@@ -167,8 +167,10 @@ def check(url,duration=DURATION):
     # Preserve paired diagnostics; accept unpaced only with real-time throughput and bounded gaps.
     unpaced_qualified = (unpaced.get("success") and unpaced.get("media_wall_ratio",0)>=0.95
                          and unpaced.get("realtime_ok") and not unpaced.get("freeze_review"))
-    paced["accepted_unpaced"] = bool(unpaced_qualified and not paced["success"])
-    paced["success"] = bool(paced["success"] or unpaced_qualified)
+    paced_qualified = bool(paced["success"] and paced.get("media_wall_ratio",0)>=0.95 and not paced.get("freeze_review"))
+    paced["paced_success"] = bool(paced["success"])
+    paced["accepted_unpaced"] = bool(unpaced_qualified and not paced_qualified)
+    paced["success"] = bool(paced_qualified or unpaced_qualified)
     return paced
 
 def choose(rows, passed, prior, observations, limit=LIMIT):
