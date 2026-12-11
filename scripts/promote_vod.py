@@ -11,6 +11,7 @@ from urllib.parse import urlsplit
 from playlist_guard import atomic_write
 from build_vod import render
 from vod_review_queue import license_hint
+from vod_year_policy import release_year
 
 ROOT=Path(__file__).resolve().parents[1]
 CLIP=re.compile(r"(?i)(?:^|[^a-z])(?:trailer|teaser|preview|sample|excerpt|clip)(?:[^a-z]|$)")
@@ -43,7 +44,7 @@ def select(history, approvals, now):
         def dimension(name):
             value=record.get(name)
             return value if isinstance(value,(int,float)) and math.isfinite(value) else 0
-        return (-dimension("height"),-dimension("width"),key)
+        return (-(release_year(approvals.get(key,{}).get("year"),now.year) or 0),-dimension("height"),-dimension("width"),key)
     for key,record in sorted(history.items(),key=quality):
         status=classify(record)
         approval=approvals.get(key,{})
@@ -57,7 +58,12 @@ def select(history, approvals, now):
                 fresh=timedelta(0)<=age<=timedelta(days=7)
             except (TypeError,ValueError,KeyError):
                 fresh=False
-            if not (fresh and p.scheme=="https" and p.hostname=="archive.org" and p.path.startswith("/download/") and not any((p.query,p.fragment,p.username,p.password)) and hashlib.sha256(url.encode()).hexdigest()==key and approval.get("url")==url and approval.get("title") and approval.get("rights_basis") and approval.get("identity_reference") and license_hint(c.get("license_claim"))):
+            year=release_year(approval.get("year"),now.year)
+            if year is None or not approval.get("year_reference"):
+                status="release_year_review_required"
+            elif c.get("year") is not None and release_year(c["year"],now.year)!=year:
+                status="release_year_mismatch"
+            elif not (fresh and p.scheme=="https" and p.hostname=="archive.org" and p.path.startswith("/download/") and not any((p.query,p.fragment,p.username,p.password)) and hashlib.sha256(url.encode()).hexdigest()==key and approval.get("url")==url and approval.get("title") and approval.get("rights_basis") and approval.get("identity_reference") and license_hint(c.get("license_claim"))):
                 status="approval_or_freshness_mismatch"
             elif episode_mode and not (
                 approval.get("kind")=="serie" and approval.get("series_id") and approval.get("series_title")
@@ -74,7 +80,7 @@ def select(history, approvals, now):
             else:
                 identity=("serie",approval["series_id"],approval["season"],approval["episode"]) if episode_mode else ("movie",approval["work_id"])
                 seen.add(identity)
-                row=dict(id=key,kind="serie" if episode_mode else "movie",title=approval["title"],url=url,source=c["source"],rights_basis=approval["rights_basis"],group="Classic Series" if episode_mode else "Classic Movies",approved=True)
+                row=dict(id=key,kind="serie" if episode_mode else "movie",title=approval["title"],url=url,source=c["source"],rights_basis=approval["rights_basis"],year=year,group="Series" if episode_mode else "Movies",approved=True)
                 if episode_mode:
                     row.update({k:approval[k] for k in ("series_id","series_title","season","episode")})
                 selected.append(row)
