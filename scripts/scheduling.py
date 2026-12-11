@@ -20,8 +20,11 @@ def persian_rank(row):
         return 0
     return 1
 
-def plan(rows, history, limit, now=None):
+def plan(rows, history, limit, now=None, recent_media=None):
     now=now or datetime.now(timezone.utc)
+    recent_media=recent_media or set()
+    def recent(r):
+        return r.get('priority') in ('P2','P3') and (r.get('channel_id'),r.get('feed_id') or '') in recent_media
     fresh=[]
     retry=[]
     deferred=0
@@ -77,8 +80,12 @@ def plan(rows, history, limit, now=None):
     bad.sort(key=lambda r:(not bool(history[r["id"]].get("successes",0)),history[r["id"]]["checked_at"],*key(r)))
     take(bad,max(0,limit//5-sum(r["id"] in history and not history[r["id"]]["success"] for r in selected)))
     take([r for r in fresh if r.get("identity_status")=="unidentified"],limit//10)
-    take([r for r in fresh if r.get("priority","P3") not in ("P0","P1")],limit//10)
+    # At most five percent of capacity, within the existing lower-priority allocation.
+    before_media=len(selected)
+    take([r for r in fresh if recent(r)],limit//20)
+    media_selected=len(selected)-before_media
+    take([r for r in fresh if r.get("priority","P3") not in ("P0","P1")],limit//10-media_selected)
     take(fresh,limit-len(selected))
     take(retry,limit-len(selected))
     inventory={p:dict(eligible=sum(r.get("priority","P3")==p for r in rows),unseen=sum(r.get("priority","P3")==p for r in fresh),due=sum(r.get("priority","P3")==p for r in retry),deferred=deferred_by_priority[p],selected=sum(r.get("priority","P3")==p for r in selected),host_blocked=sum(r.get("priority","P3")==p and r["id"] in host_blocked and r["id"] not in used for r in rows)) for p in ("P0","P1","P2","P3")}
-    return selected,dict(inventory_by_priority=inventory,unseen=len(fresh),due=len(retry),deferred=deferred,selected_new=sum(r["id"] not in history for r in selected),selected_retry=sum(r["id"] in history for r in selected),selected_success_recheck=sum(r["id"] in history and history[r["id"]]["success"] for r in selected),selected_by_priority=dict(Counter(r.get("priority","P3") for r in selected)))
+    return selected,dict(recent_media_reserved_selected=media_selected,inventory_by_priority=inventory,unseen=len(fresh),due=len(retry),deferred=deferred,selected_new=sum(r["id"] not in history for r in selected),selected_retry=sum(r["id"] in history for r in selected),selected_success_recheck=sum(r["id"] in history and history[r["id"]]["success"] for r in selected),selected_by_priority=dict(Counter(r.get("priority","P3") for r in selected)))
