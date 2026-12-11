@@ -249,3 +249,7 @@ Manual run 48645338948 passed 153/153 tests, 68/100 short probes, 2206 historica
 
 ### Recovery policy — 2026-12-11
 Never permanently discard a candidate solely on a failed playback test. Keep historical checks and previously working streams; experimental playlist retains failed variants in Test - Recheck. Previously successful but currently failing eligible candidates become due for short retest after six hours rather than 48, subject to existing quotas and host limits; never-successful candidates remain on 48-hour retry, successful candidates on 24-hour refresh. Eligibility is not a guarantee of scheduling or playback. CI verification pending. No change to publication permission rules.
+
+
+### Recovery and stability integration — 2026-12-11
+Short probe scheduler now receives historical successful-check counts from SQLite, enabling the six-hour recovery eligibility rule. Sustained checks require media/wall ratio >= 0.95 for both paced and unpaced acceptance; raw paced success retained separately. Five regression tests added (two scheduling, three stability). CI not yet run; historical results unchanged. Existing experimental playlist and VOD URL unchanged. Core ID coverage remains provisional; no new source or publication approvals.
