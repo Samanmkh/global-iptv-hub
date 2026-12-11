@@ -124,6 +124,8 @@ def main():
         latest={}
         for sid,checked,success in db.execute("SELECT stream_id,checked_at,success FROM checks ORDER BY checked_at,id"):
             latest[sid]=dict(checked_at=checked,success=bool(success))
+        for sid,count in db.execute("SELECT stream_id,SUM(success) FROM checks GROUP BY stream_id"):
+            latest[sid]["successes"]=count or 0
         batch,schedule=plan(selected,latest,args.limit)
         results=[]
         with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
