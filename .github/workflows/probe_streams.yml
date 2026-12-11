@@ -82,6 +82,7 @@ jobs:
             reports/delivery_summary.json
             reports/delivery/global.m3u
             data/progress.json
+            data/media_recency.json
           retention-days: 7
           if-no-files-found: error
       - name: Persist health history
@@ -91,6 +92,9 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -f data/health.sqlite data/progress.json global.m3u global-test.m3u global-stable-test.m3u
+          if [ -f data/media_recency.json ]; then
+            git add -f data/media_recency.json
+          fi
           if [ -f data/football_epg_snapshot.json ]; then
             git add -f data/football_epg_snapshot.json
           fi
