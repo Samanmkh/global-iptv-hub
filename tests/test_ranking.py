@@ -52,5 +52,25 @@ class RankingTests(unittest.TestCase):
         self.assertIsNone(decoded_frame_rate("\n".join(rows[:10])))
         self.assertIsNone(decoded_frame_rate(""))
 
+    def test_startup_measurement_freshness(self):
+        row=check()
+        row["result"]["startup_ms"]=1200
+        result=rank([row],NOW)
+        self.assertEqual(result["startup_ms"],1200)
+        self.assertEqual(result["startup_latency"],"runner_first_av")
+        row["checked_at"]=(NOW-timedelta(hours=49)).isoformat()
+        self.assertIsNone(rank([row],NOW)["startup_ms"])
+
+    def test_runner_first_av_synthetic_process(self):
+        from probe_streams import run_framehash
+        import sys
+        command=[sys.executable,"-c","print('0, 0, 0, 1, 100, abc',flush=True); print('1, 0, 0, 1, 100, def',flush=True)"]
+        result,startup=run_framehash(command,5)
+        self.assertEqual(result.returncode,0)
+        self.assertIsNotNone(startup)
+        self.assertGreaterEqual(startup,0)
+        result,startup=run_framehash([sys.executable,"-c","print('0, 0, 0, 1, 100, abc')"],5)
+        self.assertIsNone(startup)
+
 if __name__=="__main__":
     unittest.main()
