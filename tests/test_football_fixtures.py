@@ -226,3 +226,14 @@ class FixtureTests(unittest.TestCase):
             self.assertEqual(report["status"],"fixture_cache_stale_or_missing")
             self.assertEqual(report["review_queue"]["total"],0)
             self.assertEqual(report["api_requests"],0)
+
+    def test_supplemental_today_only(self):
+        from unittest.mock import patch
+        from api_football_fixtures import collect
+        now=dt.datetime(2026,12,11,23,30,tzinfo=dt.timezone.utc)
+        with patch("api_football_fixtures.request",side_effect=[{"requests":{"current":0,"limit_day":100}},[]]) as request:
+            matches,report=collect("dummy",now,include_tomorrow=False)
+            self.assertEqual(request.call_count,2)
+            self.assertEqual(report["requested_day_offsets"],[0])
+            self.assertEqual(report["day_results"][0]["date"],"2026-12-12")
+            self.assertEqual(report["status"],"ok")
