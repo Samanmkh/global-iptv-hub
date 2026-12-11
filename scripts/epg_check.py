@@ -72,8 +72,11 @@ def main():
     results=[]
     candidates=[]
     programme_rows=[]
+    media_rows=[]
+    from media_recency import extract, summarize
     now=dt.datetime.now(dt.timezone.utc)
     sports_ids={r["channel_id"] for r in inv if r.get("channel_id") and (r.get("football_candidate") or set(r.get("categories") or []) & {"sports","football"})}
+    media_ids={r['channel_id'] for r in inv if r.get('channel_id') and set(r.get('categories') or []) & {'movies','series','film','cinema'}}
     sources={r['id']:r for r in registry['sources']}
     by_hash=defaultdict(set)
     for r in inv:
@@ -104,6 +107,7 @@ def main():
             matches=propose(names,fresh,inv,links)
             candidates.extend(dict(m,source_id=source["id"]) for m in matches)
             programme_rows.extend(football_programmes(body,matches,sports_ids,source["id"],now))
+            media_rows.extend(extract(body,matches,media_ids,now,timestamp))
             results.append(dict(source_id=source["id"],status="ok",channels=len(ids),
                 source_link_status=link_status,proposed_mappings=len(matches),
                 fresh_proposed_mappings=sum(m["fresh"] for m in matches),
@@ -115,6 +119,9 @@ def main():
     (ROOT/'reports/epg_mapping_candidates.json').write_text(json.dumps(candidates,ensure_ascii=False,indent=2)+'\n')
     (ROOT/"data/football_epg_snapshot.json").write_text(json.dumps(dict(version=1,checked_at=now.isoformat(),programmes=programme_rows[:5000]),ensure_ascii=False,separators=(",",":"))+"\n")
     print(json.dumps(dict(football_epg_programmes=min(len(programme_rows),5000))))
+    media=summarize(media_rows,now.year)
+    (ROOT/"reports/media_recency.json").write_text(json.dumps(dict(checked_at=now.isoformat(),channels=media),indent=2)+"\n")
+    print(json.dumps(dict(media_feeds=len(media),recent_candidates=sum(x["status"]=="recent_schedule_candidate" for x in media))))
     print(json.dumps(report))
 if __name__=="__main__":
     main()
