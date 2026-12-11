@@ -73,3 +73,39 @@ def schedule_evidence(matches, records, inventory, now):
             commentary_metadata=record.get("commentary_language"),commentary_verified=False,
             broadcast_verified=False,playback_verified=False,access_verified=False))
     return result
+
+def review_candidates(matches, windows, evidence, inventory_available, limit=12):
+    """Bounded review queue, not an authorization decision or a playback command."""
+    by_match={}
+    for row in evidence:
+        by_match.setdefault((row["match_id"],row["kickoff_utc"]),[]).append(row)
+    by_id={m["id"]:m for m in matches}
+    tasks=[]
+    for window in windows:
+        match=by_id.get(window["match_id"])
+        if not match:
+            continue
+        rows=by_match.get((match["id"],match["kickoff_utc"]),[])
+        # A channel may appear in multiple territory listings; retain separate territories.
+        unique={}
+        for row in rows:
+            key=(row["channel_id"],row["territory"])
+            score=(row.get("commentary_metadata")=="eng",
+                   row.get("latest_stable_success",0)>0,
+                   row.get("latest_short_success",0)>0,
+                   row.get("eligible_candidates",0)>0)
+            if key not in unique or score>unique[key][0]:
+                unique[key]=(score,row)
+        ranked=sorted(unique.values(),key=lambda x:(tuple(-int(b) for b in x[0]),x[1]["channel_id"],x[1]["territory"]))
+        selected=[row for _,row in ranked if row.get("eligible_candidates",0)>0][:3]
+        state=("schedule_missing" if not rows else "inventory_unavailable" if not inventory_available
+               else "candidate_review_required" if selected else "no_eligible_candidates")
+        tasks.append(dict(event_key=window["event_key"],match_id=match["id"],phase=window["phase"],
+                          expires_utc=window["expires_utc"],state=state,
+                          candidates=[dict(channel_id=x["channel_id"],territory=x["territory"],
+                              commentary_metadata=x.get("commentary_metadata"),
+                              latest_stable_success=x.get("latest_stable_success",0),
+                              latest_short_success=x.get("latest_short_success",0)) for x in selected] if inventory_available else [],
+                          completed=False,playback_verified=False))
+    tasks.sort(key=lambda x:(x["expires_utc"],x["event_key"]))
+    return dict(tasks=tasks[:limit],deferred=max(0,len(tasks)-limit),total=len(tasks))
