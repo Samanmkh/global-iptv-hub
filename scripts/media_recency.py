@@ -51,3 +51,14 @@ def eligible_media_ids(inventory):
     excluded={r["channel_id"] for r in inventory if r.get("channel_id") and protected(r)}
     return {r["channel_id"] for r in inventory if r.get("channel_id") and r["channel_id"] not in excluded
             and set(r.get("categories") or []) & {"movies","series","film","cinema"}}
+
+def fresh_preferences(document,now):
+    try:
+        checked=dt.datetime.fromisoformat(document["checked_at"])
+        age=(now-checked).total_seconds()
+        if not 0<=age<=24*3600:
+            return set()
+        return {(r["channel_id"],r.get("feed_id") or "") for r in document["channels"]
+                if r.get("status")=="recent_schedule_candidate"}
+    except (KeyError,ValueError,TypeError,AttributeError):
+        return set()
