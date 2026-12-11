@@ -842,6 +842,26 @@
       "endpoint_status": "web_reference_verified",
       "rights_status": "pending",
       "note": "Official broadcaster information; direct external playback and permission not verified"
+    },
+    {
+      "id": "nikoo_iranian",
+      "url": "https://nikoo.tv/iranian-tv",
+      "kind": "discovery",
+      "priority": "P0",
+      "enabled": false,
+      "endpoint_status": "web_reference_seen",
+      "rights_status": "pending",
+      "purpose": "Visible channel names only; no media extraction, playback approval or access bypass"
+    },
+    {
+      "id": "onetv_reference",
+      "url": "https://webapp.onetv.app/",
+      "kind": "discovery",
+      "priority": "P0",
+      "enabled": false,
+      "endpoint_status": "web_reference_seen",
+      "rights_status": "pending",
+      "purpose": "Visible channel names only; no media extraction, playback approval or access bypass"
     }
   ],
   "updated_on": "2026-12-09",
