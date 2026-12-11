@@ -33,6 +33,15 @@ def main():
     from scheduling import CORE_IDS
     found={str(item.get("channel_id") or "").casefold() for item in inventory}
     result["core_identity_coverage"]={"catalogued_ids":sorted(CORE_IDS & found),"not_catalogued_ids":sorted(CORE_IDS-found),"note":"Exact ID inventory only; aliases may represent the same channel; not proof of playback."}
+    from group_channels import groups
+    from collections import defaultdict
+    memberships=defaultdict(set)
+    for item in inventory:
+        cid=item.get("channel_id")
+        if cid:
+            for group in groups(item):
+                memberships[group].add(cid)
+    result["group_identity_counts"]={g:len(ids) for g,ids in sorted(memberships.items())}
     result["trigger"]=os.getenv("RUN_TRIGGER","local")
     result["run_id"]=os.getenv("GITHUB_RUN_ID","local")
     result["checked_at"]=json.loads((reports/"collection_summary.json").read_text())["checked_at"]
