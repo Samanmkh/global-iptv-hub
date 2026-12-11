@@ -151,6 +151,27 @@ def main():
     report={"capacity":args.limit,"schedule":schedule,"workers":MAX_WORKERS,"eligible":len(selected),"tested":len(results),"successful":sum(r["success"] for r in results),"results":results,"history":history,"rankings":rankings,"status":"completed" if results else "no_due_candidates","published_streams":0}
     (ROOT/"reports").mkdir(exist_ok=True)
     (ROOT/"reports/health_summary.json").write_text(json.dumps(report,indent=2)+"\n")
+    # Preview only: group exact channel IDs, keep separate host candidates and no raw URLs.
+    from collections import defaultdict
+    by_id=defaultdict(list)
+    row_by_id={r["id"]:r for r in selected}
+    for candidate in rankings:
+        row=row_by_id[candidate["id"]]
+        cid=row.get("channel_id")
+        if cid:
+            host=urlsplit(row["url"]).hostname or ""
+            by_id[cid].append(dict(candidate,host_key=hashlib.sha256(host.encode()).hexdigest()[:16]))
+    backup_preview={}
+    for cid,candidates in by_id.items():
+        ordered=sorted(candidates,key=lambda c:(not c.get("latest_success",False),c["state"]!="healthy_candidate",-(c.get("score") or 0),c["id"]))
+        distinct=[]
+        hosts=set()
+        for c in ordered:
+            if c.get("latest_success") and c["state"] in ("healthy_candidate","provisional") and c["host_key"] not in hosts:
+                distinct.append(c["id"])
+                hosts.add(c["host_key"])
+        backup_preview[cid]={"tested_variants":len(candidates),"latest_success_variants":sum(bool(c.get("latest_success")) for c in candidates),"distinct_success_hosts":len(distinct),"primary_candidate":distinct[0] if distinct else None,"backup_candidates":distinct[1:3]}
+    report["backup_preview"]=backup_preview
     report["unidentified"]={"eligible":sum(not r.get("channel_id") for r in selected),"tested_this_run":sum(r["identity_status"]=="unidentified" for r in results),"successful_this_run":sum(r["identity_status"]=="unidentified" and r["success"] for r in results)}
     (ROOT/"reports/health_summary.json").write_text(json.dumps(report,indent=2)+"\n")
     print(json.dumps(report))
