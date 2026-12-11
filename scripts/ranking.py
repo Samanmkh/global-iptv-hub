@@ -63,3 +63,35 @@ def quality_preview(base, stability=None, tv_status=None, startup_ms=None, measu
     return dict(score=round(sum(components.values()),2),evidence_weight=sum(weights[k] for k in components),
                 missing=[k for k in weights if k not in components],components=components,
                 state="preview_only",publication_approved=False)
+
+def decoded_frame_rate(framehash, min_span=3):
+    """Decoded video frames per media second, not realtime throughput or unique motion."""
+    from fractions import Fraction
+    from collections import defaultdict
+    import re
+    timebases={}
+    intervals=defaultdict(set)
+    for line in framehash.splitlines():
+        match=re.fullmatch(r"#tb\s+(\d+):\s*(\d+/\d+)\s*",line)
+        if match:
+            try:
+                timebases[int(match[1])]=Fraction(match[2])
+            except (ValueError,ZeroDivisionError):
+                continue
+        elif line and not line.startswith("#"):
+            fields=line.split(",")
+            try:
+                idx,pts,duration=int(fields[0]),int(fields[2]),int(fields[3])
+                if duration>0:
+                    intervals[idx].add((pts,duration))
+            except (IndexError,ValueError):
+                continue
+    # The probe explicitly maps video first, audio second.
+    rows=sorted(intervals[0])
+    tb=timebases.get(0)
+    if not tb or tb<=0 or len(rows)<2:
+        return None
+    span=(max(p+d for p,d in rows)-rows[0][0])*tb
+    if span<min_span or span>30:
+        return None
+    return round(float(len(rows)/span),3)
