@@ -72,7 +72,7 @@ def check(source, labels):
 
 def main():
     sources=json.loads((ROOT/"config/sources.yml").read_text())["sources"]
-    ids={"parsatv","parsatv_mobile","caspianlive_farsi","irani_live","watream_iran","nikoo_directory","farsitvlive","persian_telebox","fatv","worldtvchannels_iran","livefarsi","persianity","zende_tv","pardeh_tv","iran_live_media","persian_tv_live","iranpro_tv","telewebion","gem_official_channels","persiana_official_channels","gem_official_live","ava_family_viewing","irani_regional_directory","irani_movies_directory","irib_kgkaku_reference","panjere_channel_directory"}
+    ids={"parsatv","parsatv_mobile","caspianlive_farsi","irani_live","watream_iran","nikoo_directory","farsitvlive","persian_telebox","fatv","worldtvchannels_iran","livefarsi","persianity","zende_tv","pardeh_tv","iran_live_media","persian_tv_live","iranpro_tv","telewebion","gem_official_channels","persiana_official_channels","gem_official_live","ava_family_viewing","irani_regional_directory","irani_movies_directory","irib_kgkaku_reference","panjere_channel_directory","nikoo_iranian","onetv_reference","afra_official","fouru_official","persiana_official_home","gem_official_gemtv","gem_official_classic","gem_satellite","persiana_official_schedule"}
     from compare_reference import label_key
     labels=[r["label"] for r in json.loads((ROOT/"data/novin_reference.json").read_text())["iran_rows"] if r["kind"]=="stream_label"]
     labels+=json.loads((ROOT/"data/persian_network_reference.json").read_text())["labels"]
