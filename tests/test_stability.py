@@ -110,3 +110,14 @@ class StabilityTests(unittest.TestCase):
     def test_ordinary_freeze_rejected(self):
         with patch("stability.decode_check",return_value=dict(success=True,media_wall_ratio=1.0,freeze_review=True)):
             self.assertFalse(check("https://example.org/live.m3u8")["success"])
+
+    def test_accepted_unpaced_metrics_match_success(self):
+        paced=dict(success=False,media_seconds=230,timeout=True,media_wall_ratio=.59)
+        unpaced=dict(success=True,media_seconds=300,timeout=False,media_wall_ratio=1.0,realtime_ok=True)
+        with patch("stability.receive_diagnostic",return_value=dict(success=True)), patch("stability.decode_check",side_effect=[paced,unpaced]):
+            result=check("https://example.org/live.m3u8",300)
+        self.assertTrue(result["success"])
+        self.assertFalse(result["timeout"])
+        self.assertEqual(result["media_seconds"],300)
+        self.assertTrue(result["paced"]["timeout"])
+        self.assertEqual(result["paced"]["media_seconds"],230)
