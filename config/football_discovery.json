@@ -1,11 +1,12 @@
 {
-  "checked": "2026-12-11",
+  "checked": "2026-12-12",
   "purpose": "Discovery of competition broadcast schedules; not direct playback authorization or verified TV playback",
   "sources": [
     {
       "name": "UEFA Champions League",
       "url": "https://www.uefa.com/uefachampionsleague/news/0253-0d82037aaedd-f371c464f919-1000--where-to-watch-the-champions-league-tv-broadcast-partners-streams/",
-      "kind": "official territorial rights"
+      "kind": "official territorial rights",
+      "competition": "UEFA Champions League"
     },
     {
       "name": "Football4Free",
@@ -15,7 +16,8 @@
     {
       "name": "MatchSloter",
       "url": "https://matchsloter.com/en/tv-rights/champions-league",
-      "kind": "secondary rights directory"
+      "kind": "secondary rights directory",
+      "competition": "UEFA Champions League"
     },
     {
       "name": "FIFA+ on DAZN",
@@ -25,7 +27,12 @@
     {
       "name": "TRT",
       "url": "https://www.trthaber.com/haber/spor/sampiyonlar-ligi-avrupa-ligi-ve-konferans-ligi-trtde-832018.html",
-      "kind": "official rights announcement"
+      "kind": "official rights announcement",
+      "competitions": [
+        "UEFA Champions League",
+        "UEFA Europa League",
+        "UEFA Conference League"
+      ]
     },
     {
       "name": "CBS Sports Golazo Network",
