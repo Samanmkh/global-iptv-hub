@@ -144,6 +144,7 @@ def main():
     from stability import run_stability
     with sqlite3.connect(DB) as db:
         run_stability(selected,db)
+        sustained={h:bool(ok) for h,ok in db.execute("SELECT url_hash,success FROM stability_checks ORDER BY checked_at,id")}
     # Reuse the runtime candidate addresses before the runner discards them.
     from experimental_playlist import publish_test
     with sqlite3.connect(DB) as db:
@@ -152,6 +153,9 @@ def main():
     (ROOT/"reports").mkdir(exist_ok=True)
     (ROOT/"reports/health_summary.json").write_text(json.dumps(report,indent=2)+"\n")
     # Preview only: group exact channel IDs, keep separate host candidates and no raw URLs.
+    from backup_ranking import choose_hosts
+    observations=json.loads((ROOT/"data/tv_observations.json").read_text())["observations"]
+    tv={h:o["status"] for o in observations if o.get("identity_exact") for h in o.get("stream_hashes",[])}
     from collections import defaultdict
     by_id=defaultdict(list)
     row_by_id={r["id"]:r for r in selected}
@@ -160,16 +164,11 @@ def main():
         cid=row.get("channel_id")
         if cid:
             host=urlsplit(row["url"]).hostname or ""
-            by_id[cid].append(dict(candidate,host_key=hashlib.sha256(host.encode()).hexdigest()[:16]))
+            h=hashlib.sha256(row["url"].encode()).hexdigest()
+            by_id[cid].append(dict(candidate,host_key=hashlib.sha256(host.encode()).hexdigest()[:16],stability=sustained.get(h),tv_status=tv.get(h)))
     backup_preview={}
     for cid,candidates in by_id.items():
-        ordered=sorted(candidates,key=lambda c:(not c.get("latest_success",False),c["state"]!="healthy_candidate",-(c.get("score") or 0),c["id"]))
-        distinct=[]
-        hosts=set()
-        for c in ordered:
-            if c.get("latest_success") and c["state"] in ("healthy_candidate","provisional") and c["host_key"] not in hosts:
-                distinct.append(c["id"])
-                hosts.add(c["host_key"])
+        distinct=choose_hosts(candidates)
         backup_preview[cid]={"tested_variants":len(candidates),"latest_success_variants":sum(bool(c.get("latest_success")) for c in candidates),"distinct_success_hosts":len(distinct),"primary_candidate":distinct[0] if distinct else None,"backup_candidates":distinct[1:3]}
     report["backup_preview"]=backup_preview
     report["unidentified"]={"eligible":sum(not r.get("channel_id") for r in selected),"tested_this_run":sum(r["identity_status"]=="unidentified" for r in results),"successful_this_run":sum(r["identity_status"]=="unidentified" and r["success"] for r in results)}
