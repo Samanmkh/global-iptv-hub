@@ -100,3 +100,15 @@ class SchedulingTests(unittest.TestCase):
         self.assertEqual(s["selected_success_recheck"],20)
         self.assertEqual(s["selected_new"],60)
         self.assertEqual(s["selected_retry"],40)
+
+    def test_recent_media_reserved_without_displacing_protected_slots(self):
+        rows=[row(i,"P0" if i<100 else "P1" if i<200 else "P2") for i in range(350)]
+        for r in rows:
+            r.update(channel_id=r["id"],feed_id="main")
+        recent={(str(i),"main") for i in range(340,350)} | {("99","main"),("199","main")}
+        batch,s=plan(rows,{},100,NOW,recent_media=recent)
+        self.assertEqual(len(batch),100)
+        self.assertEqual(s["recent_media_reserved_selected"],5)
+        self.assertGreaterEqual(s["selected_by_priority"]["P0"],25)
+        self.assertGreaterEqual(s["selected_by_priority"]["P1"],25)
+        self.assertFalse(any(r["id"] in ("99","199") for r in batch))
