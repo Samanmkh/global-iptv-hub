@@ -1,5 +1,5 @@
 {
-  "version": 8,
+  "version": 9,
   "created_on": "2026-12-09",
   "policy": {
     "default_enabled": false,
@@ -812,6 +812,36 @@
       "endpoint_status": "web_reference_verified",
       "rights_status": "pending",
       "note": "Official broadcaster metadata/contact; no verified direct media or external playback permission"
+    },
+    {
+      "id": "afra_official",
+      "url": "https://www.afratv.com/",
+      "kind": "broadcaster",
+      "priority": "P0",
+      "enabled": false,
+      "endpoint_status": "web_reference_verified",
+      "rights_status": "pending",
+      "note": "Official broadcaster information; direct external playback and permission not verified"
+    },
+    {
+      "id": "fouru_official",
+      "url": "https://4utv.tv/",
+      "kind": "broadcaster",
+      "priority": "P0",
+      "enabled": false,
+      "endpoint_status": "web_reference_verified",
+      "rights_status": "pending",
+      "note": "Official broadcaster information; direct external playback and permission not verified"
+    },
+    {
+      "id": "persiana_official_home",
+      "url": "https://persianagroup.com/",
+      "kind": "broadcaster",
+      "priority": "P0",
+      "enabled": false,
+      "endpoint_status": "web_reference_verified",
+      "rights_status": "pending",
+      "note": "Official broadcaster information; direct external playback and permission not verified"
     }
   ],
   "updated_on": "2026-12-09",
