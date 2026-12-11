@@ -120,3 +120,29 @@ class FixtureTests(unittest.TestCase):
                 request("fixtures","dummy")
         self.assertEqual(error.exception.details,{"categories":["plan"]})
         self.assertEqual(str(error.exception),"provider_error")
+
+    def test_reviewed_schedule_never_proves_playback(self):
+        from football_evidence import schedule_evidence
+        matches=normalize_matches([self.fixture()])
+        now=dt.datetime(2026,12,11,19,35,tzinfo=dt.timezone.utc)
+        record=dict(match_id="42",kickoff_utc=matches[0]["kickoff_utc"],
+            competition="Premier League",home="Home",away="Away",checked_at=now.isoformat(),
+            kind="official_fixture_schedule",programme_type="live",reviewed=True,
+            source_url="https://example.org/schedule",channel_id="Example.uk",territory="GB",
+            commentary_language="eng")
+        inventory=[dict(channel_id="Example.uk",streams={"hash1":[]})]
+        result=schedule_evidence(matches,[record],inventory,now)
+        self.assertEqual(len(result),1)
+        self.assertTrue(result[0]["channel_catalogued"])
+        self.assertEqual(result[0]["candidate_hashes"],1)
+        for key in ("broadcast_verified","playback_verified","access_verified","commentary_verified"):
+            self.assertFalse(result[0][key])
+        for changes in ({"programme_type":"replay"},{"reviewed":False},{"away":"Other"},
+                        {"kickoff_utc":"2026-12-11T21:00:00Z"},{"checked_at":"2026-12-08T00:00:00Z"},
+                        {"source_url":"http://example.org"},{"territory":""}):
+            self.assertEqual(schedule_evidence(matches,[dict(record,**changes)],inventory,now),[])
+
+    def test_coverage_marks_incomplete_and_missing_mapping(self):
+        from football_fixtures import competition_coverage
+        rows=competition_coverage(["MLS","World Cup qualifying"],[],[],{"status":"partial_or_error"})
+        self.assertEqual([r["observation_state"] for r in rows],["supplemental_incomplete","mapping_missing"])
