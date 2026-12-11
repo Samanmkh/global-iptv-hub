@@ -12,7 +12,7 @@ class PromotionTests(unittest.TestCase):
         self.url="https://archive.org/download/film/film.mp4"
         self.key=hashlib.sha256(self.url.encode()).hexdigest()
         self.record=dict(success=True,duration=3600,codec="h264",audio_codec="aac",checked_at=self.now.isoformat(),candidate=dict(title="Film",url=self.url,source="https://archive.org/details/film",license_claim="https://creativecommons.org/licenses/by/4.0/"))
-        self.approval=dict(approved=True,url=self.url,title="Film",work_id="film-1",rights_basis="Reviewed test fixture",identity_reference="Test fixture")
+        self.approval=dict(approved=True,url=self.url,title="Film",work_id="film-1",rights_basis="Reviewed test fixture",identity_reference="Test fixture",year=2025,year_reference="Synthetic fixture")
     def test_classification(self):
         self.assertEqual(classify(self.record),"feature_length_candidate")
         self.assertEqual(classify(dict(self.record,duration=81)),"short_or_episode_review")
@@ -56,3 +56,17 @@ class PromotionTests(unittest.TestCase):
         self.assertEqual(rows[0]["episode"],2)
         self.approval["episode"]=3
         self.assertEqual(select({self.key:self.record},{self.key:self.approval},self.now)[0],[])
+
+    def test_release_year_gate(self):
+        for year in (1999,None,2099):
+            self.approval["year"]=year
+            rows,report=select({self.key:self.record},{self.key:self.approval},self.now)
+            self.assertEqual(rows,[])
+            self.assertEqual(report[self.key],"release_year_review_required")
+        self.approval["year"]=2000
+        rows,_=select({self.key:self.record},{self.key:self.approval},self.now)
+        self.assertEqual(rows[0]["year"],2000)
+        self.record["candidate"]["year"]=2001
+        rows,report=select({self.key:self.record},{self.key:self.approval},self.now)
+        self.assertEqual(rows,[])
+        self.assertEqual(report[self.key],"release_year_mismatch")
