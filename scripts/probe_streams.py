@@ -21,6 +21,35 @@ MAX_WORKERS=5
 def run(args, timeout):
     return subprocess.run(args, capture_output=True, text=True, timeout=timeout, check=False)
 
+def run_framehash(args, timeout):
+    """Measure arrival of first decoded audio and video rows at the runner."""
+    import threading
+    started=time.monotonic()
+    first={}
+    lines=[]
+    with tempfile.TemporaryFile(mode="w+t") as errors:
+        with subprocess.Popen(args,stdout=subprocess.PIPE,stderr=errors,text=True,bufsize=1) as proc:
+            def drain():
+                for line in proc.stdout:
+                    lines.append(line)
+                    if not line.startswith("#"):
+                        fields=line.split(",")
+                        if len(fields)>=6 and fields[0].strip() in ("0","1"):
+                            first.setdefault(fields[0].strip(),round((time.monotonic()-started)*1000))
+            reader=threading.Thread(target=drain,daemon=True)
+            reader.start()
+            try:
+                proc.wait(timeout=timeout)
+            except subprocess.TimeoutExpired:
+                proc.kill()
+                proc.wait()
+                reader.join()
+                raise
+            reader.join()
+            errors.seek(0)
+            result=subprocess.CompletedProcess(args,proc.returncode,"".join(lines),errors.read())
+    return result,max(first.values()) if len(first)==2 else None
+
 def error_diagnostics(stderr, returncode):
     text=stderr.lower()
     patterns={"timestamp":("non-monoton","timestamp","invalid dts","invalid pts"),
@@ -52,7 +81,7 @@ def probe(url, local=False):
             result["error"]="missing_av_stream"
             return result
         # Frame hashes demonstrate that frames from both streams were actually decoded.
-        p=run(["ffmpeg","-nostdin",*common,"-rw_timeout","8000000","-i",url,"-map","0:v:0","-map","0:a:0","-t","8","-f","framehash","-"],30)
+        p,startup_ms=run_framehash(["ffmpeg","-nostdin",*common,"-rw_timeout","8000000","-i",url,"-map","0:v:0","-map","0:a:0","-t","8","-flush_packets","1","-f","framehash","-"],30)
         frames=[x.split(",") for x in p.stdout.splitlines() if x and not x.startswith("#")]
         # Exact decoded frame hashes can corroborate identical content, never identity.
         # Retain only bounded hash samples, not copyrighted frames or audio.
@@ -67,6 +96,7 @@ def probe(url, local=False):
         if result["success"]:
             from ranking import decoded_frame_rate
             result["measured_fps"]=decoded_frame_rate(p.stdout)
+            result["startup_ms"]=startup_ms
         else:
             result["error"]="decode_failed"
     except subprocess.TimeoutExpired:
@@ -185,7 +215,7 @@ def main():
         fresh=bool(t and 0<=(now-dt.datetime.fromisoformat(t)).total_seconds()<=48*3600)
         stability=sustained.get(h) if fresh else None
         tv_status=tv.get(h) if tv_fresh or tv.get(h) in ("stalled","no_playback") else None
-        q=quality_preview(candidate,stability,tv_status,measured_fps=candidate.get("measured_fps"))
+        q=quality_preview(candidate,stability,tv_status,startup_ms=candidate.get("startup_ms"),measured_fps=candidate.get("measured_fps"))
         host=urlsplit(row["url"]).hostname or ""
         quality_groups[(row["channel_id"],row.get("feed_id") or "")].append(dict(candidate,score=q["score"],quality=q,stability=stability,tv_status=tv_status,host_key=hashlib.sha256(host.encode()).hexdigest()[:16] if host else ""))
     report["quality_preview"]=[dict(channel_id=cid,feed_id=feed,options=choose_hosts(pool)[:3],candidate_scores=[dict(id=x["id"],**x["quality"]) for x in pool],independent_origins_verified=False) for (cid,feed),pool in sorted(quality_groups.items())]
