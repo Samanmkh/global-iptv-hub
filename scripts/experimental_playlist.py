@@ -10,18 +10,45 @@ from discovery_queue import public_candidate
 ROOT=Path(__file__).resolve().parents[1]
 GROUPS={"P0":"Test - Persian","P1":"Test - Sports","P2":"Test - English","P3":"Test - Other"}
 
-def build(rows, db, inventory, authorized, tv=None, stability=None):
+def browsing_group(item, priority):
+    if not item:
+        return GROUPS.get(priority,"Test - Other")
+    country=str(item.get("country") or "UNKNOWN").upper()
+    persian=priority=="P0" or bool(set(item.get("languages") or []) & {"fas","pes"})
+    network=str(item.get("network") or "").strip()
+    if persian and network.casefold() in {"gem","persiana","ava"}:
+        return "IR - "+network+" Group"
+    from group_channels import TOPICS
+    categories=set(item.get("categories") or [])
+    if persian:
+        cid=str(item.get("channel_id") or "").casefold()
+        national={"irib1.ir","irib2.ir","irib3.ir","irib4.ir","irib5.ir","irib6.ir","nasim.ir","tamasha.ir","iribmostanad.ir","iribomid.ir","ifilmpersian.ir","varzeshtv.ir"}
+        if cid in national:
+            return "IR - National"
+        if "local" in categories and country=="IR":
+            return "IR - Regional"
+    prefix="IR" if persian else country
+    for c in ("football","sports","news","movies","series","documentary","kids","music","entertainment","general"):
+        if c in categories:
+            return prefix+" - "+TOPICS[c]
+    if persian and country!="IR" and country!="UNKNOWN":
+        return "IR - Persian International"
+    return prefix+" - General"
+
+def build(rows, db, inventory, authorized, tv=None, stability=None, grouped=False):
     tv=tv or {}
     stability=stability or {}
     if authorized is not True:
         raise ValueError("Project owner authorization required")
     seen=set()
     names={}
+    metadata={}
     for item in inventory:
         cid=item.get("channel_id")
         if cid:
             for h in item.get("streams",{}):
                 names[(cid,h)]=item.get("name") or cid
+                metadata[(cid,h)]=item
     history={sid:h for sid,h in db.execute("SELECT s.id,s.url_hash FROM streams s JOIN checks c ON s.id=c.stream_id WHERE c.success=1 GROUP BY s.id,s.url_hash")}
     latest={}
     for sid,ok,result in db.execute("SELECT stream_id,success,result FROM checks ORDER BY checked_at,id"):
@@ -38,6 +65,8 @@ def build(rows, db, inventory, authorized, tv=None, stability=None):
         cid=row.get("channel_id")
         ok,result=latest[row["id"]]
         group=GROUPS.get(row.get("priority"),"Test - Other") if cid else "Test - Unidentified"
+        if grouped and cid:
+            group=browsing_group(metadata.get((cid,h)),row.get("priority"))
         if not ok or tv.get(h) in ("stalled","no_playback") or stability.get(h) is False:
             group="Test - Recheck"
         name=clean(names.get((cid,h)) or cid or "Unknown "+h[:10])
@@ -58,7 +87,7 @@ def publish_test(rows,db):
     observations=json.loads((ROOT/"data/tv_observations.json").read_text())["observations"]
     tv={h:o["status"] for o in observations if o.get("identity_exact") for h in o.get("stream_hashes",[])}
     stability={h:bool(ok) for h,ok in db.execute("SELECT url_hash,success FROM stability_checks ORDER BY checked_at,id")}
-    output,report=build(rows,db,inventory,policy.get("owner_authorized"),tv,stability)
+    output,report=build(rows,db,inventory,policy.get("owner_authorized"),tv,stability,grouped=True)
     stable=[r for r in output if r[4] and stability.get(r[3]) is True and tv.get(r[3]) not in ("stalled","no_playback")]
     atomic_write(ROOT/"global-stable-test.m3u",render(stable))
     report["stable_test_count"]=len(stable)
