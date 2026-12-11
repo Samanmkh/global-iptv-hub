@@ -9,6 +9,28 @@ def timestamp(value):
     except (AttributeError,ValueError,TypeError):
         return None
 
+def inventory_snapshot(inventory, eligible, latest, stable, now):
+    """Persist counts only, never URLs, hashes, tokens or provider identifiers."""
+    grouped={}
+    for row in inventory:
+        cid=row.get("channel_id")
+        if not isinstance(cid,str) or not cid:
+            continue
+        grouped.setdefault(cid,set()).update(row.get("streams") or {})
+    rows=[]
+    for cid, hashes in sorted(grouped.items()):
+        screened=hashes&eligible
+        rows.append(dict(channel_id=cid,candidate_count=len(hashes),
+            eligible_count=len(screened),latest_short_success=len(screened&latest),
+            latest_stable_success=len(screened&latest&stable)))
+    return dict(version=1,checked_at=now.isoformat(),channels=rows)
+
+def fresh_inventory(snapshot, now):
+    checked=timestamp(snapshot.get("checked_at"))
+    if snapshot.get("version")!=1 or not checked or checked>now or now-checked>timedelta(hours=6):
+        return []
+    return snapshot.get("channels",[])
+
 def schedule_evidence(matches, records, inventory, now):
     by_id={m["id"]:m for m in matches}
     channels={}
@@ -44,7 +66,10 @@ def schedule_evidence(matches, records, inventory, now):
         rows=channels.get(cid,[])
         result.append(dict(match_id=match["id"],kickoff_utc=match["kickoff_utc"],
             channel_id=cid,territory=record["territory"],schedule_evidence_reviewed=True,
-            channel_catalogued=bool(rows),candidate_hashes=len({h for row in rows for h in row.get("streams",{})}),
+            channel_catalogued=bool(rows),candidate_hashes=sum(row.get("candidate_count",0) for row in rows) if rows and all("candidate_count" in row for row in rows) else len({h for row in rows for h in row.get("streams",{})}),
+            eligible_candidates=sum(row.get("eligible_count",0) for row in rows),
+            latest_short_success=sum(row.get("latest_short_success",0) for row in rows),
+            latest_stable_success=sum(row.get("latest_stable_success",0) for row in rows),
             commentary_metadata=record.get("commentary_language"),commentary_verified=False,
             broadcast_verified=False,playback_verified=False,access_verified=False))
     return result
