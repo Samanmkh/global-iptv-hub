@@ -68,7 +68,7 @@ class SchedulingTests(unittest.TestCase):
         h.update({str(i):check(50,False) for i in range(10,40)})
         batch,s=plan(rows,h,100,NOW)
         self.assertEqual(len(batch),100)
-        self.assertEqual(s["selected_by_priority"]["P0"],35)
+        self.assertEqual(s["selected_by_priority"]["P0"],30)
         self.assertEqual(s["selected_success_recheck"],10)
         self.assertEqual(s["inventory_by_priority"]["P0"]["unseen"],0)
 
@@ -88,5 +88,15 @@ class SchedulingTests(unittest.TestCase):
         rows=[row(i,"P1") for i in range(40)]+[row(i,"P2") for i in range(40,180)]
         h={str(i):check(50,False) for i in range(40)}
         batch,summary=plan(rows,h,100,NOW)
-        self.assertGreaterEqual(summary["selected_by_priority"]["P1"],25)
+        self.assertEqual(summary["selected_by_priority"]["P1"],20)
         self.assertEqual(len(batch),100)
+
+    def test_lend_exhausted_reserves(self):
+        rows=[row(i,"P0" if i<40 else "P1" if i<80 else "P2") for i in range(180)]
+        h={str(i):check(50,False) for i in range(80)}
+        h.update({str(i):check(25,True) for i in range(20)})
+        batch,s=plan(rows,h,100,NOW)
+        self.assertEqual(len(batch),100)
+        self.assertEqual(s["selected_success_recheck"],20)
+        self.assertEqual(s["selected_new"],60)
+        self.assertEqual(s["selected_retry"],40)
