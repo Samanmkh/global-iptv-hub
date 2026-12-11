@@ -72,9 +72,10 @@ def check(source, labels):
 
 def main():
     sources=json.loads((ROOT/"config/sources.yml").read_text())["sources"]
-    ids={"parsatv","parsatv_mobile","caspianlive_farsi","irani_live","watream_iran","nikoo_directory","farsitvlive","persian_telebox","fatv","worldtvchannels_iran","livefarsi","persianity","zende_tv","pardeh_tv","iran_live_media","persian_tv_live","iranpro_tv","telewebion","gem_official_channels","persiana_official_channels"}
+    ids={"parsatv","parsatv_mobile","caspianlive_farsi","irani_live","watream_iran","nikoo_directory","farsitvlive","persian_telebox","fatv","worldtvchannels_iran","livefarsi","persianity","zende_tv","pardeh_tv","iran_live_media","persian_tv_live","iranpro_tv","telewebion","gem_official_channels","persiana_official_channels","gem_official_live","ava_family_viewing","irani_regional_directory","irani_movies_directory","irib_kgkaku_reference","panjere_channel_directory"}
     from compare_reference import label_key
     labels=[r["label"] for r in json.loads((ROOT/"data/novin_reference.json").read_text())["iran_rows"] if r["kind"]=="stream_label"]
+    labels+=json.loads((ROOT/"data/persian_network_reference.json").read_text())["labels"]
     labels=sorted({label_key(x) for x in labels})
     with ThreadPoolExecutor(max_workers=4) as pool:
         results=list(pool.map(lambda s:check(s,labels),[s for s in sources if s["id"] in ids]))
