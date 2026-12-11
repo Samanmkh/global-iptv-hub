@@ -89,11 +89,16 @@ def review_agenda(matches, now, horizon_hours=24):
                 completed=False))
     return sorted(out,key=lambda r:(r["due_utc"],r["event_key"]))
 
-def competition_coverage(targets, mapped_primary, matches):
+def competition_coverage(targets, mapped_primary, matches, supplemental=None):
     """Distinguish mapping from observed fixtures; absence is not lack of entitlement."""
     from collections import Counter
     counts=Counter(m["competition"] for m in matches)
+    supplemental=supplemental or {}
+    from api_football_fixtures import TARGETS as SUPPLEMENTAL_TARGETS
+    mapped_secondary=set(SUPPLEMENTAL_TARGETS.values())
     return [dict(competition=name,primary_mapping_available=name in mapped_primary,
+                 supplemental_mapping_defined=name in mapped_secondary,
+                 observation_state="fixtures_observed" if counts[name] else "no_fixtures_observed" if name in mapped_primary else "supplemental_incomplete" if name in mapped_secondary and supplemental.get("status")!="ok" else "no_fixtures_observed" if name in mapped_secondary else "mapping_missing",
                  observed_fixtures=counts[name],
                  observed_providers=sorted({m["provider"] for m in matches if m["competition"]==name}),
                  broadcast_verified=False) for name in targets]
@@ -153,7 +158,7 @@ def main():
     print(json.dumps({"supplemental":report["supplemental"]}))
     report["broadcaster_review"]=broadcaster_review(matches,report["due_windows"],config["sources"])
     report["review_agenda"]=review_agenda(matches,now)
-    report["competition_coverage"]=competition_coverage(config["competitions"],report["mapped_available"],matches)
+    report["competition_coverage"]=competition_coverage(config["competitions"],report["mapped_available"],matches,report["supplemental"])
     print(json.dumps({"review_agenda_count":len(report["review_agenda"]),"competition_coverage":report["competition_coverage"]}))
     path=ROOT/"reports/football_fixtures.json"
     path.parent.mkdir(exist_ok=True)
