@@ -55,17 +55,22 @@ def refresh(prior,fetch=fetch_page):
     old=prior.setdefault("candidates",{})
     cursors=prior.setdefault("pages",{})
     report={}
+    from vod_year_policy import release_year
+    current=datetime.now(timezone.utc).year
     initial=len(old)
     successes=0
     for category,query in QUERIES.items():
-        page=max(1,int(cursors.get(category,1)))
+        page=max(1,int(cursors.get("year_v2:"+category,1)))
+        query+=f" AND year:[2000 TO {current}]"
         summary={"backfill_page":page,"requests_ok":0,"seen":0,"errors":[]}
         matched=set()
-        for mode,p,sort in (("recent",1,"publicdate desc"),("backfill",page,"identifier asc")):
+        for mode,p,sort in (("recent",1,"year desc"),("backfill",page,"year desc")):
             try:
                 docs,total=fetch(query,p,sort)
                 items=parse_items(docs,category)
                 for ident,item in items.items():
+                    if release_year(item.get("year"),current) is None:
+                        continue
                     previous=old.get(ident,{})
                     item["discovered_categories"]=sorted(set(previous.get("discovered_categories",[]))|{category})
                     old[ident]=item
@@ -75,7 +80,7 @@ def refresh(prior,fetch=fetch_page):
                 summary["requests_ok"]+=1
                 successes+=1
                 if mode=="backfill":
-                    cursors[category]=next_page(page,total)
+                    cursors["year_v2:"+category]=next_page(page,total)
             except (OSError,ValueError,KeyError,TypeError) as exc:
                 summary["errors"].append({"mode":mode,"type":type(exc).__name__})
         summary["seen"]=len(matched)
