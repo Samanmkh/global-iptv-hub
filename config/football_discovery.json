@@ -57,6 +57,24 @@
       "url": "https://www.dazn.com/en-GB/help/articles/36029102113053-fifa-on-dazn-everything-you-need-to-know",
       "kind": "official service FAQ",
       "content": "selected live matches and replays; territory varies"
+    },
+    {
+      "name": "AFA Play",
+      "url": "https://afaplay.tv/lpf-live",
+      "kind": "official subscription viewing",
+      "competition": "Argentina Primera Division"
+    },
+    {
+      "name": "1190 Sports",
+      "url": "https://www.1190sports.com/es/portfolio/liga-argentina",
+      "kind": "rights holder portfolio 2021–2026; renewal unverified",
+      "competition": "Argentina Primera Division"
+    },
+    {
+      "name": "Live Soccer TV Argentina",
+      "url": "https://www.livesoccertv.com/competitions/argentina/primera-division/watch/international/",
+      "kind": "secondary broadcaster directory",
+      "competition": "Argentina Primera Division"
     }
   ],
   "competitions": [
@@ -92,5 +110,17 @@
     "event_live": false,
     "commentary_verified": false,
     "playback_verified": false
-  }
+  },
+  "fixture_provider_candidates": [
+    {
+      "name": "TheSportsDB",
+      "url": "https://www.thesportsdb.com/docs/api",
+      "status": "review free tier coverage and terms; not connected"
+    },
+    {
+      "name": "API-Football",
+      "url": "https://www.api-football.com/",
+      "status": "review season restrictions and quota; not connected"
+    }
+  ]
 }
