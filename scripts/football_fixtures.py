@@ -1,0 +1,100 @@
+"""Fetch football-data.org fixtures and compute bounded match-relative review windows.
+No stream discovery, probing or publication is performed by this module.
+"""
+import datetime as dt
+import json
+import os
+import urllib.request
+import urllib.parse
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+ROOT=Path(__file__).resolve().parents[1]
+UTC=dt.timezone.utc
+ISTANBUL=ZoneInfo("Europe/Istanbul")
+BASE="https://api.football-data.org/v4/"
+TARGETS={"CL":"UEFA Champions League","PL":"Premier League","PD":"La Liga",
+         "SA":"Serie A","BL1":"Bundesliga","FL1":"Ligue 1","EL":"UEFA Europa League",
+         "PPL":"Primeira Liga","DED":"Eredivisie","BSA":"Brasileirao","WC":"FIFA World Cup",
+         "EC":"UEFA EURO","CLI":"Copa Libertadores"}
+ACTIVE={"TIMED","SCHEDULED","IN_PLAY","PAUSED","EXTRA_TIME","PENALTY_SHOOTOUT"}
+WINDOWS=(("pre_match",-30,30),("kickoff",5,20),("mid_match",45,20),("post_match",135,30))
+
+def fetch(resource,token,params=None):
+    url=BASE+resource+("?"+urllib.parse.urlencode(params) if params else "")
+    req=urllib.request.Request(url,headers={"X-Auth-Token":token,"Accept":"application/json"})
+    with urllib.request.urlopen(req,timeout=30) as response:
+        raw=response.read(8_000_001)
+    if len(raw)>8_000_000:
+        raise ValueError("response too large")
+    return json.loads(raw)
+
+def normalize_matches(rows):
+    result={}
+    for row in rows:
+        code=(row.get("competition") or {}).get("code")
+        if code not in TARGETS or row.get("id") is None:
+            continue
+        try:
+            kickoff=dt.datetime.fromisoformat(row["utcDate"].replace("Z","+00:00"))
+            if kickoff.tzinfo is None:
+                continue
+            kickoff=kickoff.astimezone(UTC)
+        except (KeyError,ValueError,TypeError):
+            continue
+        result[str(row["id"])]=dict(id=str(row["id"]),competition=TARGETS[code],code=code,
+             kickoff_utc=kickoff.isoformat(),kickoff_istanbul=kickoff.astimezone(ISTANBUL).isoformat(),
+             home=(row.get("homeTeam") or {}).get("name"),away=(row.get("awayTeam") or {}).get("name"),
+             status=row.get("status"),provider="football-data.org",broadcast_verified=False,
+             playback_verified=False)
+    return sorted(result.values(),key=lambda x:(x["kickoff_utc"],x["id"]))
+
+def due_windows(matches,now):
+    out=[]
+    for match in matches:
+        status=match["status"]
+        kickoff=dt.datetime.fromisoformat(match["kickoff_utc"])
+        if status not in ACTIVE and status!="FINISHED":
+            continue
+        for phase,offset,grace in WINDOWS:
+            if status=="FINISHED" and phase!="post_match":
+                continue
+            if phase=="post_match" and status!="FINISHED":
+                continue
+            start=kickoff+dt.timedelta(minutes=offset)
+            if start<=now<start+dt.timedelta(minutes=grace):
+                out.append(dict(event_key=match["id"]+":"+match["kickoff_utc"]+":"+phase,
+                    match_id=match["id"],phase=phase,due_utc=start.isoformat(),
+                    expires_utc=(start+dt.timedelta(minutes=grace)).isoformat(),
+                    action="review_broadcaster_evidence",completed=False))
+    return out
+
+def main():
+    token=os.environ.get("FOOTBALL_DATA_API_TOKEN")
+    if not token:
+        raise SystemExit("FOOTBALL_DATA_API_TOKEN missing")
+    now=dt.datetime.now(UTC)
+    competitions=fetch("competitions",token)["competitions"]
+    available={c.get("code") for c in competitions}
+    codes=sorted(set(TARGETS)&available)
+    if not codes:
+        raise SystemExit("No mapped competitions returned by provider")
+    date_from=(now-dt.timedelta(days=1)).date().isoformat()
+    date_to=(now+dt.timedelta(days=3)).date().isoformat()
+    data=fetch("matches",token,dict(dateFrom=date_from,dateTo=date_to,competitions=",".join(codes)))
+    matches=normalize_matches(data["matches"])
+    config=json.loads((ROOT/"config/football_discovery.json").read_text())
+    report=dict(provider="football-data.org",checked_at=now.isoformat(),date_from=date_from,
+       date_to_exclusive=date_to,target_count=len(config["competitions"]),
+       mapped_available=[TARGETS[c] for c in codes],
+       not_confirmed=sorted(set(config["competitions"])-{TARGETS[c] for c in codes}),
+       matches=matches,due_windows=due_windows(matches,now),
+       note="Schedule metadata only. Status may be delayed. Windows are pending review, not executed tests.")
+    path=ROOT/"reports/football_fixtures.json"
+    path.parent.mkdir(exist_ok=True)
+    path.write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
+    print(json.dumps(dict(matches=len(matches),due_windows=len(report["due_windows"]),
+       mapped_available=report["mapped_available"],not_confirmed=report["not_confirmed"])))
+
+if __name__=="__main__":
+    main()
