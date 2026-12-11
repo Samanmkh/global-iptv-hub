@@ -159,7 +159,16 @@ def main():
             latest[sid]=dict(checked_at=checked,success=bool(success))
         for sid,count in db.execute("SELECT stream_id,SUM(success) FROM checks GROUP BY stream_id"):
             latest[sid]["successes"]=count or 0
-        batch,schedule=plan(selected,latest,args.limit)
+        from media_recency import fresh_preferences, eligible_media_ids
+        recent_media=set()
+        try:
+            snapshot=json.loads((ROOT/"data/media_recency.json").read_text())
+            inventory=json.loads((ROOT/"reports/channel_inventory.json").read_text())
+            allowed=eligible_media_ids(inventory)
+            recent_media={key for key in fresh_preferences(snapshot,dt.datetime.now(dt.timezone.utc)) if key[0] in allowed}
+        except (OSError,ValueError,TypeError,KeyError):
+            pass
+        batch,schedule=plan(selected,latest,args.limit,recent_media=recent_media)
         results=[]
         with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
             for row,result in zip(batch,pool.map(lambda r:probe(r["url"]),batch)):
