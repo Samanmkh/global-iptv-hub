@@ -29,7 +29,7 @@ def plan(rows, history, limit, now=None):
             fresh.append(r)
             continue
         t=datetime.fromisoformat(h["checked_at"])
-        interval=timedelta(hours=24 if h["success"] else 48)
+        interval=timedelta(hours=24 if h["success"] else (6 if h.get("successes",0)>0 else 48))
         if now-t>=interval:
             retry.append(r)
         else:
