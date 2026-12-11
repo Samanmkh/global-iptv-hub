@@ -245,3 +245,7 @@ Manual run 48645338948 passed 153/153 tests, 68/100 short probes, 2206 historica
 - New sustained checks reject freeze flags; paired unpaced acceptance requires success, ratio >= 0.95, bounded startup/gaps and realtime_ok. Existing historical stability results are not retroactively reclassified. Core identity coverage report is inventory-only, not unique playable-channel count. Changes await CI verification.
 - Cloudflare backup Worker configured with GITHUB_TOKEN secret; live UTC cron `53 1-23/2 * * *`, VOD `7 1,7,13,19 * * *`. VOD #18 succeeded around 04:08 Istanbul, dispatch consistent with backup; Cloudflare logs not yet verified. Live backup pending verification. Token expiry 2027-03-11; reminder March 4 at 17:00 Istanbul. Never store secret in repo.
 - Preserve global-test.m3u URL; SS IPTV and IPTV Smarters compatibility tests pending on user devices.
+
+
+### Recovery policy — 2026-12-11
+Never permanently discard a candidate solely on a failed playback test. Keep historical checks and previously working streams; experimental playlist retains failed variants in Test - Recheck. Previously successful but currently failing eligible candidates become due for short retest after six hours rather than 48, subject to existing quotas and host limits; never-successful candidates remain on 48-hour retry, successful candidates on 24-hour refresh. Eligibility is not a guarantee of scheduling or playback. CI verification pending. No change to publication permission rules.
