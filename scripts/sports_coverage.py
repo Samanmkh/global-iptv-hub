@@ -48,7 +48,7 @@ def persian_lineup_coverage(inventory, reference, latest_success, stable_success
     index=defaultdict(list)
     def key(name):
         import re
-        return re.sub(r"\s+(?:hd|fhd|uhd|4k)$","",normalize(name))
+        return re.sub(r"\s+(?:hd|fhd|uhd|4k)$","",normalize(str(name or "").replace("+"," plus ")))
     for row in inventory:
         if not row.get("channel_id") or not (set(row.get("languages") or []) & {"fas","pes"}):
             continue
