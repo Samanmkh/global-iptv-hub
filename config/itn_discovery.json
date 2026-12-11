@@ -1,0 +1,41 @@
+{
+  "updated": "2026-12-11",
+  "channel": "Iran TV Network (ITN)",
+  "candidate_ids": [
+    "TVITN.ir",
+    "IranTVNetwork.us"
+  ],
+  "identity_status": "Shared broadcaster website reported by directories; feed equivalence unverified",
+  "target_independent_origins": 3,
+  "references": [
+    {
+      "url": "https://tvitn.com/",
+      "kind": "broadcaster_website"
+    },
+    {
+      "url": "https://iptv-org.github.io/channels/us/IranTVNetwork",
+      "kind": "metadata"
+    },
+    {
+      "url": "https://www.irani.live/en/live/itn/",
+      "kind": "public_viewing_page"
+    },
+    {
+      "url": "https://fatv.live/fa/watch/itn-179y82i",
+      "kind": "public_viewing_page"
+    },
+    {
+      "url": "https://persianhub1.com/details/live/itn-ir",
+      "kind": "public_viewing_page"
+    },
+    {
+      "url": "https://invisiblenetwork.ai/live/TVITN.ir?play=1",
+      "kind": "directory"
+    },
+    {
+      "url": "https://www.youtube.com/channel/UCqDvuCpJPDhUaYFZdYZiWyg",
+      "kind": "broadcaster_channel"
+    }
+  ],
+  "policy": "Discovery only. Do not extract restricted player URLs or assume independent origins. Verify public direct playback, publication permission, identity, origin and stability before promotion."
+}
