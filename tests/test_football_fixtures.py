@@ -146,3 +146,23 @@ class FixtureTests(unittest.TestCase):
         from football_fixtures import competition_coverage
         rows=competition_coverage(["MLS","World Cup qualifying"],[],[],{"status":"partial_or_error"})
         self.assertEqual([r["observation_state"] for r in rows],["supplemental_incomplete","mapping_missing"])
+
+    def test_inventory_snapshot_deduplicates_and_excludes_stream_details(self):
+        import json
+        from football_evidence import inventory_snapshot
+        now=dt.datetime(2026,12,11,19,35,tzinfo=dt.timezone.utc)
+        inventory=[dict(channel_id="Example.uk",streams={"secret-hash-a":["secret-source"]}),
+                   dict(channel_id="Example.uk",streams={"secret-hash-a":[],"secret-hash-b":[]})]
+        snapshot=inventory_snapshot(inventory,{"secret-hash-a"},{"secret-hash-a"},{"secret-hash-a"},now)
+        self.assertEqual(snapshot["channels"],[dict(channel_id="Example.uk",candidate_count=2,
+            eligible_count=1,latest_short_success=1,latest_stable_success=1)])
+        self.assertNotIn("secret-",json.dumps(snapshot))
+
+    def test_inventory_snapshot_freshness(self):
+        from football_evidence import inventory_snapshot, fresh_inventory
+        now=dt.datetime(2026,12,11,19,35,tzinfo=dt.timezone.utc)
+        snapshot=inventory_snapshot([dict(channel_id="Example.uk",streams={})],set(),set(),set(),now)
+        self.assertEqual(len(fresh_inventory(snapshot,now)),1)
+        self.assertEqual(fresh_inventory(snapshot,now+dt.timedelta(hours=7)),[])
+        self.assertEqual(fresh_inventory(snapshot,now-dt.timedelta(minutes=1)),[])
+        self.assertEqual(fresh_inventory(dict(snapshot,version=2),now),[])
