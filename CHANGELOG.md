@@ -257,3 +257,7 @@ Short probe scheduler now receives historical successful-check counts from SQLit
 
 ### ITN and alternate-source priority — 2026-12-11
 User explicitly prioritizes ITN recovery and independent backup feeds for major Persian channels. Added TVITN.ir and IranTVNetwork.us to exact core IDs without merging them. Added config/itn_discovery.json with seven broadcaster/directory/viewing references, discovery-only; direct playback URLs, origin independence, feed equivalence and publication permission not verified. Aim for three independent origins where legitimately available, not a guaranteed count. Preserve all historical checks; one failure never permanently discards a candidate. Proposed primary/backup selection and country/category/network grouping remain pending implementation and CI verification. Existing playlist unchanged.
+
+
+### Group and backup preview — 2026-12-11
+Added distinct catalogued channel-ID counts per proposed group using existing group_channels.groups. Short-probe report now previews one primary and up to two backup candidate IDs from different hostnames among recent latest-success healthy/provisional variants, using existing ranking; raw URLs not exposed. Summary includes coverage and core-channel details. Channel ID is not feed equivalence, distinct hostname is not independent infrastructure, and short-probe ranking does not establish sustained stability or publication permission. Preview only; no playlist changes or permanent removals. CI verification pending.
