@@ -147,6 +147,10 @@ def main():
     runtime=ROOT/"reports/eligible_candidate_hashes.json"
     if runtime.exists():
         eligible=set(json.loads(runtime.read_text()))
+        from football_evidence import inventory_snapshot
+        from datetime import datetime, timezone
+        snapshot=inventory_snapshot(inventory,eligible,{h for h,ok in all_latest.items() if ok},{h for h,ok in stable.items() if ok},datetime.now(timezone.utc))
+        (ROOT/"data/football_channel_snapshot.json").write_text(json.dumps(snapshot,separators=(",",":"))+"\n")
         report["persian_discovery_gaps"]=persian_discovery_gaps(inventory,lineup,eligible,set(all_latest),{h for h,ok in all_latest.items() if ok},{h for h,ok in stable.items() if ok})
     else:
         report["persian_discovery_gaps"]={"status":"eligibility_snapshot_unavailable"}
