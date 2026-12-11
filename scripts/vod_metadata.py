@@ -45,7 +45,7 @@ def refresh(candidates,prior,fetcher=fetch,limit=LIMIT):
     # Reserve a quarter for general discovery so missing license metadata is not ignored.
     preferred=sorted(eligible,key=rank)[:max(0,limit*3//4)]
     chosen=set(preferred)
-    general=sorted((k for k in eligible if k not in chosen),key=rank)
+    general=sorted((k for k in eligible if k not in chosen),key=lambda k:(rank(k)[0],not rank(k)[1],*rank(k)[2:]))
     keys=preferred+general[:max(0,limit-len(preferred))]
     ok=0
     for key in keys:
