@@ -203,3 +203,26 @@ class FixtureTests(unittest.TestCase):
                         {"start":"2026-12-11T21:00:00+00:00"}):
             self.assertEqual(proposals(matches,[dict(p,**changes)],now)["total"],0)
         self.assertEqual(proposals(matches+[dict(matches[0],id="43")],[p],now)["total"],0)
+
+    def test_cached_event_review_recomputes_due_windows_without_api(self):
+        from football_event_review import build_review
+        from unittest.mock import patch
+        now=dt.datetime(2026,12,11,20,10,tzinfo=dt.timezone.utc)
+        cache=dict(checked_at="2026-12-11T19:30:00+00:00",
+                   matches=normalize_matches([self.fixture()]),due_windows=[])
+        with patch("urllib.request.urlopen",side_effect=AssertionError("unexpected network")):
+            report=build_review(cache,{},[],{},now)
+        self.assertEqual(report["api_requests"],0)
+        self.assertEqual(report["status"],"ok")
+        self.assertEqual(report["due_windows"][0]["phase"],"kickoff")
+        self.assertEqual(report["review_queue"]["tasks"][0]["state"],"schedule_missing")
+        self.assertFalse(report["review_queue"]["tasks"][0]["completed"])
+
+    def test_cached_event_review_rejects_stale_missing_future(self):
+        from football_event_review import build_review
+        now=dt.datetime(2026,12,11,20,10,tzinfo=dt.timezone.utc)
+        for checked in (None,"2026-12-11T17:59:00+00:00","2026-12-11T20:11:00+00:00"):
+            report=build_review({"checked_at":checked}, {},[],{},now)
+            self.assertEqual(report["status"],"fixture_cache_stale_or_missing")
+            self.assertEqual(report["review_queue"]["total"],0)
+            self.assertEqual(report["api_requests"],0)
