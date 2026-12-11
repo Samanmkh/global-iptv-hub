@@ -21,7 +21,7 @@ IRAN_DURATION=300
 IRAN_LIMIT=4
 IRAN_DIAGNOSTIC_DURATION=60
 IRAN_DIAGNOSTIC_TIMEOUT=90
-IRAN_METHOD="realtime_v4_paired"
+IRAN_METHOD="realtime_v5_paired"
 PAIR_HASHES={"405ab427442acc28b16ca3ba4eb6eebdf924929aeae8b7e5974b441101d498b0","81abbd33071e0e6e936ec2c2b934a8a7c2fb13f38081066597cf255bc727015e","3c0b8bf77c4a26102b898c308fc46f9df39852122258934dc969833a9a178559","66ca3d8500430c97a4ddbf05a8402c3d1186820f92b9a5f9ccf4cbdad4a4ed33"}
 
 def is_iran(row):
@@ -162,16 +162,17 @@ def check(url,duration=DURATION):
     receive=receive_diagnostic(url)
     paced=decode_check(url,duration,True)
     unpaced=decode_check(url,duration,False)
-    paced.update(method=IRAN_METHOD,receive=receive,unpaced=unpaced,
-                 diagnostic=paired_class(paced,unpaced))
+    diagnostic=paired_class(paced,unpaced)
     # Preserve paired diagnostics; accept unpaced only with real-time throughput and bounded gaps.
     unpaced_qualified = (unpaced.get("success") and unpaced.get("media_wall_ratio",0)>=0.95
                          and unpaced.get("realtime_ok") and not unpaced.get("freeze_review"))
     paced_qualified = bool(paced["success"] and paced.get("media_wall_ratio",0)>=0.95 and not paced.get("freeze_review"))
-    paced["paced_success"] = bool(paced["success"])
-    paced["accepted_unpaced"] = bool(unpaced_qualified and not paced_qualified)
-    paced["success"] = bool(paced_qualified or unpaced_qualified)
-    return paced
+    accepted_unpaced=bool(unpaced_qualified and not paced_qualified)
+    result=dict(unpaced if accepted_unpaced else paced)
+    result.update(method=IRAN_METHOD,receive=receive,paced=dict(paced),unpaced=unpaced,
+                  diagnostic=diagnostic,paced_success=bool(paced["success"]),
+                  accepted_unpaced=accepted_unpaced,success=bool(paced_qualified or unpaced_qualified))
+    return result
 
 def choose(rows, passed, prior, observations, limit=LIMIT):
     tv={h:o["status"] for o in observations if o.get("identity_exact") for h in o.get("stream_hashes",[])}
