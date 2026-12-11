@@ -24,5 +24,24 @@ class RankingTests(unittest.TestCase):
         self.assertEqual(rank([check(60)],NOW)["state"],"stale")
     def test_unknown_tv(self):
         self.assertEqual(rank([check()],NOW)["tv_compatibility"],"untested")
+    def test_future_observation_ignored(self):
+        self.assertEqual(rank([check(-1)],NOW)["state"],"untested")
+        self.assertTrue(rank([check(-1,False),check()],NOW)["latest_success"])
+
+    def test_quality_preview_unknown_is_not_measured(self):
+        from ranking import quality_preview
+        result=quality_preview(rank([check()],NOW))
+        self.assertEqual(result["evidence_weight"],40)
+        self.assertIn("startup",result["missing"])
+        self.assertIn("fps",result["missing"])
+        self.assertFalse(result["publication_approved"])
+
+    def test_quality_preview_sustained_beats_resolution(self):
+        from ranking import quality_preview
+        base=rank([check()],NOW)
+        stable=quality_preview(dict(base,height=720),stability=True)
+        unstable=quality_preview(dict(base,height=2160),stability=False)
+        self.assertGreater(stable["score"],unstable["score"])
+
 if __name__=="__main__":
     unittest.main()
