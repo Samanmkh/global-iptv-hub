@@ -154,6 +154,13 @@ def main():
         report["persian_discovery_gaps"]=persian_discovery_gaps(inventory,lineup,eligible,set(all_latest),{h for h,ok in all_latest.items() if ok},{h for h,ok in stable.items() if ok})
     else:
         report["persian_discovery_gaps"]={"status":"eligibility_snapshot_unavailable"}
+    requested=lineup.get("owner_priority_channels",{})
+    if "persian_discovery_gaps" in report:
+        gap_rows=report["persian_discovery_gaps"].get("rows",[])
+        report["owner_priority_channels"]=[dict(label=label,priority=meta.get("priority"),
+            preferred_group=meta.get("preferred_group"),
+            coverage=next((row for row in gap_rows if row["label"].casefold()==label.casefold()),None))
+            for label,meta in requested.items()]
     report["persian_lineup"]=persian_lineup_coverage(inventory,lineup,{h for h,ok in all_latest.items() if ok},{h for h,ok in stable.items() if ok})
     (ROOT/"reports/sports_coverage.json").write_text(json.dumps(report,indent=2)+"\n")
     print(json.dumps({"sports_coverage":report}))
