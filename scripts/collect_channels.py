@@ -173,6 +173,8 @@ def main():
         path.write_text(json.dumps({"streams":candidates}),encoding="utf-8")
         path.chmod(0o600)
         summary["discovered_probe_candidates"]=len(candidates)
+        # Hash-only eligibility snapshot survives deletion of the runtime URL file.
+        (target/"eligible_candidate_hashes.json").write_text(json.dumps(sorted({digest(s["url"]) for s in candidates+existing}))+"\n")
     (target/"collection_summary.json").write_text(json.dumps(summary,indent=2)+"\n")
     print(json.dumps(summary,ensure_ascii=False))
 if __name__=="__main__":
