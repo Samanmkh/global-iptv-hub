@@ -3,7 +3,7 @@ from datetime import datetime, timezone
 
 def rank(checks, now=None):
     now=now or datetime.now(timezone.utc)
-    checks=sorted(checks,key=lambda x:x["checked_at"],reverse=True)
+    checks=sorted((c for c in checks if datetime.fromisoformat(c["checked_at"])<=now),key=lambda x:datetime.fromisoformat(x["checked_at"]),reverse=True)
     # Keep one independent observation per six-hour UTC bucket.
     buckets={}
     for c in checks:
@@ -39,3 +39,27 @@ def rank(checks, now=None):
     elif len(recent)>=5 and rate>=0.8:
         state="healthy_candidate"
     return {"score":score,"state":state,"observations":len(recent),"success_rate":round(rate,4),"latest_success":bool(latest["success"]),"height":height,"tv_compatibility":"untested","startup_latency":"unmeasured","publication_approved":False}
+
+def quality_preview(base, stability=None, tv_status=None, startup_ms=None, measured_fps=None):
+    """Provisional weighted score. Unknown observations contribute no points."""
+    from math import isfinite
+    def numeric(x):
+        return isinstance(x,(int,float)) and not isinstance(x,bool) and isfinite(x) and x>=0
+    components={}
+    if stability is not None:
+        components["sustained"]=35*float(stability is True)
+    if numeric(base.get("success_rate")) and base.get("observations",0)>0:
+        n=base["observations"]
+        components["history"]=25*min(1,(base["success_rate"]*n+1)/(n+2))
+    if numeric(base.get("height")) and base["height"]>0:
+        components["resolution"]=15*min(1,base["height"]/1080)
+    if tv_status in ("played","stalled","no_playback"):
+        components["tv"]=10*float(tv_status=="played")
+    if numeric(startup_ms):
+        components["startup"]=10*max(0,1-startup_ms/10000)
+    if numeric(measured_fps):
+        components["fps"]=5*min(1,measured_fps/50)
+    weights={"sustained":35,"history":25,"resolution":15,"tv":10,"startup":10,"fps":5}
+    return dict(score=round(sum(components.values()),2),evidence_weight=sum(weights[k] for k in components),
+                missing=[k for k in weights if k not in components],components=components,
+                state="preview_only",publication_approved=False)
