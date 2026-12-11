@@ -65,6 +65,37 @@ def persian_lineup_coverage(inventory, reference, latest_success, stable_success
                            latest_short_and_stable_success=len(hashes&latest_success&stable_success)))
     return output
 
+def persian_discovery_gaps(inventory, reference, eligible, tested, latest_success, stable_success):
+    """Separate exact-name discovery gaps from screening and playback gaps."""
+    from collections import Counter, defaultdict
+    index=defaultdict(list)
+    def key(name):
+        import re
+        return re.sub(r"\s+(?:hd|fhd|uhd|4k)$","",normalize(str(name or "").replace("+"," plus ")))
+    for row in inventory:
+        for name in {row.get("name") or "",*(row.get("alt_names") or [])}:
+            if key(name):
+                index[key(name)].append(row)
+    rows=[]
+    for label in reference["labels"]:
+        matches=index.get(key(label),[])
+        resolved=[r for r in matches if r.get("channel_id") and set(r.get("languages") or []) & {"fas","pes"}]
+        ids={r["channel_id"] for r in resolved}
+        hashes={h for r in resolved for h in r.get("streams",{})}
+        screened=hashes&eligible
+        observed=screened&tested
+        passed=screened&latest_success
+        stable=passed&stable_success
+        state=("identity_review" if matches else "not_catalogued") if not ids else (
+            "ambiguous_identity" if len(ids)>1 else "no_eligible_candidate" if not screened else
+            "stable_observed" if stable else "short_success" if passed else
+            "untested_candidate" if screened-observed else "latest_checks_failed")
+        rows.append(dict(label=label,state=state,identities=sorted(ids),candidate_hashes=len(hashes),
+                         eligible=len(screened),untested=len(screened-observed),latest_success=len(passed),
+                         stable_observed=len(stable),source_ids=sorted({s for r in resolved for sources in r.get("streams",{}).values() for s in sources})))
+    return dict(counts=dict(Counter(r["state"] for r in rows)),rows=rows,
+                note="Exact metadata only; source IDs are not independent origins. Latest observations are not freshness or permission guarantees.")
+
 def quality_summary(rows):
     from collections import Counter
     from fractions import Fraction
@@ -94,6 +125,13 @@ def main():
     report={"quality":quality_summary([r for ok,r in latest.values() if ok]),"basis":"Metadata family matches, not feed or rights verification","families":coverage(inventory,reference,successful)}
     report["football_readiness"]=football_readiness(inventory,{h for h,ok in all_latest.items() if ok},{h for h,ok in stable.items() if ok})
     lineup=json.loads((ROOT/"data/persian_network_reference.json").read_text())
+    runtime=ROOT/"reports/runtime_probe_candidates.json"
+    if runtime.exists():
+        import hashlib
+        eligible={hashlib.sha256(s["url"].encode()).hexdigest() for s in json.loads(runtime.read_text())["streams"]}
+        report["persian_discovery_gaps"]=persian_discovery_gaps(inventory,lineup,eligible,set(all_latest),{h for h,ok in all_latest.items() if ok},{h for h,ok in stable.items() if ok})
+    else:
+        report["persian_discovery_gaps"]={"status":"runtime_candidates_unavailable"}
     report["persian_lineup"]=persian_lineup_coverage(inventory,lineup,{h for h,ok in all_latest.items() if ok},{h for h,ok in stable.items() if ok})
     (ROOT/"reports/sports_coverage.json").write_text(json.dumps(report,indent=2)+"\n")
     print(json.dumps({"sports_coverage":report}))
