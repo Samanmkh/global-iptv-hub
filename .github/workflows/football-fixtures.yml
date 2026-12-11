@@ -1,0 +1,31 @@
+name: Refresh football fixtures
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '12 * * * *'
+permissions:
+  contents: read
+concurrency:
+  group: football-fixtures
+  cancel-in-progress: false
+jobs:
+  fixtures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test fixture engine
+        run: python -m unittest discover -s tests -p test_football_fixtures.py -v
+      - name: Fetch schedules
+        env:
+          FOOTBALL_DATA_API_TOKEN: ${{ secrets.FOOTBALL_DATA_API_TOKEN }}
+        run: python scripts/football_fixtures.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: football-fixtures
+          path: reports/football_fixtures.json
+          retention-days: 7
+          if-no-files-found: error
