@@ -1,44 +1,44 @@
 {
   "eligible": 14379,
   "tested_this_run": 100,
-  "successful_this_run": 62,
-  "new_this_run": 79,
-  "retries_this_run": 21,
-  "unseen_remaining": 12105,
-  "historical_tested": 2285,
-  "historical_ever_successful": 1272,
+  "successful_this_run": 65,
+  "new_this_run": 78,
+  "retries_this_run": 22,
+  "unseen_remaining": 12027,
+  "historical_tested": 2363,
+  "historical_ever_successful": 1316,
   "queue_by_priority": {
     "P0": {
       "eligible": 289,
       "unseen": 0,
-      "due": 109,
-      "deferred": 180,
-      "selected": 20,
-      "host_blocked": 5
+      "due": 91,
+      "deferred": 198,
+      "selected": 22,
+      "host_blocked": 7
     },
     "P1": {
       "eligible": 521,
-      "unseen": 44,
+      "unseen": 39,
       "due": 148,
-      "deferred": 329,
+      "deferred": 334,
       "selected": 5,
-      "host_blocked": 40
+      "host_blocked": 35
     },
     "P2": {
       "eligible": 3586,
-      "unseen": 2386,
-      "due": 526,
-      "deferred": 674,
-      "selected": 65,
-      "host_blocked": 371
+      "unseen": 2322,
+      "due": 525,
+      "deferred": 739,
+      "selected": 63,
+      "host_blocked": 388
     },
     "P3": {
       "eligible": 9983,
-      "unseen": 9754,
+      "unseen": 9744,
       "due": 80,
-      "deferred": 149,
+      "deferred": 159,
       "selected": 10,
-      "host_blocked": 35
+      "host_blocked": 39
     }
   },
   "source_candidate_priorities": {
@@ -50,27 +50,27 @@
   "successful_rechecks": 20,
   "by_priority": {
     "P0": {
-      "tested": 20,
-      "passed": 19
+      "tested": 22,
+      "passed": 21
     },
     "P1": {
       "tested": 5,
       "passed": 0
     },
     "P2": {
-      "tested": 65,
-      "passed": 36
+      "tested": 63,
+      "passed": 38
     },
     "P3": {
       "tested": 10,
-      "passed": 7
+      "passed": 6
     }
   },
   "failures": {
-    "metadata_failed": 19,
-    "timeout": 8,
-    "missing_av_stream": 10,
-    "decode_failed": 1
+    "metadata_failed": 14,
+    "timeout": 7,
+    "missing_av_stream": 11,
+    "decode_failed": 3
   },
   "source_documents": 28,
   "source_errors": 0,
@@ -81,7 +81,7 @@
     "iran_duration": 300,
     "iran_tested": 4,
     "iran_passed": 4,
-    "iran_paired_targets_tested": 0,
+    "iran_paired_targets_tested": 4,
     "diagnostics": {
       "unpaced_only_realtime_rate": 3,
       "both_passed": 1
@@ -89,15 +89,28 @@
   },
   "core_identity_coverage": {
     "catalogued_ids": [
+      "avafamily.ir",
+      "avaseries.ir",
       "bbcpersian.uk",
+      "gempixel.tr",
       "ifilmpersian.ir",
       "iraninternational.uk",
+      "irib1.ir",
+      "irib2.ir",
+      "irib3.ir",
+      "irib4.ir",
+      "iribmostanad.ir",
+      "iribomid.ir",
+      "nasim.ir",
+      "tamasha.ir",
       "tvitn.ir",
       "varzeshtv.ir"
     ],
     "not_catalogued_ids": [
       "ifilm.ir",
       "irantvnetwork.us",
+      "irib5.ir",
+      "irib6.ir",
       "iribnews.ir",
       "iribtv1.ir",
       "iribtv2.ir",
@@ -1978,15 +1991,38 @@
     "ZW - Religious": 1
   },
   "backup_preview_summary": {
-    "identities_tested": 1458,
-    "with_primary": 845,
-    "with_two_backup_hosts": 46,
+    "identities_tested": 1485,
+    "with_primary": 858,
+    "with_two_backup_hosts": 48,
     "core": {
       "VOAPersian.us": {
         "tested_variants": 1,
         "latest_success_variants": 1,
         "distinct_success_hosts": 1,
         "primary_candidate": "voa-persian",
+        "backup_candidates": []
+      },
+      "IRIB1.ir": {
+        "tested_variants": 2,
+        "latest_success_variants": 2,
+        "distinct_success_hosts": 2,
+        "primary_candidate": "discovered-77a2ffe1149148068f20364b3137fe78b64aaa1bb1b2125228d7197f009ed7a0",
+        "backup_candidates": [
+          "discovered-3edaf21f8e49a1cf1a7636a359e031310b747b8d29816218f8fa14180e88701f"
+        ]
+      },
+      "IRIB2.ir": {
+        "tested_variants": 2,
+        "latest_success_variants": 2,
+        "distinct_success_hosts": 1,
+        "primary_candidate": "discovered-982cd92133be6caa68a21921384f7ab69788954ab34d5f254b7403bae0b7a1cc",
+        "backup_candidates": []
+      },
+      "IRIBOmid.ir": {
+        "tested_variants": 2,
+        "latest_success_variants": 2,
+        "distinct_success_hosts": 1,
+        "primary_candidate": "discovered-a2431ad181731c21cff72374181cb2a16241d9bdb8e09735e445429cc0a9445c",
         "backup_candidates": []
       },
       "iFilmPersian.ir": {
@@ -1997,6 +2033,34 @@
         "backup_candidates": [
           "discovered-b2769cbab725cb18a3a81fd506cefe7a6307e3250effb035f2ecec8bcbbcceac"
         ]
+      },
+      "Tamasha.ir": {
+        "tested_variants": 2,
+        "latest_success_variants": 2,
+        "distinct_success_hosts": 0,
+        "primary_candidate": null,
+        "backup_candidates": []
+      },
+      "Nasim.ir": {
+        "tested_variants": 2,
+        "latest_success_variants": 2,
+        "distinct_success_hosts": 1,
+        "primary_candidate": "discovered-a028f85d16d4de74af64932e027301bee263c26e8bc88be8256d85362581eec2",
+        "backup_candidates": []
+      },
+      "IRIB3.ir": {
+        "tested_variants": 2,
+        "latest_success_variants": 1,
+        "distinct_success_hosts": 1,
+        "primary_candidate": "discovered-b44099cc383d1ce530fa74c1e6f1c0af4561581c4984aa10c6cf8b20c527bdca",
+        "backup_candidates": []
+      },
+      "IRIBMostanad.ir": {
+        "tested_variants": 2,
+        "latest_success_variants": 2,
+        "distinct_success_hosts": 1,
+        "primary_candidate": "discovered-ed72b47342f7dde11a49f6e8bc74609b8e24d3d1ba4bba6e340b2ef1b62e9d5f",
+        "backup_candidates": []
       },
       "IranInternational.uk": {
         "tested_variants": 4,
@@ -2015,6 +2079,20 @@
         "primary_candidate": "discovered-e5d548c9816b79205e6624a8d5d13f0241cdd5bd330a39f7575f27a4ff886a80",
         "backup_candidates": []
       },
+      "VarzeshTV.ir": {
+        "tested_variants": 3,
+        "latest_success_variants": 1,
+        "distinct_success_hosts": 1,
+        "primary_candidate": "discovered-67c35ec606b7a8e8c0fb92a2326ab21c6610058e1dfcb8a26857260feb0a4409",
+        "backup_candidates": []
+      },
+      "IRIB4.ir": {
+        "tested_variants": 2,
+        "latest_success_variants": 2,
+        "distinct_success_hosts": 1,
+        "primary_candidate": "discovered-7ae1f0b7190d06f5d3fb0907abf3529b682be3b2bd0626eab0590332c1c356b9",
+        "backup_candidates": []
+      },
       "BBCPersian.uk": {
         "tested_variants": 3,
         "latest_success_variants": 3,
@@ -2024,8 +2102,22 @@
           "discovered-7b1c9579832b2d33c2bdb5f253a9cdc232c513f0df56db9f193d82e64c9ad880"
         ]
       },
-      "VarzeshTV.ir": {
-        "tested_variants": 3,
+      "AVASeries.ir": {
+        "tested_variants": 1,
+        "latest_success_variants": 0,
+        "distinct_success_hosts": 0,
+        "primary_candidate": null,
+        "backup_candidates": []
+      },
+      "AVAFamily.ir": {
+        "tested_variants": 1,
+        "latest_success_variants": 0,
+        "distinct_success_hosts": 0,
+        "primary_candidate": null,
+        "backup_candidates": []
+      },
+      "GEMPixel.tr": {
+        "tested_variants": 1,
         "latest_success_variants": 0,
         "distinct_success_hosts": 0,
         "primary_candidate": null,
@@ -2035,6 +2127,6 @@
     "note": "Host diversity is not proof of independent origin or identical feed; preview only."
   },
   "trigger": "workflow_dispatch",
-  "run_id": "48693824962",
-  "checked_at": "2026-12-11T01:54:20.957916+00:00"
+  "run_id": "48709181889",
+  "checked_at": "2026-12-11T03:54:26.273531+00:00"
 }
