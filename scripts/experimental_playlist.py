@@ -27,6 +27,8 @@ def browsing_group(item, priority):
             return "IR - National"
         if "local" in categories and country=="IR":
             return "IR - Regional"
+    if not persian and (item.get("football_candidate") or "football" in categories):
+        return "Football - English" if "eng" in (item.get("languages") or []) else "Football - International"
     prefix="IR" if persian else country
     for c in ("football","sports","news","movies","series","documentary","kids","music","entertainment","general"):
         if c in categories:
