@@ -45,12 +45,35 @@ def inspect_guide(text, now=None):
         invalid_programmes=invalid,active_channels=len(active),
         upcoming_channels=len(future),fresh_ids=sorted((active|future)&{k for k,v in ids.items() if v==1}))
 
+def football_programmes(body, mappings, sports_ids, source_id, now):
+    # Same XML safety checks as inspect_guide; only mapped sports programme titles.
+    if "<!DOCTYPE" in body.upper() or "<!ENTITY" in body.upper():
+        raise ValueError("unsafe XML declarations")
+    mapped={m["epg_id"]:m for m in mappings if m["fresh"] and m["channel_id"] in sports_ids}
+    rows=[]
+    for p in ET.fromstring(body).findall("programme"):
+        m=mapped.get(p.get("channel"))
+        start,stop=timestamp(p.get("start")),timestamp(p.get("stop"))
+        if not m or not start or not stop or stop<=now or stop<=start or start>=now+dt.timedelta(hours=48):
+            continue
+        for title in p.findall("title")[:3]:
+            if title.text and len(title.text)<=300:
+                rows.append(dict(channel_id=m["channel_id"],feed_id=m["feed_id"],
+                    source_id=source_id,mapping_method=m["method"],title=title.text,
+                    start=start.isoformat(),stop=stop.isoformat(),checked_at=now.isoformat()))
+        if len(rows)>=2000:
+            break
+    return rows[:2000]
+
 def main():
     registry=json.loads((ROOT/"config/sources.yml").read_text())
     inv=json.loads((ROOT/"reports/channel_inventory.json").read_text())
     canonical={r["channel_id"] for r in inv if r.get("channel_id")}
     results=[]
     candidates=[]
+    programme_rows=[]
+    now=dt.datetime.now(dt.timezone.utc)
+    sports_ids={r["channel_id"] for r in inv if r.get("channel_id") and (r.get("football_candidate") or set(r.get("categories") or []) & {"sports","football"})}
     sources={r['id']:r for r in registry['sources']}
     by_hash=defaultdict(set)
     for r in inv:
@@ -80,6 +103,7 @@ def main():
                     link_status="error"
             matches=propose(names,fresh,inv,links)
             candidates.extend(dict(m,source_id=source["id"]) for m in matches)
+            programme_rows.extend(football_programmes(body,matches,sports_ids,source["id"],now))
             results.append(dict(source_id=source["id"],status="ok",channels=len(ids),
                 source_link_status=link_status,proposed_mappings=len(matches),
                 fresh_proposed_mappings=sum(m["fresh"] for m in matches),
@@ -89,6 +113,8 @@ def main():
     report=dict(checked_at=dt.datetime.now(dt.timezone.utc).isoformat(),sources=results,published=False)
     (ROOT/"reports/epg_coverage.json").write_text(json.dumps(report,indent=2)+"\n")
     (ROOT/'reports/epg_mapping_candidates.json').write_text(json.dumps(candidates,ensure_ascii=False,indent=2)+'\n')
+    (ROOT/"data/football_epg_snapshot.json").write_text(json.dumps(dict(version=1,checked_at=now.isoformat(),programmes=programme_rows[:5000]),ensure_ascii=False,separators=(",",":"))+"\n")
+    print(json.dumps(dict(football_epg_programmes=min(len(programme_rows),5000))))
     print(json.dumps(report))
 if __name__=="__main__":
     main()
