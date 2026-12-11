@@ -23,3 +23,13 @@ class MediaRecencyTests(unittest.TestCase):
         result=summarize(rows+[("movie","main","0",1990)],2026)[0]
         self.assertEqual(result["dated"],4)
         self.assertEqual(result["status"],"insufficient_or_mixed_evidence")
+
+    def test_preference_expiry(self):
+        from datetime import datetime, timezone, timedelta
+        from media_recency import fresh_preferences
+        now=datetime(2026,12,12,tzinfo=timezone.utc)
+        doc={"checked_at":now.isoformat(),"channels":[{"channel_id":"movie","feed_id":"main","status":"recent_schedule_candidate"}]}
+        self.assertEqual(fresh_preferences(doc,now),{("movie","main")})
+        self.assertEqual(fresh_preferences(doc,now+timedelta(hours=25)),set())
+        self.assertEqual(fresh_preferences(doc,now-timedelta(seconds=1)),set())
+        self.assertEqual(fresh_preferences({},now),set())
