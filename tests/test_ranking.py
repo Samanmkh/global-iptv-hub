@@ -43,5 +43,14 @@ class RankingTests(unittest.TestCase):
         unstable=quality_preview(dict(base,height=2160),stability=False)
         self.assertGreater(stable["score"],unstable["score"])
 
+    def test_decoded_frame_rate(self):
+        from ranking import decoded_frame_rate
+        rows=["#tb 0: 1/25","#tb 1: 1/48000"]
+        rows += [f"0, {i}, {i}, 1, 100, abc" for i in range(100)]
+        rows += ["1, 0, 0, 1024, 100, def",rows[-1]]
+        self.assertEqual(decoded_frame_rate("\n".join(rows)),25)
+        self.assertIsNone(decoded_frame_rate("\n".join(rows[:10])))
+        self.assertIsNone(decoded_frame_rate(""))
+
 if __name__=="__main__":
     unittest.main()
