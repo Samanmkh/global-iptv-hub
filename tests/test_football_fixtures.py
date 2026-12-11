@@ -88,3 +88,35 @@ class FixtureTests(unittest.TestCase):
         result=broadcaster_review(matches,due_windows(matches,now),sources)
         self.assertEqual(len(result[0]["references"]),1)
         self.assertFalse(result[0]["broadcast_verified"])
+
+    def test_supplemental_failed_day_does_not_hide_other_day(self):
+        from unittest.mock import patch
+        from api_football_fixtures import collect, ProviderResponseError
+        status={"requests":{"current":0,"limit_day":100}}
+        with patch("api_football_fixtures.request",side_effect=[status,ProviderResponseError("paginated_response",{"pages":2}),[]]) as request:
+            matches,report=collect("dummy",dt.datetime.now(dt.timezone.utc))
+        self.assertEqual(request.call_count,3)
+        self.assertEqual(report["status"],"partial_or_error")
+        self.assertEqual([r["status"] for r in report["day_results"]],["error","ok"])
+        self.assertEqual(report["day_results"][0]["details"],{"pages":2})
+
+    def test_supplemental_quota_error_stops_requests(self):
+        from unittest.mock import patch
+        from api_football_fixtures import collect, ProviderResponseError
+        status={"requests":{"current":0,"limit_day":100}}
+        with patch("api_football_fixtures.request",side_effect=[status,ProviderResponseError("provider_error",{"categories":["requests"]})]) as request:
+            matches,report=collect("dummy",dt.datetime.now(dt.timezone.utc))
+        self.assertEqual(request.call_count,2)
+        self.assertEqual(report["status"],"partial_or_error")
+
+    def test_provider_error_does_not_expose_raw_text(self):
+        import json
+        from unittest.mock import patch, MagicMock
+        from api_football_fixtures import request, ProviderResponseError
+        response=MagicMock()
+        response.__enter__.return_value.read.return_value=json.dumps({"errors":{"plan":"private text","unknown":"secret"},"response":[]}).encode()
+        with patch("api_football_fixtures.urllib.request.urlopen",return_value=response):
+            with self.assertRaises(ProviderResponseError) as error:
+                request("fixtures","dummy")
+        self.assertEqual(error.exception.details,{"categories":["plan"]})
+        self.assertEqual(str(error.exception),"provider_error")
