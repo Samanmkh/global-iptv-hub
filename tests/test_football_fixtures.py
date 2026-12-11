@@ -62,3 +62,29 @@ class FixtureTests(unittest.TestCase):
             matches,report=collect("dummy",dt.datetime.now(dt.timezone.utc))
             self.assertEqual(request.call_count,3)
             self.assertEqual(report["status"],"ok")
+
+    def test_review_agenda_future_and_conditional(self):
+        from football_fixtures import review_agenda
+        now=dt.datetime(2026,12,11,19,0,tzinfo=dt.timezone.utc)
+        rows=review_agenda(normalize_matches([self.fixture()]),now)
+        self.assertEqual([r["phase"] for r in rows],["pre_match","kickoff","mid_match","post_match"])
+        self.assertEqual(rows[-1]["state"],"conditional_on_finished")
+        self.assertFalse(any(r["completed"] for r in rows))
+        self.assertEqual(review_agenda(normalize_matches([self.fixture("CANCELLED")]),now),[])
+
+    def test_competition_coverage_separates_mapping_and_observation(self):
+        from football_fixtures import competition_coverage
+        rows=competition_coverage(["Premier League","La Liga","MLS"],["Premier League","La Liga"],normalize_matches([self.fixture()]))
+        self.assertEqual([r["observed_fixtures"] for r in rows],[1,0,0])
+        self.assertTrue(rows[1]["primary_mapping_available"])
+        self.assertFalse(rows[2]["primary_mapping_available"])
+        self.assertFalse(any(r["broadcast_verified"] for r in rows))
+
+    def test_explicit_multicompetition_reference(self):
+        from football_fixtures import broadcaster_review
+        matches=normalize_matches([self.fixture()])
+        now=dt.datetime(2026,12,11,19,35,tzinfo=dt.timezone.utc)
+        sources=[dict(name="Example",url="https://example.org",kind="rights",competitions=["Premier League","La Liga"])]
+        result=broadcaster_review(matches,due_windows(matches,now),sources)
+        self.assertEqual(len(result[0]["references"]),1)
+        self.assertFalse(result[0]["broadcast_verified"])
