@@ -142,7 +142,7 @@ def main():
     if supplemental_key:
         from api_football_fixtures import collect
         try:
-            extra, supplemental=collect(supplemental_key,now)
+            extra, supplemental=collect(supplemental_key,now,include_tomorrow=config.get('supplemental_include_tomorrow',False))
             # Avoid cross-provider duplicates by using the primary provider for its confirmed competitions.
             primary=set(report["mapped_available"])
             extra=[m for m in extra if m["competition"] not in primary]
