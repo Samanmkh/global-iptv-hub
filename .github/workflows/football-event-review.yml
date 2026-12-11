@@ -1,0 +1,40 @@
+name: Review football events
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '4,19,34,49 * * * *'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: football-event-review
+  cancel-in-progress: true
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Find latest successful fixture artifact
+        id: fixture
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          run_id=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/football-fixtures.yml/runs?branch=main&status=success&per_page=5" --jq '.workflow_runs[0].id // empty')
+          if [ -n "$run_id" ]; then
+            mkdir -p reports
+            if ! gh run download "$run_id" --repo "$GITHUB_REPOSITORY" --name football-fixtures --dir reports; then
+              echo "Fixture artifact unavailable; review will fail closed"
+              rm -f reports/football_fixtures.json
+            fi
+          fi
+      - run: python scripts/football_event_review.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: football-event-review
+          path: reports/football_event_review.json
+          retention-days: 2
+          if-no-files-found: error
