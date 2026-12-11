@@ -40,3 +40,14 @@ def summarize(rows,year):
             status="recent_schedule_candidate" if len(known)>=5 and len(known)/len(years)>=0.5 and recent/len(known)>=0.5 else "insufficient_or_mixed_evidence",
             playback_verified=False))
     return result
+
+def eligible_media_ids(inventory):
+    """Exclude all Iranian/Persian and unknown-language feeds from recency preference."""
+    def protected(row):
+        langs={str(x).casefold() for x in row.get("languages") or []}
+        return (str(row.get("country") or "").upper()=="IR" or row.get("priority")=="P0"
+                or bool(langs & {"fas","pes","per","fa","prs","tgk","dar","farsi","persian"})
+                or not langs or langs <= {"und","unknown"})
+    excluded={r["channel_id"] for r in inventory if r.get("channel_id") and protected(r)}
+    return {r["channel_id"] for r in inventory if r.get("channel_id") and r["channel_id"] not in excluded
+            and set(r.get("categories") or []) & {"movies","series","film","cinema"}}
