@@ -71,3 +71,15 @@ class SchedulingTests(unittest.TestCase):
         self.assertEqual(s["selected_by_priority"]["P0"],35)
         self.assertEqual(s["selected_success_recheck"],10)
         self.assertEqual(s["inventory_by_priority"]["P0"]["unseen"],0)
+
+    def test_previously_working_recovery(self):
+        rows=[row(i,"P0") for i in range(4)]
+        h={"0":dict(check(5,False),successes=1),"1":dict(check(6,False),successes=1),"2":dict(check(6,False),successes=0),"3":dict(check(48,False),successes=0)}
+        batch,_=plan(rows,h,100,NOW)
+        self.assertEqual({r["id"] for r in batch},{"1","3"})
+
+    def test_core_priority(self):
+        rows=[row(i,"P0") for i in range(100)]
+        rows[-1]["channel_id"]="IRIBTV3.ir"
+        batch,_=plan(rows,{},20,NOW)
+        self.assertEqual(batch[0]["id"],"99")
