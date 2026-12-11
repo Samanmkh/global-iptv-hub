@@ -1,76 +1,76 @@
 {
   "eligible": 14379,
   "tested_this_run": 100,
-  "successful_this_run": 54,
-  "new_this_run": 78,
-  "retries_this_run": 22,
-  "unseen_remaining": 11552,
-  "historical_tested": 2838,
-  "historical_ever_successful": 1579,
+  "successful_this_run": 44,
+  "new_this_run": 48,
+  "retries_this_run": 52,
+  "unseen_remaining": 11504,
+  "historical_tested": 2886,
+  "historical_ever_successful": 1604,
   "queue_by_priority": {
     "P0": {
-      "eligible": 289,
+      "eligible": 288,
       "unseen": 0,
-      "due": 9,
-      "deferred": 280,
-      "selected": 5,
-      "host_blocked": 4
+      "due": 22,
+      "deferred": 266,
+      "selected": 19,
+      "host_blocked": 3
     },
     "P1": {
       "eligible": 521,
-      "unseen": 9,
-      "due": 174,
-      "deferred": 338,
-      "selected": 8,
-      "host_blocked": 5
+      "unseen": 4,
+      "due": 189,
+      "deferred": 328,
+      "selected": 24,
+      "host_blocked": 2
     },
     "P2": {
-      "eligible": 3568,
-      "unseen": 1926,
-      "due": 496,
-      "deferred": 1146,
-      "selected": 75,
-      "host_blocked": 505
+      "eligible": 3567,
+      "unseen": 1863,
+      "due": 688,
+      "deferred": 1016,
+      "selected": 47,
+      "host_blocked": 511
     },
     "P3": {
-      "eligible": 10001,
-      "unseen": 9695,
-      "due": 88,
-      "deferred": 218,
-      "selected": 12,
-      "host_blocked": 56
+      "eligible": 10003,
+      "unseen": 9685,
+      "due": 104,
+      "deferred": 214,
+      "selected": 10,
+      "host_blocked": 58
     }
   },
   "source_candidate_priorities": {
-    "P0": 289,
+    "P0": 288,
     "P1": 515,
-    "P2": 3568,
-    "P3": 10001
+    "P2": 3567,
+    "P3": 10003
   },
   "successful_rechecks": 20,
   "by_priority": {
     "P0": {
-      "tested": 5,
-      "passed": 5
+      "tested": 19,
+      "passed": 3
     },
     "P1": {
-      "tested": 8,
-      "passed": 1
+      "tested": 24,
+      "passed": 3
     },
     "P2": {
-      "tested": 75,
-      "passed": 42
+      "tested": 47,
+      "passed": 32
     },
     "P3": {
-      "tested": 12,
+      "tested": 10,
       "passed": 6
     }
   },
   "failures": {
-    "metadata_failed": 20,
-    "timeout": 10,
-    "decode_failed": 4,
-    "missing_av_stream": 12
+    "timeout": 8,
+    "decode_failed": 13,
+    "missing_av_stream": 10,
+    "metadata_failed": 25
   },
   "source_documents": 28,
   "source_errors": 0,
@@ -83,7 +83,8 @@
     "iran_passed": 4,
     "iran_paired_targets_tested": 0,
     "diagnostics": {
-      "unpaced_only_realtime_rate": 4
+      "unpaced_only_realtime_rate": 3,
+      "both_passed": 1
     }
   },
   "core_identity_coverage": {
@@ -398,7 +399,7 @@
     "CA - Weather": 1,
     "CD - Documentary": 1,
     "CD - Entertainment": 1,
-    "CD - General": 10,
+    "CD - General": 11,
     "CD - Movies": 1,
     "CD - News": 3,
     "CD - Religious": 2,
@@ -588,7 +589,7 @@
     "DO - Culture": 2,
     "DO - Documentary": 1,
     "DO - Entertainment": 20,
-    "DO - General": 170,
+    "DO - General": 171,
     "DO - Kids": 3,
     "DO - Lifestyle": 1,
     "DO - Movies": 2,
@@ -655,7 +656,7 @@
     "EN - Series": 210,
     "EN - Sports": 162,
     "EN - Travel": 32,
-    "EN - Unclassified": 401,
+    "EN - Unclassified": 400,
     "EN - Weather": 10,
     "ER - General": 1,
     "ES - 3Cat Group": 8,
@@ -669,7 +670,7 @@
     "ES - EWTN Group": 1,
     "ES - Education": 1,
     "ES - Entertainment": 12,
-    "ES - General": 107,
+    "ES - General": 139,
     "ES - Kids": 9,
     "ES - Lifestyle": 4,
     "ES - Love Crime & History Group": 2,
@@ -683,12 +684,12 @@
     "ES - OcioNews Group": 1,
     "ES - PTV Group": 4,
     "ES - Rakuten TV Group": 5,
-    "ES - Religious": 8,
+    "ES - Religious": 10,
     "ES - Series": 8,
     "ES - Sports": 6,
     "ES - TVE Group": 18,
     "ES - Travel": 1,
-    "ES - Unclassified": 68,
+    "ES - Unclassified": 16,
     "ES - Weather": 1,
     "ET - General": 1,
     "ET - News": 1,
@@ -738,18 +739,18 @@
     "FR - Entertainment": 14,
     "FR - Euronews Group": 9,
     "FR - Eurosport Group": 3,
-    "FR - General": 22,
+    "FR - General": 23,
     "FR - Kids": 8,
     "FR - Lifestyle": 7,
     "FR - M6 Group": 1,
     "FR - Movies": 16,
     "FR - Music": 38,
     "FR - News": 36,
-    "FR - Persiana Group": 21,
+    "FR - Persiana Group": 22,
     "FR - Radio Monte Carlo Group": 1,
     "FR - Religious": 2,
     "FR - Science": 1,
-    "FR - Series": 11,
+    "FR - Series": 12,
     "FR - Sports": 10,
     "FR - TV5 Monde+ Group": 1,
     "FR - Unclassified": 22,
@@ -978,7 +979,7 @@
     "IQ - Music": 2,
     "IQ - NRT Group": 1,
     "IQ - News": 12,
-    "IQ - Religious": 20,
+    "IQ - Religious": 19,
     "IQ - Sports": 1,
     "IQ - Unclassified": 13,
     "IR - AVA Group": 2,
@@ -1990,9 +1991,9 @@
     "ZW - Religious": 1
   },
   "backup_preview_summary": {
-    "identities_tested": 1685,
-    "with_primary": 980,
-    "with_two_backup_hosts": 72,
+    "identities_tested": 1706,
+    "with_primary": 867,
+    "with_two_backup_hosts": 62,
     "core": {
       "VOAPersian.us": {
         "tested_variants": 1,
@@ -2132,6 +2133,6 @@
     "note": "Host diversity is not proof of independent origin or identical feed; preview only."
   },
   "trigger": "workflow_dispatch",
-  "run_id": "48793224368",
-  "checked_at": "2026-12-11T13:34:37.650815+00:00"
+  "run_id": "48808831478",
+  "checked_at": "2026-12-11T15:02:23.819922+00:00"
 }
