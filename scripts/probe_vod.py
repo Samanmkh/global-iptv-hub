@@ -64,7 +64,8 @@ def main():
     previous=json.loads(state_path.read_text()) if state_path.exists() else {}
     current={r["id"]:r for r in rows if r.get("approved") is True}
     retained=[current[k] for k,v in previous.items() if k in current and current[k]["url"]==v and k not in {r["id"] for r in passed}]
-    delivery=passed+retained
+    from vod_year_policy import release_year
+    delivery=sorted((r for r in passed+retained if release_year(r.get("year")) is not None and not r.get("test_clip")),key=lambda r:(-release_year(r["year"]),r.get("series_id",""),r.get("season",0),r.get("episode",0),r["id"]))
     atomic_write(state_path,json.dumps({r["id"]:r["url"] for r in delivery},indent=2)+"\n")
     for kind,name in (("movie","movies-test.m3u"),("serie","series-test.m3u")):
         atomic_write(ROOT/name,render(delivery,kind))
