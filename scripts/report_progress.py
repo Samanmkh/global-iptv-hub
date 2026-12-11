@@ -46,6 +46,14 @@ def main():
     result["backup_preview_summary"]={"identities_tested":len(backups),"with_primary":sum(bool(v["primary_candidate"]) for v in backups.values()),"with_two_backup_hosts":sum(len(v["backup_candidates"])>=2 for v in backups.values()),"core":{cid:v for cid,v in backups.items() if cid.casefold() in CORE_IDS},"note":"Host diversity is not proof of independent origin or identical feed; preview only."}
     quality=json.loads((reports/"health_summary.json").read_text()).get("quality_preview",[])
     result["quality_preview_summary"]={"feeds":len(quality),"with_options":sum(bool(x["options"]) for x in quality),"with_three_distinct_host_options":sum(len(x["options"])==3 for x in quality),"independent_origins_verified":False,"publication_approved":False}
+    media_path=ROOT/"data/media_recency.json"
+    media=json.loads(media_path.read_text()) if media_path.exists() else {}
+    media_rows=media.get("channels",[])
+    schedule=json.loads((reports/"health_summary.json").read_text())["schedule"]
+    result["media_recency_summary"]={"checked_at":media.get("checked_at"),
+        "feeds":len(media_rows),"recent_candidates":sum(r.get("status")=="recent_schedule_candidate" for r in media_rows),
+        "reserved_selected":schedule.get("recent_media_reserved_selected",0),
+        "playback_verified":False}
     result["trigger"]=os.getenv("RUN_TRIGGER","local")
     result["run_id"]=os.getenv("GITHUB_RUN_ID","local")
     result["checked_at"]=json.loads((reports/"collection_summary.json").read_text())["checked_at"]
