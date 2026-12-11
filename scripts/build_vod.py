@@ -8,10 +8,14 @@ def clean(value):
     return " ".join(str(value).replace('"',"'").split())
 
 def render(rows,kind):
+    from vod_year_policy import release_year
+    rows=sorted(rows,key=lambda r:(-(release_year(r.get('year')) or 0),str(r.get('series_id') or ''),str(r.get('id') or '')))
     lines=["#EXTM3U"]
     seen=set()
     for r in rows:
         if r.get("kind")!=kind or r.get("approved") is not True:
+            continue
+        if release_year(r.get("year")) is None or r.get("test_clip") or not r.get("year_reference"):
             continue
         if not all(r.get(k) for k in ("id","title","rights_basis","source","url")):
             raise ValueError("Incomplete reviewed entry")
@@ -21,7 +25,7 @@ def render(rows,kind):
         if r["id"] in seen:
             raise ValueError("Duplicate entry id")
         seen.add(r["id"])
-        attrs={"tvg-id":r["id"],"tvg-type":"movie" if kind=="movie" else "serie","group-title":r.get("group","Open VOD")}
+        attrs={"tvg-id":r["id"],"tvg-year":release_year(r["year"]),"tvg-type":"movie" if kind=="movie" else "serie","group-title":r.get("group","Open VOD")}
         title=r["title"]
         if kind=="serie":
             if not r.get("series_id") or not r.get("series_title") or not isinstance(r.get("season"),int) or not isinstance(r.get("episode"),int) or min(r["season"],r["episode"])<1:
