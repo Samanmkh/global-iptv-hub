@@ -2,7 +2,7 @@
 import json
 import sqlite3
 from pathlib import Path
-from identity import sports_network
+from identity import sports_network, normalize
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -42,6 +42,29 @@ def football_readiness(inventory, latest_success, stable_success):
                    verified_live_matches=0,verified_commentary=0)
             for k in ("english_metadata","other_or_unknown")}
 
+def persian_lineup_coverage(inventory, reference, latest_success, stable_success):
+    """Exact names and aliases restricted to Persian metadata, no fuzzy feed merges."""
+    from collections import defaultdict
+    index=defaultdict(list)
+    def key(name):
+        import re
+        return re.sub(r"\s+(?:hd|fhd|uhd|4k)$","",normalize(name))
+    for row in inventory:
+        if not row.get("channel_id") or not (set(row.get("languages") or []) & {"fas","pes"}):
+            continue
+        for name in {row.get("name") or "",*(row.get("alt_names") or [])}:
+            if key(name):
+                index[key(name)].append(row)
+    output=[]
+    for label in reference["labels"]:
+        rows=index.get(key(label),[])
+        ids={r["channel_id"] for r in rows}
+        hashes={h for r in rows for h in r.get("streams",{})}
+        output.append(dict(label=label,identity_count=len(ids),status="missing" if not ids else "ambiguous" if len(ids)>1 else "matched",
+                           candidates=len(hashes),latest_short_success=len(hashes&latest_success),
+                           latest_short_and_stable_success=len(hashes&latest_success&stable_success)))
+    return output
+
 def quality_summary(rows):
     from collections import Counter
     from fractions import Fraction
@@ -70,6 +93,8 @@ def main():
             latest[h]=(ok,json.loads(raw))
     report={"quality":quality_summary([r for ok,r in latest.values() if ok]),"basis":"Metadata family matches, not feed or rights verification","families":coverage(inventory,reference,successful)}
     report["football_readiness"]=football_readiness(inventory,{h for h,ok in all_latest.items() if ok},{h for h,ok in stable.items() if ok})
+    lineup=json.loads((ROOT/"data/persian_network_reference.json").read_text())
+    report["persian_lineup"]=persian_lineup_coverage(inventory,lineup,{h for h,ok in all_latest.items() if ok},{h for h,ok in stable.items() if ok})
     (ROOT/"reports/sports_coverage.json").write_text(json.dumps(report,indent=2)+"\n")
     print(json.dumps({"sports_coverage":report}))
 if __name__=="__main__":
