@@ -69,7 +69,10 @@ def plan(rows, history, limit, now=None):
     take([r for r in fresh if r.get("priority")=="P0"],limit//4)
     # Reuse unused Persian discovery capacity for due Persian retries.
     take(sorted((r for r in bad if r.get("priority")=="P0"),key=persian_rank),max(0,limit//4-(len(selected)-before)))
+    before=len(selected)
     take([r for r in fresh if r.get("priority")=="P1"],limit//4)
+    # Keep the sports reserve even after its discovery queue is exhausted.
+    take([r for r in bad if r.get("priority")=="P1"],max(0,limit//4-(len(selected)-before)))
     take(bad,max(0,limit//5-sum(r["id"] in history and not history[r["id"]]["success"] for r in selected)))
     take([r for r in fresh if r.get("identity_status")=="unidentified"],limit//10)
     take([r for r in fresh if r.get("priority","P3") not in ("P0","P1")],limit//10)
