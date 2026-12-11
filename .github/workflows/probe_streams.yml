@@ -91,6 +91,9 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -f data/health.sqlite data/progress.json global.m3u global-test.m3u global-stable-test.m3u
+          if [ -f data/football_epg_snapshot.json ]; then
+            git add -f data/football_epg_snapshot.json
+          fi
           if [ -f data/football_channel_snapshot.json ]; then
             git add -f data/football_channel_snapshot.json
           fi
