@@ -281,7 +281,7 @@ def browsing_group(item, priority):
     name=normalize(item.get("name"))
     network=normalize(item.get("network"))
     # Explicit IRIB identity, not merely the country or language of a channel.
-    national={"nasim.ir","nasimtv.ir","tamasha.ir","tamashatv.ir","ifilm.ir","ifilmpersian.ir","varzeshtv.ir","pooyatv.ir","nahaltv.ir","ofoghtv.ir","shomatv.ir","salamat tv.ir"}
+    national={"nasim.ir","nasimtv.ir","tamasha.ir","tamashatv.ir","ifilm.ir","ifilmpersian.ir","varzeshtv.ir","pooyatv.ir","nahaltv.ir","ofoghtv.ir","shomatv.ir","salamattv.ir","salamat.ir","ofogh.ir","pooya.ir","nahal.ir","shoma.ir"}
     if cid in national or (cid.endswith(".ir") and cid.startswith("irib")) or network=="irib":
         return "Iran - IRIB"
     if persian:
