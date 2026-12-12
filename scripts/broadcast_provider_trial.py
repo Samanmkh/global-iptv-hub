@@ -110,7 +110,7 @@ def coverage(data, targets):
             "exact_target_overlap":sorted(targets_by_name[norm(k)] for k in groups if norm(k) in targets_by_name),
             "target_count":len(targets),"note":"Nonempty TV fields only; not verified live, distinct broadcaster counts, audio language, rights or playback. Exact competition names only."}
 
-def fixture_comparison(data, cached, now):
+def fixture_comparison(data, cached, now, include_listings=False):
     import datetime as dt
     from football_evidence import timestamp
     from football_epg import normalized
@@ -197,10 +197,24 @@ def fixture_comparison(data, cached, now):
             continue
         tv=rows[0].get("tv")
         count=sum(isinstance(v,str) and bool(v.strip()) for v in tv.values()) if isinstance(tv,dict) else 0
-        matched.append({"match_id":candidates[0]["id"],"country_listing_count":count,
-                        "schedule_verified":False,"playback_verified":False})
+        item={"match_id":candidates[0]["id"],"country_listing_count":count,
+              "schedule_verified":False,"playback_verified":False}
+        if include_listings:
+            from urllib.parse import urljoin,urlsplit
+            raw=rows[0].get("url")
+            url=urljoin("https://timezone.football/",raw) if isinstance(raw,str) else ""
+            parsed=urlsplit(url)
+            if parsed.scheme=="https" and parsed.netloc=="timezone.football" and "/match/" in parsed.path:
+                item.update(competition=candidates[0]["competition"],home=candidates[0]["home"],
+                    away=candidates[0]["away"],kickoff_utc=candidates[0]["kickoff_utc"],
+                    source_url="https://timezone.football"+parsed.path,
+                    country_listings={k.upper():v.strip()[:240] for k,v in tv.items()
+                        if isinstance(k,str) and len(k)==2 and k.isascii() and k.isalpha()
+                        and isinstance(v,str) and v.strip() and "://" not in v} if isinstance(tv,dict) else {},
+                    access_verified=False,commentary_verified=False)
+        matched.append(item)
     return {"status":"ok","provider_age_hours":round((now-generated).total_seconds()/3600,2),
-            "primary_fixture_count":sum(map(len,primary.values())),"matched":len(matched),
+            "provider_generated":generated.isoformat(),"primary_fixture_count":sum(map(len,primary.values())),"matched":len(matched),
             "matched_with_tv":sum(x["country_listing_count"]>0 for x in matched),
             "unmatched_external":unmatched,"ambiguous_external":ambiguous,"invalid_external":invalid,
             "matches":matched,"unmatched_reasons":dict(reasons),"unmatched_diagnostics":diagnostics,"note":"Exact competition, canonical team names and UTC kickoff only. Limited explicit aliases; diagnostic candidates are not matches. No broadcaster accuracy or access verified."}
@@ -218,7 +232,7 @@ def inspect(url, targets=None, cached=None):
         if targets is not None and isinstance(data,dict):
             result["coverage"]=coverage(data,targets)
             import datetime as dt
-            result["fixture_comparison"]=fixture_comparison(data,cached or {},dt.datetime.now(dt.timezone.utc))
+            result["fixture_comparison"]=fixture_comparison(data,cached or {},dt.datetime.now(dt.timezone.utc),include_listings=True)
         return result
     except urllib.error.HTTPError as exc:
         return {"status":"http_error","http_status":exc.code}
