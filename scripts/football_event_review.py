@@ -24,7 +24,7 @@ def build_review(cached, inventory_snapshot, records, epg_snapshot, now):
     return dict(status="ok",checked_at=now.isoformat(),fixture_checked_at=checked.isoformat(),
         api_requests=0,fixture_count=len(matches),inventory_available=bool(inventory),
         due_windows=windows,review_agenda=review_agenda(matches,now),
-        review_queue=queue,epg_match_proposals=epg,
+        review_queue=queue,epg_match_proposals=epg,reviewed_schedule_evidence=evidence,
         note="Pending metadata review only; no match playback or commentary verification performed.")
 
 def observation_audit(reference, matches, epg, evidence):
