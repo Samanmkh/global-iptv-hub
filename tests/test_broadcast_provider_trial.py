@@ -55,3 +55,24 @@ class ComparisonTests(unittest.TestCase):
         other_cache=dict(cache,matches=[dict(match,competition="FA Cup")])
         other_data=dict(data,matches=[dict(row,competition="FA Cup")])
         self.assertEqual(fixture_comparison(other_data,other_cache,now)["matched"],0)
+
+    def test_attributed_viewing_guide_isolated_and_stale_rejected(self):
+        from football_event_review import licensed_viewing_guide
+        now=dt.datetime(2026,12,12,22,tzinfo=dt.timezone.utc)
+        match=dict(id="1",competition="Premier League",home="Manchester City FC",
+                   away="Chelsea FC",kickoff_utc="2026-12-12T17:30:00Z",status="TIMED")
+        row=dict(competition="Premier League",home="Man City",away="Chelsea",
+                 kickoff="2026-12-12T17:30:00Z",status="TIMED",
+                 url="/premier-league/match/example/",tv={"GB":"Example","US":"https://example.invalid"})
+        cache=dict(checked_at=now.isoformat(),matches=[match])
+        data=dict(generated=now.isoformat(),matches=[row])
+        comparison=fixture_comparison(data,cache,now,include_listings=True)
+        self.assertEqual(comparison["matched"],1)
+        self.assertEqual(comparison["matches"][0]["country_listings"],{"GB":"Example"})
+        report={"Timezone Football":{"status":"json_received","fixture_comparison":comparison}}
+        guide=licensed_viewing_guide([match],report,now)
+        self.assertEqual(len(guide["matches"]),1)
+        self.assertFalse(guide["matches"][0]["playback_verified"])
+        self.assertEqual(guide["matches"][0]["source_url"],"https://timezone.football/premier-league/match/example/")
+        self.assertEqual(licensed_viewing_guide([dict(match,away="Other")],report,now)["matches"],[])
+        self.assertEqual(licensed_viewing_guide([match],report,now+dt.timedelta(hours=25))["status"],"unavailable_or_stale")
