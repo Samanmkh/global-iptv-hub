@@ -2,7 +2,7 @@
   "version": 1,
   "source": "global-test.m3u",
   "method": "Exact normalized labels and explicit aliases; not playback or rights proof",
-  "entries": 2191,
+  "entries": 2270,
   "targets": [
     {
       "target": "OXIR",
@@ -833,7 +833,7 @@
       "matches": [
         "TRT World"
       ],
-      "entries": 4,
+      "entries": 5,
       "recheck_entries": 1,
       "inventory_labels": [
         "TRT",
@@ -849,17 +849,17 @@
       "inventory_stream_count": 17,
       "eligible_stream_count": 16,
       "eligible_history": {
-        "tested": 8,
-        "untested": 8,
-        "latest_passed": 4,
+        "tested": 9,
+        "untested": 7,
+        "latest_passed": 5,
         "latest_failed": 4,
-        "attempts": 13,
-        "successes": 7,
+        "attempts": 14,
+        "successes": 8,
         "failure_reasons": {
           "metadata_failed": 4
         },
         "stable_latest_passed": 0,
-        "last_checked_at": "2026-12-12T09:55:08.033372+00:00",
+        "last_checked_at": "2026-12-12T17:11:20.833260+00:00",
         "stable_latest_tested": 1,
         "latest_failure_diagnostics": {
           "error_classes": {
@@ -911,5 +911,5 @@
   "matched_targets": 8,
   "history_note": "Historical exact-hash checks for currently eligible sources only; latest outcomes are not live playback or retry schedule proof. Diagnostic classes can overlap; missing evidence is not a clean decode.",
   "inventory_note": "Exact display label matches among resolved identities; eligibility is technical screening, not approval or playback.",
-  "checked_at": "2026-12-12T16:54:15.793446+00:00"
+  "checked_at": "2026-12-12T17:29:23.709758+00:00"
 }
