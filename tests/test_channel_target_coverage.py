@@ -1,8 +1,9 @@
 import sys
+import sqlite3
 import unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
-from channel_target_coverage import coverage
+from channel_target_coverage import coverage, history_summary
 
 class TargetCoverageTests(unittest.TestCase):
     def test_alias_and_recheck(self):
@@ -17,3 +18,41 @@ class TargetCoverageTests(unittest.TestCase):
         config={"groups":[{"priority":"P0","names":["4U"]}]}
         playlist='#EXTINF:-1 group-title="Other, group",OnTV4U [abcdef12]\n'
         self.assertEqual(coverage(config,playlist)["matched_targets"],0)
+
+    def test_history_latest_and_missing(self):
+        with sqlite3.connect(":memory:") as db:
+            db.executescript("""
+                CREATE TABLE streams(id TEXT, url_hash TEXT);
+                CREATE TABLE checks(id INTEGER, stream_id TEXT, checked_at TEXT, success INTEGER, result TEXT);
+                CREATE TABLE stability_checks(id INTEGER, url_hash TEXT, checked_at TEXT, success INTEGER);
+                INSERT INTO streams VALUES ('one','a'),('two','a');
+                INSERT INTO checks VALUES (1,'one','2026-12-01',1,'{}'),
+                    (2,'two','2026-12-02',0,'{"error":"timeout"}');
+                INSERT INTO stability_checks VALUES (1,'a','2026-12-01',1),
+                    (2,'a','2026-12-02',0);
+            """)
+            result=history_summary(db,{"a","b"})
+            self.assertEqual(result["tested"],1)
+            self.assertEqual(result["untested"],1)
+            self.assertEqual(result["attempts"],2)
+            self.assertEqual(result["successes"],1)
+            self.assertEqual(result["latest_failed"],1)
+            self.assertEqual(result["failure_reasons"],{"timeout":1})
+            self.assertEqual(result["stable_latest_tested"],1)
+            self.assertEqual(result["stable_latest_passed"],0)
+            self.assertEqual(result["last_checked_at"],"2026-12-02")
+            self.assertEqual(set(history_summary(db,set())),set(result))
+            self.assertNotIn("stream_id",str(result))
+
+    def test_unknown_error_not_exposed(self):
+        with sqlite3.connect(":memory:") as db:
+            db.executescript("""
+                CREATE TABLE streams(id TEXT, url_hash TEXT);
+                CREATE TABLE checks(id INTEGER, stream_id TEXT, checked_at TEXT, success INTEGER, result TEXT);
+                CREATE TABLE stability_checks(id INTEGER, url_hash TEXT, checked_at TEXT, success INTEGER);
+                INSERT INTO streams VALUES ('one','a');
+                INSERT INTO checks VALUES (1,'one','2026-12-01',0,'{"error":"private text"}');
+            """)
+            result=history_summary(db,{"a"})
+            self.assertEqual(result["failure_reasons"],{"unknown":1})
+            self.assertNotIn("private text",str(result))
