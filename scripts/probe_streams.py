@@ -65,16 +65,25 @@ def probe(url, local=False):
     common=["-v","error","-protocol_whitelist",protocols]
     result={"success":False,"video":False,"audio":False}
     try:
-        p=run(["ffprobe",*common,"-rw_timeout","8000000","-analyzeduration","5000000","-probesize","5000000","-show_streams","-of","json",url],20)
+        p=run(["ffprobe",*common,"-rw_timeout","8000000","-analyzeduration","5000000","-probesize","5000000","-show_streams","-show_format","-of","json",url],20)
         result["metadata_ms"]=round((time.monotonic()-started)*1000)
         if p.returncode:
             result.update(error_diagnostics(p.stderr,p.returncode))
             result["error"]="metadata_failed"
             return result
-        streams=json.loads(p.stdout).get("streams",[])
+        metadata=json.loads(p.stdout)
+        streams=metadata.get("streams",[])
         video=next((s for s in streams if s.get("codec_type")=="video" and not s.get("disposition",{}).get("attached_pic")),{})
         audio=next((s for s in streams if s.get("codec_type")=="audio"),{})
         result.update(width=video.get("width"),height=video.get("height"),video_codec=video.get("codec_name"),audio_codec=audio.get("codec_name"),fps=video.get("avg_frame_rate"))
+        # Observed format hints only; never infer LG playback from these fields.
+        result["transport_profile"]={"container":metadata.get("format",{}).get("format_name"),
+            "video_profile":video.get("profile"),"video_level":video.get("level"),
+            "pixel_format":video.get("pix_fmt"),"field_order":video.get("field_order"),
+            "video_time_base":video.get("time_base"),"audio_profile":audio.get("profile"),
+            "audio_sample_rate":audio.get("sample_rate"),"audio_channels":audio.get("channels"),
+            "audio_time_base":audio.get("time_base")}
+
         # Track declarations are hints, not speech recognition.
         result["audio_language_tags"]=sorted({v.lower() for track in streams if track.get("codec_type")=="audio" for v in [track.get("tags",{}).get("language","")] if isinstance(v,str) and v.isascii() and v.isalpha() and len(v) in (2,3) and v.lower()!="und"})
         if not video or not audio:
