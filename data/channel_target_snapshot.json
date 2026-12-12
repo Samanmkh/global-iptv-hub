@@ -2,7 +2,7 @@
   "version": 1,
   "source": "global-test.m3u",
   "method": "Exact normalized labels and explicit aliases; not playback or rights proof",
-  "entries": 2084,
+  "entries": 2118,
   "targets": [
     {
       "target": "OXIR",
@@ -14,7 +14,21 @@
         "OXIR TV"
       ],
       "inventory_stream_count": 1,
-      "eligible_stream_count": 1
+      "eligible_stream_count": 1,
+      "eligible_history": {
+        "tested": 1,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 1,
+        "attempts": 2,
+        "successes": 0,
+        "failure_reasons": {
+          "decode_failed": 1
+        },
+        "stable_latest_passed": 0,
+        "last_checked_at": "2026-12-11T21:47:30.173386+00:00",
+        "stable_latest_tested": 0
+      }
     },
     {
       "target": "4U",
@@ -26,7 +40,21 @@
         "4U TV"
       ],
       "inventory_stream_count": 1,
-      "eligible_stream_count": 1
+      "eligible_stream_count": 1,
+      "eligible_history": {
+        "tested": 1,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 1,
+        "attempts": 2,
+        "successes": 0,
+        "failure_reasons": {
+          "decode_failed": 1
+        },
+        "stable_latest_passed": 0,
+        "last_checked_at": "2026-12-11T15:03:41.199902+00:00",
+        "stable_latest_tested": 0
+      }
     },
     {
       "target": "YourTime",
@@ -38,7 +66,22 @@
         "YourTime TV"
       ],
       "inventory_stream_count": 2,
-      "eligible_stream_count": 2
+      "eligible_stream_count": 2,
+      "eligible_history": {
+        "tested": 2,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 2,
+        "attempts": 4,
+        "successes": 0,
+        "failure_reasons": {
+          "decode_failed": 1,
+          "metadata_failed": 1
+        },
+        "stable_latest_passed": 0,
+        "last_checked_at": "2026-12-11T17:55:20.485240+00:00",
+        "stable_latest_tested": 0
+      }
     },
     {
       "target": "ARAX",
@@ -50,7 +93,21 @@
         "Arax TV"
       ],
       "inventory_stream_count": 1,
-      "eligible_stream_count": 1
+      "eligible_stream_count": 1,
+      "eligible_history": {
+        "tested": 1,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 1,
+        "attempts": 2,
+        "successes": 0,
+        "failure_reasons": {
+          "decode_failed": 1
+        },
+        "stable_latest_passed": 0,
+        "last_checked_at": "2026-12-11T19:55:17.671034+00:00",
+        "stable_latest_tested": 0
+      }
     },
     {
       "target": "AFRA",
@@ -58,9 +115,27 @@
       "matches": [],
       "entries": 0,
       "recheck_entries": 0,
-      "inventory_labels": [],
-      "inventory_stream_count": 0,
-      "eligible_stream_count": 0
+      "inventory_labels": [
+        "Afra Film",
+        "Afra Series"
+      ],
+      "inventory_stream_count": 2,
+      "eligible_stream_count": 2,
+      "eligible_history": {
+        "tested": 2,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 2,
+        "attempts": 4,
+        "successes": 0,
+        "failure_reasons": {
+          "decode_failed": 1,
+          "metadata_failed": 1
+        },
+        "stable_latest_passed": 0,
+        "last_checked_at": "2026-12-11T19:55:07.694129+00:00",
+        "stable_latest_tested": 0
+      }
     },
     {
       "target": "AVA",
@@ -74,7 +149,21 @@
         "AVA Series"
       ],
       "inventory_stream_count": 3,
-      "eligible_stream_count": 2
+      "eligible_stream_count": 2,
+      "eligible_history": {
+        "tested": 2,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 2,
+        "attempts": 4,
+        "successes": 0,
+        "failure_reasons": {
+          "decode_failed": 2
+        },
+        "stable_latest_passed": 0,
+        "last_checked_at": "2026-12-11T17:54:49.442040+00:00",
+        "stable_latest_tested": 0
+      }
     },
     {
       "target": "Cafe Film",
@@ -86,7 +175,21 @@
         "Cafe Film"
       ],
       "inventory_stream_count": 1,
-      "eligible_stream_count": 1
+      "eligible_stream_count": 1,
+      "eligible_history": {
+        "tested": 1,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 1,
+        "attempts": 2,
+        "successes": 0,
+        "failure_reasons": {
+          "decode_failed": 1
+        },
+        "stable_latest_passed": 0,
+        "last_checked_at": "2026-12-11T19:55:07.693570+00:00",
+        "stable_latest_tested": 0
+      }
     },
     {
       "target": "Meta Film",
@@ -100,7 +203,19 @@
         "Meta Film TV"
       ],
       "inventory_stream_count": 1,
-      "eligible_stream_count": 1
+      "eligible_stream_count": 1,
+      "eligible_history": {
+        "tested": 1,
+        "untested": 0,
+        "latest_passed": 1,
+        "latest_failed": 0,
+        "attempts": 3,
+        "successes": 3,
+        "failure_reasons": {},
+        "stable_latest_passed": 1,
+        "last_checked_at": "2026-12-11T23:54:21.482017+00:00",
+        "stable_latest_tested": 1
+      }
     },
     {
       "target": "Gold Star",
@@ -114,7 +229,19 @@
         "Gold Star"
       ],
       "inventory_stream_count": 1,
-      "eligible_stream_count": 1
+      "eligible_stream_count": 1,
+      "eligible_history": {
+        "tested": 1,
+        "untested": 0,
+        "latest_passed": 1,
+        "latest_failed": 0,
+        "attempts": 3,
+        "successes": 3,
+        "failure_reasons": {},
+        "stable_latest_passed": 1,
+        "last_checked_at": "2026-12-12T07:55:30.064945+00:00",
+        "stable_latest_tested": 1
+      }
     },
     {
       "target": "IRINN",
@@ -128,7 +255,19 @@
         "IRINN"
       ],
       "inventory_stream_count": 3,
-      "eligible_stream_count": 2
+      "eligible_stream_count": 2,
+      "eligible_history": {
+        "tested": 2,
+        "untested": 0,
+        "latest_passed": 2,
+        "latest_failed": 0,
+        "attempts": 5,
+        "successes": 5,
+        "failure_reasons": {},
+        "stable_latest_passed": 1,
+        "last_checked_at": "2026-12-11T23:07:25.775881+00:00",
+        "stable_latest_tested": 2
+      }
     },
     {
       "target": "IRIB TV1",
@@ -142,7 +281,19 @@
         "IRIB 1"
       ],
       "inventory_stream_count": 2,
-      "eligible_stream_count": 2
+      "eligible_stream_count": 2,
+      "eligible_history": {
+        "tested": 2,
+        "untested": 0,
+        "latest_passed": 2,
+        "latest_failed": 0,
+        "attempts": 6,
+        "successes": 6,
+        "failure_reasons": {},
+        "stable_latest_passed": 2,
+        "last_checked_at": "2026-12-12T04:24:24.465341+00:00",
+        "stable_latest_tested": 2
+      }
     },
     {
       "target": "IRIB TV2",
@@ -156,7 +307,19 @@
         "IRIB 2"
       ],
       "inventory_stream_count": 2,
-      "eligible_stream_count": 2
+      "eligible_stream_count": 2,
+      "eligible_history": {
+        "tested": 2,
+        "untested": 0,
+        "latest_passed": 2,
+        "latest_failed": 0,
+        "attempts": 6,
+        "successes": 6,
+        "failure_reasons": {},
+        "stable_latest_passed": 2,
+        "last_checked_at": "2026-12-12T03:54:43.150674+00:00",
+        "stable_latest_tested": 2
+      }
     },
     {
       "target": "IRIB TV3",
@@ -170,7 +333,21 @@
         "IRIB 3"
       ],
       "inventory_stream_count": 2,
-      "eligible_stream_count": 2
+      "eligible_stream_count": 2,
+      "eligible_history": {
+        "tested": 2,
+        "untested": 0,
+        "latest_passed": 1,
+        "latest_failed": 1,
+        "attempts": 7,
+        "successes": 5,
+        "failure_reasons": {
+          "timeout": 1
+        },
+        "stable_latest_passed": 1,
+        "last_checked_at": "2026-12-12T09:54:40.993843+00:00",
+        "stable_latest_tested": 2
+      }
     },
     {
       "target": "IRIB TV4",
@@ -184,7 +361,19 @@
         "IRIB 4"
       ],
       "inventory_stream_count": 2,
-      "eligible_stream_count": 2
+      "eligible_stream_count": 2,
+      "eligible_history": {
+        "tested": 2,
+        "untested": 0,
+        "latest_passed": 2,
+        "latest_failed": 0,
+        "attempts": 6,
+        "successes": 6,
+        "failure_reasons": {},
+        "stable_latest_passed": 2,
+        "last_checked_at": "2026-12-12T04:24:24.465871+00:00",
+        "stable_latest_tested": 2
+      }
     },
     {
       "target": "IRIB TV5",
@@ -194,7 +383,19 @@
       "recheck_entries": 0,
       "inventory_labels": [],
       "inventory_stream_count": 0,
-      "eligible_stream_count": 0
+      "eligible_stream_count": 0,
+      "eligible_history": {
+        "tested": 0,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 0,
+        "attempts": 0,
+        "successes": 0,
+        "failure_reasons": {},
+        "stable_latest_passed": 0,
+        "last_checked_at": null,
+        "stable_latest_tested": 0
+      }
     },
     {
       "target": "MBC",
@@ -207,7 +408,21 @@
         "MBC TV"
       ],
       "inventory_stream_count": 6,
-      "eligible_stream_count": 5
+      "eligible_stream_count": 5,
+      "eligible_history": {
+        "tested": 1,
+        "untested": 4,
+        "latest_passed": 0,
+        "latest_failed": 1,
+        "attempts": 1,
+        "successes": 0,
+        "failure_reasons": {
+          "metadata_failed": 1
+        },
+        "stable_latest_passed": 0,
+        "last_checked_at": "2026-12-09T20:16:21.961929+00:00",
+        "stable_latest_tested": 0
+      }
     },
     {
       "target": "MBC 2",
@@ -219,7 +434,19 @@
         "MBC 2"
       ],
       "inventory_stream_count": 1,
-      "eligible_stream_count": 0
+      "eligible_stream_count": 0,
+      "eligible_history": {
+        "tested": 0,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 0,
+        "attempts": 0,
+        "successes": 0,
+        "failure_reasons": {},
+        "stable_latest_passed": 0,
+        "last_checked_at": null,
+        "stable_latest_tested": 0
+      }
     },
     {
       "target": "MBC Max",
@@ -229,7 +456,19 @@
       "recheck_entries": 0,
       "inventory_labels": [],
       "inventory_stream_count": 0,
-      "eligible_stream_count": 0
+      "eligible_stream_count": 0,
+      "eligible_history": {
+        "tested": 0,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 0,
+        "attempts": 0,
+        "successes": 0,
+        "failure_reasons": {},
+        "stable_latest_passed": 0,
+        "last_checked_at": null,
+        "stable_latest_tested": 0
+      }
     },
     {
       "target": "MBC Action",
@@ -241,7 +480,19 @@
         "MBC Action"
       ],
       "inventory_stream_count": 1,
-      "eligible_stream_count": 0
+      "eligible_stream_count": 0,
+      "eligible_history": {
+        "tested": 0,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 0,
+        "attempts": 0,
+        "successes": 0,
+        "failure_reasons": {},
+        "stable_latest_passed": 0,
+        "last_checked_at": null,
+        "stable_latest_tested": 0
+      }
     },
     {
       "target": "MBC 4",
@@ -251,7 +502,19 @@
       "recheck_entries": 0,
       "inventory_labels": [],
       "inventory_stream_count": 0,
-      "eligible_stream_count": 0
+      "eligible_stream_count": 0,
+      "eligible_history": {
+        "tested": 0,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 0,
+        "attempts": 0,
+        "successes": 0,
+        "failure_reasons": {},
+        "stable_latest_passed": 0,
+        "last_checked_at": null,
+        "stable_latest_tested": 0
+      }
     },
     {
       "target": "MBC Drama",
@@ -263,7 +526,19 @@
         "MBC Drama"
       ],
       "inventory_stream_count": 1,
-      "eligible_stream_count": 0
+      "eligible_stream_count": 0,
+      "eligible_history": {
+        "tested": 0,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 0,
+        "attempts": 0,
+        "successes": 0,
+        "failure_reasons": {},
+        "stable_latest_passed": 0,
+        "last_checked_at": null,
+        "stable_latest_tested": 0
+      }
     },
     {
       "target": "MBC Bollywood",
@@ -273,7 +548,19 @@
       "recheck_entries": 0,
       "inventory_labels": [],
       "inventory_stream_count": 0,
-      "eligible_stream_count": 0
+      "eligible_stream_count": 0,
+      "eligible_history": {
+        "tested": 0,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 0,
+        "attempts": 0,
+        "successes": 0,
+        "failure_reasons": {},
+        "stable_latest_passed": 0,
+        "last_checked_at": null,
+        "stable_latest_tested": 0
+      }
     },
     {
       "target": "Kanal D",
@@ -285,7 +572,19 @@
         "Kanal D"
       ],
       "inventory_stream_count": 2,
-      "eligible_stream_count": 1
+      "eligible_stream_count": 1,
+      "eligible_history": {
+        "tested": 0,
+        "untested": 1,
+        "latest_passed": 0,
+        "latest_failed": 0,
+        "attempts": 0,
+        "successes": 0,
+        "failure_reasons": {},
+        "stable_latest_passed": 0,
+        "last_checked_at": null,
+        "stable_latest_tested": 0
+      }
     },
     {
       "target": "TRT",
@@ -307,7 +606,21 @@
         "TRT World"
       ],
       "inventory_stream_count": 17,
-      "eligible_stream_count": 16
+      "eligible_stream_count": 16,
+      "eligible_history": {
+        "tested": 8,
+        "untested": 8,
+        "latest_passed": 4,
+        "latest_failed": 4,
+        "attempts": 13,
+        "successes": 7,
+        "failure_reasons": {
+          "metadata_failed": 4
+        },
+        "stable_latest_passed": 0,
+        "last_checked_at": "2026-12-12T09:55:08.033372+00:00",
+        "stable_latest_tested": 1
+      }
     },
     {
       "target": "tabii",
@@ -317,10 +630,23 @@
       "recheck_entries": 0,
       "inventory_labels": [],
       "inventory_stream_count": 0,
-      "eligible_stream_count": 0
+      "eligible_stream_count": 0,
+      "eligible_history": {
+        "tested": 0,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 0,
+        "attempts": 0,
+        "successes": 0,
+        "failure_reasons": {},
+        "stable_latest_passed": 0,
+        "last_checked_at": null,
+        "stable_latest_tested": 0
+      }
     }
   ],
   "matched_targets": 8,
+  "history_note": "Historical exact-hash checks for currently eligible sources only; latest outcomes are not live playback or retry schedule proof.",
   "inventory_note": "Exact display label matches among resolved identities; eligibility is technical screening, not approval or playback.",
-  "checked_at": "2026-12-12T14:10:19.209143+00:00"
+  "checked_at": "2026-12-12T14:50:43.636583+00:00"
 }
