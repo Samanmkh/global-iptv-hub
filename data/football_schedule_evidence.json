@@ -17,5 +17,46 @@
       "commentary_language": null,
       "evidence_scope": "Official press release title indexed in search confirms fixture, date, time and broadcaster; full page retrieval unavailable. No access or actual commentary inferred."
     }
+  ],
+  "unmapped": [
+    {
+      "match_id": "560689",
+      "competition": "Premier League",
+      "home": "Manchester City FC",
+      "away": "Chelsea FC",
+      "kickoff_utc": "2026-12-12T17:30:00+00:00",
+      "checked_at": "2026-12-12T18:52:00+00:00",
+      "label": "Peacock",
+      "territory": "US",
+      "source_url": "https://www.nbcsports.com/pressbox/press-releases/second-place-manchester-city-host-chelsea-this-saturday-dec-12-at-12-30-p-m-et-on-nbc-peacock-and-telemundo-headlining-nbc-sports-premier-league-coverage-this-weekend",
+      "mapping_state": "unmapped",
+      "playback_verified": false
+    },
+    {
+      "match_id": "560689",
+      "competition": "Premier League",
+      "home": "Manchester City FC",
+      "away": "Chelsea FC",
+      "kickoff_utc": "2026-12-12T17:30:00+00:00",
+      "checked_at": "2026-12-12T18:52:00+00:00",
+      "label": "Telemundo",
+      "territory": "US",
+      "source_url": "https://www.nbcsports.com/pressbox/press-releases/second-place-manchester-city-host-chelsea-this-saturday-dec-12-at-12-30-p-m-et-on-nbc-peacock-and-telemundo-headlining-nbc-sports-premier-league-coverage-this-weekend",
+      "mapping_state": "unmapped",
+      "playback_verified": false
+    },
+    {
+      "match_id": "560689",
+      "competition": "Premier League",
+      "home": "Manchester City FC",
+      "away": "Chelsea FC",
+      "kickoff_utc": "2026-12-12T17:30:00+00:00",
+      "checked_at": "2026-12-12T18:52:00+00:00",
+      "label": "Sky Sports",
+      "territory": "UK",
+      "source_url": "https://www.skysports.com/football/news/13600880/premier-league-fixtures-on-sky-sports-arsenal-vs-man-utd-north-london-derby-and-man-city-vs-chelsea-live-in-december",
+      "mapping_state": "unmapped",
+      "playback_verified": false
+    }
   ]
 }
