@@ -38,7 +38,7 @@ def history_summary(db, hashes):
     summary={"tested":0,"untested":0,"latest_passed":0,"latest_failed":0,
              "attempts":0,"successes":0,"failure_reasons":{},"stable_latest_passed":0,
              "last_checked_at":None,"stable_latest_tested":0,
-             "latest_failure_diagnostics":{"error_classes":{},"decoded_av":{},"exit_status":{},"class_evidence_missing":0}}
+             "latest_failure_diagnostics":{"error_classes":{},"decoded_av":{},"exit_status":{},"class_evidence_missing":0,"error_details":{},"detail_evidence_missing":0}}
     for h in sorted(hashes):
         checks=db.execute("""SELECT c.checked_at,c.success,c.result FROM checks c
             JOIN streams s ON s.id=c.stream_id WHERE s.url_hash=?
@@ -71,6 +71,14 @@ def history_summary(db, hashes):
                         bucket[cls]=bucket.get(cls,0)+1
                 else:
                     diagnostics["class_evidence_missing"]+=1
+                details=parsed.get("error_details")
+                allowed_details={"timestamp_order","timestamp_missing","decode_damage","hls_segment","muxer_output","audio_parameters","video_parameters","input_invalid","network_io","unclassified_line"}
+                if isinstance(details,list):
+                    for detail in sorted({v for v in details if isinstance(v,str) and v in allowed_details}):
+                        bucket=diagnostics["error_details"]
+                        bucket[detail]=bucket.get(detail,0)+1
+                else:
+                    diagnostics["detail_evidence_missing"]+=1
                 if type(parsed.get("video_frames")) is int and type(parsed.get("audio_frames")) is int:
                     v,a=parsed["video_frames"]>0,parsed["audio_frames"]>0
                     av="both" if v and a else "video_only" if v else "audio_only" if a else "neither"
