@@ -56,8 +56,27 @@ def error_diagnostics(stderr, returncode):
         "corrupt_data":("corrupt","invalid data","error while decoding"),
         "network":("connection","http error","timed out","i/o error"),
         "codec":("decoder","codec","nal unit","missing picture")}
+    # Fixed labels only; never persist arbitrary FFmpeg stderr (may contain URLs).
+    detail_patterns={
+        "timestamp_order":("non-monoton", "non monoton", "dts out of order"),
+        "timestamp_missing":("timestamps are unset", "no pts", "invalid dts", "invalid pts"),
+        "decode_damage":("concealing", "error while decoding", "corrupt", "invalid nal"),
+        "hls_segment":("failed to open segment", "error when loading first segment", "failed to reload playlist"),
+        "muxer_output":("error writing trailer", "error muxing a packet", "error submitting a packet to the muxer"),
+        "audio_parameters":("channel layout", "sample rate", "audio parameters"),
+        "video_parameters":("pixel format", "picture size", "video parameters"),
+        "input_invalid":("invalid data found", "could not find codec parameters"),
+        "network_io":("connection refused", "connection reset", "i/o error", "timed out"),
+    }
+    details=set()
+    for line in stderr.lower().splitlines():
+        if not line.strip():
+            continue
+        matched={key for key,terms in detail_patterns.items() if any(term in line for term in terms)}
+        details.update(matched or {"unclassified_line"})
     return dict(exit_code=returncode,error_lines=sum(bool(x.strip()) for x in stderr.splitlines()),
-        error_classes=sorted(k for k,terms in patterns.items() if any(t in text for t in terms)) or (["other"] if text.strip() else []))
+        error_classes=sorted(k for k,terms in patterns.items() if any(t in text for t in terms)) or (["other"] if text.strip() else []),
+        error_details=sorted(details))
 
 def probe(url, local=False):
     started=time.monotonic()
