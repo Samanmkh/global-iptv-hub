@@ -2,7 +2,7 @@
   "version": 1,
   "source": "global-test.m3u",
   "method": "Exact normalized labels and explicit aliases; not playback or rights proof",
-  "entries": 2118,
+  "entries": 2154,
   "targets": [
     {
       "target": "OXIR",
@@ -27,7 +27,19 @@
         },
         "stable_latest_passed": 0,
         "last_checked_at": "2026-12-11T21:47:30.173386+00:00",
-        "stable_latest_tested": 0
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {
+            "other": 1
+          },
+          "decoded_av": {
+            "both": 1
+          },
+          "exit_status": {
+            "zero": 1
+          },
+          "class_evidence_missing": 0
+        }
       }
     },
     {
@@ -53,7 +65,19 @@
         },
         "stable_latest_passed": 0,
         "last_checked_at": "2026-12-11T15:03:41.199902+00:00",
-        "stable_latest_tested": 0
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {
+            "other": 1
+          },
+          "decoded_av": {
+            "both": 1
+          },
+          "exit_status": {
+            "zero": 1
+          },
+          "class_evidence_missing": 0
+        }
       }
     },
     {
@@ -80,7 +104,22 @@
         },
         "stable_latest_passed": 0,
         "last_checked_at": "2026-12-11T17:55:20.485240+00:00",
-        "stable_latest_tested": 0
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {
+            "other": 1,
+            "corrupt_data": 1
+          },
+          "decoded_av": {
+            "both": 1,
+            "unknown": 1
+          },
+          "exit_status": {
+            "zero": 1,
+            "nonzero": 1
+          },
+          "class_evidence_missing": 0
+        }
       }
     },
     {
@@ -106,7 +145,19 @@
         },
         "stable_latest_passed": 0,
         "last_checked_at": "2026-12-11T19:55:17.671034+00:00",
-        "stable_latest_tested": 0
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {
+            "other": 1
+          },
+          "decoded_av": {
+            "both": 1
+          },
+          "exit_status": {
+            "zero": 1
+          },
+          "class_evidence_missing": 0
+        }
       }
     },
     {
@@ -134,7 +185,21 @@
         },
         "stable_latest_passed": 0,
         "last_checked_at": "2026-12-11T19:55:07.694129+00:00",
-        "stable_latest_tested": 0
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {
+            "other": 2
+          },
+          "decoded_av": {
+            "both": 1,
+            "unknown": 1
+          },
+          "exit_status": {
+            "zero": 1,
+            "nonzero": 1
+          },
+          "class_evidence_missing": 0
+        }
       }
     },
     {
@@ -162,7 +227,19 @@
         },
         "stable_latest_passed": 0,
         "last_checked_at": "2026-12-11T17:54:49.442040+00:00",
-        "stable_latest_tested": 0
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {
+            "other": 2
+          },
+          "decoded_av": {
+            "both": 2
+          },
+          "exit_status": {
+            "zero": 2
+          },
+          "class_evidence_missing": 0
+        }
       }
     },
     {
@@ -188,7 +265,19 @@
         },
         "stable_latest_passed": 0,
         "last_checked_at": "2026-12-11T19:55:07.693570+00:00",
-        "stable_latest_tested": 0
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {
+            "other": 1
+          },
+          "decoded_av": {
+            "both": 1
+          },
+          "exit_status": {
+            "zero": 1
+          },
+          "class_evidence_missing": 0
+        }
       }
     },
     {
@@ -214,7 +303,13 @@
         "failure_reasons": {},
         "stable_latest_passed": 1,
         "last_checked_at": "2026-12-11T23:54:21.482017+00:00",
-        "stable_latest_tested": 1
+        "stable_latest_tested": 1,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
+          "class_evidence_missing": 0
+        }
       }
     },
     {
@@ -240,7 +335,13 @@
         "failure_reasons": {},
         "stable_latest_passed": 1,
         "last_checked_at": "2026-12-12T07:55:30.064945+00:00",
-        "stable_latest_tested": 1
+        "stable_latest_tested": 1,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
+          "class_evidence_missing": 0
+        }
       }
     },
     {
@@ -266,7 +367,13 @@
         "failure_reasons": {},
         "stable_latest_passed": 1,
         "last_checked_at": "2026-12-11T23:07:25.775881+00:00",
-        "stable_latest_tested": 2
+        "stable_latest_tested": 2,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
+          "class_evidence_missing": 0
+        }
       }
     },
     {
@@ -292,7 +399,13 @@
         "failure_reasons": {},
         "stable_latest_passed": 2,
         "last_checked_at": "2026-12-12T04:24:24.465341+00:00",
-        "stable_latest_tested": 2
+        "stable_latest_tested": 2,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
+          "class_evidence_missing": 0
+        }
       }
     },
     {
@@ -318,7 +431,13 @@
         "failure_reasons": {},
         "stable_latest_passed": 2,
         "last_checked_at": "2026-12-12T03:54:43.150674+00:00",
-        "stable_latest_tested": 2
+        "stable_latest_tested": 2,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
+          "class_evidence_missing": 0
+        }
       }
     },
     {
@@ -346,7 +465,17 @@
         },
         "stable_latest_passed": 1,
         "last_checked_at": "2026-12-12T09:54:40.993843+00:00",
-        "stable_latest_tested": 2
+        "stable_latest_tested": 2,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {
+            "unknown": 1
+          },
+          "exit_status": {
+            "unknown": 1
+          },
+          "class_evidence_missing": 1
+        }
       }
     },
     {
@@ -372,7 +501,13 @@
         "failure_reasons": {},
         "stable_latest_passed": 2,
         "last_checked_at": "2026-12-12T04:24:24.465871+00:00",
-        "stable_latest_tested": 2
+        "stable_latest_tested": 2,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
+          "class_evidence_missing": 0
+        }
       }
     },
     {
@@ -394,7 +529,13 @@
         "failure_reasons": {},
         "stable_latest_passed": 0,
         "last_checked_at": null,
-        "stable_latest_tested": 0
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
+          "class_evidence_missing": 0
+        }
       }
     },
     {
@@ -421,7 +562,19 @@
         },
         "stable_latest_passed": 0,
         "last_checked_at": "2026-12-09T20:16:21.961929+00:00",
-        "stable_latest_tested": 0
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {
+            "other": 1
+          },
+          "decoded_av": {
+            "unknown": 1
+          },
+          "exit_status": {
+            "nonzero": 1
+          },
+          "class_evidence_missing": 0
+        }
       }
     },
     {
@@ -445,7 +598,13 @@
         "failure_reasons": {},
         "stable_latest_passed": 0,
         "last_checked_at": null,
-        "stable_latest_tested": 0
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
+          "class_evidence_missing": 0
+        }
       }
     },
     {
@@ -467,7 +626,13 @@
         "failure_reasons": {},
         "stable_latest_passed": 0,
         "last_checked_at": null,
-        "stable_latest_tested": 0
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
+          "class_evidence_missing": 0
+        }
       }
     },
     {
@@ -491,7 +656,13 @@
         "failure_reasons": {},
         "stable_latest_passed": 0,
         "last_checked_at": null,
-        "stable_latest_tested": 0
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
+          "class_evidence_missing": 0
+        }
       }
     },
     {
@@ -513,7 +684,13 @@
         "failure_reasons": {},
         "stable_latest_passed": 0,
         "last_checked_at": null,
-        "stable_latest_tested": 0
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
+          "class_evidence_missing": 0
+        }
       }
     },
     {
@@ -537,7 +714,13 @@
         "failure_reasons": {},
         "stable_latest_passed": 0,
         "last_checked_at": null,
-        "stable_latest_tested": 0
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
+          "class_evidence_missing": 0
+        }
       }
     },
     {
@@ -559,7 +742,13 @@
         "failure_reasons": {},
         "stable_latest_passed": 0,
         "last_checked_at": null,
-        "stable_latest_tested": 0
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
+          "class_evidence_missing": 0
+        }
       }
     },
     {
@@ -583,7 +772,13 @@
         "failure_reasons": {},
         "stable_latest_passed": 0,
         "last_checked_at": null,
-        "stable_latest_tested": 0
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
+          "class_evidence_missing": 0
+        }
       }
     },
     {
@@ -619,7 +814,19 @@
         },
         "stable_latest_passed": 0,
         "last_checked_at": "2026-12-12T09:55:08.033372+00:00",
-        "stable_latest_tested": 1
+        "stable_latest_tested": 1,
+        "latest_failure_diagnostics": {
+          "error_classes": {
+            "other": 4
+          },
+          "decoded_av": {
+            "unknown": 4
+          },
+          "exit_status": {
+            "nonzero": 4
+          },
+          "class_evidence_missing": 0
+        }
       }
     },
     {
@@ -641,12 +848,18 @@
         "failure_reasons": {},
         "stable_latest_passed": 0,
         "last_checked_at": null,
-        "stable_latest_tested": 0
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
+          "class_evidence_missing": 0
+        }
       }
     }
   ],
   "matched_targets": 8,
-  "history_note": "Historical exact-hash checks for currently eligible sources only; latest outcomes are not live playback or retry schedule proof.",
+  "history_note": "Historical exact-hash checks for currently eligible sources only; latest outcomes are not live playback or retry schedule proof. Diagnostic classes can overlap; missing evidence is not a clean decode.",
   "inventory_note": "Exact display label matches among resolved identities; eligibility is technical screening, not approval or playback.",
-  "checked_at": "2026-12-12T14:50:43.636583+00:00"
+  "checked_at": "2026-12-12T16:01:30.938756+00:00"
 }
