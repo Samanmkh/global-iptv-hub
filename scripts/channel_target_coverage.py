@@ -37,7 +37,8 @@ def history_summary(db, hashes):
     reasons={"metadata_failed","missing_av_stream","decode_failed","timeout","probe_error"}
     summary={"tested":0,"untested":0,"latest_passed":0,"latest_failed":0,
              "attempts":0,"successes":0,"failure_reasons":{},"stable_latest_passed":0,
-             "last_checked_at":None,"stable_latest_tested":0}
+             "last_checked_at":None,"stable_latest_tested":0,
+             "latest_failure_diagnostics":{"error_classes":{},"decoded_av":{},"exit_status":{},"class_evidence_missing":0}}
     for h in sorted(hashes):
         checks=db.execute("""SELECT c.checked_at,c.success,c.result FROM checks c
             JOIN streams s ON s.id=c.stream_id WHERE s.url_hash=?
@@ -51,6 +52,7 @@ def history_summary(db, hashes):
                 summary["last_checked_at"]=checked
             summary["latest_passed" if ok else "latest_failed"]+=1
             if not ok:
+                parsed={}
                 try:
                     parsed=json.loads(raw)
                     reason=parsed.get("error") if isinstance(parsed,dict) else None
@@ -59,6 +61,27 @@ def history_summary(db, hashes):
                 reason=reason if isinstance(reason,str) and reason in reasons else "unknown"
                 counts=summary["failure_reasons"]
                 counts[reason]=counts.get(reason,0)+1
+                diagnostics=summary["latest_failure_diagnostics"]
+                parsed=parsed if isinstance(parsed,dict) else {}
+                classes=parsed.get("error_classes")
+                allowed={"timestamp","corrupt_data","network","codec","other"}
+                if isinstance(classes,list):
+                    for cls in sorted({v for v in classes if isinstance(v,str) and v in allowed}):
+                        bucket=diagnostics["error_classes"]
+                        bucket[cls]=bucket.get(cls,0)+1
+                else:
+                    diagnostics["class_evidence_missing"]+=1
+                if type(parsed.get("video_frames")) is int and type(parsed.get("audio_frames")) is int:
+                    v,a=parsed["video_frames"]>0,parsed["audio_frames"]>0
+                    av="both" if v and a else "video_only" if v else "audio_only" if a else "neither"
+                else:
+                    av="unknown"
+                bucket=diagnostics["decoded_av"]
+                bucket[av]=bucket.get(av,0)+1
+                code=parsed.get("exit_code")
+                status=("zero" if code==0 else "nonzero") if type(code) is int else "unknown"
+                bucket=diagnostics["exit_status"]
+                bucket[status]=bucket.get(status,0)+1
         else:
             summary["untested"]+=1
         stable=db.execute("""SELECT success FROM stability_checks WHERE url_hash=?
@@ -83,7 +106,7 @@ def main():
         target["eligible_stream_count"]=len(hashes & eligible)
         target["eligible_history"]=history_summary(db,hashes & eligible)
     db.close()
-    result["history_note"]="Historical exact-hash checks for currently eligible sources only; latest outcomes are not live playback or retry schedule proof."
+    result["history_note"]="Historical exact-hash checks for currently eligible sources only; latest outcomes are not live playback or retry schedule proof. Diagnostic classes can overlap; missing evidence is not a clean decode."
     result["inventory_note"]="Exact display label matches among resolved identities; eligibility is technical screening, not approval or playback."
     result["checked_at"]=datetime.now(timezone.utc).isoformat()
     target=ROOT/"data/channel_target_snapshot.json"
