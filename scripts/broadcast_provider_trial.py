@@ -10,6 +10,66 @@ PROVIDERS = {
 }
 MAX_BYTES = 4 * 1024 * 1024
 
+# Explicit competition-scoped club aliases reviewed against trial artifact 16640943082.
+TEAM_ALIASES = {
+    "serie a": {
+        "bologna fc 1909": "bologna",
+        "ss lazio": "lazio",
+        "as roma": "roma",
+        "internazionale milano": "inter",
+        "parma calcio 1913": "parma",
+        "acf fiorentina": "fiorentina",
+        "ssc napoli": "napoli",
+        "ac milan": "milan",
+        "atalanta bc": "atalanta",
+        "genoa cfc": "genoa",
+        "ac monza": "monza"
+    },
+    "ligue 1": {
+        "ogc nice": "nice",
+        "racing club de lens": "rc lens",
+        "rc strasbourg alsace": "strasbourg",
+        "stade brestois 29": "brest",
+        "es troyes ac": "troyes",
+        "le havre ac": "le havre",
+        "lille osc": "lille",
+        "stade rennais fc 1901": "stade rennais",
+        "as monaco": "monaco",
+        "olympique lyonnais": "olympique lyon",
+        "olympique de marseille": "marseille"
+    },
+    "la liga": {
+        "real betis balompie": "real betis",
+        "real racing club de santander": "santander",
+        "club atletico de madrid": "atleti",
+        "valencia cf": "valencia",
+        "rc deportivo la coruna": "deportivo",
+        "athletic club": "athletic",
+        "real sociedad de futbol": "real sociedad",
+        "getafe cf": "getafe",
+        "real madrid cf": "real madrid",
+        "ca osasuna": "osasuna",
+        "rcd espanyol de barcelona": "espanyol",
+        "rc celta de vigo": "celta"
+    },
+    "premier league": {
+        "sunderland afc": "sunderland",
+        "nottingham forest": "nottingham",
+        "brighton hove albion": "brighton hove",
+        "afc bournemouth": "bournemouth",
+        "hull city afc": "hull city",
+        "tottenham hotspur": "tottenham"
+    },
+    "bundesliga": {
+        "1 fsv mainz 05": "mainz",
+        "sc freiburg": "freiburg",
+        "tsg 1899 hoffenheim": "hoffenheim",
+        "bayern": "bayern munich",
+        "sv werder bremen": "bremen",
+        "bayer 04 leverkusen": "leverkusen"
+    }
+}
+
 def shape(value, depth=0):
     if depth >= 4:
         return type(value).__name__
@@ -86,7 +146,12 @@ def fixture_comparison(data, cached, now):
         home,away=team(m.get("home")),team(m.get("away"))
         if not kickoff or not home or not away or home==away or not isinstance(comp,str):
             return None
-        return (normalized(comp),home,away,kickoff)
+        competition=normalized(comp)
+        aliases=TEAM_ALIASES.get(competition,{})
+        home,away=aliases.get(home,home),aliases.get(away,away)
+        if home==away:
+            return None
+        return (competition,home,away,kickoff)
     primary={}
     for m in cached.get("matches",[]):
         k=key(m)
