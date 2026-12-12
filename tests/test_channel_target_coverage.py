@@ -65,7 +65,7 @@ class TargetCoverageTests(unittest.TestCase):
                 CREATE TABLE stability_checks(id INTEGER, url_hash TEXT, checked_at TEXT, success INTEGER);
                 INSERT INTO streams VALUES ('one','a'),('two','b'),('three','c');
                 INSERT INTO checks VALUES
-                    (1,'one','2026-12-01',0,'{"error":"decode_failed","error_classes":["timestamp","timestamp","codec","private text",{}],"video_frames":200,"audio_frames":300,"exit_code":0}'),
+                    (1,'one','2026-12-01',0,'{"error":"decode_failed","error_classes":["timestamp","timestamp","codec","private text",{}],"video_frames":200,"audio_frames":300,"exit_code":0,"error_details":["timestamp_order","timestamp_order","private text",{}]}'),
                     (2,'two','2026-12-02',0,'{"error":"metadata_failed","error_classes":["network"],"exit_code":1}'),
                     (3,'three','2026-12-02',0,'invalid json');
             """)
@@ -74,5 +74,7 @@ class TargetCoverageTests(unittest.TestCase):
                 "error_classes":{"timestamp":1,"codec":1,"network":1},
                 "decoded_av":{"both":1,"unknown":2},
                 "exit_status":{"zero":1,"nonzero":1,"unknown":1},
-                "class_evidence_missing":1})
+                "class_evidence_missing":1,
+                "error_details":{"timestamp_order":1},
+                "detail_evidence_missing":2})
             self.assertNotIn("private text",str(result))
