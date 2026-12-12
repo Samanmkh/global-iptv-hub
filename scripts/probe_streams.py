@@ -15,7 +15,7 @@ from urllib.parse import urlsplit
 
 ROOT=Path(__file__).resolve().parents[1]
 DB=ROOT/"data/health.sqlite"
-MAX_PROBES=100
+MAX_PROBES=200
 MAX_WORKERS=5
 
 def run(args, timeout):
