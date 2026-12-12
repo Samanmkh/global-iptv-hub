@@ -1,44 +1,44 @@
 {
   "eligible": 14370,
-  "tested_this_run": 100,
-  "successful_this_run": 53,
-  "new_this_run": 60,
-  "retries_this_run": 40,
-  "unseen_remaining": 10229,
-  "historical_tested": 4154,
-  "historical_ever_successful": 2347,
+  "tested_this_run": 200,
+  "successful_this_run": 118,
+  "new_this_run": 120,
+  "retries_this_run": 80,
+  "unseen_remaining": 10109,
+  "historical_tested": 4274,
+  "historical_ever_successful": 2424,
   "queue_by_priority": {
     "P0": {
       "eligible": 312,
       "unseen": 0,
-      "due": 4,
-      "deferred": 308,
-      "selected": 4,
+      "due": 8,
+      "deferred": 304,
+      "selected": 8,
       "host_blocked": 0
     },
     "P1": {
       "eligible": 520,
       "unseen": 0,
-      "due": 276,
-      "deferred": 244,
-      "selected": 11,
+      "due": 280,
+      "deferred": 240,
+      "selected": 25,
       "host_blocked": 0
     },
     "P2": {
       "eligible": 3562,
-      "unseen": 851,
-      "due": 1128,
-      "deferred": 1583,
-      "selected": 37,
+      "unseen": 834,
+      "due": 1199,
+      "deferred": 1529,
+      "selected": 43,
       "host_blocked": 834
     },
     "P3": {
       "eligible": 9976,
-      "unseen": 9438,
-      "due": 242,
-      "deferred": 296,
-      "selected": 48,
-      "host_blocked": 100
+      "unseen": 9395,
+      "due": 249,
+      "deferred": 332,
+      "selected": 124,
+      "host_blocked": 108
     }
   },
   "source_candidate_priorities": {
@@ -47,30 +47,30 @@
     "P2": 3562,
     "P3": 9976
   },
-  "successful_rechecks": 20,
+  "successful_rechecks": 40,
   "by_priority": {
     "P0": {
-      "tested": 4,
-      "passed": 1
+      "tested": 8,
+      "passed": 7
     },
     "P1": {
-      "tested": 11,
-      "passed": 1
+      "tested": 25,
+      "passed": 5
     },
     "P2": {
-      "tested": 37,
-      "passed": 22
+      "tested": 43,
+      "passed": 29
     },
     "P3": {
-      "tested": 48,
-      "passed": 29
+      "tested": 124,
+      "passed": 77
     }
   },
   "failures": {
-    "timeout": 12,
-    "metadata_failed": 21,
-    "missing_av_stream": 12,
-    "decode_failed": 2
+    "decode_failed": 10,
+    "missing_av_stream": 13,
+    "metadata_failed": 48,
+    "timeout": 11
   },
   "source_documents": 28,
   "source_errors": 0,
@@ -80,10 +80,11 @@
   "iran_stability": {
     "iran_duration": 300,
     "iran_tested": 4,
-    "iran_passed": 3,
+    "iran_passed": 2,
     "iran_paired_targets_tested": 0,
     "diagnostics": {
-      "unpaced_only_realtime_rate": 4
+      "both_failed": 1,
+      "unpaced_only_realtime_rate": 3
     }
   },
   "core_identity_coverage": {
@@ -1988,9 +1989,9 @@
     "ZW - Religious": 1
   },
   "backup_preview_summary": {
-    "identities_tested": 2212,
-    "with_primary": 1056,
-    "with_two_backup_hosts": 79,
+    "identities_tested": 2306,
+    "with_primary": 1078,
+    "with_two_backup_hosts": 67,
     "core": {
       "VOAPersian.us": {
         "tested_variants": 1,
@@ -2130,20 +2131,20 @@
     "note": "Host diversity is not proof of independent origin or identical feed; preview only."
   },
   "quality_preview_summary": {
-    "feeds": 2212,
-    "with_options": 1061,
-    "with_three_distinct_host_options": 79,
+    "feeds": 2306,
+    "with_options": 1084,
+    "with_three_distinct_host_options": 67,
     "independent_origins_verified": false,
     "publication_approved": false
   },
   "media_recency_summary": {
-    "checked_at": "2026-12-12T20:15:03.955933+00:00",
+    "checked_at": "2026-12-12T21:16:50.763633+00:00",
     "feeds": 0,
     "recent_candidates": 0,
     "reserved_selected": 0,
     "playback_verified": false
   },
-  "trigger": "workflow_dispatch",
-  "run_id": "49018905408",
-  "checked_at": "2026-12-12T19:54:22.975293+00:00"
+  "trigger": "schedule",
+  "run_id": "49025253197",
+  "checked_at": "2026-12-12T20:56:49.232554+00:00"
 }
