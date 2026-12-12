@@ -1,80 +1,80 @@
 {
-  "eligible": 14383,
+  "eligible": 14384,
   "tested_this_run": 100,
-  "successful_this_run": 52,
+  "successful_this_run": 55,
   "new_this_run": 60,
   "retries_this_run": 40,
-  "unseen_remaining": 10900,
-  "historical_tested": 3494,
-  "historical_ever_successful": 1946,
+  "unseen_remaining": 10841,
+  "historical_tested": 3554,
+  "historical_ever_successful": 1982,
   "queue_by_priority": {
     "P0": {
       "eligible": 288,
       "unseen": 0,
-      "due": 3,
-      "deferred": 285,
-      "selected": 3,
+      "due": 20,
+      "deferred": 268,
+      "selected": 20,
       "host_blocked": 0
     },
     "P1": {
-      "eligible": 521,
-      "unseen": 0,
-      "due": 264,
-      "deferred": 257,
+      "eligible": 522,
+      "unseen": 1,
+      "due": 253,
+      "deferred": 268,
       "selected": 12,
       "host_blocked": 0
     },
     "P2": {
       "eligible": 3567,
-      "unseen": 1381,
-      "due": 1005,
-      "deferred": 1181,
-      "selected": 75,
-      "host_blocked": 672
+      "unseen": 1331,
+      "due": 1025,
+      "deferred": 1211,
+      "selected": 58,
+      "host_blocked": 679
     },
     "P3": {
       "eligible": 10007,
-      "unseen": 9579,
-      "due": 212,
-      "deferred": 216,
+      "unseen": 9569,
+      "due": 217,
+      "deferred": 221,
       "selected": 10,
-      "host_blocked": 70
+      "host_blocked": 75
     }
   },
   "source_candidate_priorities": {
     "P0": 288,
-    "P1": 515,
+    "P1": 516,
     "P2": 3567,
     "P3": 10007
   },
   "successful_rechecks": 20,
   "by_priority": {
     "P0": {
-      "tested": 3,
-      "passed": 1
+      "tested": 20,
+      "passed": 19
     },
     "P1": {
       "tested": 12,
-      "passed": 2
+      "passed": 0
     },
     "P2": {
-      "tested": 75,
-      "passed": 44
+      "tested": 58,
+      "passed": 28
     },
     "P3": {
       "tested": 10,
-      "passed": 5
+      "passed": 8
     }
   },
   "failures": {
-    "metadata_failed": 24,
-    "timeout": 10,
-    "missing_av_stream": 12,
-    "decode_failed": 2
+    "timeout": 13,
+    "missing_av_stream": 14,
+    "metadata_failed": 17,
+    "decode_failed": 1
   },
   "source_documents": 28,
   "source_errors": 0,
-  "unique_url_hashes": 22164,
+  "unique_url_hashes": 22276,
   "published": false,
   "playlist_selected": 0,
   "iran_stability": {
@@ -83,8 +83,7 @@
     "iran_passed": 4,
     "iran_paired_targets_tested": 0,
     "diagnostics": {
-      "both_passed": 3,
-      "unpaced_only_realtime_rate": 1
+      "unpaced_only_realtime_rate": 4
     }
   },
   "core_identity_coverage": {
@@ -654,7 +653,7 @@
     "EN - Religious": 208,
     "EN - Science": 6,
     "EN - Series": 210,
-    "EN - Sports": 162,
+    "EN - Sports": 163,
     "EN - Travel": 32,
     "EN - Unclassified": 400,
     "EN - Weather": 10,
@@ -734,7 +733,7 @@
     "FR - Comedy": 2,
     "FR - Cooking": 1,
     "FR - Culture": 2,
-    "FR - Documentary": 5,
+    "FR - Documentary": 6,
     "FR - Education": 2,
     "FR - Entertainment": 14,
     "FR - Euronews Group": 9,
@@ -745,7 +744,7 @@
     "FR - M6 Group": 1,
     "FR - Movies": 16,
     "FR - Music": 38,
-    "FR - News": 36,
+    "FR - News": 37,
     "FR - Persiana Group": 22,
     "FR - Radio Monte Carlo Group": 1,
     "FR - Religious": 2,
@@ -1361,7 +1360,7 @@
     "PH - News": 2,
     "PH - Premier Sports Group": 2,
     "PH - Religious": 4,
-    "PH - Sports": 3,
+    "PH - Sports": 4,
     "PH - Travel": 1,
     "PH - Unclassified": 1,
     "PK - ARY Digital Network Group": 2,
@@ -1921,7 +1920,7 @@
     "VN - VTVcab Group": 4,
     "VN - Vinh Long TV Group": 5,
     "WORLD - Football": 6,
-    "WORLD - Sports": 461,
+    "WORLD - Sports": 462,
     "WORLD - Sports - A21 Network": 1,
     "WORLD - Sports - Antena Group": 1,
     "WORLD - Sports - Antena TV Group": 1,
@@ -1991,15 +1990,15 @@
     "ZW - Religious": 1
   },
   "backup_preview_summary": {
-    "identities_tested": 1946,
-    "with_primary": 827,
-    "with_two_backup_hosts": 53,
+    "identities_tested": 1968,
+    "with_primary": 841,
+    "with_two_backup_hosts": 54,
     "core": {
       "VOAPersian.us": {
         "tested_variants": 1,
         "latest_success_variants": 1,
-        "distinct_success_hosts": 1,
-        "primary_candidate": "voa-persian",
+        "distinct_success_hosts": 0,
+        "primary_candidate": null,
         "backup_candidates": []
       },
       "Tamasha.ir": {
@@ -2135,20 +2134,20 @@
     "note": "Host diversity is not proof of independent origin or identical feed; preview only."
   },
   "quality_preview_summary": {
-    "feeds": 1946,
-    "with_options": 830,
-    "with_three_distinct_host_options": 53,
+    "feeds": 1968,
+    "with_options": 844,
+    "with_three_distinct_host_options": 54,
     "independent_origins_verified": false,
     "publication_approved": false
   },
   "media_recency_summary": {
-    "checked_at": "2026-12-12T06:14:18.917968+00:00",
+    "checked_at": "2026-12-12T08:15:54.402470+00:00",
     "feeds": 0,
     "recent_candidates": 0,
     "reserved_selected": 0,
     "playback_verified": false
   },
   "trigger": "workflow_dispatch",
-  "run_id": "48938641920",
-  "checked_at": "2026-12-12T05:54:24.139135+00:00"
+  "run_id": "48949357684",
+  "checked_at": "2026-12-12T07:54:37.449717+00:00"
 }
