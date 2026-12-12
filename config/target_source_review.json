@@ -1,22 +1,26 @@
 {
   "version": 1,
-  "checked_at": "2026-12-12",
+  "checked_at": "2026-12-13",
   "policy": "Viewing/contact references only; no direct stream permission or playback inferred.",
   "targets": [
     {
       "target": "4U",
       "references": [
-        "https://4utv.tv/"
+        "https://4utv.tv/",
+        "https://4utv.tv/contact/",
+        "https://4utv.tv/4utvplus/"
       ],
-      "evidence": "Broadcaster site lists free web viewing, contact and separate 4U, Family, Plus identities.",
+      "evidence": "Official website and contact page rechecked; separate Plus page and free web viewing. External player permission not established.",
       "diagnostic_test_authorized": false
     },
     {
       "target": "AFRA",
       "references": [
-        "https://afratv.com/"
+        "https://afratv.com/",
+        "https://www.afratv.com/index.php/about-us",
+        "https://t.me/s/afratvgroup"
       ],
-      "evidence": "Broadcaster site links separate Film and Series viewing pages and contact.",
+      "evidence": "Official site explicitly offers AFRA Film and AFRA Series web viewing; network identity corroborated by branded social page. External player permission not established.",
       "diagnostic_test_authorized": false
     },
     {
@@ -60,6 +64,23 @@
         "https://www.irani.live/live/cafefilm/"
       ],
       "evidence": "Third-party viewing directory only; broadcaster identity and permission unverified.",
+      "diagnostic_test_authorized": false
+    },
+    {
+      "target": "Datis TV",
+      "references": [
+        "https://t.me/s/Yahsatt?before=27671",
+        "https://www.irani.live/en/live/datistv/"
+      ],
+      "evidence": "Secondary satellite activity report; official internet viewing source and external-player permission unverified.",
+      "diagnostic_test_authorized": false
+    },
+    {
+      "target": "Royal TV",
+      "references": [
+        "https://t.me/s/Yahsatt?before=27671"
+      ],
+      "evidence": "Secondary satellite activity report; official internet viewing source and external-player permission unverified.",
       "diagnostic_test_authorized": false
     }
   ]
