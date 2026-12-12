@@ -141,5 +141,26 @@
       "stream_hashes": [],
       "identity_exact": false
     }
+  ],
+  "comparative_observations": [
+    {
+      "date": "2026-12-12",
+      "device": "LG 55QNED86T6A webOS 26",
+      "channels": [
+        "IRIB national",
+        "IRIB regional",
+        "iFilm",
+        "Nasim"
+      ],
+      "project_playlist": {
+        "SmartOne": "stalled",
+        "SS_IPTV": "stalled",
+        "Android_9Xtream": "played"
+      },
+      "other_playlist_on_LG": "played",
+      "same_network": true,
+      "exact_stream_identity_verified": false,
+      "apply_to_stream_ranking": false
+    }
   ]
 }
