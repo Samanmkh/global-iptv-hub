@@ -41,3 +41,17 @@ class ComparisonTests(unittest.TestCase):
         self.assertEqual(fixture_comparison(dict(data,matches=[wrong]),cache,now)["unmatched_reasons"],
                          {"team_names_or_fixture_differ":1})
         self.assertEqual(fixture_comparison(dict(data,matches=[row,row]),cache,now)["ambiguous_external"],2)
+
+    def test_observed_competition_scoped_aliases(self):
+        now=dt.datetime(2026,12,12,22,tzinfo=dt.timezone.utc)
+        match=dict(id="1",competition="Ligue 1",home="OGC Nice",away="Racing Club de Lens",
+                   kickoff_utc="2026-12-12T19:45:00Z",status="TIMED")
+        row=dict(competition="Ligue 1",home="Nice",away="RC Lens",
+                 kickoff="2026-12-12T19:45:00Z",status="TIMED",tv={"FR":"Example"})
+        cache=dict(checked_at=now.isoformat(),matches=[match])
+        data=dict(generated=now.isoformat(),matches=[row])
+        self.assertEqual(fixture_comparison(data,cache,now)["matched"],1)
+        self.assertEqual(fixture_comparison(dict(data,matches=[dict(row,away="Lille")]),cache,now)["matched"],0)
+        other_cache=dict(cache,matches=[dict(match,competition="FA Cup")])
+        other_data=dict(data,matches=[dict(row,competition="FA Cup")])
+        self.assertEqual(fixture_comparison(other_data,other_cache,now)["matched"],0)
