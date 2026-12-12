@@ -29,7 +29,7 @@ export default {
    if(!authorized(user,pass,env))return json({error:"unauthorized"},401);
    const item=PILOT.find(x=>x.id===Number(route[3]));
    if(!item)return json({error:"not_found"},404);
-   if(route[4]!=="m3u8")return json({error:"only_hls_supported"},415);
+   // Some clients construct .ts URLs even for HLS; redirect without claiming TS conversion.
    return new Response(null,{status:302,headers:{...H,Location:item.url}});
   }
   if(path!=="/player_api.php"&&path!=="/get.php"&&path!=="/xmltv.php")return json({error:"not_found"},404);
