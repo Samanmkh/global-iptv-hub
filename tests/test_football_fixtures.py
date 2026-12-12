@@ -285,3 +285,17 @@ class FixtureTests(unittest.TestCase):
         self.assertFalse(task["playback_verified"])
         self.assertEqual(task["candidates"],[])
         self.assertFalse(task["epg_review_proposals"][0]["access_verified"])
+
+    def test_unmapped_schedule_leads_are_bounded_and_not_verified(self):
+        from football_event_review import unmapped_schedule_leads
+        matches=normalize_matches([self.fixture()])
+        now=dt.datetime(2026,12,11,20,10,tzinfo=dt.timezone.utc)
+        m=matches[0]
+        lead=dict(match_id=m["id"],home=m["home"],away=m["away"],competition=m["competition"],
+                  kickoff_utc=m["kickoff_utc"],checked_at=now.isoformat(),label="Example",territory="UK")
+        rows=unmapped_schedule_leads(matches,[lead,lead],now)
+        self.assertEqual(len(rows),1)
+        self.assertFalse(rows[0]["access_verified"])
+        self.assertFalse(rows[0]["schedule_evidence_reviewed"])
+        self.assertEqual(unmapped_schedule_leads(matches,[dict(lead,away="Other")],now),[])
+        self.assertEqual(unmapped_schedule_leads(matches,[dict(lead,checked_at="2026-12-08T00:00:00Z")],now),[])
