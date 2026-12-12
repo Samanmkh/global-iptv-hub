@@ -21,6 +21,8 @@ def build_review(cached, inventory_snapshot, records, epg_snapshot, now):
     queue=review_candidates(matches,windows,evidence,bool(inventory))
     for task in queue["tasks"]:
         task["epg_review_proposals"]=[p for p in epg["proposals"] if p["match_id"]==task["match_id"]]
+        if task["state"]=="schedule_missing" and task["epg_review_proposals"]:
+            task["state"]="epg_schedule_review_required"
     return dict(status="ok",checked_at=now.isoformat(),fixture_checked_at=checked.isoformat(),
         api_requests=0,fixture_count=len(matches),inventory_available=bool(inventory),
         due_windows=windows,review_agenda=review_agenda(matches,now),
