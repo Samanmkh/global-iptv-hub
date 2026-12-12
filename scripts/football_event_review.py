@@ -27,6 +27,27 @@ def build_review(cached, inventory_snapshot, records, epg_snapshot, now):
         review_queue=queue,epg_match_proposals=epg,
         note="Pending metadata review only; no match playback or commentary verification performed.")
 
+def observation_audit(reference, matches, epg, evidence):
+    """Compare owner observations with metadata only, never promote playback."""
+    fixture=reference.get("fixture",{})
+    from football_epg import normalized
+    def team(value):
+        name=normalized(value)
+        return name[:-3] if name.endswith(" fc") else name
+    candidates=[m for m in matches if team(m.get("home"))==team(fixture.get("home"))
+        and team(m.get("away"))==team(fixture.get("away"))
+        and normalized(m.get("competition"))==normalized(fixture.get("competition"))
+        and str(m.get("kickoff_istanbul",""))[:10]==reference.get("date")]
+    match_id=candidates[0]["id"] if len(candidates)==1 else None
+    return dict(date=reference.get("date"),fixture=fixture,
+        observed_options=len(reference.get("observations",[])),
+        fixture_state="matched" if match_id is not None else ("ambiguous" if candidates else "not_found_in_cache"),
+        match_id=match_id,
+        epg_proposal_count=sum(p.get("match_id")==match_id for p in epg.get("proposals",[])) if match_id is not None else 0,
+        reviewed_schedule_count=sum(p.get("match_id")==match_id for p in evidence) if match_id is not None else 0,
+        project_playback_verified=False,commentary_verified=False,
+        note="Owner subscription observations are reference data only; counts do not establish broadcaster overlap.")
+
 def read_json(path):
     try:
         value=json.loads(path.read_text())
@@ -39,6 +60,13 @@ def main():
         read_json(ROOT/"data/football_channel_snapshot.json"),
         read_json(ROOT/"data/football_schedule_evidence.json").get("records",[]),
         read_json(ROOT/"data/football_epg_snapshot.json"),dt.datetime.now(dt.timezone.utc))
+    reference=read_json(ROOT/"data/football_owner_observations_2026-12-12.json")
+    cached=read_json(ROOT/"reports/football_fixtures.json")
+    now=dt.datetime.now(dt.timezone.utc)
+    if report["status"]=="ok" and reference:
+        inventory=fresh_inventory(read_json(ROOT/"data/football_channel_snapshot.json"),now)
+        evidence=schedule_evidence(cached.get("matches",[]),read_json(ROOT/"data/football_schedule_evidence.json").get("records",[]),inventory,now)
+        report["owner_observation_audit"]=observation_audit(reference,cached.get("matches",[]),report["epg_match_proposals"],evidence)
     path=ROOT/"reports/football_event_review.json"
     path.parent.mkdir(exist_ok=True)
     path.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n")
