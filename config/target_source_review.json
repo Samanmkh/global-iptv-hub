@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "checked_at": "2026-12-12",
+  "policy": "Viewing/contact references only; no direct stream permission or playback inferred.",
+  "targets": [
+    {
+      "target": "4U",
+      "references": [
+        "https://4utv.tv/"
+      ],
+      "evidence": "Broadcaster site lists free web viewing, contact and separate 4U, Family, Plus identities.",
+      "diagnostic_test_authorized": false
+    },
+    {
+      "target": "AFRA",
+      "references": [
+        "https://afratv.com/"
+      ],
+      "evidence": "Broadcaster site links separate Film and Series viewing pages and contact.",
+      "diagnostic_test_authorized": false
+    },
+    {
+      "target": "OXIR",
+      "references": [
+        "https://t.me/s/oxirtv",
+        "https://oxir.live/"
+      ],
+      "evidence": "Channel-branded social page links viewing site; operator and external-player permission pending.",
+      "diagnostic_test_authorized": false
+    },
+    {
+      "target": "ARAX",
+      "references": [
+        "https://t.me/s/MyaraxTV",
+        "https://arax.wns.live/"
+      ],
+      "evidence": "Channel-branded social page links viewing site; operator and external-player permission pending.",
+      "diagnostic_test_authorized": false
+    },
+    {
+      "target": "YourTime",
+      "references": [
+        "https://t.me/s/yourtimetv",
+        "https://tvatlas.app/channel/YourTimeTV.ir"
+      ],
+      "evidence": "Social page and directory lead to broadcaster identity; direct permission pending.",
+      "diagnostic_test_authorized": false
+    },
+    {
+      "target": "AVA",
+      "references": [
+        "https://t.me/s/avatvnetwork/41596"
+      ],
+      "evidence": "Channel-branded network social presence; direct permission pending.",
+      "diagnostic_test_authorized": false
+    },
+    {
+      "target": "Cafe Film",
+      "references": [
+        "https://www.irani.live/live/cafefilm/"
+      ],
+      "evidence": "Third-party viewing directory only; broadcaster identity and permission unverified.",
+      "diagnostic_test_authorized": false
+    }
+  ]
+}
