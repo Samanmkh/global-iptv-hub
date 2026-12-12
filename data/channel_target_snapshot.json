@@ -1,108 +1,174 @@
 {
   "date": "2026-12-12",
   "source": "global-test.m3u",
-  "method": "Exact normalized name or ID and TV suffix only; absence is not proof of absence due to aliases; experimental playlist not publication approval",
+  "method": "Normalized display label after stripping exact eight-character diagnostic hash suffix; explicit aliases; experimental entries only, not playback or rights proof",
   "entries": 2056,
   "targets": [
     {
       "target": "OXIR",
-      "matches": []
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0
     },
     {
       "target": "4U",
-      "matches": []
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0
     },
     {
       "target": "YourTime",
-      "matches": []
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0
     },
     {
       "target": "ARAX",
-      "matches": []
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0
     },
     {
       "target": "AFRA",
-      "matches": []
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0
     },
     {
       "target": "AVA",
-      "matches": []
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0
     },
     {
       "target": "Cafe Film",
-      "matches": []
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0
     },
     {
       "target": "Meta Film",
-      "matches": []
+      "matches": [
+        "Meta Film TV"
+      ],
+      "entries": 1,
+      "recheck_entries": 0
     },
     {
       "target": "Gold Star",
-      "matches": []
+      "matches": [
+        "Gold Star"
+      ],
+      "entries": 1,
+      "recheck_entries": 0
     },
     {
       "target": "IRINN",
-      "matches": []
+      "matches": [
+        "IRINN"
+      ],
+      "entries": 2,
+      "recheck_entries": 1
     },
     {
       "target": "IRIB TV1",
-      "matches": []
+      "matches": [
+        "IRIB 1"
+      ],
+      "entries": 2,
+      "recheck_entries": 0
     },
     {
       "target": "IRIB TV2",
-      "matches": []
+      "matches": [
+        "IRIB 2"
+      ],
+      "entries": 2,
+      "recheck_entries": 0
     },
     {
       "target": "IRIB TV3",
-      "matches": []
+      "matches": [
+        "IRIB 3"
+      ],
+      "entries": 2,
+      "recheck_entries": 2
     },
     {
       "target": "IRIB TV4",
-      "matches": []
+      "matches": [
+        "IRIB 4"
+      ],
+      "entries": 2,
+      "recheck_entries": 0
     },
     {
       "target": "IRIB TV5",
-      "matches": []
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0
     },
     {
       "target": "MBC",
-      "matches": []
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0
     },
     {
       "target": "MBC 2",
-      "matches": []
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0
     },
     {
       "target": "MBC Max",
-      "matches": []
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0
     },
     {
       "target": "MBC Action",
-      "matches": []
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0
     },
     {
       "target": "MBC 4",
-      "matches": []
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0
     },
     {
       "target": "MBC Drama",
-      "matches": []
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0
     },
     {
       "target": "MBC Bollywood",
-      "matches": []
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0
     },
     {
       "target": "Kanal D",
-      "matches": []
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0
     },
     {
       "target": "TRT",
-      "matches": []
+      "matches": [
+        "TRT World"
+      ],
+      "entries": 4,
+      "recheck_entries": 1
     },
     {
       "target": "tabii",
-      "matches": []
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0
     }
   ]
 }
