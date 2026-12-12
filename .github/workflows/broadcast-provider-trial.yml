@@ -3,6 +3,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 jobs:
   trial:
     runs-on: ubuntu-latest
@@ -12,6 +13,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Download recent fixture report
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          rm -f reports/football_fixtures.json
+          run_id=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/football-fixtures.yml/runs?branch=main&status=success&per_page=1" --jq '.workflow_runs[0].id // empty')
+          if [ -n "$run_id" ]; then
+            mkdir -p reports
+            gh run download "$run_id" --repo "$GITHUB_REPOSITORY" --name football-fixtures --dir reports || rm -f reports/football_fixtures.json
+          fi
       - run: python scripts/broadcast_provider_trial.py
       - uses: actions/upload-artifact@v4
         with:
