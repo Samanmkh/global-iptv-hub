@@ -25,6 +25,8 @@ https://edge.livestreaminggroup.info/colimdotvlive/index.m3u8
 https://italiansport-solocalcio-samsung.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="ee5ad5f8cb3d9e192e7aa53538619997f730f18454bf67e364c1dad69aba2e41" group-title="France - Sports",Africa 24 Sport [ee5ad5f8]
 https://africa24.vedge.infomaniak.com/livecast/ik:africa24sport/manifest.m3u8
+#EXTINF:-1 tvg-id="f273ef33d07a978f4548ab9718524a1aa4b40745bb942be031bba2806f184196" group-title="France - Sports",Eurosport 2 [f273ef33]
+https://s7.iptv-24.net/1452/playlist.m3u8
 #EXTINF:-1 tvg-id="c5f4adab172b8b034e72a2baeadba0639e77858b21b7c6e7d7745046a9b82069" group-title="France - Sports",Trace Sport Stars [c5f4adab]
 https://tracesportstars-klowdtv.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="4f16908648b129c8968cb67c5ad0968bad196942ed80fc7117276b0cc144b7c0" group-title="Germany - Sports",World of Freesports [4f169086]
@@ -55,6 +57,8 @@ https://live-aburayhan1106.telewebion.ir/ek/ofogh/live/1080p/index.m3u8
 https://ncdn.telewebion.ir/ofogh/live/playlist.m3u8
 #EXTINF:-1 tvg-id="e1567ff41cfd2ec4e872e383508d1640497a7c3ec250365e788d5e070c2f3192" group-title="Iran - IRIB",Pooya TV [e1567ff4]
 https://live-aburayhan1112.telewebion.ir/ek/pooya/live/1080p/index.m3u8
+#EXTINF:-1 tvg-id="269509fd76441325464b5175b2060b3feff7dda4293570be4eeff3e235c7fca7" group-title="Iran - IRIB",Salamat TV [269509fd]
+https://live-aburayhan1107.telewebion.ir/ek/salamat/live/576p/index.m3u8
 #EXTINF:-1 tvg-id="74b06b7b6ae210dc52b16586d3eb74796aeb1fbb3613e2fe1dc3aacabe4f0aff" group-title="Iran - IRIB",Salamat TV [74b06b7b]
 https://ncdn.telewebion.ir/salamat/live/playlist.m3u8
 #EXTINF:-1 tvg-id="1d063343944b8a4c7a809beaac2ecd777c3de523854d52915d67135f3e959dbc" group-title="Iran - IRIB",Tamasha [1d063343]
@@ -63,8 +67,6 @@ https://live-aburayhan1105.telewebion.ir/ek/hdtest/live/1080p/index.m3u8
 https://ncdn.telewebion.ir/hdtest/live/playlist.m3u8
 #EXTINF:-1 tvg-id="67c35ec606b7a8e8c0fb92a2326ab21c6610058e1dfcb8a26857260feb0a4409" group-title="Iran - IRIB",Varzesh TV [67c35ec6]
 https://live-aburayhan1110.telewebion.ir/ek/varzesh/live/108050p/index.m3u8
-#EXTINF:-1 tvg-id="863c952a3a5c30efad292288c24f9f80310a91f40b2dbb28e07144ba6d7b18b7" group-title="Iran - IRIB",Varzesh TV [863c952a]
-https://ncdn.telewebion.ir/varzesh/live/playlist.m3u8
 #EXTINF:-1 tvg-id="b2769cbab725cb18a3a81fd506cefe7a6307e3250effb035f2ecec8bcbbcceac" group-title="Iran - IRIB",iFilm Persian [b2769cba]
 https://ncdn.telewebion.ir/ifilm/live/playlist.m3u8
 #EXTINF:-1 tvg-id="c3f8a0725bade9437062cefdd363763615714f2eef196d9debf259370848b9e4" group-title="Iran - IRIB",iFilm Persian [c3f8a072]
@@ -249,8 +251,6 @@ https://ncdn.telewebion.ir/sabz/live/playlist.m3u8
 https://live-aburayhan1102.telewebion.ir/ek/sahand/live/576p/index.m3u8
 #EXTINF:-1 tvg-id="d77648732a563e17dc69730f5427a62d3ead21952f8413b9348eae4e78510ff9" group-title="Persian - General",Sahand TV [d7764873]
 https://ncdn.telewebion.ir/sahand/live/playlist.m3u8
-#EXTINF:-1 tvg-id="1ce55cf05fe9d2071ea1128e07e74a29cc3abb1dfe70535896b2dce070d719a4" group-title="Persian - General",Semnan TV [1ce55cf0]
-https://live-aburayhan1106.telewebion.ir/ek/semnan/live/576p/index.m3u8
 #EXTINF:-1 tvg-id="b7287279f8d4a281560fd9c99fc2fe10accc8759184525a6bb97d1aac7955a29" group-title="Persian - General",Semnan TV [b7287279]
 https://ncdn.telewebion.ir/semnan/live/playlist.m3u8
 #EXTINF:-1 tvg-id="e8c6c3661532c2360f61b5f1bb3961ce54bb70b3bb0f28e37d62af5fb2d790ba" group-title="Persian - General",TM TV [e8c6c366]
@@ -401,6 +401,8 @@ https://rightsboosterltd-scl-1-no.samsung.wurl.tv/playlist.m3u8
 https://cb4748b76e2c4b11bb5790666256964b.mediatailor.us-east-1.amazonaws.com/v1/master/0fb304b2320b25f067414d481a779b77db81760d/RakutenTV-eu_StrongmanChampionsLeague/playlist.m3u8
 #EXTINF:-1 tvg-id="cdf4559441b8536190bed095762729eeb707f8044cb0142493a1a266128409d8" group-title="United Kingdom - Sports",Strongman Champions League [cdf45594]
 https://rightsboosterltd-scl-1-us.xumo.wurl.tv/playlist.m3u8
+#EXTINF:-1 tvg-id="fb17ccc3c947409b66fb008c7f779041ecfc1bd1cde97996ce3df930e1b6ce01" group-title="United Kingdom - Sports",Strongman Champions League [fb17ccc3]
+https://rightsboosterltd-scl-1-fi.samsung.wurl.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="0da454cdac96098b4260310d12bd0b7964354d849d19b2efb5a3a21178c24686" group-title="United States - Entertainment",30A Sidewalks [0da454cd]
 https://30a-tv.com/sidewalks.m3u8
 #EXTINF:-1 tvg-id="bbc89ff13e99471b906f91e93df5fa3d3eb9802d94c95f57139529bb05dadd8c" group-title="United States - Sports",ACC Digital Network [bbc89ff1]
@@ -413,6 +415,8 @@ https://propee33f9c2.airspace-cdn.cbsivideo.com/index.m3u8
 https://1657061170.rsc.cdn77.org/HLS/FTF-LINEAR.m3u8
 #EXTINF:-1 tvg-id="5fd06d0c37a9981ae4eba46e03a3231cc2d3f81dbb923c29912ccec55d82a548" group-title="United States - Sports",FTF Sports [5fd06d0c]
 https://1593604785.rsc.cdn77.org/FTF/FTF_SCTE.m3u8
+#EXTINF:-1 tvg-id="f96731b62ceaec057b75ad1564d92f486db34f3aa549fb68fc7d32324c9323e1" group-title="United States - Sports",FTF Sports [f96731b6]
+https://a-cdn.klowdtv.com/live2/ftf_720p/playlist.m3u8
 #EXTINF:-1 tvg-id="e10aee0ef6935a2f23d83a6b235a1364269662c7e4547eff9f1a4003e9d0d180" group-title="United States - Sports",FloHockey [e10aee0e]
 https://amg02278-amg02278c2-flosports-worldwide-9916.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="28283a1615550316606a0bd205f8f22c691187a41bbc436685bac165679d3506" group-title="United States - Sports",FloRacing [28283a16]
