@@ -29,6 +29,33 @@ def build_review(cached, inventory_snapshot, records, epg_snapshot, now):
         review_queue=queue,epg_match_proposals=epg,reviewed_schedule_evidence=evidence,
         note="Pending metadata review only; no match playback or commentary verification performed.")
 
+def unmapped_schedule_leads(matches, leads, now):
+    """Surface exact-fixture metadata leads; never promote them to evidence."""
+    by_id={m["id"]:m for m in matches}
+    rows=[]
+    seen=set()
+    for lead in leads:
+        match=by_id.get(lead.get("match_id"))
+        if not match or match.get("status") in {"CANCELLED","POSTPONED","SUSPENDED","ABANDONED"}:
+            continue
+        kickoff=timestamp(match.get("kickoff_utc"))
+        checked=timestamp(lead.get("checked_at"))
+        if not kickoff or timestamp(lead.get("kickoff_utc"))!=kickoff or not checked or checked>now or now-checked>dt.timedelta(hours=48):
+            continue
+        if any(lead.get(k)!=match.get(k) for k in ("home","away","competition")):
+            continue
+        label,territory=lead.get("label"),lead.get("territory")
+        if not isinstance(label,str) or not label.strip() or not isinstance(territory,str) or not territory.strip():
+            continue
+        key=(match["id"],label,territory)
+        if key in seen:
+            continue
+        seen.add(key)
+        rows.append(dict(match_id=match["id"],label=label,territory=territory,
+            mapping_state="unmapped",schedule_evidence_reviewed=False,
+            playback_verified=False,access_verified=False,commentary_verified=False))
+    return rows[:100]
+
 def observation_audit(reference, matches, epg, evidence):
     """Compare owner observations with metadata only, never promote playback."""
     fixture=reference.get("fixture",{})
@@ -62,9 +89,17 @@ def main():
         read_json(ROOT/"data/football_channel_snapshot.json"),
         read_json(ROOT/"data/football_schedule_evidence.json").get("records",[]),
         read_json(ROOT/"data/football_epg_snapshot.json"),dt.datetime.now(dt.timezone.utc))
+    registry=read_json(ROOT/"data/football_schedule_evidence.json")
     reference=read_json(ROOT/"data/football_owner_observations_2026-12-12.json")
     cached=read_json(ROOT/"reports/football_fixtures.json")
     now=dt.datetime.now(dt.timezone.utc)
+    if report["status"]=="ok":
+        leads=unmapped_schedule_leads(cached.get("matches",[]),registry.get("unmapped",[]),now)
+        report["unmapped_schedule_leads"]=leads
+        for task in report["review_queue"]["tasks"]:
+            task["unmapped_schedule_leads"]=[x for x in leads if x["match_id"]==task["match_id"]]
+            if task["state"]=="schedule_missing" and task["unmapped_schedule_leads"]:
+                task["state"]="channel_mapping_review_required"
     if report["status"]=="ok" and reference:
         inventory=fresh_inventory(read_json(ROOT/"data/football_channel_snapshot.json"),now)
         evidence=schedule_evidence(cached.get("matches",[]),read_json(ROOT/"data/football_schedule_evidence.json").get("records",[]),inventory,now)
