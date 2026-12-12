@@ -12,7 +12,7 @@ class DiagnosticTests(unittest.TestCase):
         self.assertEqual(r["error_lines"],1)
         self.assertNotIn("secret",str(r))
     def test_clean(self):
-        self.assertEqual(error_diagnostics("",0),dict(exit_code=0,error_lines=0,error_classes=[]))
+        self.assertEqual(error_diagnostics("",0),dict(exit_code=0,error_lines=0,error_classes=[],error_details=[]))
     def test_network(self):
         self.assertIn("network",error_diagnostics("Connection timed out",1)["error_classes"])
     def test_heading_and_image(self):
