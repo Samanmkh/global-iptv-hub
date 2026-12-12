@@ -1,4 +1,21 @@
 {
-  "note": "Only reviewed official fixture-specific schedules; no credentials or stream URLs. Empty until actual evidence reviewed.",
-  "records": []
+  "note": "Reviewed fixture-specific official schedule references only; no credentials, direct stream URLs, playback or access permission inferred.",
+  "records": [
+    {
+      "match_id": "560689",
+      "competition": "Premier League",
+      "home": "Manchester City FC",
+      "away": "Chelsea FC",
+      "kickoff_utc": "2026-12-12T17:30:00+00:00",
+      "checked_at": "2026-12-12T18:52:00+00:00",
+      "kind": "official_fixture_schedule",
+      "programme_type": "live",
+      "reviewed": true,
+      "source_url": "https://www.nbcsports.com/pressbox/press-releases/second-place-manchester-city-host-chelsea-this-saturday-dec-12-at-12-30-p-m-et-on-nbc-peacock-and-telemundo-headlining-nbc-sports-premier-league-coverage-this-weekend",
+      "channel_id": "NBC.us",
+      "territory": "US",
+      "commentary_language": null,
+      "evidence_scope": "Official press release title indexed in search confirms fixture, date, time and broadcaster; full page retrieval unavailable. No access or actual commentary inferred."
+    }
+  ]
 }
