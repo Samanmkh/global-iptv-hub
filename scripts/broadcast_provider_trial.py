@@ -54,6 +54,8 @@ def fixture_comparison(data, cached, now):
     import datetime as dt
     from football_evidence import timestamp
     from football_epg import normalized
+    import unicodedata
+    from collections import Counter
     checked=timestamp(cached.get("checked_at"))
     generated=timestamp(data.get("generated"))
     if not checked or checked>now or now-checked>dt.timedelta(hours=2):
@@ -63,8 +65,17 @@ def fixture_comparison(data, cached, now):
     def team(value):
         if not isinstance(value,str):
             return ""
-        name=normalized(value)
-        return name[:-3] if name.endswith(" fc") else name
+        name=normalized("".join(ch for ch in unicodedata.normalize("NFKD",value) if not unicodedata.combining(ch)))
+        words=name.split()
+        if words and words[0]=="fc":
+            words=words[1:]
+        if words and words[-1]=="fc":
+            words=words[:-1]
+        name=" ".join(words)
+        aliases={"man city":"manchester city","man utd":"manchester united",
+                 "man united":"manchester united","bayern munchen":"bayern munich",
+                 "bayern munich":"bayern munich","psg":"paris saint germain"}
+        return aliases.get(name,name)
     competitions={c.get("slug"):c.get("name") for c in data.get("competitions",[])
                   if isinstance(c,dict) and isinstance(c.get("slug"),str)}
     def key(m, external=False):
@@ -95,6 +106,8 @@ def fixture_comparison(data, cached, now):
     matched=[]
     ambiguous=0
     unmatched=0
+    reasons=Counter()
+    diagnostics=[]
     for k,rows in external.items():
         candidates=primary.get(k,[])
         if len(rows)!=1 or len(candidates)>1:
@@ -102,6 +115,20 @@ def fixture_comparison(data, cached, now):
             continue
         if not candidates:
             unmatched+=1
+            same_comp=[pk for pk in primary if pk[0]==k[0]]
+            same_day=[pk for pk in same_comp if pk[3].date()==k[3].date()]
+            same_time=[pk for pk in same_day if pk[3]==k[3]]
+            same_teams=[pk for pk in same_comp if pk[1:3]==k[1:3]]
+            reason=("competition_absent" if not same_comp else
+                    "kickoff_differs" if same_teams else
+                    "no_fixture_on_date" if not same_day else
+                    "team_names_or_fixture_differ" if same_time else "no_exact_kickoff")
+            reasons[reason]+=1
+            if len(diagnostics)<40:
+                diagnostics.append(dict(competition=k[0],home=k[1],away=k[2],
+                    kickoff=k[3].isoformat(),reason=reason,
+                    same_kickoff_teams=[dict(home=pk[1],away=pk[2]) for pk in same_time[:8]],
+                    same_teams_kickoffs=[pk[3].isoformat() for pk in same_teams[:8]]))
             continue
         tv=rows[0].get("tv")
         count=sum(isinstance(v,str) and bool(v.strip()) for v in tv.values()) if isinstance(tv,dict) else 0
@@ -111,7 +138,7 @@ def fixture_comparison(data, cached, now):
             "primary_fixture_count":sum(map(len,primary.values())),"matched":len(matched),
             "matched_with_tv":sum(x["country_listing_count"]>0 for x in matched),
             "unmatched_external":unmatched,"ambiguous_external":ambiguous,"invalid_external":invalid,
-            "matches":matched,"note":"Exact competition, team names and UTC kickoff only; unmatched may be outside cache horizon. No broadcaster accuracy or access verified."}
+            "matches":matched,"unmatched_reasons":dict(reasons),"unmatched_diagnostics":diagnostics,"note":"Exact competition, canonical team names and UTC kickoff only. Limited explicit aliases; diagnostic candidates are not matches. No broadcaster accuracy or access verified."}
 
 def inspect(url, targets=None, cached=None):
     try:
