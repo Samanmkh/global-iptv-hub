@@ -5015,14 +5015,127 @@
           "classes": []
         }
       ]
+    },
+    "4fb4e9d8d0fceb3a003e219235776e2c9b0968ce4a222a184c2eaf5a4289220e": {
+      "candidate": {
+        "id": "4fb4e9d8d0fceb3a003e219235776e2c9b0968ce4a222a184c2eaf5a4289220e",
+        "archive_id": "ia:1950sgameshows-openingtitles",
+        "title": "Compilation of 1950s game show opening titles",
+        "kind": "series_review",
+        "url": "https://archive.org/download/1950sgameshows-openingtitles/1950sgameshows-IAversion.mp4",
+        "year": 2014,
+        "source": "https://archive.org/details/1950sgameshows-openingtitles",
+        "license_claim": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "approved": false,
+        "episode_hint": null
+      },
+      "checked_at": "2026-12-12T00:16:20.663233+00:00",
+      "success": true,
+      "start_ok": true,
+      "midpoint_ok": true,
+      "duration": 1306.2,
+      "width": 640,
+      "height": 360,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "checks": [
+        {
+          "position": 0,
+          "video_frames": 150,
+          "audio_frames": 216,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        },
+        {
+          "position": 653,
+          "video_frames": 149,
+          "audio_frames": 216,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        }
+      ]
+    },
+    "e0bc344d57a5107c9301c7a9b26edbe70e2893bee908cc3b60eb77cd4d825547": {
+      "candidate": {
+        "id": "e0bc344d57a5107c9301c7a9b26edbe70e2893bee908cc3b60eb77cd4d825547",
+        "archive_id": "ia:14-youth-complete-south-park-x-wc-stan-map",
+        "title": "(+ 14) ❤️ 🔥 YOUTH ❤️ 🔥 COMPLETE SOUTH PARK X WC STAN MAP",
+        "kind": "movie",
+        "url": "https://archive.org/download/14-youth-complete-south-park-x-wc-stan-map/%28%2B14%29%20%E2%9D%A4%EF%B8%8F_%F0%9F%94%A5YOUTH%20%E2%9D%A4%EF%B8%8F_%F0%9F%94%A5%20COMPLETE%20SOUTH%20PARK%20X%20WC%20STAN%20MAP.mp4",
+        "year": 2023,
+        "source": "https://archive.org/details/14-youth-complete-south-park-x-wc-stan-map",
+        "license_claim": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "approved": false,
+        "episode_hint": null
+      },
+      "checked_at": "2026-12-12T00:16:41.278685+00:00",
+      "success": false,
+      "reason": "metadata_failed",
+      "diagnostics": {
+        "exit_code": 1,
+        "error_lines": 3,
+        "signatures": [
+          "tls"
+        ],
+        "classes": [
+          "network"
+        ]
+      }
+    },
+    "d6f3b8ebcc06fb69f6ac4fc6a28783020050d96841e3231e0a3160a6e7bc8811": {
+      "candidate": {
+        "id": "d6f3b8ebcc06fb69f6ac4fc6a28783020050d96841e3231e0a3160a6e7bc8811",
+        "archive_id": "ia:350Feet",
+        "title": "350 Feet",
+        "kind": "movie",
+        "url": "https://archive.org/download/350Feet/350FeetDv.mp4",
+        "year": 2005,
+        "source": "https://archive.org/details/350Feet",
+        "license_claim": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "approved": false,
+        "episode_hint": null
+      },
+      "checked_at": "2026-12-12T00:16:47.195884+00:00",
+      "success": true,
+      "start_ok": true,
+      "midpoint_ok": true,
+      "duration": 46.486349,
+      "width": 640,
+      "height": 480,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "checks": [
+        {
+          "position": 0,
+          "video_frames": 150,
+          "audio_frames": 216,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        },
+        {
+          "position": 23,
+          "video_frames": 149,
+          "audio_frames": 216,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        }
+      ]
     }
   },
   "last_report": {
-    "tested": 10,
-    "passed": 10,
-    "total": 118,
+    "tested": 3,
+    "passed": 2,
+    "total": 121,
     "approved_rechecks": 0,
-    "series_review": 8,
+    "series_review": 1,
     "published": 0
   }
 }
