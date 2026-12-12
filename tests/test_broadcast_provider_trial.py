@@ -22,3 +22,22 @@ class ComparisonTests(unittest.TestCase):
         self.assertEqual(fixture_comparison(dict(data,generated="2026-12-10T19:00:00Z"),cache,now)["status"],"provider_timestamp_missing_or_stale")
         self.assertEqual(fixture_comparison(data,{},now)["status"],"fixture_cache_missing_or_stale")
         self.assertEqual(fixture_comparison(dict(data,matches=[dict(row,status="POSTPONED")]),cache,now)["invalid_external"],1)
+
+    def test_team_aliases_and_unmatched_diagnostics(self):
+        now=dt.datetime(2026,12,12,19,tzinfo=dt.timezone.utc)
+        match=dict(id="1",competition="Premier League",home="Manchester City FC",
+                   away="Manchester United FC",kickoff_utc="2026-12-12T17:30:00Z",status="TIMED")
+        row=dict(competition="Premier League",home="Man City",away="Man Utd",
+                 kickoff="2026-12-12T17:30:00Z",status="TIMED",tv={"GB":"Example"})
+        cache=dict(checked_at=now.isoformat(),matches=[match])
+        data=dict(generated=now.isoformat(),matches=[row])
+        self.assertEqual(fixture_comparison(data,cache,now)["matched"],1)
+        wrong=dict(row,kickoff="2026-12-12T18:30:00Z")
+        result=fixture_comparison(dict(data,matches=[wrong]),cache,now)
+        self.assertEqual(result["matched"],0)
+        self.assertEqual(result["unmatched_reasons"],{"kickoff_differs":1})
+        self.assertEqual(len(result["unmatched_diagnostics"]),1)
+        wrong=dict(row,away="Chelsea")
+        self.assertEqual(fixture_comparison(dict(data,matches=[wrong]),cache,now)["unmatched_reasons"],
+                         {"team_names_or_fixture_differ":1})
+        self.assertEqual(fixture_comparison(dict(data,matches=[row,row]),cache,now)["ambiguous_external"],2)
