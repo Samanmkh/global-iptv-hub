@@ -252,3 +252,21 @@ class FixtureTests(unittest.TestCase):
         self.assertFalse(result["commentary_verified"])
         self.assertEqual(observation_audit(reference,[dict(match,kickoff_istanbul="2026-12-13T20:30:00+03:00")],{},[])["fixture_state"],"not_found_in_cache")
         self.assertEqual(observation_audit(reference,[match,dict(match,id="2")],{},[])["fixture_state"],"ambiguous")
+
+    def test_cached_review_exposes_reviewed_schedule_evidence(self):
+        from football_event_review import build_review
+        matches=normalize_matches([self.fixture()])
+        now=dt.datetime(2026,12,11,19,35,tzinfo=dt.timezone.utc)
+        m=matches[0]
+        record=dict(match_id=m["id"],competition=m["competition"],home=m["home"],away=m["away"],
+                    kickoff_utc=m["kickoff_utc"],checked_at=now.isoformat(),kind="official_fixture_schedule",
+                    programme_type="live",reviewed=True,source_url="https://example.invalid/schedule",
+                    channel_id="Example.uk",territory="UK")
+        inventory=dict(version=1,checked_at=now.isoformat(),channels=[dict(channel_id="Example.uk",
+                    candidate_count=1,eligible_count=1,latest_short_success=1,latest_stable_success=0)])
+        report=build_review(dict(checked_at=now.isoformat(),matches=matches),inventory,[record],{},now)
+        self.assertEqual(len(report["reviewed_schedule_evidence"]),1)
+        row=report["reviewed_schedule_evidence"][0]
+        self.assertTrue(row["channel_catalogued"])
+        self.assertFalse(row["playback_verified"])
+        self.assertFalse(row["access_verified"])
