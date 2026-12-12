@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "date": "2026-12-12",
+  "policy": "Channel identity and official source research only; no automatic publication. Retain existing priority allocation.",
+  "groups": [
+    {
+      "priority": "P0",
+      "names": [
+        "OXIR",
+        "4U",
+        "YourTime",
+        "ARAX",
+        "AFRA",
+        "AVA",
+        "Cafe Film",
+        "Meta Film",
+        "Gold Star"
+      ],
+      "scope": "All Persian variants including films and series"
+    },
+    {
+      "priority": "P0",
+      "names": [
+        "IRINN",
+        "IRIB TV1",
+        "IRIB TV2",
+        "IRIB TV3",
+        "IRIB TV4",
+        "IRIB TV5"
+      ],
+      "scope": "All national and regional IRIB; IRINN positive control for TV compatibility"
+    },
+    {
+      "priority": "P3",
+      "preferred": true,
+      "names": [
+        "MBC",
+        "MBC 2",
+        "MBC Max",
+        "MBC Action",
+        "MBC 4",
+        "MBC Drama",
+        "MBC Bollywood"
+      ],
+      "scope": "Arabic cinema and entertainment; verify current channel identities"
+    },
+    {
+      "priority": "P3",
+      "preferred": true,
+      "names": [
+        "Kanal D",
+        "TRT",
+        "tabii"
+      ],
+      "scope": "Turkish terrestrial, cinema and entertainment; tabii service and linear channels must be distinguished; authorized public sources only"
+    }
+  ]
+}
