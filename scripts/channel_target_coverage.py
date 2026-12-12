@@ -33,6 +33,17 @@ def coverage(config, playlist):
             "entries":len(rows),"targets":targets,"matched_targets":sum(t["entries"]>0 for t in targets)}
 def main():
     result=coverage(json.loads((ROOT/"config/channel_expansion_targets.json").read_text()),(ROOT/"global-test.m3u").read_text())
+    inventory=json.loads((ROOT/"reports/channel_inventory.json").read_text())
+    eligible=set(json.loads((ROOT/"reports/eligible_candidate_hashes.json").read_text()))
+    for target in result["targets"]:
+        name=target["target"]
+        keys={norm(x) for x in [name,name+" TV",*ALIASES.get(name,[])]}
+        matches=[row for row in inventory if row.get("channel_id") and norm(row.get("name") or "") in keys]
+        hashes={h for row in matches for h in row.get("streams",{})}
+        target["inventory_labels"]=sorted({row["name"] for row in matches})
+        target["inventory_stream_count"]=len(hashes)
+        target["eligible_stream_count"]=len(hashes & eligible)
+    result["inventory_note"]="Exact display label matches among resolved identities; eligibility is technical screening, not approval or playback."
     result["checked_at"]=datetime.now(timezone.utc).isoformat()
     target=ROOT/"data/channel_target_snapshot.json"
     tmp=target.with_suffix(".tmp")
