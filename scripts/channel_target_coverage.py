@@ -1,6 +1,7 @@
 """Counts-only target coverage; no stream URLs or playback claims."""
 import json
 import re
+import sqlite3
 from pathlib import Path
 from datetime import datetime, timezone
 
@@ -31,10 +32,50 @@ def coverage(config, playlist):
                             "entries":len(hits),"recheck_entries":sum(g=="Test - Recheck" for n,g in hits)})
     return {"version":1,"source":"global-test.m3u","method":"Exact normalized labels and explicit aliases; not playback or rights proof",
             "entries":len(rows),"targets":targets,"matched_targets":sum(t["entries"]>0 for t in targets)}
+def history_summary(db, hashes):
+    """Aggregate exact-hash history without exposing URLs, IDs or raw errors."""
+    if not hashes:
+        return {"tested":0,"untested":0,"latest_passed":0,"latest_failed":0,
+                "attempts":0,"successes":0,"failure_reasons":{},"stable_latest_passed":0}
+    reasons={"metadata_failed","missing_av_stream","decode_failed","timeout","probe_error"}
+    summary={"tested":0,"untested":0,"latest_passed":0,"latest_failed":0,
+             "attempts":0,"successes":0,"failure_reasons":{},"stable_latest_passed":0,
+             "last_checked_at":None,"stable_latest_tested":0}
+    for h in sorted(hashes):
+        checks=db.execute("""SELECT c.checked_at,c.success,c.result FROM checks c
+            JOIN streams s ON s.id=c.stream_id WHERE s.url_hash=?
+            ORDER BY c.checked_at DESC,c.id DESC""",(h,)).fetchall()
+        if checks:
+            summary["tested"]+=1
+            summary["attempts"]+=len(checks)
+            summary["successes"]+=sum(bool(c[1]) for c in checks)
+            checked,ok,raw=checks[0]
+            if summary["last_checked_at"] is None or checked>summary["last_checked_at"]:
+                summary["last_checked_at"]=checked
+            summary["latest_passed" if ok else "latest_failed"]+=1
+            if not ok:
+                try:
+                    parsed=json.loads(raw)
+                    reason=parsed.get("error") if isinstance(parsed,dict) else None
+                except (ValueError,TypeError):
+                    reason=None
+                reason=reason if isinstance(reason,str) and reason in reasons else "unknown"
+                counts=summary["failure_reasons"]
+                counts[reason]=counts.get(reason,0)+1
+        else:
+            summary["untested"]+=1
+        stable=db.execute("""SELECT success FROM stability_checks WHERE url_hash=?
+            ORDER BY checked_at DESC,id DESC LIMIT 1""",(h,)).fetchone()
+        if stable is not None:
+            summary["stable_latest_tested"]+=1
+            summary["stable_latest_passed"]+=int(bool(stable[0]))
+    return summary
+
 def main():
     result=coverage(json.loads((ROOT/"config/channel_expansion_targets.json").read_text()),(ROOT/"global-test.m3u").read_text())
     inventory=json.loads((ROOT/"reports/channel_inventory.json").read_text())
     eligible=set(json.loads((ROOT/"reports/eligible_candidate_hashes.json").read_text()))
+    db=sqlite3.connect(f"file:{ROOT / 'data/health.sqlite'}?mode=ro",uri=True)
     for target in result["targets"]:
         name=target["target"]
         keys={norm(x) for x in [name,name+" TV",*ALIASES.get(name,[])]}
@@ -43,6 +84,9 @@ def main():
         target["inventory_labels"]=sorted({row["name"] for row in matches})
         target["inventory_stream_count"]=len(hashes)
         target["eligible_stream_count"]=len(hashes & eligible)
+        target["eligible_history"]=history_summary(db,hashes & eligible)
+    db.close()
+    result["history_note"]="Historical exact-hash checks for currently eligible sources only; latest outcomes are not live playback or retry schedule proof."
     result["inventory_note"]="Exact display label matches among resolved identities; eligibility is technical screening, not approval or playback."
     result["checked_at"]=datetime.now(timezone.utc).isoformat()
     target=ROOT/"data/channel_target_snapshot.json"
