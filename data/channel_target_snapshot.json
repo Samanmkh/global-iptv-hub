@@ -1,174 +1,326 @@
 {
-  "date": "2026-12-12",
+  "version": 1,
   "source": "global-test.m3u",
-  "method": "Normalized display label after stripping exact eight-character diagnostic hash suffix; explicit aliases; experimental entries only, not playback or rights proof",
-  "entries": 2056,
+  "method": "Exact normalized labels and explicit aliases; not playback or rights proof",
+  "entries": 2084,
   "targets": [
     {
       "target": "OXIR",
+      "priority": "P0",
       "matches": [],
       "entries": 0,
-      "recheck_entries": 0
+      "recheck_entries": 0,
+      "inventory_labels": [
+        "OXIR TV"
+      ],
+      "inventory_stream_count": 1,
+      "eligible_stream_count": 1
     },
     {
       "target": "4U",
+      "priority": "P0",
       "matches": [],
       "entries": 0,
-      "recheck_entries": 0
+      "recheck_entries": 0,
+      "inventory_labels": [
+        "4U TV"
+      ],
+      "inventory_stream_count": 1,
+      "eligible_stream_count": 1
     },
     {
       "target": "YourTime",
+      "priority": "P0",
       "matches": [],
       "entries": 0,
-      "recheck_entries": 0
+      "recheck_entries": 0,
+      "inventory_labels": [
+        "YourTime TV"
+      ],
+      "inventory_stream_count": 2,
+      "eligible_stream_count": 2
     },
     {
       "target": "ARAX",
+      "priority": "P0",
       "matches": [],
       "entries": 0,
-      "recheck_entries": 0
+      "recheck_entries": 0,
+      "inventory_labels": [
+        "Arax TV"
+      ],
+      "inventory_stream_count": 1,
+      "eligible_stream_count": 1
     },
     {
       "target": "AFRA",
+      "priority": "P0",
       "matches": [],
       "entries": 0,
-      "recheck_entries": 0
+      "recheck_entries": 0,
+      "inventory_labels": [],
+      "inventory_stream_count": 0,
+      "eligible_stream_count": 0
     },
     {
       "target": "AVA",
+      "priority": "P0",
       "matches": [],
       "entries": 0,
-      "recheck_entries": 0
+      "recheck_entries": 0,
+      "inventory_labels": [
+        "AVA",
+        "AVA Family",
+        "AVA Series"
+      ],
+      "inventory_stream_count": 3,
+      "eligible_stream_count": 2
     },
     {
       "target": "Cafe Film",
+      "priority": "P0",
       "matches": [],
       "entries": 0,
-      "recheck_entries": 0
+      "recheck_entries": 0,
+      "inventory_labels": [
+        "Cafe Film"
+      ],
+      "inventory_stream_count": 1,
+      "eligible_stream_count": 1
     },
     {
       "target": "Meta Film",
+      "priority": "P0",
       "matches": [
         "Meta Film TV"
       ],
       "entries": 1,
-      "recheck_entries": 0
+      "recheck_entries": 0,
+      "inventory_labels": [
+        "Meta Film TV"
+      ],
+      "inventory_stream_count": 1,
+      "eligible_stream_count": 1
     },
     {
       "target": "Gold Star",
+      "priority": "P0",
       "matches": [
         "Gold Star"
       ],
       "entries": 1,
-      "recheck_entries": 0
+      "recheck_entries": 0,
+      "inventory_labels": [
+        "Gold Star"
+      ],
+      "inventory_stream_count": 1,
+      "eligible_stream_count": 1
     },
     {
       "target": "IRINN",
+      "priority": "P0",
       "matches": [
         "IRINN"
       ],
       "entries": 2,
-      "recheck_entries": 1
+      "recheck_entries": 1,
+      "inventory_labels": [
+        "IRINN"
+      ],
+      "inventory_stream_count": 3,
+      "eligible_stream_count": 2
     },
     {
       "target": "IRIB TV1",
+      "priority": "P0",
       "matches": [
         "IRIB 1"
       ],
       "entries": 2,
-      "recheck_entries": 0
+      "recheck_entries": 0,
+      "inventory_labels": [
+        "IRIB 1"
+      ],
+      "inventory_stream_count": 2,
+      "eligible_stream_count": 2
     },
     {
       "target": "IRIB TV2",
+      "priority": "P0",
       "matches": [
         "IRIB 2"
       ],
       "entries": 2,
-      "recheck_entries": 0
+      "recheck_entries": 0,
+      "inventory_labels": [
+        "IRIB 2"
+      ],
+      "inventory_stream_count": 2,
+      "eligible_stream_count": 2
     },
     {
       "target": "IRIB TV3",
+      "priority": "P0",
       "matches": [
         "IRIB 3"
       ],
       "entries": 2,
-      "recheck_entries": 2
+      "recheck_entries": 2,
+      "inventory_labels": [
+        "IRIB 3"
+      ],
+      "inventory_stream_count": 2,
+      "eligible_stream_count": 2
     },
     {
       "target": "IRIB TV4",
+      "priority": "P0",
       "matches": [
         "IRIB 4"
       ],
       "entries": 2,
-      "recheck_entries": 0
+      "recheck_entries": 0,
+      "inventory_labels": [
+        "IRIB 4"
+      ],
+      "inventory_stream_count": 2,
+      "eligible_stream_count": 2
     },
     {
       "target": "IRIB TV5",
+      "priority": "P0",
       "matches": [],
       "entries": 0,
-      "recheck_entries": 0
+      "recheck_entries": 0,
+      "inventory_labels": [],
+      "inventory_stream_count": 0,
+      "eligible_stream_count": 0
     },
     {
       "target": "MBC",
+      "priority": "P3",
       "matches": [],
       "entries": 0,
-      "recheck_entries": 0
+      "recheck_entries": 0,
+      "inventory_labels": [
+        "MBC",
+        "MBC TV"
+      ],
+      "inventory_stream_count": 6,
+      "eligible_stream_count": 5
     },
     {
       "target": "MBC 2",
+      "priority": "P3",
       "matches": [],
       "entries": 0,
-      "recheck_entries": 0
+      "recheck_entries": 0,
+      "inventory_labels": [
+        "MBC 2"
+      ],
+      "inventory_stream_count": 1,
+      "eligible_stream_count": 0
     },
     {
       "target": "MBC Max",
+      "priority": "P3",
       "matches": [],
       "entries": 0,
-      "recheck_entries": 0
+      "recheck_entries": 0,
+      "inventory_labels": [],
+      "inventory_stream_count": 0,
+      "eligible_stream_count": 0
     },
     {
       "target": "MBC Action",
+      "priority": "P3",
       "matches": [],
       "entries": 0,
-      "recheck_entries": 0
+      "recheck_entries": 0,
+      "inventory_labels": [
+        "MBC Action"
+      ],
+      "inventory_stream_count": 1,
+      "eligible_stream_count": 0
     },
     {
       "target": "MBC 4",
+      "priority": "P3",
       "matches": [],
       "entries": 0,
-      "recheck_entries": 0
+      "recheck_entries": 0,
+      "inventory_labels": [],
+      "inventory_stream_count": 0,
+      "eligible_stream_count": 0
     },
     {
       "target": "MBC Drama",
+      "priority": "P3",
       "matches": [],
       "entries": 0,
-      "recheck_entries": 0
+      "recheck_entries": 0,
+      "inventory_labels": [
+        "MBC Drama"
+      ],
+      "inventory_stream_count": 1,
+      "eligible_stream_count": 0
     },
     {
       "target": "MBC Bollywood",
+      "priority": "P3",
       "matches": [],
       "entries": 0,
-      "recheck_entries": 0
+      "recheck_entries": 0,
+      "inventory_labels": [],
+      "inventory_stream_count": 0,
+      "eligible_stream_count": 0
     },
     {
       "target": "Kanal D",
+      "priority": "P3",
       "matches": [],
       "entries": 0,
-      "recheck_entries": 0
+      "recheck_entries": 0,
+      "inventory_labels": [
+        "Kanal D"
+      ],
+      "inventory_stream_count": 2,
+      "eligible_stream_count": 1
     },
     {
       "target": "TRT",
+      "priority": "P3",
       "matches": [
         "TRT World"
       ],
       "entries": 4,
-      "recheck_entries": 1
+      "recheck_entries": 1,
+      "inventory_labels": [
+        "TRT",
+        "TRT 1",
+        "TRT 2",
+        "TRT Arabi",
+        "TRT Avaz",
+        "TRT Belgesel",
+        "TRT Haber",
+        "TRT Spor",
+        "TRT World"
+      ],
+      "inventory_stream_count": 17,
+      "eligible_stream_count": 16
     },
     {
       "target": "tabii",
+      "priority": "P3",
       "matches": [],
       "entries": 0,
-      "recheck_entries": 0
+      "recheck_entries": 0,
+      "inventory_labels": [],
+      "inventory_stream_count": 0,
+      "eligible_stream_count": 0
     }
-  ]
+  ],
+  "matched_targets": 8,
+  "inventory_note": "Exact display label matches among resolved identities; eligibility is technical screening, not approval or playback.",
+  "checked_at": "2026-12-12T14:10:19.209143+00:00"
 }
