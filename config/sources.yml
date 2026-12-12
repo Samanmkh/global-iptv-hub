@@ -882,9 +882,29 @@
       "endpoint_status": "pending_review",
       "rights_status": "pending",
       "purpose": "Previously identified viewing-page lead; operator identity and permitted direct playback unverified."
+    },
+    {
+      "id": "ifilm_persian_official",
+      "url": "https://fa.ifilmtv.ir/Home/Live",
+      "kind": "broadcaster",
+      "priority": "P0",
+      "enabled": false,
+      "endpoint_status": "official_live_page_found",
+      "rights_status": "pending",
+      "purpose": "Official Persian live page; broadcaster describes public website viewing, independent IPTV permission and LG compatibility unverified"
+    },
+    {
+      "id": "ifilm2_official",
+      "url": "https://fa2.ifilmtv.ir/Home/Live",
+      "kind": "broadcaster",
+      "priority": "P0",
+      "enabled": false,
+      "endpoint_status": "official_live_page_found",
+      "rights_status": "pending",
+      "purpose": "Official second Persian live page; direct stream permission and LG compatibility unverified"
     }
   ],
-  "updated_on": "2026-12-09",
+  "updated_on": "2026-12-12",
   "discovery_priorities": {
     "P1": [
       "Persian audio",
