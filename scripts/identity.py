@@ -52,7 +52,7 @@ def non_sports_news(name):
 
 def probe_priority(item):
     languages=set(item.get("languages") or [])
-    if languages & {"fas","pes"}:
+    if languages & {"fas","pes"} or str(item.get("country") or "").upper()=="IR":
         return "P0"
     if not non_sports_news(item.get("name")) and (item.get("football_candidate") or "sports" in item.get("categories",[]) or sports_network(item.get("name"))):
         return "P1"
@@ -84,5 +84,5 @@ def enrich(row, meta, feed):
     if not network:
         n=normalize(name)
         network=next((v for k,v in NETWORKS.items() if n==k or n.startswith(k+" ")),None)
-    priority=probe_priority(dict(name=name,languages=languages,categories=categories,football_candidate=football))
+    priority=probe_priority(dict(name=name,country=meta.get("country"),languages=languages,categories=categories,football_candidate=football))
     return {"name":name,"country":meta.get("country"),"languages":sorted(languages),"categories":sorted(categories),"network":network,"priority":priority,"football_candidate":football,"language_verified":False}
