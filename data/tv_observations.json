@@ -161,6 +161,22 @@
       "same_network": true,
       "exact_stream_identity_verified": false,
       "apply_to_stream_ranking": false
+    },
+    {
+      "date": "2026-12-12",
+      "device": "LG webOS",
+      "playlist_reference": "shayanline_compat",
+      "channel_results": {
+        "IRINN": "played_without_interruption",
+        "IRIB TV1": "stalled",
+        "IRIB TV2": "stalled",
+        "IRIB TV3": "stalled",
+        "IRIB TV4": "stalled",
+        "IRIB TV5": "stalled"
+      },
+      "exact_stream_identity_verified": false,
+      "apply_to_stream_ranking": false,
+      "source": "Owner report; player and measured duration not confirmed"
     }
   ]
 }
