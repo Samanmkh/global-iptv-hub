@@ -1,9 +1,14 @@
 name: Trial broadcast metadata providers
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '45 0,8,16 * * *'
 permissions:
   contents: read
   actions: read
+concurrency:
+  group: broadcast-provider-trial
+  cancel-in-progress: false
 jobs:
   trial:
     runs-on: ubuntu-latest
