@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "status": "planned_not_deployed",
-  "catalog": "global-test.m3u",
+  "status": "open_diagnostic_pilot_implemented_not_deployed",
+  "catalog": "Two explicit Mux open diagnostic entries; full approved catalogue integration pending",
   "deployment": "separate Cloudflare Worker",
-  "authentication": "Worker secrets; no credentials committed",
+  "authentication": "XTREAM_USERNAME and XTREAM_PASSWORD encrypted Cloudflare Worker secrets",
   "transport": "redirect to reviewed original sources only; no media proxy",
   "endpoints": [
     "player_api.php",
@@ -23,5 +23,16 @@
     "get_series_info"
   ],
   "compatibility": "LG IPTV Smarters Pro requires device validation, including redirect handling",
-  "preserve_existing_playlist": true
+  "preserve_existing_playlist": true,
+  "worker": "global-iptv-player",
+  "implemented_actions": [
+    "login",
+    "get_live_categories",
+    "get_live_streams",
+    "get.php",
+    "xmltv.php",
+    "empty VOD and series lists",
+    "HLS redirect"
+  ],
+  "ssiptv_status": "TV playlist loading confirmed with corrected CORS code"
 }
