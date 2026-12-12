@@ -1,0 +1,21 @@
+name: Trial broadcast metadata providers
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  trial:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/broadcast_provider_trial.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: broadcast-provider-trial
+          path: reports/broadcast_provider_trial.json
+          retention-days: 2
+          if-no-files-found: error
