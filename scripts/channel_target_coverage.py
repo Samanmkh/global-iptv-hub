@@ -34,9 +34,6 @@ def coverage(config, playlist):
             "entries":len(rows),"targets":targets,"matched_targets":sum(t["entries"]>0 for t in targets)}
 def history_summary(db, hashes):
     """Aggregate exact-hash history without exposing URLs, IDs or raw errors."""
-    if not hashes:
-        return {"tested":0,"untested":0,"latest_passed":0,"latest_failed":0,
-                "attempts":0,"successes":0,"failure_reasons":{},"stable_latest_passed":0}
     reasons={"metadata_failed","missing_av_stream","decode_failed","timeout","probe_error"}
     summary={"tested":0,"untested":0,"latest_passed":0,"latest_failed":0,
              "attempts":0,"successes":0,"failure_reasons":{},"stable_latest_passed":0,
