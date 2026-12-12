@@ -31,6 +31,16 @@ jobs:
               rm -f reports/football_fixtures.json
             fi
           fi
+      - name: Download cached licensed broadcaster guide
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          rm -f reports/broadcast_provider_trial.json
+          run_id=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/broadcast-provider-trial.yml/runs?branch=main&status=success&per_page=1" --jq '.workflow_runs[0].id // empty')
+          if [ -n "$run_id" ]; then
+            mkdir -p reports
+            gh run download "$run_id" --repo "$GITHUB_REPOSITORY" --name broadcast-provider-trial --dir reports || rm -f reports/broadcast_provider_trial.json
+          fi
       - name: Test fixture and cached review engine
         run: python -m unittest discover -s tests -p test_football_fixtures.py -v
       - run: python scripts/football_event_review.py
