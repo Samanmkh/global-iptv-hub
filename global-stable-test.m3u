@@ -49,8 +49,6 @@ https://live-aburayhan1106.telewebion.ir/ek/ofogh/live/1080p/index.m3u8
 https://ncdn.telewebion.ir/ofogh/live/playlist.m3u8
 #EXTINF:-1 tvg-id="e1567ff41cfd2ec4e872e383508d1640497a7c3ec250365e788d5e070c2f3192" group-title="Iran - IRIB",Pooya TV [e1567ff4]
 https://live-aburayhan1112.telewebion.ir/ek/pooya/live/1080p/index.m3u8
-#EXTINF:-1 tvg-id="fe178c583b5b01d09ec3a70155fda79bf40ccf8b051da5565e5bd87d125ffecc" group-title="Iran - IRIB",Pooya TV [fe178c58]
-https://ncdn.telewebion.ir/pooya/live/playlist.m3u8
 #EXTINF:-1 tvg-id="74b06b7b6ae210dc52b16586d3eb74796aeb1fbb3613e2fe1dc3aacabe4f0aff" group-title="Iran - IRIB",Salamat TV [74b06b7b]
 https://ncdn.telewebion.ir/salamat/live/playlist.m3u8
 #EXTINF:-1 tvg-id="1d063343944b8a4c7a809beaac2ecd777c3de523854d52915d67135f3e959dbc" group-title="Iran - IRIB",Tamasha [1d063343]
@@ -283,6 +281,8 @@ https://streamer1.connectto.com/HIGHVISION_WEB_1205/index.m3u8
 https://iptv.tapesh.tv/tapesh/playlist.m3u8
 #EXTINF:-1 tvg-id="e8eb5f76f52288c28151da5624e2b44116d1b5dc73e00084f72dd63e1606b7db" group-title="Persian - Music",T2 TV [e8eb5f76]
 https://t2hls.wns.live/hls/stream.m3u8
+#EXTINF:-1 tvg-id="ca12c93bab25fcb6bcc4822045c1cb0d57d52aba78b4c744f218bbdf269357fe" group-title="Persian - News",Al Alam [ca12c93b]
+https://ncdn.telewebion.ir/alalam/live/playlist.m3u8
 #EXTINF:-1 tvg-id="11b681ffe1af2cb36f509eb85bc2a9cfad55cfac72b6de454337f2bc2556eee2" group-title="Persian - News",BBC Persian [11b681ff]
 https://vs-hls-pushb-ww.live.cf.md.bbci.co.uk/x=4/i=urn:bbc:pips:service:bbc_persian_tv/pc_hd_abr_v2.m3u8
 #EXTINF:-1 tvg-id="36476898bb966c82e40a8eeef223129e0e0e203cdb5e3f1095820f2f67f52537" group-title="Persian - News",BBC Persian [36476898]
@@ -427,6 +427,8 @@ https://do5w74cshknmq.cloudfront.net/scheduler/scheduleMaster/442.m3u8
 https://sportsgrid-klowdtv.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="c2640e7396e305531ff7f1b7aad97e08a19339dd803037caa7ec876e67a151be" group-title="United States - Sports",Strongman [c2640e73]
 https://rightsboosterltd-scl-2-eu.rakuten.wurl.tv/playlist.m3u8
+#EXTINF:-1 tvg-id="d66759cadab885087075a25769ee4c9bab1db8374738d51562c95118900f0316" group-title="United States - Sports",Strongman [d66759ca]
+https://rightsboosterltd-scl-1-eu.rakuten.wurl.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="686e8bdf95221721272ae473caba4eb4189ee3833230f20fb4c61ec1ac1ea0c3" group-title="United States - Sports",Swerve Combat [686e8bdf]
 https://linear-253.frequency.stream/dist/stirr/253/hls/master/playlist.m3u8
 #EXTINF:-1 tvg-id="6f8f2395ee7bab7428997aae77f4e377fcff74a59ab5a1ffce1250f697d4cc1f" group-title="United States - Sports",Swerve Sports [6f8f2395]
@@ -451,5 +453,7 @@ https://unbeaten-tcl.amagi.tv/playlist.m3u8
 https://d2e00kr7m9coe4.cloudfront.net/scheduler/scheduleMaster/406.m3u8
 #EXTINF:-1 tvg-id="44d8843a78187045e86ef44bb0aadb2d807387cf8a111ee66446b7eb674b5275" group-title="United States - Sports",beIN SPORTS XTRA [44d8843a]
 https://bein-beinxtrasports-firetv.amagi.tv/playlist.m3u8
+#EXTINF:-1 tvg-id="d317a538921c256c60db6075fffc03786d9eaf80e5d026d66306accc2ca5994d" group-title="United States - Sports",beIN SPORTS XTRA [d317a538]
+https://d9ssxzmclhfo4.cloudfront.net/bein_sports.m3u8
 #EXTINF:-1 tvg-id="5c4c778182bda3395f710dd629fdbc4c2ea2c787cdfddaaa5d5e6bee4f87b8fc" group-title="Vietnam - Sports",Dong Nai TV 2 [5c4c7781]
 https://vtvgolive-ott3.vtvdigital.vn/live/dongnai2tv/chunklist_2.m3u8
