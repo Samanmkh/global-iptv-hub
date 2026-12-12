@@ -1,5 +1,7 @@
 # Global IPTV Hub — Project status
 
+**New chat entry point:** read [CURRENT_STATE.md](CURRENT_STATE.md) first; this file is the full historical log.
+
 Updated: 2026-12-11
 
 ## Completed
@@ -544,3 +546,7 @@ Owner explicitly requires GitHub to be the durable project reference across chat
 
 ### Persian target failure triage — 2026-12-12 Istanbul
 Read persisted data/channel_target_snapshot.json checked 2026-12-12T14:50:43.636583Z and its SQL aggregation implementation. OXIR 1 eligible/2 attempts, 4U 1/2, YourTime 2/4, Arax 1/2, AFRA 2/4, AVA 2/4 (3 inventory candidates), Cafe Film 1/2. Across target groups 10 eligible, 20 attempts, zero successes, 8 latest decode_failed and 2 metadata_failed; no latest sustained tests. Counts are per target group, not independently verified globally deduplicated sources. Existing probe requires both A/V decoded, zero exit and empty stderr; decode_failed alone does not establish absence of playback. Database fetch confirmed binary exists (~28 MB), but raw SQLite was not independently queried in this session; findings use persisted exact-hash SQL summary. Commits 4417db71 and 8f9fb81d extend existing scheduled target report with allowlisted latest-failure error class counts, decoded A/V buckets, exit status buckets and missing class evidence; no raw errors/URLs, no changed probe acceptance or schedule. Added one regression test including malformed JSON and arbitrary error text. CI and real updated report not yet verified. Next inspect subsequent successful scheduled report, distinguish recoverable technical errors from genuinely unavailable feeds, review authorized independent alternatives. No source additions, approval or playlist changes.
+
+
+### Compact continuity checkpoint — 2026-12-12 Istanbul
+Owner approved CURRENT_STATE.md as the first-read handoff for every new project chat (87a9b986). Read it before historical sections of this file; verify latest commits, generated reports and relevant code. Update CURRENT_STATE.md in place after each meaningful stage, and append durable history here. This is documentation only; no new runtime validation, source approval, schedule or playlist changes. Pending next action remains validation of Persian target failure reporting.
