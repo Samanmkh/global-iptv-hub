@@ -237,3 +237,18 @@ class FixtureTests(unittest.TestCase):
             self.assertEqual(report["requested_day_offsets"],[0])
             self.assertEqual(report["day_results"][0]["date"],"2026-12-12")
             self.assertEqual(report["status"],"ok")
+
+    def test_owner_observation_audit(self):
+        from football_event_review import observation_audit
+        reference=dict(date="2026-12-12",fixture=dict(home="Manchester City",away="Chelsea",competition="Premier League"),
+                       observations=[{"label":"Example English"}])
+        match=dict(id="1",home="Manchester City FC",away="Chelsea FC",competition="Premier League",
+                   kickoff_istanbul="2026-12-12T20:30:00+03:00")
+        result=observation_audit(reference,[match],{"proposals":[{"match_id":"1"},{"match_id":"2"}]},[])
+        self.assertEqual(result["fixture_state"],"matched")
+        self.assertEqual(result["epg_proposal_count"],1)
+        self.assertEqual(result["observed_options"],1)
+        self.assertFalse(result["project_playback_verified"])
+        self.assertFalse(result["commentary_verified"])
+        self.assertEqual(observation_audit(reference,[dict(match,kickoff_istanbul="2026-12-13T20:30:00+03:00")],{},[])["fixture_state"],"not_found_in_cache")
+        self.assertEqual(observation_audit(reference,[match,dict(match,id="2")],{},[])["fixture_state"],"ambiguous")
