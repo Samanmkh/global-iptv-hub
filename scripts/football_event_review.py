@@ -77,6 +77,37 @@ def observation_audit(reference, matches, epg, evidence):
         project_playback_verified=False,commentary_verified=False,
         note="Owner subscription observations are reference data only; counts do not establish broadcaster overlap.")
 
+def licensed_viewing_guide(matches, cached, now):
+    """Attributed schedule information only, isolated from stream candidate selection."""
+    from urllib.parse import urlsplit
+    provider=cached.get("Timezone Football",{})
+    comparison=provider.get("fixture_comparison",{})
+    generated=timestamp(comparison.get("provider_generated"))
+    if provider.get("status")!="json_received" or comparison.get("status")!="ok" or not generated or generated>now or now-generated>dt.timedelta(hours=24):
+        return dict(status="unavailable_or_stale",source="Timezone Football",matches=[])
+    by_id={m["id"]:m for m in matches}
+    rows=[]
+    for item in comparison.get("matches",[]):
+        match=by_id.get(item.get("match_id"))
+        if not match or match.get("status") in {"CANCELLED","POSTPONED","SUSPENDED","ABANDONED"}:
+            continue
+        if any(item.get(k)!=match.get(k) for k in ("competition","home","away","kickoff_utc")):
+            continue
+        try:
+            url=urlsplit(item.get("source_url",""))
+        except ValueError:
+            continue
+        if url.scheme!="https" or url.netloc!="timezone.football" or "/match/" not in url.path:
+            continue
+        listings=item.get("country_listings")
+        if not isinstance(listings,dict) or not listings:
+            continue
+        rows.append(dict(match_id=match["id"],source="Timezone Football",source_url=item["source_url"],
+                         country_listings=listings,schedule_verified=False,access_verified=False,
+                         playback_verified=False,commentary_verified=False))
+    return dict(status="ok",source="Timezone Football",generated=generated.isoformat(),matches=rows,
+                note="Licensed broadcaster information only; confirm with broadcaster. Not used for stream discovery, probing or playlist selection.")
+
 def read_json(path):
     try:
         value=json.loads(path.read_text())
@@ -94,6 +125,8 @@ def main():
     cached=read_json(ROOT/"reports/football_fixtures.json")
     now=dt.datetime.now(dt.timezone.utc)
     if report["status"]=="ok":
+        report["licensed_viewing_guide"]=licensed_viewing_guide(cached.get("matches",[]),
+            read_json(ROOT/"reports/broadcast_provider_trial.json"),now)
         leads=unmapped_schedule_leads(cached.get("matches",[]),registry.get("unmapped",[]),now)
         report["unmapped_schedule_leads"]=leads
         for task in report["review_queue"]["tasks"]:
