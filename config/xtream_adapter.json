@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "status": "open_diagnostic_pilot_implemented_not_deployed",
+  "status": "deployed_pilot_metadata_verified_playback_blocked",
   "catalog": "Two explicit Mux open diagnostic entries; full approved catalogue integration pending",
   "deployment": "separate Cloudflare Worker",
   "authentication": "XTREAM_USERNAME and XTREAM_PASSWORD encrypted Cloudflare Worker secrets",
@@ -34,5 +34,19 @@
     "empty VOD and series lists",
     "HLS redirect"
   ],
-  "ssiptv_status": "TV playlist loading confirmed with corrected CORS code"
+  "ssiptv_status": "TV playlist loading confirmed with corrected CORS code",
+  "device_validation": {
+    "date": "2026-12-12",
+    "worker_version": "414b116b",
+    "health_configured": true,
+    "browser_auth": true,
+    "android_9xtream_catalog": true,
+    "android_9xtream_direct_m3u_playback": true,
+    "android_9xtream_xtream_playback": false,
+    "initial_ts_request_status": 415,
+    "updated_ts_request_status": 302,
+    "lg_smarters_login": false,
+    "lg_smarters_error": "Authorization Failed for above host",
+    "conclusion": "Direct HLS works; Xtream playback path remains incompatible; exact client behavior after redirect unknown. Do not introduce media relay or assume host allowlisting without confirmation."
+  }
 }
