@@ -131,5 +131,46 @@
     }
   ],
   "supplemental_include_tomorrow": false,
-  "supplemental_policy_note": "Observed provider plan rejection for tomorrow on run 48898235639. Current-day-only until entitlement verified; primary provider keeps its multi-day coverage."
+  "supplemental_policy_note": "Observed provider plan rejection for tomorrow on run 48898235639. Current-day-only until entitlement verified; primary provider keeps its multi-day coverage.",
+  "broadcast_provider_review": {
+    "checked": "2026-12-12",
+    "production_enabled": false,
+    "providers": [
+      {
+        "name": "Timezone Football",
+        "docs": "https://timezone.football/about/data/",
+        "terms": "https://timezone.football/terms/",
+        "endpoint": "https://timezone.football/api/v1/watch.json",
+        "status": "priority trial; documentation advertises 14-day feed with attribution and caching; actual endpoint retrieval failed, coverage unverified"
+      },
+      {
+        "name": "Live2Sport",
+        "docs": "https://live2sport.com/sports-api.php",
+        "endpoint": "https://live2sport.com/api/v1/matches",
+        "status": "priority trial; documented free personal use, no key, actual broadcast fields and coverage unverified"
+      },
+      {
+        "name": "TheSportsDB",
+        "docs": "https://api.thesportsdb.com/documentation",
+        "terms": "https://api.thesportsdb.com/docs_terms_of_use.php",
+        "status": "development/testing only on free tier; two results per event documented"
+      },
+      {
+        "name": "SoccersAPI",
+        "docs": "https://docs.soccersapi.com/broadcast/",
+        "pricing": "https://soccersapi.com/pricing",
+        "status": "free three leagues, 100 requests/day; account and coverage unverified"
+      },
+      {
+        "name": "TV Guide API",
+        "docs": "https://tvguideapi.com/documentation/free-key",
+        "status": "sports events paid only"
+      },
+      {
+        "name": "Sportmonks",
+        "docs": "https://www.sportmonks.com/football-api/free-plan/",
+        "status": "free leagues outside targets"
+      }
+    ]
+  }
 }
