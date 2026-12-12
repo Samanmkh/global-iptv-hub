@@ -5,7 +5,7 @@ from pathlib import Path
 from datetime import datetime, timezone
 
 ROOT=Path(__file__).resolve().parents[1]
-ALIASES={"4U":["4U TV","4U Family"],"AVA":["AVA TV","AVA Family","AVA Series"],
+ALIASES={"AFRA":["Afra Film","Afra Series","Afra TV"],"4U":["4U TV","4U Family"],"AVA":["AVA TV","AVA Family","AVA Series"],
 "TRT":["TRT 1","TRT World","TRT Haber","TRT Spor","TRT Belgesel","TRT Çocuk","TRT Türk","TRT Müzik","TRT Avaz","TRT Kurdî","TRT Arabi","TRT 2"],
 **{f"IRIB TV{i}":[f"IRIB {i}"] for i in range(1,7)}}
 def norm(s):
