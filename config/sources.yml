@@ -902,6 +902,56 @@
       "endpoint_status": "official_live_page_found",
       "rights_status": "pending",
       "purpose": "Official second Persian live page; direct stream permission and LG compatibility unverified"
+    },
+    {
+      "id": "kanald_official",
+      "url": "https://www.kanald.com.tr/canli-yayin",
+      "kind": "broadcaster",
+      "priority": "P3",
+      "enabled": false,
+      "endpoint_status": "web_reference_verified",
+      "rights_status": "pending",
+      "purpose": "Official live page; metadata only, external playback not approved"
+    },
+    {
+      "id": "trt_tabii_official",
+      "url": "https://www.tabii.com/tr",
+      "kind": "broadcaster",
+      "priority": "P3",
+      "enabled": false,
+      "endpoint_status": "web_reference_verified",
+      "rights_status": "pending",
+      "purpose": "Official TRT platform, region and account restrictions respected; metadata only, external playback not approved"
+    },
+    {
+      "id": "mbc_official_channels",
+      "url": "https://www.mbc.net/channels",
+      "kind": "broadcaster",
+      "priority": "P3",
+      "enabled": false,
+      "endpoint_status": "web_reference_verified",
+      "rights_status": "pending",
+      "purpose": "Official channel directory; metadata only, external playback not approved"
+    },
+    {
+      "id": "mbc_official_about",
+      "url": "https://www.mbc.net/about-us",
+      "kind": "broadcaster",
+      "priority": "P3",
+      "enabled": false,
+      "endpoint_status": "web_reference_verified",
+      "rights_status": "pending",
+      "purpose": "Official free-to-air channel family metadata; metadata only, external playback not approved"
+    },
+    {
+      "id": "mbcmax_official",
+      "url": "https://shahid.mbc.net/mbcmax",
+      "kind": "broadcaster",
+      "priority": "P3",
+      "enabled": false,
+      "endpoint_status": "web_reference_verified",
+      "rights_status": "pending",
+      "purpose": "Official viewing page; subscription and region rules respected; metadata only, external playback not approved"
     }
   ],
   "updated_on": "2026-12-12",
