@@ -270,3 +270,18 @@ class FixtureTests(unittest.TestCase):
         self.assertTrue(row["channel_catalogued"])
         self.assertFalse(row["playback_verified"])
         self.assertFalse(row["access_verified"])
+
+    def test_cached_review_distinguishes_epg_proposal_from_missing_schedule(self):
+        from football_event_review import build_review
+        matches=normalize_matches([self.fixture()])
+        now=dt.datetime(2026,12,11,20,10,tzinfo=dt.timezone.utc)
+        programme=dict(channel_id="Example.uk",source_id="guide",mapping_method="exact_id",
+                       title="Home v Away",start="2026-12-11T20:00:00+00:00",
+                       stop="2026-12-11T22:00:00+00:00",checked_at=now.isoformat())
+        report=build_review(dict(checked_at=now.isoformat(),matches=matches),{},[],
+                            dict(version=1,programmes=[programme]),now)
+        task=report["review_queue"]["tasks"][0]
+        self.assertEqual(task["state"],"epg_schedule_review_required")
+        self.assertFalse(task["playback_verified"])
+        self.assertEqual(task["candidates"],[])
+        self.assertFalse(task["epg_review_proposals"][0]["access_verified"])
