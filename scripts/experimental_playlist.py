@@ -360,8 +360,11 @@ def render(rows, recheck_hashes=()):
 def manual_tv_rows(streams):
     result = {}
     for stream in streams:
-        if not public_candidate(stream, {}):
-            raise ValueError("Manual TV test requires a public HTTPS HLS URL")
+        reviewed_media = bool(stream.get("source")) and stream.get("manifest_check") in {
+            "public_media_playlist", "public_transport_stream",
+        }
+        if not public_candidate(stream, {}, reviewed_media=reviewed_media):
+            raise ValueError("Manual TV test requires a public HLS URL or a reviewed public media URL")
         url = stream["url"]
         key = hashlib.sha256(url.encode()).hexdigest()
         name = clean(stream["name"]) + " [" + key[:8] + "]"
