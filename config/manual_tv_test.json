@@ -347,6 +347,18 @@
       "url": "https://tv-trtavaz.medya.trt.com.tr/master.m3u8",
       "source": "https://www.trt.net.tr/yayin-akisi",
       "manifest_check": "public_media_playlist"
+    },
+    {
+      "name": "Arko TV",
+      "url": "https://arkhls.wns.live/hls/stream.m3u8",
+      "source": "https://www.irani.live/en/live/arkotv/",
+      "manifest_check": "public_media_playlist"
+    },
+    {
+      "name": "Net TV",
+      "url": "https://nethls.wns.live/hls/stream.m3u8",
+      "source": "https://www.irani.live/en/live/nettv/",
+      "manifest_check": "public_media_playlist"
     }
   ]
 }
