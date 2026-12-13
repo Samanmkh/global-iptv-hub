@@ -407,3 +407,6 @@ Documented the owner's requested channel-by-channel origin comparison. Existing 
 
 ### Probe and LG feedback — 2026-12-14 Istanbul
 Probe diagnostics now recognize the exact FFmpeg H.264 missing-SPS-in-buffering-period message. Exited-zero decodes with both audio/video frames and only this diagnostic get a separate decoded-AV-with-warning observation, while strict success and promotion remain unchanged. Latest-batch progress cross-references 60 historical LG Favorites records by exact configured URL hash; covered rows include the 52-entry user test snapshot (unlisted failures interpreted as playback) and eight later named TRT/Arko/Net results. Counts are device observations with unknown duration, not sustained playback evidence. Fourteen focused tests passed locally. Fresh GitHub Actions validation pending.
+
+### 2026-12-14 — Hourly monitoring handoff
+Documented mandatory intake from the two hourly monitoring chats, source verification, deduplication and handoff. See [PROJECT_STATUS.md](PROJECT_STATUS.md).
