@@ -129,6 +129,21 @@ def quality_summary(rows):
             pass
     return dict(samples=len(rows),height_bands=dict(heights),declared_fps_49_plus=high_fps)
 
+def monitor_findings():
+    result = {}
+    for name in ("football", "iptv-execution"):
+        try:
+            payload = json.loads((ROOT / "data" / "monitoring" / f"{name}.json").read_text())
+            findings = payload["findings"]
+            if not isinstance(findings, list):
+                raise ValueError("Findings must be a list")
+        except (OSError, ValueError, KeyError, TypeError):
+            result[name] = {"status": "unavailable", "findings": []}
+            continue
+        result[name] = {"status": "loaded", "as_of": payload.get("as_of"), "findings": findings}
+    return result
+
+
 def main():
     inventory=json.loads((ROOT/"reports/channel_inventory.json").read_text())
     reference=json.loads((ROOT/"data/sports_reference.json").read_text())
@@ -163,6 +178,8 @@ def main():
             for label,meta in requested.items()]
     report["persian_lineup"]=persian_lineup_coverage(inventory,lineup,{h for h,ok in all_latest.items() if ok},{h for h,ok in stable.items() if ok})
     (ROOT/"reports/sports_coverage.json").write_text(json.dumps(report,indent=2)+"\n")
+    monitoring = monitor_findings()
+    (ROOT / "reports" / "monitor_review.json").write_text(json.dumps(monitoring, indent=2) + "\n")
     print(json.dumps({"sports_coverage":report}))
 if __name__=="__main__":
     main()
