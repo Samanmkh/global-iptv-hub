@@ -1,87 +1,87 @@
 {
-  "eligible": 14389,
+  "eligible": 14373,
   "tested_this_run": 100,
-  "successful_this_run": 60,
+  "successful_this_run": 61,
   "new_this_run": 60,
   "retries_this_run": 40,
-  "unseen_remaining": 9708,
-  "historical_tested": 4694,
-  "historical_ever_successful": 2681,
+  "unseen_remaining": 9633,
+  "historical_tested": 4754,
+  "historical_ever_successful": 2723,
   "queue_by_priority": {
     "P0": {
       "eligible": 312,
       "unseen": 0,
-      "due": 7,
-      "deferred": 305,
-      "selected": 7,
-      "host_blocked": 0
+      "due": 36,
+      "deferred": 276,
+      "selected": 20,
+      "host_blocked": 3
     },
     "P1": {
       "eligible": 520,
       "unseen": 0,
-      "due": 227,
-      "deferred": 293,
-      "selected": 8,
+      "due": 225,
+      "deferred": 295,
+      "selected": 5,
       "host_blocked": 5
     },
     "P2": {
       "eligible": 3564,
       "unseen": 834,
-      "due": 1271,
-      "deferred": 1459,
-      "selected": 22,
+      "due": 1334,
+      "deferred": 1396,
+      "selected": 6,
       "host_blocked": 843
     },
     "P3": {
-      "eligible": 9993,
-      "unseen": 8934,
-      "due": 251,
-      "deferred": 808,
-      "selected": 63,
-      "host_blocked": 161
+      "eligible": 9977,
+      "unseen": 8859,
+      "due": 264,
+      "deferred": 854,
+      "selected": 69,
+      "host_blocked": 174
     }
   },
   "source_candidate_priorities": {
     "P0": 312,
     "P1": 514,
     "P2": 3564,
-    "P3": 9993
+    "P3": 9977
   },
   "successful_rechecks": 20,
   "by_priority": {
     "P0": {
-      "tested": 7,
-      "passed": 5
+      "tested": 20,
+      "passed": 19
     },
     "P1": {
-      "tested": 8,
-      "passed": 3
+      "tested": 5,
+      "passed": 0
     },
     "P2": {
-      "tested": 22,
-      "passed": 12
+      "tested": 6,
+      "passed": 0
     },
     "P3": {
-      "tested": 63,
-      "passed": 40
+      "tested": 69,
+      "passed": 42
     }
   },
   "failures": {
-    "metadata_failed": 21,
-    "timeout": 7,
-    "decode_failed": 3,
-    "missing_av_stream": 9
+    "metadata_failed": 15,
+    "timeout": 11,
+    "missing_av_stream": 12,
+    "decode_failed": 1
   },
   "source_documents": 28,
   "source_errors": 0,
-  "unique_url_hashes": 22252,
+  "unique_url_hashes": 22137,
   "published": false,
   "playlist_selected": 0,
   "iran_stability": {
     "iran_duration": 300,
     "iran_tested": 4,
     "iran_passed": 4,
-    "iran_paired_targets_tested": 0,
+    "iran_paired_targets_tested": 3,
     "diagnostics": {
       "unpaced_only_realtime_rate": 3,
       "both_passed": 1
@@ -486,7 +486,7 @@
     "CO - Culture": 4,
     "CO - Education": 2,
     "CO - Entertainment": 12,
-    "CO - General": 74,
+    "CO - General": 69,
     "CO - Kids": 2,
     "CO - Lifestyle": 1,
     "CO - MCI Radio Group": 1,
@@ -496,7 +496,7 @@
     "CO - News": 7,
     "CO - RCN Televisi\u00f3n Group": 7,
     "CO - RTVC Sistema de Medios P\u00fablicos Group": 3,
-    "CO - Religious": 16,
+    "CO - Religious": 15,
     "CO - Series": 2,
     "CO - Sports": 2,
     "CO - Unclassified": 5,
@@ -669,7 +669,7 @@
     "ES - EWTN Group": 1,
     "ES - Education": 1,
     "ES - Entertainment": 12,
-    "ES - General": 146,
+    "ES - General": 145,
     "ES - Kids": 9,
     "ES - Lifestyle": 4,
     "ES - Love Crime & History Group": 2,
@@ -1995,10 +1995,19 @@
     "ZW - Religious": 1
   },
   "backup_preview_summary": {
-    "identities_tested": 2635,
-    "with_primary": 1297,
-    "with_two_backup_hosts": 63,
+    "identities_tested": 2674,
+    "with_primary": 1305,
+    "with_two_backup_hosts": 57,
     "core": {
+      "VarzeshTV.ir": {
+        "tested_variants": 3,
+        "latest_success_variants": 2,
+        "distinct_success_hosts": 2,
+        "primary_candidate": "discovered-67c35ec606b7a8e8c0fb92a2326ab21c6610058e1dfcb8a26857260feb0a4409",
+        "backup_candidates": [
+          "discovered-863c952a3a5c30efad292288c24f9f80310a91f40b2dbb28e07144ba6d7b18b7"
+        ]
+      },
       "IRIB1.ir": {
         "tested_variants": 2,
         "latest_success_variants": 2,
@@ -2007,6 +2016,13 @@
         "backup_candidates": [
           "discovered-3edaf21f8e49a1cf1a7636a359e031310b747b8d29816218f8fa14180e88701f"
         ]
+      },
+      "IRIBMostanad.ir": {
+        "tested_variants": 2,
+        "latest_success_variants": 2,
+        "distinct_success_hosts": 1,
+        "primary_candidate": "discovered-159629f7d5b8c362a1c3c1399a8fbc807daf8131f99dfb9867ff36b8c51907b2",
+        "backup_candidates": []
       },
       "Tamasha.ir": {
         "tested_variants": 2,
@@ -2024,6 +2040,22 @@
         "primary_candidate": null,
         "backup_candidates": []
       },
+      "Nasim.ir": {
+        "tested_variants": 2,
+        "latest_success_variants": 2,
+        "distinct_success_hosts": 1,
+        "primary_candidate": "discovered-08da52bf1b694986086ba061c6ee9b3edef742b174a937312210cd51504b335b",
+        "backup_candidates": []
+      },
+      "IRIB2.ir": {
+        "tested_variants": 2,
+        "latest_success_variants": 2,
+        "distinct_success_hosts": 2,
+        "primary_candidate": "discovered-982cd92133be6caa68a21921384f7ab69788954ab34d5f254b7403bae0b7a1cc",
+        "backup_candidates": [
+          "discovered-14c430259ea8d38637b00df127d596105960a4c7f6374c2b092718bef3f415e3"
+        ]
+      },
       "IRIBOmid.ir": {
         "tested_variants": 2,
         "latest_success_variants": 2,
@@ -2039,29 +2071,6 @@
         "backup_candidates": [
           "discovered-b2769cbab725cb18a3a81fd506cefe7a6307e3250effb035f2ecec8bcbbcceac"
         ]
-      },
-      "IRIB2.ir": {
-        "tested_variants": 2,
-        "latest_success_variants": 2,
-        "distinct_success_hosts": 2,
-        "primary_candidate": "discovered-982cd92133be6caa68a21921384f7ab69788954ab34d5f254b7403bae0b7a1cc",
-        "backup_candidates": [
-          "discovered-14c430259ea8d38637b00df127d596105960a4c7f6374c2b092718bef3f415e3"
-        ]
-      },
-      "IRIBMostanad.ir": {
-        "tested_variants": 2,
-        "latest_success_variants": 2,
-        "distinct_success_hosts": 1,
-        "primary_candidate": "discovered-159629f7d5b8c362a1c3c1399a8fbc807daf8131f99dfb9867ff36b8c51907b2",
-        "backup_candidates": []
-      },
-      "Nasim.ir": {
-        "tested_variants": 2,
-        "latest_success_variants": 2,
-        "distinct_success_hosts": 1,
-        "primary_candidate": "discovered-08da52bf1b694986086ba061c6ee9b3edef742b174a937312210cd51504b335b",
-        "backup_candidates": []
       },
       "IRIB3.ir": {
         "tested_variants": 2,
@@ -2086,15 +2095,6 @@
         "distinct_success_hosts": 1,
         "primary_candidate": "discovered-e5d548c9816b79205e6624a8d5d13f0241cdd5bd330a39f7575f27a4ff886a80",
         "backup_candidates": []
-      },
-      "VarzeshTV.ir": {
-        "tested_variants": 3,
-        "latest_success_variants": 2,
-        "distinct_success_hosts": 2,
-        "primary_candidate": "discovered-67c35ec606b7a8e8c0fb92a2326ab21c6610058e1dfcb8a26857260feb0a4409",
-        "backup_candidates": [
-          "discovered-863c952a3a5c30efad292288c24f9f80310a91f40b2dbb28e07144ba6d7b18b7"
-        ]
       },
       "IRIB4.ir": {
         "tested_variants": 2,
@@ -2139,20 +2139,20 @@
     "note": "Host diversity is not proof of independent origin or identical feed; preview only."
   },
   "quality_preview_summary": {
-    "feeds": 2635,
-    "with_options": 1305,
-    "with_three_distinct_host_options": 63,
+    "feeds": 2674,
+    "with_options": 1315,
+    "with_three_distinct_host_options": 57,
     "independent_origins_verified": false,
     "publication_approved": false
   },
   "media_recency_summary": {
-    "checked_at": "2026-12-13T04:14:50.118960+00:00",
+    "checked_at": "2026-12-13T06:16:49.444478+00:00",
     "feeds": 0,
     "recent_candidates": 0,
     "reserved_selected": 0,
     "playback_verified": false
   },
   "trigger": "workflow_dispatch",
-  "run_id": "49063838231",
-  "checked_at": "2026-12-13T03:54:28.799477+00:00"
+  "run_id": "49073886771",
+  "checked_at": "2026-12-13T05:54:30.227176+00:00"
 }
