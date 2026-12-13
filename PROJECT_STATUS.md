@@ -788,3 +788,5 @@ Owner completed a normal OXIR playback trace: line.novinip.com returned 302 and 
 Next OXIR origin comparison: inspect MPEG-TS service_name/service_provider and basic video/audio metadata on a short, locally held sample from ordinary authorized Novin playback; compare those fields against the broadcaster-linked public HLS. Self-declared or matching fields are hints, not proof of Novin's upstream fetch URL, and generic/missing metadata is inconclusive. No paid stream samples or credentials obtained by the project.
 
 Owner's PowerShell returned `ffprobe not found` before login or sampling. MPEG-TS metadata comparison remains pending a locally available FFprobe executable.
+
+Owner's OXIR TS sample parsed successfully: program 1, Service01/FFmpeg, H.264 1280x720 at 25 fps, AAC. FFmpeg documents both service labels as MPEG-TS muxer defaults (https://ffmpeg.org/ffmpeg-formats.html#mpegts); they do not identify a source or prove which party muxed the feed. No sample or account data stored. Upstream remains unresolved.
