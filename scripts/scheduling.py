@@ -74,8 +74,11 @@ def plan(rows, history, limit, now=None, recent_media=None):
     take(sorted((r for r in bad if r.get("priority")=="P0"),key=persian_rank),min(limit//10,max(0,limit//4-(len(selected)-before))) if fresh else max(0,limit//4-(len(selected)-before)))
     before=len(selected)
     take([r for r in fresh if r.get("priority")=="P1"],limit//4)
-    # Protect recovery while lending unused discovery slots to unseen candidates.
-    take([r for r in bad if r.get("priority")=="P1"],min(limit//10,max(0,limit//4-(len(selected)-before))) if fresh else max(0,limit//4-(len(selected)-before)))
+    sports_retries = sorted(
+        (r for r in bad if r.get("priority") == "P1"),
+        key=lambda r: (not bool(history[r["id"]].get("successes")), history[r["id"]]["checked_at"]),
+    )
+    take(sports_retries, max(0, limit//4 - (len(selected) - before)))
     # Restore previously working streams before never-successful retries.
     bad.sort(key=lambda r:(not bool(history[r["id"]].get("successes",0)),history[r["id"]]["checked_at"],*key(r)))
     take(bad,max(0,limit//5-sum(r["id"] in history and not history[r["id"]]["success"] for r in selected)))
