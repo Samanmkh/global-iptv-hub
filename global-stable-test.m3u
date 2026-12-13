@@ -35,6 +35,8 @@ https://africa24.vedge.infomaniak.com/livecast/ik:africa24sport/manifest.m3u8
 https://s7.iptv-24.net/1452/playlist.m3u8
 #EXTINF:-1 tvg-id="c5f4adab172b8b034e72a2baeadba0639e77858b21b7c6e7d7745046a9b82069" group-title="France - Sports",Trace Sport Stars [c5f4adab]
 https://tracesportstars-klowdtv.amagi.tv/playlist.m3u8
+#EXTINF:-1 tvg-id="0aae53dde21e5b89b25c355e6f983c114def821750632ad464ee9dd77c197806" group-title="Germany - Documentary",Autentic History [0aae53dd]
+https://9e754fa707344ccca6d84955c8fcaf36.mediatailor.us-east-1.amazonaws.com/v1/master/44f73ba4d03e9607dcd9bebdcb8494d86964f1d8/RlaxxTV-eu_AutenticHistory/playlist.m3u8
 #EXTINF:-1 tvg-id="4f16908648b129c8968cb67c5ad0968bad196942ed80fc7117276b0cc144b7c0" group-title="Germany - Sports",World of Freesports [4f169086]
 https://mainstreammedia-worldoffreesportsintl-rakuten.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="076d55b925bb534c0b2614ec4fba2d6ef05ea4da27982f5a194704f87eb3540b" group-title="Ghana - General",Lixdof TV [076d55b9]
@@ -51,14 +53,20 @@ https://live-aburayhan1108.telewebion.ir/ek/tv1/live/1080p/index.m3u8
 https://ncdn.telewebion.ir/tv2/live/playlist.m3u8
 #EXTINF:-1 tvg-id="982cd92133be6caa68a21921384f7ab69788954ab34d5f254b7403bae0b7a1cc" group-title="Iran - IRIB",IRIB 2 [982cd921]
 https://live-aburayhan1111.telewebion.ir/ek/tv2/live/1080p/index.m3u8
+#EXTINF:-1 tvg-id="b44099cc383d1ce530fa74c1e6f1c0af4561581c4984aa10c6cf8b20c527bdca" group-title="Iran - IRIB",IRIB 3 [b44099cc]
+https://live-aburayhan1112.telewebion.ir/ek/tv3/live/108050p/index.m3u8
 #EXTINF:-1 tvg-id="0cc74b0b9140ad8106607c9b2084c9584a369444e13e62ee59f9f069c3e4a798" group-title="Iran - IRIB",IRIB 4 [0cc74b0b]
 https://live-aburayhan1109.telewebion.ir/ek/tv4/live/576p/index.m3u8
 #EXTINF:-1 tvg-id="7ae1f0b7190d06f5d3fb0907abf3529b682be3b2bd0626eab0590332c1c356b9" group-title="Iran - IRIB",IRIB 4 [7ae1f0b7]
 https://ncdn.telewebion.ir/tv4/live/playlist.m3u8
 #EXTINF:-1 tvg-id="159629f7d5b8c362a1c3c1399a8fbc807daf8131f99dfb9867ff36b8c51907b2" group-title="Iran - IRIB",IRIB Mostanad [159629f7]
 https://ncdn.telewebion.ir/mostanad/live/playlist.m3u8
+#EXTINF:-1 tvg-id="ed72b47342f7dde11a49f6e8bc74609b8e24d3d1ba4bba6e340b2ef1b62e9d5f" group-title="Iran - IRIB",IRIB Mostanad [ed72b473]
+https://live-aburayhan1104.telewebion.ir/ek/mostanad/live/1080p/index.m3u8
 #EXTINF:-1 tvg-id="0faa8e1c2c19b4e69dfa8a7f2801d10db1bd2dcf460d76ec1e49523743c6966d" group-title="Iran - IRIB",IRIB Omid [0faa8e1c]
 https://live-aburayhan1111.telewebion.ir/ek/omid/live/1080p/index.m3u8
+#EXTINF:-1 tvg-id="a2431ad181731c21cff72374181cb2a16241d9bdb8e09735e445429cc0a9445c" group-title="Iran - IRIB",IRIB Omid [a2431ad1]
+https://ncdn.telewebion.ir/omid/live/playlist.m3u8
 #EXTINF:-1 tvg-id="08da52bf1b694986086ba061c6ee9b3edef742b174a937312210cd51504b335b" group-title="Iran - IRIB",Nasim [08da52bf]
 https://ncdn.telewebion.ir/nasim/live/playlist.m3u8
 #EXTINF:-1 tvg-id="a028f85d16d4de74af64932e027301bee263c26e8bc88be8256d85362581eec2" group-title="Iran - IRIB",Nasim [a028f85d]
@@ -221,8 +229,6 @@ https://live-aburayhan1111.telewebion.ir/ek/khalijefars/live/576p/index.m3u8
 https://ncdn.telewebion.ir/khavaran/live/playlist.m3u8
 #EXTINF:-1 tvg-id="99adcfaf21a29871e036d09afc4ec0bc51ba8f7b0435984008236b04314ba1d4" group-title="Persian - General",Khavaran TV [99adcfaf]
 https://live-aburayhan1112.telewebion.ir/ek/khavaran/live/576p/index.m3u8
-#EXTINF:-1 tvg-id="54f51dbffca03747de37f90d27d3fc785517a7733c086a38ca338ac26a560c8f" group-title="Persian - General",Khorasan Razavi TV [54f51dbf]
-https://ncdn.telewebion.ir/khorasanrazavi/live/playlist.m3u8
 #EXTINF:-1 tvg-id="735fb03c92fe002bd93e6f937ce97a6da67fdcde3d3b5d52480fe8e8f6263219" group-title="Persian - General",Khorasan Razavi TV [735fb03c]
 https://live-aburayhan1108.telewebion.ir/ek/khorasanrazavi/live/1080p/index.m3u8
 #EXTINF:-1 tvg-id="2b39d8ff0a71a9a55bc3a629d87a447a1c2cd9fc54f83408a7b28b36f26580a8" group-title="Persian - General",Khozestan TV [2b39d8ff]
@@ -419,6 +425,8 @@ https://live-aburayhan1107.telewebion.ir/ek/makran/live/1080p/index.m3u8
 https://cdn-live.dltv.ac.th/dltv08.m3u8
 #EXTINF:-1 tvg-id="fc77027f5aa8a9d55945b2cb35a5110116a1fd07ff58f72edd5a8a87d3119ed7" group-title="Turkey - Sports",Tivibu Spor [fc77027f]
 https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/tivibusporhd.m3u8
+#EXTINF:-1 tvg-id="0a70f508006a2738cf7d678e620c1074b9d27de41826af53ab7e8774a25f0534" group-title="United Kingdom - Documentary",BBC Earth [0a70f508]
+https://amg00793-amg00793c6-xumo-us-2669.playouts.now.amagi.tv/BBCStudios-BBCEarthA-hls/playlist.m3u8
 #EXTINF:-1 tvg-id="0776da9f3b3cab02bc42bb6026d9e96f5effdc477450c11c01aaec0186448047" group-title="United Kingdom - Kids",Moonbug Kids [0776da9f]
 https://mumbai-edge.smartplaytv.in/Moonbug/index.m3u8
 #EXTINF:-1 tvg-id="2482185fb30357b3e02d9c2e9b61ad478b1f839fb80322a9df30cba61da580ea" group-title="United Kingdom - Sports",Strongman Champions League [2482185f]
@@ -467,6 +475,8 @@ https://newsmax-vizio.amagi.tv/playlist.m3u8
 https://bbc-antiquesroadshowuk-1-us.xumo.wurl.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="07e8aa9845060b06dc4e7fc3d2fac5cab220a1192a99cc077935aec762bba902" group-title="United States - Series",Hell's Kitchen [07e8aa98]
 https://pb-lf7eocnc8ua2e.akamaized.net/Hells_Kitchen_SONO10.m3u8
+#EXTINF:-1 tvg-id="09638ddf9ca42575116bc56da828e53131001508bc2e58e6915e5d109fc9f19a" group-title="United States - Series",Homes Under Hammer [09638ddf]
+https://all3media-homes-under-the-hammer-1-dk.samsung.wurl.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="08585d7f7e903f852bab6888bafb9f4db76501f95ddcf01280467b39c46ea17c" group-title="United States - Series",Nash Bridges [08585d7f]
 https://amg00353-amg00353c35-xumo-us-3804.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="05cb07bea8599a7ad406b6c3484de6386988b8028f5c05ac7fcfaa75a1b898c5" group-title="United States - Series",PBS Nature [05cb07be]
