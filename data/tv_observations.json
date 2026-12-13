@@ -177,6 +177,25 @@
       "exact_stream_identity_verified": false,
       "apply_to_stream_ranking": false,
       "source": "Owner report; player and measured duration not confirmed"
+    },
+    {
+      "date": "2026-12-13",
+      "device": "LG 55QNED86T6A webOS 26",
+      "player": "SS IPTV",
+      "playlist_reference": "project_playlist",
+      "channel_results": {
+        "IRIB TV1": "stalled",
+        "IRIB TV2": "stalled",
+        "IRIB TV3": "stalled",
+        "IRIB TV4": "stalled",
+        "IRIB Mostanad": "stalled"
+      },
+      "approximate_seconds_before_stall": 10,
+      "timing_reference": "IRIB TV1; same behavior reported for the remaining channels",
+      "variant_scope": "Owner reported all displayed IRIB TV1 variants; exact counts and other channel variant scope unconfirmed",
+      "exact_stream_identity_verified": false,
+      "apply_to_stream_ranking": false,
+      "source": "Owner report"
     }
   ]
 }
