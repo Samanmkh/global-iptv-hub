@@ -195,7 +195,12 @@
       "variant_scope": "Owner reported all displayed IRIB TV1 variants; exact counts and other channel variant scope unconfirmed",
       "exact_stream_identity_verified": false,
       "apply_to_stream_ranking": false,
-      "source": "Owner report"
+      "source": "Owner report",
+      "phone_comparison": {
+        "result": "played_without_stalling",
+        "source": "Owner follow-up",
+        "exact_stream_identity_verified": false
+      }
     }
   ]
 }
