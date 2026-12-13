@@ -174,6 +174,8 @@ Owner's normal playback requests for IR - OXIR TV and IR - IRIB TV1 both returne
 
 Owner completed a normal OXIR playback trace: line.novinip.com returned 302 and 185.245.0.223 returned 200 with Content-Type video/mp2t. The test closed after reading headers, so it confirms the responding delivery endpoint and declared format only; actual decoding and the server's upstream source remain unverified. Public broadcaster HLS remains a separate test candidate.
 
+Owner's public OXIR HLS ffprobe output matches the Novin sample on H.264, 1280x720, 25 fps and AAC. Public HLS printed `non-existing SPS 0 referenced in buffering period` and showed no service tags in this command; the Novin local TS sample printed default Service01/FFmpeg tags. Probe inputs and methods differed; the apparent stderr difference does not establish cleaner delivery or LG compatibility. Matching codec metadata does not identify upstream or establish identical bitstreams. No subscription data recorded.
+
 ## Other workstreams / open blockers
 - Live probe and VOD workflows automated; owner schedule: probe even Istanbul hours at :23, VOD every six hours at 03/09/15/21 (verify current workflow/automation before relying). Persistence conflict mitigation uses bounded fetch/rebase/push, no force. Verify actual runs rather than assuming schedule.
 - Football: independent cached event review, EPG proposals and historical health handoff implemented; reviewed schedule evidence, actual match-time playback and commentary verification pending. API-Football tomorrow request rejected by plan; supplemental current Istanbul day only. See config/football_discovery.json.
