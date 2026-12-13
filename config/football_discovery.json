@@ -173,5 +173,15 @@
       }
     ],
     "production_scope": "Licensed broadcaster viewing guide metadata only; never stream discovery, probing or playlist selection. Scheduled three daily refreshes, cached report reuse, 24h freshness, exact fixture revalidation and match-page attribution. New integration pending CI validation."
+  },
+  "hourly_monitor_scope": {
+    "competition_list": "priority_seed",
+    "include_other_competitions": true,
+    "lookahead_hours": 24,
+    "lookback_hours": 24,
+    "language_filter": false,
+    "price_filter": false,
+    "territory_filter": false,
+    "regularly_paid_networks": "Include documented authorized free viewing routes when offered."
   }
 }
