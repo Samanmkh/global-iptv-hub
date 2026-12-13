@@ -721,3 +721,6 @@ Owner confirmed Meta Film plays smoothly on the same LG/SS IPTV setup. Use it as
 
 ### Dedicated IRIB television grouping — 2026-12-13 Istanbul
 Owner requested a dedicated IRIB television group. Added config/irib_channels.json with reviewed national, provincial/local, international, online and historical identities. Exact catalog IDs or normalized aliases control membership in Iran - IRIB; ambiguous aliases use Iran country metadata where required. Experimental playlist generation and inventory grouping share the classifier. Current experimental playlists were regrouped in place (116 IRIB rows, 100 stable-test IRIB rows); group updates retain entry order, URLs, IDs and recheck evidence. Meta Film and other unaffiliated channels keep their existing groups. Roster records without available feeds do not become playlist entries. Focused local suite passed (28 tests).
+
+### Owner verification after playlist refresh — 2026-12-13 Istanbul
+Owner confirmed SS IPTV refresh now separates Namayesh/IRIB from ITN; ITN appears under Entertainment. IRIB playback is smooth on phone and still stalls on LG TV. Owner reports desired lineup remains broadly missing despite large catalogue. Next prioritize explicitly requested Persian targets and permitted sources over catalogue breadth; retain IRIB grouping and track LG compatibility separately.
