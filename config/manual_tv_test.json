@@ -215,6 +215,96 @@
       "url": "https://kdlive.duhnet.tv/S2/HLS_LIVE/kanalddainp/playlist.m3u8",
       "source": "https://www.kanald.com.tr/canli-yayin",
       "manifest_check": "public_media_playlist"
+    },
+    {
+      "name": "BBC News Persian",
+      "url": "https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/mobile_wifi_main_hd_abr_v2.m3u8",
+      "source": "https://github.com/shayanline/iptv-iran/blob/main/playlists/iran.m3u",
+      "manifest_check": "public_media_playlist"
+    },
+    {
+      "name": "Iran International",
+      "url": "https://hlspackager.akamaized.net/live/DB/IRAN_INTERNATIONAL/HLS/IRAN_INTERNATIONAL.m3u8",
+      "source": "https://github.com/shayanline/iptv-iran/blob/main/playlists/iran.m3u",
+      "manifest_check": "public_media_playlist"
+    },
+    {
+      "name": "Persiana Nostalgia",
+      "url": "https://noshls.persiana.live/hls/stream.m3u8",
+      "source": "https://github.com/shayanline/iptv-iran/blob/main/playlists/iran.m3u",
+      "manifest_check": "public_media_playlist"
+    },
+    {
+      "name": "FX 2",
+      "url": "https://toonixhls.wns.live/hls/stream.m3u8",
+      "source": "https://github.com/shayanline/iptv-iran/blob/main/playlists/iran.m3u",
+      "manifest_check": "public_media_playlist"
+    },
+    {
+      "name": "Persiana Junior",
+      "url": "https://junhls.persiana.live/hls/stream.m3u8",
+      "source": "https://github.com/shayanline/iptv-iran/blob/main/playlists/iran.m3u",
+      "manifest_check": "public_media_playlist"
+    },
+    {
+      "name": "Persiana Fight",
+      "url": "https://fighthls.persiana.live/hls/stream.m3u8",
+      "source": "https://github.com/shayanline/iptv-iran/blob/main/playlists/iran.m3u",
+      "manifest_check": "public_media_playlist"
+    },
+    {
+      "name": "Persiana Docs",
+      "url": "https://scihls.persiana.live/hls/stream.m3u8",
+      "source": "https://github.com/shayanline/iptv-iran/blob/main/playlists/iran.m3u",
+      "manifest_check": "public_media_playlist"
+    },
+    {
+      "name": "Persiana Travel",
+      "url": "https://ptravelhls.persiana.live/hls/stream.m3u8",
+      "source": "https://github.com/shayanline/iptv-iran/blob/main/playlists/iran.m3u",
+      "manifest_check": "public_media_playlist"
+    },
+    {
+      "name": "Persiana Voyage",
+      "url": "https://voyhls.persiana.live/hls/stream.m3u8",
+      "source": "https://github.com/shayanline/iptv-iran/blob/main/playlists/iran.m3u",
+      "manifest_check": "public_media_playlist"
+    },
+    {
+      "name": "MBC 1",
+      "url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-1/15cf99af5de54063fdabfefe66adc075/index.m3u8",
+      "source": "https://github.com/iptv-org/iptv/blob/master/streams/ae.m3u",
+      "manifest_check": "public_media_playlist"
+    },
+    {
+      "name": "MBC 4",
+      "url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-4/24f134f1cd63db9346439e96b86ca6ed/index.m3u8",
+      "source": "https://github.com/iptv-org/iptv/blob/master/streams/ae.m3u",
+      "manifest_check": "public_media_playlist"
+    },
+    {
+      "name": "MBC Bollywood",
+      "url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-bollywood/546eb40d7dcf9a209255dd2496903764/index.m3u8",
+      "source": "https://github.com/iptv-org/iptv/blob/master/streams/ae.m3u",
+      "manifest_check": "public_media_playlist"
+    },
+    {
+      "name": "MBC Drama",
+      "url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-drama/2c28a458e2f3253e678b07ac7d13fe71/index.m3u8",
+      "source": "https://github.com/iptv-org/iptv/blob/master/streams/ae.m3u",
+      "manifest_check": "public_media_playlist"
+    },
+    {
+      "name": "MBC Persia (alternate)",
+      "url": "https://hls.mbcpersia.live/hls/stream.m3u8",
+      "source": "https://github.com/iptv-org/iptv/blob/master/streams/ae.m3u",
+      "manifest_check": "public_media_playlist"
+    },
+    {
+      "name": "Persiana Sports",
+      "url": "https://stream.live12.ir/hls2/persiana.m3u8",
+      "source": "https://github.com/IR-Playlist/Selection/blob/main/Iran-Selection.m3u",
+      "manifest_check": "public_media_playlist"
     }
   ]
 }

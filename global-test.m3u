@@ -2015,8 +2015,6 @@ https://ncdn.telewebion.ir/alalam/live/playlist.m3u8
 https://vs-hls-pushb-ww.live.cf.md.bbci.co.uk/x=4/i=urn:bbc:pips:service:bbc_persian_tv/pc_hd_abr_v2.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="36476898bb966c82e40a8eeef223129e0e0e203cdb5e3f1095820f2f67f52537" group-title="Persian - News",BBC Persian [36476898]
 https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/pc_hd_abr_v2.m3u8
-#EXTINF:-1 tvg-type="live" tvg-id="7b1c9579832b2d33c2bdb5f253a9cdc232c513f0df56db9f193d82e64c9ad880" group-title="Persian - News",BBC Persian [7b1c9579]
-https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/mobile_wifi_main_hd_abr_v2.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="f8b5770e9791577199cfa8d264494ac4c04dca92d7f52fa27e04d3e5221f5df8" group-title="Persian - News",Dej TV [f8b5770e]
 https://rdejhls.wns.live/hls/stream.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="4add7dbf40c1630433a7623b20d263e53da7c333b9271f11dd8d8a35e9991391" group-title="Iran - IRIB",IRINN 2 [4add7dbf]
@@ -6135,6 +6133,36 @@ https://tv-trt1.medya.trt.com.tr/master.m3u8
 https://tv-trt2.medya.trt.com.tr/master.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="a27b78c3c3efd7ab73f2f7521f6a1dc09fbf8927292a33f19626af2e7fbbee15" group-title="Test - LG Favorites",Kanal D [a27b78c3]
 https://kdlive.duhnet.tv/S2/HLS_LIVE/kanalddainp/playlist.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="7b1c9579832b2d33c2bdb5f253a9cdc232c513f0df56db9f193d82e64c9ad880" group-title="Test - LG Favorites",BBC News Persian [7b1c9579]
+https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/mobile_wifi_main_hd_abr_v2.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="cc25f488dda11a7b9f944c3a49a5a7213dcdd1cbaba38187dbda618006e13daf" group-title="Test - LG Favorites",Iran International [cc25f488]
+https://hlspackager.akamaized.net/live/DB/IRAN_INTERNATIONAL/HLS/IRAN_INTERNATIONAL.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="ffe5d956c48a21241c4a2825eafcb6e766b039ec2eaceb33a22958233166f4fa" group-title="Test - LG Favorites",Persiana Nostalgia [ffe5d956]
+https://noshls.persiana.live/hls/stream.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="56afa399417f2d92fdde32d4c3c7bdfe684b5460959e3fa38edcd3672307105f" group-title="Test - LG Favorites",FX 2 [56afa399]
+https://toonixhls.wns.live/hls/stream.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="566b817d3259ed6480e48402f3e09ca6ef2539c4a631a77b43dbb77389e34bad" group-title="Test - LG Favorites",Persiana Junior [566b817d]
+https://junhls.persiana.live/hls/stream.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="a0b9a94ef726c0e46ebd8e77a04ec089cc42e18a76465682a7b68e3de5ed7c67" group-title="Test - LG Favorites",Persiana Fight [a0b9a94e]
+https://fighthls.persiana.live/hls/stream.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="8851089efeb8b4893d445092068a36a8ae613d1bcc1f236cc435e6fd71755213" group-title="Test - LG Favorites",Persiana Docs [8851089e]
+https://scihls.persiana.live/hls/stream.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="5dcb0c6fab2ee1356217b5223a4780e1a098c3a83ca515a34f3de9a958e3a6b3" group-title="Test - LG Favorites",Persiana Travel [5dcb0c6f]
+https://ptravelhls.persiana.live/hls/stream.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="6dc21e70a3c04029d3894b681216fb3b9349034922299343d7103640c5a4f6ba" group-title="Test - LG Favorites",Persiana Voyage [6dc21e70]
+https://voyhls.persiana.live/hls/stream.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="3ca5f34c7ef08cb44c8d0bea23e379e8250eaa151d9293fdb5a81d92bfba99a4" group-title="Test - LG Favorites",MBC 1 [3ca5f34c]
+https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-1/15cf99af5de54063fdabfefe66adc075/index.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="e42f77950c8fc47e2153fb76c76872a3dcb1e32658be576e512aaa5e9512ca11" group-title="Test - LG Favorites",MBC 4 [e42f7795]
+https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-4/24f134f1cd63db9346439e96b86ca6ed/index.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="98cd587e0d8f7bcf01f6db7fd1eb731923a9fe06525b4a1528a5fd4e82dba34c" group-title="Test - LG Favorites",MBC Bollywood [98cd587e]
+https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-bollywood/546eb40d7dcf9a209255dd2496903764/index.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="5d6e7795de597168d723d5e01dd185a21fa5c88d90d28deb2a674af11e11b1fb" group-title="Test - LG Favorites",MBC Drama [5d6e7795]
+https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-drama/2c28a458e2f3253e678b07ac7d13fe71/index.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="05fb070a9a3eefb969d888408f97f4bc07e632c364b5be2feb421a92535c3b2a" group-title="Test - LG Favorites",MBC Persia (alternate) [05fb070a]
+https://hls.mbcpersia.live/hls/stream.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="cbb72772c9a41dd6ef6d54ba2be75bb92aafc400c38ea925d24eff7b798091b2" group-title="Test - LG Favorites",Persiana Sports [cbb72772]
+https://stream.live12.ir/hls2/persiana.m3u8
 #EXTINF:-1 tvg-id="bbb-archive-full" tvg-year="2008" tvg-type="movie" group-title="Open Movies",Big Buck Bunny (2008)
 https://archive.org/download/BigBuckBunny_124/Content/big_buck_bunny_720p_surround.mp4
 #EXTINF:-1 tvg-id="caminandes-archive-1" tvg-year="2013" tvg-type="serie" group-title="Open Series" tvg-serie="caminandes" tvg-season="1" tvg-episode="1" serie-title="Llama Drama",Caminandes S01E01
