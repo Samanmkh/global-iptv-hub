@@ -1,6 +1,6 @@
 # Global IPTV Hub — CURRENT STATE
 
-Updated: 2026-12-13 (Istanbul). Read this file FIRST at the start of every new project chat. GitHub is the durable source of truth; PROJECT_STATUS.md is the full historical log. This checkpoint describes the last documented state, not live telemetry.
+Updated: 2026-12-14 (Istanbul). Read this file FIRST at the start of every new project chat. GitHub is the durable source of truth; PROJECT_STATUS.md is the full historical log. This checkpoint describes the last documented state, not live telemetry.
 
 ## Continuity protocol
 1. Read this file, then latest commits and relevant generated reports/config/code. Consult PROJECT_STATUS.md selectively for historical details. Do not load the entire history or raw SQLite into chat unnecessarily.
@@ -18,7 +18,7 @@ Never exclude an otherwise eligible public candidate from Test - LG Favorites so
 
 ## Owner priorities
 - Comprehensive Iranian/Persian live coverage P0 regardless of genre, country metadata even when language missing; Persian and English worldwide prioritized. Keep distinct regional/language feeds.
-- Football: exact live fixture during match, English commentary first; other languages acceptable; football programming/replays outside match windows acceptable. Metadata is not proof of actual match or commentary.
+- Football: collect authorized live fixture leads across all commentary languages, including unknown language. Record broadcaster listings, official viewing links, direct M3U and observed match playback separately. Football programming/replays outside match windows are acceptable.
 - VOD: verified release years descending from current year (2026) to 2000 inclusive; unknown/conflicting/future/pre-2000 excluded. Recent films preference for non-Persian live movie/series only; never restrict Persian coverage by age.
 - Optimize unique genuinely playable channels, not raw URL counts. Reliability, sustained playback, AV quality, startup, cadence, device compatibility; independent reviewed origins for backups, not merely distinct hosts.
 - Use authorized public sources; no access-control bypass, restricted/encrypted/credentialed streams or unapproved publication. Preserve existing playlist URL.
