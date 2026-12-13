@@ -8,6 +8,10 @@ Updated: 2026-12-13 (Istanbul). Read this file FIRST at the start of every new p
 3. After each meaningful stage, update this file with the latest verified state, blockers, exact next action and evidence references; append historical details to PROJECT_STATUS.md. Keep this file concise, replacing stale facts rather than appending indefinitely.
 4. Avoid unnecessary changes during workflow execution; preserve existing endpoints, schedules, and owner decisions unless explicitly agreed. Do not expose credentials or raw private data.
 
+## Hourly monitoring intake
+
+Read both [Football monitoring](https://chatgpt.com/c/6b1b627a-d488-83eb-8b3b-2b650ad11f52) and [IPTV execution monitoring](https://chatgpt.com/c/6b1b073e-8a64-83eb-880a-f291c52e8a70) on session startup and before decisions in their areas. Verify fixture leads and Actions alerts at source. Record new actionable evidence once in PROJECT_STATUS.md. See its Hourly monitoring intake entry for details.
+
 ## Owner priorities
 - Comprehensive Iranian/Persian live coverage P0 regardless of genre, country metadata even when language missing; Persian and English worldwide prioritized. Keep distinct regional/language feeds.
 - Football: exact live fixture during match, English commentary first; other languages acceptable; football programming/replays outside match windows acceptable. Metadata is not proof of actual match or commentary.
