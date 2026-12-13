@@ -26,3 +26,8 @@ class TargetDecodeEvidenceTests(unittest.TestCase):
         cfg={"groups":[{"priority":"P0","names":["4U"]}]}
         report=coverage(cfg,'#EXTINF:-1,4U Plus TV\n#EXTINF:-1,Other 4U Plus TV\n')
         self.assertEqual(report["targets"][0]["entries"],1)
+
+    def test_cine_family_keeps_film_and_series_distinct(self):
+        cfg={"groups":[{"priority":"P0","names":["Cine Film","Cine Series"]}]}
+        report=coverage(cfg,'#EXTINF:-1,Cine Film HD\n#EXTINF:-1,CineSeries HD\n#EXTINF:-1,Other Cine Film HD\n')
+        self.assertEqual([t["entries"] for t in report["targets"]],[1,1])
