@@ -82,6 +82,24 @@
       ],
       "evidence": "Secondary satellite activity report; official internet viewing source and external-player permission unverified.",
       "diagnostic_test_authorized": false
+    },
+    {
+      "target": "Cine Film",
+      "references": [
+        "https://t.me/s/cinefilmfarsi?before=1940",
+        "https://t.me/s/cinefilmfarsi?before=2965"
+      ],
+      "evidence": "Historical broadcaster-branded announcements explicitly offered free online viewing and VLC playback for both channels. Current operation, current endpoint and permission scope not verified.",
+      "diagnostic_test_authorized": false
+    },
+    {
+      "target": "Cine Series",
+      "references": [
+        "https://t.me/s/cinefilmfarsi?before=1940",
+        "https://t.me/s/cinefilmfarsi?before=2965"
+      ],
+      "evidence": "Historical broadcaster-branded announcements explicitly offered free online viewing and VLC playback for both channels. Current operation, current endpoint and permission scope not verified.",
+      "diagnostic_test_authorized": false
     }
   ]
 }
