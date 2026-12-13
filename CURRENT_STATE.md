@@ -146,6 +146,10 @@ Follow-up search added 15 distinct public HLS URLs to Test - LG Favorites, for a
 
 Used broadcaster player HTML, archived redirect lookup and satellite listings for a new favorites pass. Replaced stale FX 1 URL with the broadcaster-linked adaptive master and added its 480p variant. Master and 480p/720p/1080p children returned HLS with segments and no advertised encryption; bounded FFmpeg decode timed out, so LG playback remains for owner testing. Favorites count is 52 rows. Cine historical redirects had no Wayback snapshots; satellite notices list the HD services leaving their Eutelsat 7B frequencies in July 2026. Royal satellite identity corroborated separately, WNS web player returned 503. GEM official pages describe the channels but exposed no public HLS in the retrieved pages; Shahid official MBC 2/Action pages advertise VIP access. AFRA Series and 4U Plus rechecks returned 503. Persiana Sports public Telegram viewing references were found, without a verified direct HLS endpoint for additional variants.
 
+## Current delivery and paid subscription reference
+
+Verified 52 rows in Test - LG Favorites on main, including the updated FX 1 adaptive and 480p entries. See PROJECT_STATUS.md for run, search and device evidence. Await owner results on LG. The existing Novin metadata reference is partial and based on screenshots. Any provider-supported export should stay private; only a sanitized channel inventory can be used as a project coverage checklist. Preserve the subscription's TV setup.
+
 ## Other workstreams / open blockers
 - Live probe and VOD workflows automated; owner schedule: probe even Istanbul hours at :23, VOD every six hours at 03/09/15/21 (verify current workflow/automation before relying). Persistence conflict mitigation uses bounded fetch/rebase/push, no force. Verify actual runs rather than assuming schedule.
 - Football: independent cached event review, EPG proposals and historical health handoff implemented; reviewed schedule evidence, actual match-time playback and commentary verification pending. API-Football tomorrow request rejected by plan; supplemental current Istanbul day only. See config/football_discovery.json.

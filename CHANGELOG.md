@@ -398,3 +398,6 @@ Reviewed all nine workflow definitions and reconciled tracked delivery paths and
 
 ### Dedicated IRIB television grouping — 2026-12-13 Istanbul
 Owner requested a dedicated IRIB television group. Added config/irib_channels.json with reviewed national, provincial/local, international, online and historical identities. Exact catalog IDs or normalized aliases control membership in Iran - IRIB; ambiguous aliases use Iran country metadata where required. Experimental playlist generation and inventory grouping share the classifier. Current experimental playlists were regrouped in place (116 IRIB rows, 100 stable-test IRIB rows); group updates retain entry order, URLs, IDs and recheck evidence. Meta Film and other unaffiliated channels keep their existing groups. Roster records without available feeds do not become playlist entries. Focused local suite passed (28 tests).
+
+### 2026-12-13 — LG favorites and subscription reference
+Owner confirmed IRIB separation and reported LG-specific stalls for five tested IRIB channels. Expanded manual favorites to 52 test rows, with a broadcaster-linked FX 1 master and 480p variant. Documented the provider-authorized subscription transfer options and metadata-only project comparison. See [PROJECT_STATUS.md](PROJECT_STATUS.md) for commit and playback evidence. This checkpoint updates documentation only.
