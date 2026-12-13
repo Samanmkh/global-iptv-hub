@@ -188,7 +188,8 @@
         "IRIB TV2": "stalled",
         "IRIB TV3": "stalled",
         "IRIB TV4": "stalled",
-        "IRIB Mostanad": "stalled"
+        "IRIB Mostanad": "stalled",
+        "Meta Film": "played_without_stalling"
       },
       "approximate_seconds_before_stall": 10,
       "timing_reference": "IRIB TV1; same behavior reported for the remaining channels",
@@ -200,7 +201,8 @@
         "result": "played_without_stalling",
         "source": "Owner follow-up",
         "exact_stream_identity_verified": false
-      }
+      },
+      "non_irib_comparison_note": "Owner report; duration and exact variant unverified."
     }
   ]
 }
