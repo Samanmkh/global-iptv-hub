@@ -12,6 +12,10 @@ Updated: 2026-12-13 (Istanbul). Read this file FIRST at the start of every new p
 
 Read both [Football monitoring](https://chatgpt.com/c/6b1b627a-d488-83eb-8b3b-2b650ad11f52) and [IPTV execution monitoring](https://chatgpt.com/c/6b1b073e-8a64-83eb-880a-f291c52e8a70) on session startup and before decisions in their areas. Verify fixture leads and Actions alerts at source. Record new actionable evidence once in PROJECT_STATUS.md. See its Hourly monitoring intake entry for details.
 
+## Owner decision: device testing and continuity
+
+Never exclude an otherwise eligible public candidate from Test - LG Favorites solely because Probe rejected it or has not tested it. Preserve the LG observation separately from strict success and sustained evidence. Record substantive project exchanges in GitHub as they occur. Both hourly monitors keep deduplicated evidence without a fixed entry cap; see PROJECT_STATUS.md for this checkpoint.
+
 ## Owner priorities
 - Comprehensive Iranian/Persian live coverage P0 regardless of genre, country metadata even when language missing; Persian and English worldwide prioritized. Keep distinct regional/language feeds.
 - Football: exact live fixture during match, English commentary first; other languages acceptable; football programming/replays outside match windows acceptable. Metadata is not proof of actual match or commentary.
