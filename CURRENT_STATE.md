@@ -11,6 +11,9 @@ Updated: 2026-12-14 (Istanbul). Read this file FIRST at the start of every new p
 ## Latest scope and LG checkpoint
 The latest four sports additions played on LG per owner report. The hourly football monitor uses the configured league list as priorities and checks other competitions as well as live / next 24h / previous 24h. Include authorized free offerings of normally paid networks. Probe artifacts now include both monitoring inputs for review. See PROJECT_STATUS.md for changes and verification.
 
+## Football monitor to Probe
+The live collector now enrolls matching reviewed LG HLS feeds as P1 technical candidates. Local verification: 18 findings, three matched records and three eligible feeds. GitHub Actions execution still pending. See PROJECT_STATUS.md.
+
 ## Hourly monitoring intake
 
 Read both [Football monitoring](https://chatgpt.com/c/6b1b627a-d488-83eb-8b3b-2b650ad11f52) and [IPTV execution monitoring](https://chatgpt.com/c/6b1b073e-8a64-83eb-880a-f291c52e8a70) on session startup and before decisions in their areas. Verify fixture leads and Actions alerts at source. Record new actionable evidence once in PROJECT_STATUS.md. See its Hourly monitoring intake entry for details.
