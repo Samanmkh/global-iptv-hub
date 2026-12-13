@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "monitor": "iptv-execution",
+  "source_chat": "https://chatgpt.com/c/6b1b073e-8a64-83eb-880a-f291c52e8a70",
+  "findings": [
+    {
+      "key": "probe:49156088332:persist_failed",
+      "workflow": "Probe streams",
+      "run_id": 49156088332,
+      "trigger": "workflow_dispatch",
+      "status": "failure",
+      "reason": "Persist health history failed because a generated file changed on main during the run.",
+      "evidence": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/49156088332"
+    },
+    {
+      "key": "probe:49168042202:in_progress",
+      "workflow": "Probe streams",
+      "run_id": 49168042202,
+      "trigger": "workflow_dispatch",
+      "status": "in_progress",
+      "conclusion": null,
+      "evidence": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/49168042202"
+    }
+  ],
+  "persisted": {
+    "run_id": "49139982913",
+    "tested": 200,
+    "passed": 104
+  }
+}

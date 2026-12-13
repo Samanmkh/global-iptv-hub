@@ -410,3 +410,6 @@ Probe diagnostics now recognize the exact FFmpeg H.264 missing-SPS-in-buffering-
 
 ### 2026-12-14 — Hourly monitoring handoff
 Documented mandatory intake from the two hourly monitoring chats, source verification, deduplication and handoff. See [PROJECT_STATUS.md](PROJECT_STATUS.md).
+
+### Automated monitoring data handoff — 2026-12-14 Istanbul
+Canonical machine-readable handoffs are [football](data/monitoring/football.json) and [IPTV execution](data/monitoring/iptv-execution.json). The two existing hourly monitor tasks are the intended writers. Each task reads the prior snapshot, independently verifies material evidence, and updates its own file only when a substantive finding/state changes. Deduplicate football by fixture/source and execution by workflow/run/state. Linking and seeding these files does not establish a successful scheduled write. Validate the first automatic write before relying on it. The handoffs are advisory inputs for project work; they do not authorize playlist inclusion or trigger workflows. Keep output URL-safe and source-attributed.

@@ -212,6 +212,10 @@ Switched sports research to league/federation rights and exact match listings. P
 
 Probe diagnostics now recognize the exact FFmpeg H.264 missing-SPS-in-buffering-period message. Exited-zero decodes with both audio/video frames and only this diagnostic get a separate decoded-AV-with-warning observation, while strict success and promotion remain unchanged. Latest-batch progress cross-references 60 historical LG Favorites records by exact configured URL hash; covered rows include the 52-entry user test snapshot (unlisted failures interpreted as playback) and eight later named TRT/Arko/Net results. Counts are device observations with unknown duration, not sustained playback evidence. Fourteen focused tests passed locally. Fresh GitHub Actions validation pending.
 
+## Automated monitoring data handoff
+
+Read `data/monitoring/football.json` and `data/monitoring/iptv-execution.json` for deduplicated monitor findings alongside canonical GitHub evidence. See the current PROJECT_STATUS.md handoff for verification status.
+
 ## Other workstreams / open blockers
 - Live probe and VOD workflows automated; owner schedule: probe even Istanbul hours at :23, VOD every six hours at 03/09/15/21 (verify current workflow/automation before relying). Persistence conflict mitigation uses bounded fetch/rebase/push, no force. Verify actual runs rather than assuming schedule.
 - Football: independent cached event review, EPG proposals and historical health handoff implemented; reviewed schedule evidence, actual match-time playback and commentary verification pending. API-Football tomorrow request rejected by plan; supplemental current Istanbul day only. See config/football_discovery.json.
