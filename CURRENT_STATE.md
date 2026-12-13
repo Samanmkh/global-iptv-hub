@@ -116,6 +116,8 @@ Owner tested the project playlist on LG 55QNED86T6A/webOS 26 in SS IPTV on 2026-
 
 Owner follow-up on 2026-12-13: playback on the phone is smooth with no stalls in the comparison with LG SS IPTV. Exact cross-device URL matching and phone app for this follow-up were not confirmed.
 
+Owner confirmed Meta Film plays smoothly on the same LG/SS IPTV setup. Use it as a non-IRIB comparison; exact variant and measured duration were not supplied. Broadcaster affiliation does not establish the technical cause of the IRIB stalls.
+
 ## Other workstreams / open blockers
 - Live probe and VOD workflows automated; owner schedule: probe even Istanbul hours at :23, VOD every six hours at 03/09/15/21 (verify current workflow/automation before relying). Persistence conflict mitigation uses bounded fetch/rebase/push, no force. Verify actual runs rather than assuming schedule.
 - Football: independent cached event review, EPG proposals and historical health handoff implemented; reviewed schedule evidence, actual match-time playback and commentary verification pending. API-Football tomorrow request rejected by plan; supplemental current Istanbul day only. See config/football_discovery.json.
