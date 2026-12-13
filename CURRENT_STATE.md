@@ -164,6 +164,8 @@ Owner attempted normal authenticated Xtream login over the provided HTTPS hostna
 
 Owner's local Xtream authentication on the provider HTTP URL succeeded (`user_info.auth=1`). This confirms account login over HTTP from the observed client, while HTTPS connectivity and the M3U export remain unresolved. Next query `get_live_streams` locally and report catalog count, optional direct_source field count, and only sanitized operator hostnames for priority channels. No upstream origin has been identified and no credentials were recorded.
 
+Owner's authenticated Xtream get_live_streams returned 22,034 named live entries, only three with nonempty direct_source. Printed filtered rows include IRIB TV1 HEVC/standard, Your Time HD, GEM Series/Series Plus/Drama/Drama Plus/Film, OXIR and 4U TV; all those rows lacked a disclosed source hostname. Broad match also caught unrelated B4U/Royals; absent rows are not an exhaustive absence proof. Next request only name and hostname for all three nonempty direct_source rows, plus targeted catalogue checks; no account material saved.
+
 ## Other workstreams / open blockers
 - Live probe and VOD workflows automated; owner schedule: probe even Istanbul hours at :23, VOD every six hours at 03/09/15/21 (verify current workflow/automation before relying). Persistence conflict mitigation uses bounded fetch/rebase/push, no force. Verify actual runs rather than assuming schedule.
 - Football: independent cached event review, EPG proposals and historical health handoff implemented; reviewed schedule evidence, actual match-time playback and commentary verification pending. API-Football tomorrow request rejected by plan; supplemental current Istanbul day only. See config/football_discovery.json.
