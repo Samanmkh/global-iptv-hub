@@ -76,5 +76,7 @@ class TargetCoverageTests(unittest.TestCase):
                 "exit_status":{"zero":1,"nonzero":1,"unknown":1},
                 "class_evidence_missing":1,
                 "error_details":{"timestamp_order":1},
-                "detail_evidence_missing":2})
+                "detail_evidence_missing":2,
+                "zero_exit_both_av_with_stderr":0,
+                "zero_exit_both_av_stderr_unknown":1})
             self.assertNotIn("private text",str(result))
