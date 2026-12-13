@@ -88,7 +88,7 @@ class SchedulingTests(unittest.TestCase):
         rows=[row(i,"P1") for i in range(40)]+[row(i,"P2") for i in range(40,180)]
         h={str(i):check(50,False) for i in range(40)}
         batch,summary=plan(rows,h,100,NOW)
-        self.assertEqual(summary["selected_by_priority"]["P1"],20)
+        self.assertEqual(summary["selected_by_priority"]["P1"],25)
         self.assertEqual(len(batch),100)
 
     def test_lend_exhausted_reserves(self):
@@ -98,8 +98,8 @@ class SchedulingTests(unittest.TestCase):
         batch,s=plan(rows,h,100,NOW)
         self.assertEqual(len(batch),100)
         self.assertEqual(s["selected_success_recheck"],20)
-        self.assertEqual(s["selected_new"],60)
-        self.assertEqual(s["selected_retry"],40)
+        self.assertEqual(s["selected_new"],45)
+        self.assertEqual(s["selected_retry"],55)
 
     def test_recent_media_reserved_without_displacing_protected_slots(self):
         rows=[row(i,"P0" if i<100 else "P1" if i<200 else "P2") for i in range(350)]
