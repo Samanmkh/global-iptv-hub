@@ -18,12 +18,16 @@ Never exclude an otherwise eligible public candidate from Test - LG Favorites so
 
 ## Owner priorities
 - Comprehensive Iranian/Persian live coverage P0 regardless of genre, country metadata even when language missing; Persian and English worldwide prioritized. Keep distinct regional/language feeds.
+- Football discovery records documented legal viewing routes worldwide, including paid, territory-restricted and unknown-access options. Price and Türkiye availability are descriptive fields, never discovery or reporting filters. Public playlist eligibility is a separate decision.
 - Football: collect authorized live fixture leads across all commentary languages, including unknown language. Record broadcaster listings, official viewing links, direct M3U and observed match playback separately. Football programming/replays outside match windows are acceptable.
 - VOD: verified release years descending from current year (2026) to 2000 inclusive; unknown/conflicting/future/pre-2000 excluded. Recent films preference for non-Persian live movie/series only; never restrict Persian coverage by age.
 - Optimize unique genuinely playable channels, not raw URL counts. Reliability, sustained playback, AV quality, startup, cadence, device compatibility; independent reviewed origins for backups, not merely distinct hosts.
 - Use authorized public sources; no access-control bypass, restricted/encrypted/credentialed streams or unapproved publication. Preserve existing playlist URL.
 
 ## Last verified metrics (snapshot, not live telemetry)
+Manual Probe #78 (49168042202) completed successfully and persisted its report. 113/200 passed strict probe, sports P1 1/18, Iran 300s 3/4. Six previously LG-playable feeds failed strict probe. Production publication flag was false.
+
+Earlier snapshot:
 Manual Probe streams run 49001744779 succeeded; persisted target snapshot 2026-12-12 17:29:23 UTC. 14,370 eligible, 4,034 historically tested, 2,273 ever successful, 10,349 unseen; latest 119/200 passed, 120 new, 80 retries. P0 1/1 passed; Iranian sustained 300s 3/4 passed. Diagnostic playlist 2,270 entries, not unique playable channels. Quality preview 2,148 feeds, 1,044 with options, 83 with three host options. Refresh football fixtures run 48993009991 succeeded; match-specific output not inspected.
 Target groups remain OXIR 1 eligible/2 attempts; 4U 1/2; YourTime 2/4; Arax 1/2; AFRA 2/4; AVA 2/4 (3 inventory candidates); Cafe Film 1/2. Total 10 eligible across groups, 20 attempts, zero success, 8 latest decode_failed, 2 metadata_failed; no latest sustained tests. Counts not independently globally deduplicated.
 
