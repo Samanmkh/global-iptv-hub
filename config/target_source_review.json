@@ -89,9 +89,11 @@
       "target": "Royal TV",
       "references": [
         "https://t.me/s/Yahsatt?before=27671",
-        "https://www.aparatchii.com/film-live-tv"
+        "https://www.aparatchii.com/film-live-tv",
+        "https://www.lyngsat.com/tvchannels/--/Royal-TV.html",
+        "https://royal.wns.live/"
       ],
-      "evidence": "Secondary satellite activity report; official internet viewing source and external-player permission unverified. Aparatchi film directory lists Royal TV separately from Royal Time TV; its directory listing does not establish distributor authorization or origin independence.",
+      "evidence": "Secondary satellite activity report; official internet viewing source and external-player permission unverified. Aparatchi film directory lists Royal TV separately from Royal Time TV; its directory listing does not establish distributor authorization or origin independence. Satellite listing corroborates a distinct Royal TV service. Historical branded WNS player still returns HTTP 503; no current HLS verified.",
       "diagnostic_test_authorized": false
     },
     {
@@ -101,9 +103,10 @@
         "https://t.me/s/cinefilmfarsi?before=2965",
         "https://t.me/s/cinefilmfarsi?before=3728",
         "https://www.satfrq.com/EN/Channel/Cine-Film",
-        "https://en.kingofsat.info/channelhistory.php?ch=16697"
+        "https://en.kingofsat.info/channelhistory.php?ch=16697",
+        "https://www.satfrq.com/EN/SatNews/Eutelsat7B"
       ],
-      "evidence": "Historical broadcaster-branded announcements explicitly offered free online viewing and VLC playback for both channels. Current operation, current endpoint and permission scope not verified. Archived broadcaster post identifies separate mobile viewing links. SAT FRQ lists one Eutelsat 7B SD service off air on 2026-07-31; KingOfSat records removal of the listed 11386 H service in 2023. These records apply to the listed satellite services; current internet or other distribution remains unknown. Archived broadcaster mobile link could not be resolved during the 2026-12-13 web review; zero current inventory entries for this exact channel.",
+      "evidence": "Historical broadcaster-branded announcements explicitly offered free online viewing and VLC playback for both channels. Current operation, current endpoint and permission scope not verified. Archived broadcaster post identifies separate mobile viewing links. SAT FRQ lists one Eutelsat 7B SD service off air on 2026-07-31; KingOfSat records removal of the listed 11386 H service in 2023. These records apply to the listed satellite services; current internet or other distribution remains unknown. Archived broadcaster mobile link could not be resolved during the 2026-12-13 web review; zero current inventory entries for this exact channel. Wayback availability returned no snapshots for this channel's historical bit.do VLC link; SAT FRQ records the named HD satellite service leaving Eutelsat 7B on 2026-07-31. Neither establishes current operation elsewhere.",
       "diagnostic_test_authorized": false
     },
     {
@@ -113,9 +116,10 @@
         "https://t.me/s/cinefilmfarsi?before=2965",
         "https://t.me/s/cinefilmfarsi?before=3728",
         "https://t.me/CineSeriesFarsi",
-        "https://en.kingofsat.info/channelhistory.php?ch=16913"
+        "https://en.kingofsat.info/channelhistory.php?ch=16913",
+        "https://www.satfrq.com/EN/SatNews/Eutelsat7B"
       ],
-      "evidence": "Historical broadcaster-branded announcements explicitly offered free online viewing and VLC playback for both channels. Current operation, current endpoint and permission scope not verified. Archived broadcaster post identifies separate mobile viewing links. Broadcaster cross-links the separate CineSeriesFarsi account; KingOfSat records removal of the listed 11386 H service in 2023. These records apply to the listed satellite services; current internet or other distribution remains unknown. Archived broadcaster mobile link could not be resolved during the 2026-12-13 web review; zero current inventory entries for this exact channel.",
+      "evidence": "Historical broadcaster-branded announcements explicitly offered free online viewing and VLC playback for both channels. Current operation, current endpoint and permission scope not verified. Archived broadcaster post identifies separate mobile viewing links. Broadcaster cross-links the separate CineSeriesFarsi account; KingOfSat records removal of the listed 11386 H service in 2023. These records apply to the listed satellite services; current internet or other distribution remains unknown. Archived broadcaster mobile link could not be resolved during the 2026-12-13 web review; zero current inventory entries for this exact channel. Wayback availability returned no snapshots for this channel's historical bit.do VLC link; SAT FRQ records the named HD satellite service leaving Eutelsat 7B on 2026-07-31. Neither establishes current operation elsewhere.",
       "diagnostic_test_authorized": false
     }
   ]
