@@ -106,6 +106,10 @@ Probe 49130548462 (workflow_dispatch, head 0a1144ee) persisted the 16:15 UTC sna
 
 Next: reconcile Probe 49139982913 with its persisted report and runtime; keep default 200 pending evidence for any increase. For Persian P0, establish a current broadcaster-provided or licensed distributor endpoint and explicit diagnostic permission before isolated testing, and refine FFmpeg labels only with reproducible evidence. LG observations remain pending. This stage changed source references and documentation only.
 
+## Latest repository audit — 2026-12-13 Istanbul
+
+Native scheduled Probe 49091326475 verified at 200 (106 passed, 249 tests, ~25m47s) and dispatch 49105825718 verified at 200 (128 passed, ~26m32s). Latest persisted dispatch 49130548462 used 100 (54 passed); dispatch origin and deployed Cloudflare input remain unverified. Probe 49139982913 was still in progress at audit. Scheduled Review football events 49067665971 succeeded (27 tests, zero API requests/due tasks); artifact listed. All nine workflow definitions are active. Main is the only listed branch, with no issues, PRs or releases. global-test.m3u has 2,973 live rows plus three VOD entries; global.m3u matches the two-entry pilot. See the repository audit in PROJECT_STATUS.md for the complete workflow table and report limits.
+
 ## Other workstreams / open blockers
 - Live probe and VOD workflows automated; owner schedule: probe even Istanbul hours at :23, VOD every six hours at 03/09/15/21 (verify current workflow/automation before relying). Persistence conflict mitigation uses bounded fetch/rebase/push, no force. Verify actual runs rather than assuming schedule.
 - Football: independent cached event review, EPG proposals and historical health handoff implemented; reviewed schedule evidence, actual match-time playback and commentary verification pending. API-Football tomorrow request rejected by plan; supplemental current Istanbul day only. See config/football_discovery.json.
