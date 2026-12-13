@@ -178,6 +178,10 @@ Owner's public OXIR HLS ffprobe output matches the Novin sample on H.264, 1280x7
 
 Owner completed the OXIR encoded-packet comparison with both FFprobe exit codes 0. Novin: 7,406,740 sampled bytes, 3,102 packets (1,606 video, 1,496 audio); public HLS: 3,222 packets (1,121 video, 2,101 audio). Both media types had zero shared exact hashes and longest exact run zero. This establishes no exact packet match in the captured windows; content overlap, encoder differences and packaging were not independently controlled. Next discriminating test is time-aligned decoded content comparison across a larger window, preferably with channel-specific discontinuities. No paid samples or account data entered the repository.
 
+## Latest LG favorites test
+
+Owner completed the Test - LG Favorites pass on LG SS IPTV. Six reported no-playback entries: MBC Persia (original), AFRA Series, MBC 1, MBC 4, MBC Bollywood and MBC Drama. MBC Persia (alternate) played. Other entries were not reported as failures; individual playback duration was not supplied. Resume with alternate-versus-original MBC Persia and the five other failed entries. Novin upstream analysis deferred to the next session.
+
 ## Other workstreams / open blockers
 - Live probe and VOD workflows automated; owner schedule: probe even Istanbul hours at :23, VOD every six hours at 03/09/15/21 (verify current workflow/automation before relying). Persistence conflict mitigation uses bounded fetch/rebase/push, no force. Verify actual runs rather than assuming schedule.
 - Football: independent cached event review, EPG proposals and historical health handoff implemented; reviewed schedule evidence, actual match-time playback and commentary verification pending. API-Football tomorrow request rejected by plan; supplemental current Istanbul day only. See config/football_discovery.json.
