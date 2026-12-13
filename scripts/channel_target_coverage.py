@@ -6,7 +6,7 @@ from pathlib import Path
 from datetime import datetime, timezone
 
 ROOT=Path(__file__).resolve().parents[1]
-ALIASES={"AFRA":["Afra Film","Afra Series","Afra TV"],"4U":["4U TV","4U Family"],"AVA":["AVA TV","AVA Family","AVA Series"],
+ALIASES={"AFRA":["Afra Film","Afra Series","Afra TV"],"4U":["4U TV","4U Family","4U Plus","4U Plus TV"],"AVA":["AVA TV","AVA Family","AVA Series"],
 "TRT":["TRT 1","TRT World","TRT Haber","TRT Spor","TRT Belgesel","TRT Çocuk","TRT Türk","TRT Müzik","TRT Avaz","TRT Kurdî","TRT Arabi","TRT 2"],
 **{f"IRIB TV{i}":[f"IRIB {i}"] for i in range(1,7)}}
 def norm(s):
@@ -38,7 +38,7 @@ def history_summary(db, hashes):
     summary={"tested":0,"untested":0,"latest_passed":0,"latest_failed":0,
              "attempts":0,"successes":0,"failure_reasons":{},"stable_latest_passed":0,
              "last_checked_at":None,"stable_latest_tested":0,
-             "latest_failure_diagnostics":{"error_classes":{},"decoded_av":{},"exit_status":{},"class_evidence_missing":0,"error_details":{},"detail_evidence_missing":0}}
+             "latest_failure_diagnostics":{"error_classes":{},"decoded_av":{},"exit_status":{},"class_evidence_missing":0,"error_details":{},"detail_evidence_missing":0,"zero_exit_both_av_with_stderr":0,"zero_exit_both_av_stderr_unknown":0}}
     for h in sorted(hashes):
         checks=db.execute("""SELECT c.checked_at,c.success,c.result FROM checks c
             JOIN streams s ON s.id=c.stream_id WHERE s.url_hash=?
@@ -90,6 +90,12 @@ def history_summary(db, hashes):
                 status=("zero" if code==0 else "nonzero") if type(code) is int else "unknown"
                 bucket=diagnostics["exit_status"]
                 bucket[status]=bucket.get(status,0)+1
+                if reason=="decode_failed" and av=="both" and status=="zero":
+                    lines=parsed.get("error_lines")
+                    if type(lines) is int and lines>0:
+                        diagnostics["zero_exit_both_av_with_stderr"]+=1
+                    else:
+                        diagnostics["zero_exit_both_av_stderr_unknown"]+=1
         else:
             summary["untested"]+=1
         stable=db.execute("""SELECT success FROM stability_checks WHERE url_hash=?
