@@ -365,7 +365,7 @@ def manual_tv_rows(streams):
         url = stream["url"]
         key = hashlib.sha256(url.encode()).hexdigest()
         name = clean(stream["name"]) + " [" + key[:8] + "]"
-        result[key] = ("Test - LG Persian", name, url, key, False)
+        result[key] = ("Test - LG Favorites", name, url, key, False)
     return result
 
 

@@ -1,29 +1,220 @@
 {
   "streams": [
     {
-      "name": "OXIR TV",
-      "url": "https://hls.oxir.live/hls/stream.m3u8",
-      "source": "https://oxir.live/"
-    },
-    {
-      "name": "Arax TV",
-      "url": "https://araxhls.wns.live/hls/stream.m3u8",
-      "source": "https://arax.wns.live/"
-    },
-    {
-      "name": "4U TV",
-      "url": "https://hls.4utv.live/hls/stream.m3u8",
-      "source": "https://4utv.tv/live/"
+      "name": "247 Box TV",
+      "url": "https://hls.247box.live/hls/stream.m3u8",
+      "source": "https://github.com/shayanline/iptv-iran/blob/main/playlists/iran.m3u",
+      "manifest_check": "public_media_playlist"
     },
     {
       "name": "4U Family",
       "url": "https://familyhls.4utv.live/hls/stream.m3u8",
-      "source": "https://4utv.tv/live/"
+      "source": "https://4utv.tv/live/",
+      "manifest_check": "public_media_playlist"
+    },
+    {
+      "name": "4U TV",
+      "url": "https://hls.4utv.live/hls/stream.m3u8",
+      "source": "https://4utv.tv/live/",
+      "manifest_check": "public_media_playlist"
+    },
+    {
+      "name": "Arax TV",
+      "url": "https://araxhls.wns.live/hls/stream.m3u8",
+      "source": "https://arax.wns.live/",
+      "manifest_check": "public_media_playlist"
+    },
+    {
+      "name": "AVA Family",
+      "url": "https://familyhls.avatv.live/hls/stream.m3u8",
+      "source": "https://github.com/shayanline/iptv-iran/blob/main/playlists/iran.m3u",
+      "manifest_check": "public_media_playlist"
+    },
+    {
+      "name": "AVA Series",
+      "url": "https://avaserieshls.wns.live/hls/stream.m3u8",
+      "source": "https://github.com/shayanline/iptv-iran/blob/main/playlists/iran.m3u",
+      "manifest_check": "public_media_playlist"
+    },
+    {
+      "name": "Cafe Film",
+      "url": "https://cafefhls.wns.live/hls/stream.m3u8",
+      "source": "https://github.com/shayanline/iptv-iran/blob/main/playlists/iran.m3u",
+      "manifest_check": "public_media_playlist"
+    },
+    {
+      "name": "Classic TV",
+      "url": "https://clshls.wns.live/hls/stream.m3u8",
+      "source": "https://github.com/shayanline/iptv-iran/blob/main/playlists/iran.m3u",
+      "manifest_check": "public_media_playlist"
+    },
+    {
+      "name": "FX 1",
+      "url": "https://fxtvhls.wns.live/hls/stream.m3u8",
+      "source": "https://github.com/shayanline/iptv-iran/blob/main/playlists/iran.m3u",
+      "manifest_check": "http_503_from_runner"
+    },
+    {
+      "name": "Gold Star",
+      "url": "https://moviethls.wns.live/hls/stream.m3u8",
+      "source": "https://github.com/shayanline/iptv-iran/blob/main/playlists/iran.m3u",
+      "manifest_check": "public_media_playlist"
+    },
+    {
+      "name": "Grand Cinema",
+      "url": "https://gcinemahls.wns.live/hls/stream.m3u8",
+      "source": "https://github.com/shayanline/iptv-iran/blob/main/playlists/iran.m3u",
+      "manifest_check": "public_media_playlist"
+    },
+    {
+      "name": "Maah TV",
+      "url": "https://hls.maahtv.live/hls/stream.m3u8",
+      "source": "https://github.com/shayanline/iptv-iran/blob/main/playlists/iran.m3u",
+      "manifest_check": "public_media_playlist"
+    },
+    {
+      "name": "MBC Persia",
+      "url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-persia/818ee8e4b592dc497608f066d825bfb4/index.m3u8",
+      "source": "https://github.com/shayanline/iptv-iran/blob/main/playlists/iran.m3u",
+      "manifest_check": "public_media_playlist"
+    },
+    {
+      "name": "Meta Film TV",
+      "url": "https://metafilmhls.wns.live/hls/stream.m3u8",
+      "source": "https://github.com/shayanline/iptv-iran/blob/main/playlists/iran.m3u",
+      "manifest_check": "public_media_playlist"
+    },
+    {
+      "name": "Persiana China",
+      "url": "https://chinahls.persiana.live/hls/stream.m3u8",
+      "source": "https://github.com/shayanline/iptv-iran/blob/main/playlists/iran.m3u",
+      "manifest_check": "public_media_playlist"
+    },
+    {
+      "name": "Persiana Cinema",
+      "url": "https://cinehls.persiana.live/hls/stream.m3u8",
+      "source": "https://github.com/shayanline/iptv-iran/blob/main/playlists/iran.m3u",
+      "manifest_check": "public_media_playlist"
+    },
+    {
+      "name": "Persiana Comedy",
+      "url": "https://comedyhls.persiana.live/hls/stream.m3u8",
+      "source": "https://github.com/shayanline/iptv-iran/blob/main/playlists/iran.m3u",
+      "manifest_check": "public_media_playlist"
+    },
+    {
+      "name": "Persiana Family",
+      "url": "https://familyhls.persiana.live/hls/stream.m3u8",
+      "source": "https://github.com/shayanline/iptv-iran/blob/main/playlists/iran.m3u",
+      "manifest_check": "public_media_playlist"
+    },
+    {
+      "name": "Persiana Iranian",
+      "url": "https://irhls.persiana.live/hls/stream.m3u8",
+      "source": "https://github.com/shayanline/iptv-iran/blob/main/playlists/iran.m3u",
+      "manifest_check": "public_media_playlist"
+    },
+    {
+      "name": "Persiana Korea",
+      "url": "https://korhls.persiana.live/hls/stream.m3u8",
+      "source": "https://github.com/shayanline/iptv-iran/blob/main/playlists/iran.m3u",
+      "manifest_check": "public_media_playlist"
+    },
+    {
+      "name": "Persiana Medical",
+      "url": "https://phd2hls.persiana.live/hls/stream.m3u8",
+      "source": "https://github.com/shayanline/iptv-iran/blob/main/playlists/iran.m3u",
+      "manifest_check": "public_media_playlist"
+    },
+    {
+      "name": "Persiana Plus",
+      "url": "https://euhls.persiana.live/hls/stream.m3u8",
+      "source": "https://github.com/shayanline/iptv-iran/blob/main/playlists/iran.m3u",
+      "manifest_check": "public_media_playlist"
+    },
+    {
+      "name": "Persiana Series",
+      "url": "https://onehls.persiana.live/hls/stream.m3u8",
+      "source": "https://github.com/shayanline/iptv-iran/blob/main/playlists/iran.m3u",
+      "manifest_check": "public_media_playlist"
+    },
+    {
+      "name": "Persiana Turkiye",
+      "url": "https://turkhls.persiana.live/hls/stream.m3u8",
+      "source": "https://github.com/shayanline/iptv-iran/blob/main/playlists/iran.m3u",
+      "manifest_check": "public_media_playlist"
+    },
+    {
+      "name": "SL 1",
+      "url": "https://slonehls.wns.live/hls/stream.m3u8",
+      "source": "https://github.com/shayanline/iptv-iran/blob/main/playlists/iran.m3u",
+      "manifest_check": "public_media_playlist"
+    },
+    {
+      "name": "SL 2",
+      "url": "https://sltwohls.wns.live/hls/stream.m3u8",
+      "source": "https://github.com/shayanline/iptv-iran/blob/main/playlists/iran.m3u",
+      "manifest_check": "public_media_playlist"
+    },
+    {
+      "name": "OXIR TV",
+      "url": "https://hls.oxir.live/hls/stream.m3u8",
+      "source": "https://oxir.live/",
+      "manifest_check": "public_media_playlist"
     },
     {
       "name": "4U Plus",
       "url": "https://bravoohls.wns.live/hls/stream.m3u8",
-      "source": "https://4utv.tv/live/"
+      "source": "https://4utv.tv/live/",
+      "manifest_check": "http_503_from_runner"
+    },
+    {
+      "name": "YourTime TV",
+      "url": "https://live.yourtime.tv/hls/stream.m3u8",
+      "source": "https://github.com/shayanline/iptv-iran/blob/main/playlists/iran.m3u",
+      "manifest_check": "public_media_playlist"
+    },
+    {
+      "name": "AFRA Film",
+      "url": "https://afrafhls.wns.live/hls/stream.m3u8",
+      "source": "https://afrafilm.wns.live/",
+      "manifest_check": "public_media_playlist"
+    },
+    {
+      "name": "AFRA Series",
+      "url": "https://afrashls.wns.live/hls/stream.m3u8",
+      "source": "https://afraseries.wns.live/",
+      "manifest_check": "http_503_from_runner"
+    },
+    {
+      "name": "Datis TV",
+      "url": "https://dathls.wns.live/hls/stream.m3u8",
+      "source": "https://www.irani.live/en/live/datistv/",
+      "manifest_check": "public_media_playlist"
+    },
+    {
+      "name": "TV ITN",
+      "url": "https://itnhls.wns.live/hls/stream.m3u8",
+      "source": "https://github.com/shayanline/iptv-iran/blob/main/playlists/iran.m3u",
+      "manifest_check": "public_media_playlist"
+    },
+    {
+      "name": "TRT 1",
+      "url": "https://tv-trt1.medya.trt.com.tr/master.m3u8",
+      "source": "https://www.trt1.com.tr/canli-izle",
+      "manifest_check": "public_media_playlist"
+    },
+    {
+      "name": "TRT 2",
+      "url": "https://tv-trt2.medya.trt.com.tr/master.m3u8",
+      "source": "https://www.trt2.com.tr/canli-izle",
+      "manifest_check": "public_media_playlist"
+    },
+    {
+      "name": "Kanal D",
+      "url": "https://kdlive.duhnet.tv/S2/HLS_LIVE/kanalddainp/playlist.m3u8",
+      "source": "https://www.kanald.com.tr/canli-yayin",
+      "manifest_check": "public_media_playlist"
     }
   ]
 }
