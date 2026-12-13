@@ -450,3 +450,6 @@ Canonical machine-readable handoffs are [football](data/monitoring/football.json
 
 ## 2026-12-14 — Football discovery across all commentary languages
 The owner removed commentary language as a discovery priority or filter. The hourly monitor prompt now treats it as optional metadata and collects sourced authorized viewing leads even without direct M3U or observed playback. Keep broadcaster schedule, regional access, direct stream and observation of the actual live match distinct.
+
+## 2026-12-14 — Worldwide football discovery and Probe checkpoint
+Football discovery records documented legal viewing routes worldwide, including paid, territory-restricted and unknown-access options. Price and Türkiye availability are descriptive fields, never discovery or reporting filters. Public playlist eligibility is a separate decision. The hourly monitor prompt was updated and the saved setting was verified.
