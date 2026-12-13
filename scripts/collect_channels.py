@@ -1,6 +1,6 @@
 """Collect candidate metadata; never publish or probe unapproved stream URLs."""
 import concurrent.futures as cf
-from discovery_queue import select as select_probe_candidates
+from discovery_queue import public_candidate, select as select_probe_candidates
 import argparse
 import datetime as dt
 import hashlib
@@ -66,6 +66,47 @@ def safe_url(url):
         return u.scheme in ("http","https") and bool(u.hostname) and not u.username and not u.password and not re.search(r"(?i)(?:[?&](?:token|key|password|username|auth|sig|signature|access_token)=|/live/[^/]+/[^/]+/)",url)
     except ValueError:
         return False
+
+def football_monitor_candidates(findings, favorites):
+    """Use reviewed LG feeds to turn broadcaster leads into technical candidates."""
+    def name_key(value):
+        return " ".join(re.findall(r"\w+", str(value or "").casefold()))
+
+    by_name = defaultdict(list)
+    for favorite in favorites:
+        if not favorite.get("source") or favorite.get("manifest_check") != "public_media_playlist":
+            continue
+        name = re.sub(r" \((?:fixed variant|English FAST|English)\)$", "", favorite["name"])
+        by_name[name_key(name)].append(favorite)
+
+    reviewed = {favorite["url"]: favorite for group in by_name.values() for favorite in group}
+    seen = {}
+    matched = set()
+    for finding in findings:
+        if not isinstance(finding, dict) or not finding.get("evidence_url"):
+            continue
+        direct = finding.get("direct_m3u")
+        if direct:
+            matches = [reviewed[direct]] if isinstance(direct, str) and direct in reviewed else []
+        else:
+            matches = by_name.get(name_key(finding.get("broadcaster")), [])
+        for favorite in matches:
+            url = favorite["url"]
+            candidate = public_candidate({"url": url}, {"priority": "P1"})
+            if candidate:
+                seen[url] = candidate
+                matched.add(str(finding.get("key") or finding["evidence_url"]))
+    return list(seen.values()), len(matched)
+
+
+def load_football_monitor():
+    try:
+        monitor = json.loads((ROOT / "data/monitoring/football.json").read_text())
+        favorites = json.loads((ROOT / "config/manual_tv_test.json").read_text())
+        return football_monitor_candidates(monitor["findings"], favorites["streams"])
+    except (OSError, ValueError, KeyError, TypeError):
+        return [], 0
+
 
 def main():
     parser=argparse.ArgumentParser()
@@ -166,6 +207,15 @@ def main():
             meta["priority"]=inventory[meta["inventory_key"]]["priority"]
         probe_records.sort(key=lambda pair:pair[1]["priority"])
         candidates=select_probe_candidates(probe_records,rules,existing,limit=None,automatic=True)
+        monitor_candidates, matched_findings = load_football_monitor()
+        known_urls = {row["url"] for row in candidates + existing}
+        new_monitor_candidates = [row for row in monitor_candidates if row["url"] not in known_urls]
+        candidates.extend(new_monitor_candidates)
+        summary["football_monitor_intake"] = {
+            "matched_findings": matched_findings,
+            "eligible_reviewed_feeds": len(monitor_candidates),
+            "new_to_probe_inventory": len(new_monitor_candidates),
+        }
         summary["unidentified_probe_candidates"]=sum(not r.get("channel_id") for r in candidates)
         summary["probe_priorities"]=dict(Counter(r["priority"] for r in candidates))
         # Runtime-only file, excluded from artifacts and git staging.
