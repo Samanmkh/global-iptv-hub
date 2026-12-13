@@ -221,6 +221,25 @@
       "scope": "Owner tested the entire folder and reported the failed entries; duration and stream hashes not independently verified.",
       "exact_stream_identity_verified": false,
       "apply_to_stream_ranking": false
+    },
+    {
+      "date": "2026-12-14",
+      "device": "LG 55QNED86T6A webOS 26",
+      "player": "SS IPTV",
+      "playlist_reference": "Test - LG Favorites",
+      "scope": "Owner reports all newly added entries played; interpreted as the latest TRT, Arko TV and Net TV batches. Individual test durations and exact hashes were not supplied.",
+      "channel_results": {
+        "TRT Spor": "played",
+        "TRT Spor (fixed variant)": "played",
+        "TRT Spor Yildiz": "played",
+        "TRT Belgesel": "played",
+        "TRT Turk": "played",
+        "TRT Avaz": "played",
+        "Arko TV": "played",
+        "Net TV": "played"
+      },
+      "exact_stream_identity_verified": false,
+      "apply_to_stream_ranking": false
     }
   ]
 }
