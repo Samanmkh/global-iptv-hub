@@ -172,6 +172,8 @@ Owner tested beIN Sports 1 EN HD/FHD and GEM Film via normal playback requests. 
 
 Owner's normal playback requests for IR - OXIR TV and IR - IRIB TV1 both returned HTTP 302 to 185.245.0.223, the same observed delivery destination as GEM Film. Both had empty EPG ID and direct_source. Five tested entries now resolve to two observed redirects: three Iranian entries at 185.245.0.223 and two beIN English variants at 85.92.112.30. Both prefixes are announced by AS328867 per the previously recorded public routing evidence. Provider-side upstream sources remain undisclosed; further identical redirect checks are inventory evidence only. No full URLs or account data saved.
 
+Owner completed a normal OXIR playback trace: line.novinip.com returned 302 and 185.245.0.223 returned 200 with Content-Type video/mp2t. The test closed after reading headers, so it confirms the responding delivery endpoint and declared format only; actual decoding and the server's upstream source remain unverified. Public broadcaster HLS remains a separate test candidate.
+
 ## Other workstreams / open blockers
 - Live probe and VOD workflows automated; owner schedule: probe even Istanbul hours at :23, VOD every six hours at 03/09/15/21 (verify current workflow/automation before relying). Persistence conflict mitigation uses bounded fetch/rebase/push, no force. Verify actual runs rather than assuming schedule.
 - Football: independent cached event review, EPG proposals and historical health handoff implemented; reviewed schedule evidence, actual match-time playback and commentary verification pending. API-Football tomorrow request rejected by plan; supplemental current Istanbul day only. See config/football_discovery.json.
