@@ -786,3 +786,5 @@ Owner's normal playback requests for IR - OXIR TV and IR - IRIB TV1 both returne
 Owner completed a normal OXIR playback trace: line.novinip.com returned 302 and 185.245.0.223 returned 200 with Content-Type video/mp2t. The test closed after reading headers, so it confirms the responding delivery endpoint and declared format only; actual decoding and the server's upstream source remain unverified. Public broadcaster HLS remains a separate test candidate.
 
 Next OXIR origin comparison: inspect MPEG-TS service_name/service_provider and basic video/audio metadata on a short, locally held sample from ordinary authorized Novin playback; compare those fields against the broadcaster-linked public HLS. Self-declared or matching fields are hints, not proof of Novin's upstream fetch URL, and generic/missing metadata is inconclusive. No paid stream samples or credentials obtained by the project.
+
+Owner's PowerShell returned `ffprobe not found` before login or sampling. MPEG-TS metadata comparison remains pending a locally available FFprobe executable.
