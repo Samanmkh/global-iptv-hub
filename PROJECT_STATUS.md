@@ -790,3 +790,5 @@ Next OXIR origin comparison: inspect MPEG-TS service_name/service_provider and b
 Owner's PowerShell returned `ffprobe not found` before login or sampling. MPEG-TS metadata comparison remains pending a locally available FFprobe executable.
 
 Owner's OXIR TS sample parsed successfully: program 1, Service01/FFmpeg, H.264 1280x720 at 25 fps, AAC. FFmpeg documents both service labels as MPEG-TS muxer defaults (https://ffmpeg.org/ffmpeg-formats.html#mpegts); they do not identify a source or prove which party muxed the feed. No sample or account data stored. Upstream remains unresolved.
+
+Owner's public OXIR HLS ffprobe output matches the Novin sample on H.264, 1280x720, 25 fps and AAC. Public HLS printed `non-existing SPS 0 referenced in buffering period` and showed no service tags in this command; the Novin local TS sample printed default Service01/FFmpeg tags. Probe inputs and methods differed; the apparent stderr difference does not establish cleaner delivery or LG compatibility. Matching codec metadata does not identify upstream or establish identical bitstreams. No subscription data recorded.
