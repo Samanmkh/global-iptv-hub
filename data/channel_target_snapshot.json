@@ -2,13 +2,15 @@
   "version": 1,
   "source": "global-test.m3u",
   "method": "Exact normalized labels and explicit aliases; not playback or rights proof",
-  "entries": 3040,
+  "entries": 3169,
   "targets": [
     {
       "target": "OXIR",
       "priority": "P0",
-      "matches": [],
-      "entries": 0,
+      "matches": [
+        "OXIR TV"
+      ],
+      "entries": 1,
       "recheck_entries": 0,
       "inventory_labels": [
         "OXIR TV"
@@ -49,8 +51,12 @@
     {
       "target": "4U",
       "priority": "P0",
-      "matches": [],
-      "entries": 0,
+      "matches": [
+        "4U Family",
+        "4U Plus",
+        "4U TV"
+      ],
+      "entries": 3,
       "recheck_entries": 0,
       "inventory_labels": [
         "4U TV"
@@ -93,8 +99,10 @@
     {
       "target": "YourTime",
       "priority": "P0",
-      "matches": [],
-      "entries": 0,
+      "matches": [
+        "YourTime TV"
+      ],
+      "entries": 1,
       "recheck_entries": 0,
       "inventory_labels": [
         "YourTime TV"
@@ -106,14 +114,14 @@
         "untested": 0,
         "latest_passed": 0,
         "latest_failed": 2,
-        "attempts": 5,
+        "attempts": 6,
         "successes": 0,
         "failure_reasons": {
           "decode_failed": 1,
           "metadata_failed": 1
         },
         "stable_latest_passed": 0,
-        "last_checked_at": "2026-12-13T15:55:28.246939+00:00",
+        "last_checked_at": "2026-12-13T21:48:11.806907+00:00",
         "stable_latest_tested": 0,
         "latest_failure_diagnostics": {
           "error_classes": {
@@ -130,9 +138,10 @@
           },
           "class_evidence_missing": 0,
           "error_details": {
-            "unclassified_line": 1
+            "unclassified_line": 1,
+            "input_invalid": 1
           },
-          "detail_evidence_missing": 1,
+          "detail_evidence_missing": 0,
           "zero_exit_both_av_with_stderr": 1,
           "zero_exit_both_av_stderr_unknown": 0
         }
@@ -141,8 +150,10 @@
     {
       "target": "ARAX",
       "priority": "P0",
-      "matches": [],
-      "entries": 0,
+      "matches": [
+        "Arax TV"
+      ],
+      "entries": 1,
       "recheck_entries": 0,
       "inventory_labels": [
         "Arax TV"
@@ -183,8 +194,11 @@
     {
       "target": "AFRA",
       "priority": "P0",
-      "matches": [],
-      "entries": 0,
+      "matches": [
+        "AFRA Film",
+        "AFRA Series"
+      ],
+      "entries": 2,
       "recheck_entries": 0,
       "inventory_labels": [
         "Afra Film",
@@ -229,8 +243,11 @@
     {
       "target": "AVA",
       "priority": "P0",
-      "matches": [],
-      "entries": 0,
+      "matches": [
+        "AVA Family",
+        "AVA Series"
+      ],
+      "entries": 2,
       "recheck_entries": 0,
       "inventory_labels": [
         "AVA",
@@ -244,13 +261,13 @@
         "untested": 0,
         "latest_passed": 0,
         "latest_failed": 2,
-        "attempts": 5,
+        "attempts": 6,
         "successes": 0,
         "failure_reasons": {
           "decode_failed": 2
         },
         "stable_latest_passed": 0,
-        "last_checked_at": "2026-12-13T15:55:19.644062+00:00",
+        "last_checked_at": "2026-12-13T21:48:11.806139+00:00",
         "stable_latest_tested": 0,
         "latest_failure_diagnostics": {
           "error_classes": {
@@ -264,9 +281,10 @@
           },
           "class_evidence_missing": 0,
           "error_details": {
-            "unclassified_line": 1
+            "unclassified_line": 1,
+            "h264_buffering_sps": 1
           },
-          "detail_evidence_missing": 1,
+          "detail_evidence_missing": 0,
           "zero_exit_both_av_with_stderr": 2,
           "zero_exit_both_av_stderr_unknown": 0
         }
@@ -275,8 +293,10 @@
     {
       "target": "Cafe Film",
       "priority": "P0",
-      "matches": [],
-      "entries": 0,
+      "matches": [
+        "Cafe Film"
+      ],
+      "entries": 1,
       "recheck_entries": 0,
       "inventory_labels": [
         "Cafe Film"
@@ -818,8 +838,10 @@
     {
       "target": "MBC 4",
       "priority": "P3",
-      "matches": [],
-      "entries": 0,
+      "matches": [
+        "MBC 4"
+      ],
+      "entries": 1,
       "recheck_entries": 0,
       "inventory_labels": [],
       "inventory_stream_count": 0,
@@ -850,8 +872,10 @@
     {
       "target": "MBC Drama",
       "priority": "P3",
-      "matches": [],
-      "entries": 0,
+      "matches": [
+        "MBC Drama"
+      ],
+      "entries": 1,
       "recheck_entries": 0,
       "inventory_labels": [
         "MBC Drama"
@@ -884,8 +908,10 @@
     {
       "target": "MBC Bollywood",
       "priority": "P3",
-      "matches": [],
-      "entries": 0,
+      "matches": [
+        "MBC Bollywood"
+      ],
+      "entries": 1,
       "recheck_entries": 0,
       "inventory_labels": [],
       "inventory_stream_count": 0,
@@ -916,8 +942,10 @@
     {
       "target": "Kanal D",
       "priority": "P3",
-      "matches": [],
-      "entries": 0,
+      "matches": [
+        "Kanal D"
+      ],
+      "entries": 1,
       "recheck_entries": 0,
       "inventory_labels": [
         "Kanal D"
@@ -962,9 +990,14 @@
       "priority": "P3",
       "matches": [
         "TRT",
+        "TRT 1",
+        "TRT 2",
+        "TRT Avaz",
+        "TRT Belgesel",
+        "TRT Spor",
         "TRT World"
       ],
-      "entries": 6,
+      "entries": 11,
       "recheck_entries": 1,
       "inventory_labels": [
         "TRT",
@@ -1045,8 +1078,8 @@
       }
     }
   ],
-  "matched_targets": 8,
+  "matched_targets": 19,
   "history_note": "Historical exact-hash checks for currently eligible sources only; latest outcomes are not live playback or retry schedule proof. Diagnostic classes can overlap; missing evidence is not a clean decode.",
   "inventory_note": "Exact display label matches among resolved identities; eligibility is technical screening, not approval or playback.",
-  "checked_at": "2026-12-13T17:46:28.336401+00:00"
+  "checked_at": "2026-12-13T22:09:58.442963+00:00"
 }
