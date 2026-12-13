@@ -156,6 +156,8 @@ Owner requested origin comparison for the purchased Novin lineup. Existing data/
 
 Owner confirms the paid provider supplied a name, URL, username and password. Exact format (M3U export versus Xtream server) has not been verified. For initial origin analysis, request only the sanitized URL shape or channel names and the hostnames visible in a provider-supported M3U export; no full subscription URL, credential or token is needed. A provider host or redirect is delivery evidence only and may not reveal the upstream. No paid account was accessed.
 
+Owner confirmed the provider supplied a get.php M3U Plus export URL with TS output. Verified the syntax from a redacted sample only; no paid request was made. The owner can download the provider export privately, then share a local report limited to channel names and stream hostnames for comparison against broadcaster evidence. Credentials and raw URLs stay outside GitHub.
+
 ## Other workstreams / open blockers
 - Live probe and VOD workflows automated; owner schedule: probe even Istanbul hours at :23, VOD every six hours at 03/09/15/21 (verify current workflow/automation before relying). Persistence conflict mitigation uses bounded fetch/rebase/push, no force. Verify actual runs rather than assuming schedule.
 - Football: independent cached event review, EPG proposals and historical health handoff implemented; reviewed schedule evidence, actual match-time playback and commentary verification pending. API-Football tomorrow request rejected by plan; supplemental current Istanbul day only. See config/football_discovery.json.
