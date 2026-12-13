@@ -18,6 +18,18 @@ def summarize(health, collection, playlist):
         successful_rechecks=schedule.get("selected_success_recheck",0),
         by_priority={p:{"tested":sum(r.get("priority","P3")==p for r in health["results"]),"passed":sum(r.get("priority","P3")==p and r["success"] for r in health["results"])} for p in ("P0","P1","P2","P3")},
         failures=dict(Counter(r.get("error","unknown") for r in health["results"] if not r["success"])),
+        probe_lg_comparison={
+            "decoded_av_with_h264_buffering_warning": sum(
+                r.get("decode_observation") == "decoded_av_with_h264_buffering_warning" for r in health["results"]
+            ),
+            "lg_played_at_previous_test": sum(r.get("lg_observed_status") == "played" for r in health["results"]),
+            "lg_played_but_strict_failed": sum(
+                r.get("lg_observed_status") == "played" and not r["success"] for r in health["results"]
+            ),
+            "lg_no_playback_at_previous_test": sum(
+                r.get("lg_observed_status") == "no_playback" for r in health["results"]
+            ),
+        },
         source_documents=collection["documents_collected"],source_errors=len(collection["document_errors"]),
         unique_url_hashes=collection["unique_url_hashes"],published=bool(playlist.get("published",False)),
         playlist_selected=playlist.get("selected",0))

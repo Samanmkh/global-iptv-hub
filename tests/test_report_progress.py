@@ -29,3 +29,19 @@ class ProgressTests(unittest.TestCase):
         s=summarize(h,c,{})
         self.assertEqual(s["queue_by_priority"],inventory)
         self.assertEqual(s["source_candidate_priorities"],{"P0":9})
+
+    def test_lg_comparison_keeps_strict_counts(self):
+        h = dict(schedule=dict(selected_new=0, selected_retry=2, unseen=0), history=[],
+                 eligible=2, tested=2, successful=1,
+                 results=[dict(success=False, error="decode_failed", lg_observed_status="played",
+                               decode_observation="decoded_av_with_h264_buffering_warning"),
+                          dict(success=True, lg_observed_status="no_playback")])
+        c = dict(documents_collected=1, document_errors={}, unique_url_hashes=2)
+        result = summarize(h, c, {})
+        self.assertEqual(result["successful_this_run"], 1)
+        self.assertEqual(result["probe_lg_comparison"], {
+            "decoded_av_with_h264_buffering_warning": 1,
+            "lg_played_at_previous_test": 1,
+            "lg_played_but_strict_failed": 1,
+            "lg_no_playback_at_previous_test": 1,
+        })

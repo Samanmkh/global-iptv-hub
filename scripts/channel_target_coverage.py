@@ -74,7 +74,7 @@ def history_summary(db, hashes):
                 else:
                     diagnostics["class_evidence_missing"]+=1
                 details=parsed.get("error_details")
-                allowed_details={"timestamp_order","timestamp_missing","decode_damage","hls_segment","muxer_output","audio_parameters","video_parameters","input_invalid","network_io","unclassified_line"}
+                allowed_details={"timestamp_order","timestamp_missing","decode_damage","hls_segment","muxer_output","audio_parameters","video_parameters","input_invalid","network_io","h264_buffering_sps","unclassified_line"}
                 if isinstance(details,list):
                     for detail in sorted({v for v in details if isinstance(v,str) and v in allowed_details}):
                         bucket=diagnostics["error_details"]

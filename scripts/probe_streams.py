@@ -6,6 +6,7 @@ from scheduling import plan
 import datetime as dt
 import hashlib
 import json
+import re
 import sqlite3
 import subprocess
 import tempfile
@@ -72,6 +73,9 @@ def error_diagnostics(stderr, returncode):
     for line in stderr.lower().splitlines():
         if not line.strip():
             continue
+        if re.fullmatch(r"(?:\[(?:null|h264) @ 0x[0-9a-f]+\]\s*)?non-existing sps \d+ referenced in buffering period", line.strip()):
+            details.add("h264_buffering_sps")
+            continue
         matched={key for key,terms in detail_patterns.items() if any(term in line for term in terms)}
         details.update(matched or {"unclassified_line"})
     return dict(exit_code=returncode,error_lines=sum(bool(x.strip()) for x in stderr.splitlines()),
@@ -121,6 +125,8 @@ def probe(url, local=False):
         result["audio"]=result["audio_frames"]>0
         result.update(error_diagnostics(p.stderr,p.returncode))
         result["success"]=p.returncode==0 and result["video"] and result["audio"] and not p.stderr.strip()
+        if p.returncode == 0 and result["video"] and result["audio"] and result["error_details"] == ["h264_buffering_sps"]:
+            result["decode_observation"] = "decoded_av_with_h264_buffering_warning"
         if result["success"]:
             from ranking import decoded_frame_rate
             result["measured_fps"]=decoded_frame_rate(p.stdout)
@@ -198,9 +204,14 @@ def main():
             pass
         batch,schedule=plan(selected,latest,args.limit,recent_media=recent_media)
         results=[]
+        observations_document = json.loads((ROOT/"data/tv_observations.json").read_text())
+        lg_observations = observations_document.get("lg_favorites_observations", {})
         with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
             for row,result in zip(batch,pool.map(lambda r:probe(r["url"]),batch)):
                 db.execute("INSERT INTO checks(stream_id,checked_at,success,result) VALUES(?,?,?,?)",(row["id"],dt.datetime.now(dt.timezone.utc).isoformat(),int(result["success"]),json.dumps(result)))
+                url_hash = hashlib.sha256(row["url"].encode()).hexdigest()
+                if url_hash in lg_observations:
+                    result["lg_observed_status"] = lg_observations[url_hash]["status"]
                 results.append(dict(result,id=row["id"],identity_status="metadata_only" if row.get("channel_id") else "unidentified",priority=row.get("priority","P3")))
         history=[dict(id=r[0],attempts=r[1],successes=r[2]) for r in db.execute("SELECT stream_id,COUNT(*),SUM(success) FROM checks GROUP BY stream_id")]
         rankings=[]
