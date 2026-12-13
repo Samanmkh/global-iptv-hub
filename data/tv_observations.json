@@ -203,6 +203,24 @@
         "exact_stream_identity_verified": false
       },
       "non_irib_comparison_note": "Owner report; duration and exact variant unverified."
+    },
+    {
+      "date": "2026-12-13",
+      "device": "LG 55QNED86T6A webOS 26",
+      "player": "SS IPTV",
+      "playlist_reference": "Test - LG Favorites",
+      "channel_results": {
+        "MBC Persia": "no_playback",
+        "AFRA Series": "no_playback",
+        "MBC 1": "no_playback",
+        "MBC 4": "no_playback",
+        "MBC Bollywood": "no_playback",
+        "MBC Drama": "no_playback",
+        "MBC Persia (alternate)": "played"
+      },
+      "scope": "Owner tested the entire folder and reported the failed entries; duration and stream hashes not independently verified.",
+      "exact_stream_identity_verified": false,
+      "apply_to_stream_ranking": false
     }
   ]
 }
