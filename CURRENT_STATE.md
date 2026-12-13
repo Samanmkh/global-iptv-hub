@@ -182,6 +182,10 @@ Owner completed the OXIR encoded-packet comparison with both FFprobe exit codes 
 
 Owner completed the Test - LG Favorites pass on LG SS IPTV. Six reported no-playback entries: MBC Persia (original), AFRA Series, MBC 1, MBC 4, MBC Bollywood and MBC Drama. MBC Persia (alternate) played. Other entries were not reported as failures; individual playback duration was not supplied. Resume with alternate-versus-original MBC Persia and the five other failed entries. Novin upstream analysis deferred to the next session.
 
+## TRT favorites expansion
+
+Owner deferred laptop/Novin work and requested more favorites now. Added broadcaster-hosted TRT Spor adaptive and fixed variant, TRT Spor Yildiz, TRT Belgesel, TRT Turk and TRT Avaz to Test - LG Favorites (58 total rows). Each new URL returned an HLS media playlist with segments and no encryption tag in the sampled playlist. TRT 3 did not meet the manifest check. Actual LG playback remains pending. Existing owner report for six failed MBC/AFRA entries and working MBC Persia alternate remains recorded. No change to stable playlist.
+
 ## Other workstreams / open blockers
 - Live probe and VOD workflows automated; owner schedule: probe even Istanbul hours at :23, VOD every six hours at 03/09/15/21 (verify current workflow/automation before relying). Persistence conflict mitigation uses bounded fetch/rebase/push, no force. Verify actual runs rather than assuming schedule.
 - Football: independent cached event review, EPG proposals and historical health handoff implemented; reviewed schedule evidence, actual match-time playback and commentary verification pending. API-Football tomorrow request rejected by plan; supplemental current Istanbul day only. See config/football_discovery.json.

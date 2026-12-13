@@ -3691,8 +3691,6 @@ https://edge1.socialsmart.tv/naturaltv/bant1/playlist.m3u8
 https://live.artidijitalmedya.com/artidijital_powertv/powertv/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="267038d23510e3bdffb7f88e68b6e4ea486222dd4f018be58d3eda2bbe202a80" group-title="Turkey - General",Semerkand TV [267038d2]
 https://b01c02nl.mediatriple.net/videoonlylive/mtisvwurbfcyslive/broadcast_58d915bd40efc.smil/playlist.m3u8
-#EXTINF:-1 tvg-type="live" tvg-id="08616fb707a3adc91b4e4753d0c5dbeebdf324f6ddcd410f491ddf2339f42b9f" group-title="Turkey - General",TRT Turk [08616fb7]
-https://tv-trtturk.medya.trt.com.tr/master.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="05a59ae89f8ee6336037138dbbad77eb7fcae34fe9dfbe8c5d6e00c4f4dc1fa7" group-title="Turkey - General",TV 42 [05a59ae8]
 https://canliyayin.tv42.com.tr/memfs/0c8c4bc7-550a-4239-8e3d-6f4d768391bb.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="174068a60a57dd987deb982cb3e120467b53ca45e249b78a9a41202e87b095e2" group-title="Turkey - General",TV 52 [174068a6]
@@ -6165,6 +6163,18 @@ https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-drama/2c28a458e2f3253e678
 https://hls.mbcpersia.live/hls/stream.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="cbb72772c9a41dd6ef6d54ba2be75bb92aafc400c38ea925d24eff7b798091b2" group-title="Test - LG Favorites",Persiana Sports [cbb72772]
 https://stream.live12.ir/hls2/persiana.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="4f46a19d9129a5277677a4b2f13e6f74d79934d0e92f6f22729a7d7ff4379b5c" group-title="Test - LG Favorites",TRT Spor [4f46a19d]
+https://tv-trtspor1.medya.trt.com.tr/master.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="e28ce300f4ea1117b09704cd4e4dd9fb49dc6b587afb9321d935cb96c6fc9eb3" group-title="Test - LG Favorites",TRT Spor (fixed variant) [e28ce300]
+https://tv-trtspor1.medya.trt.com.tr/master_720.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="251a9b1cd561541eade8c8a914d8b50d95d7d9bae6ca59673c79ed9edce2812e" group-title="Test - LG Favorites",TRT Spor Yildiz [251a9b1c]
+https://tv-trtspor2.medya.trt.com.tr/master.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="4ca5a437572f6dd0f52a29636ea9eb7fa5bcf1d7a150f0e58c01c6f2ed44999f" group-title="Test - LG Favorites",TRT Belgesel [4ca5a437]
+https://tv-trtbelgesel.medya.trt.com.tr/master.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="08616fb707a3adc91b4e4753d0c5dbeebdf324f6ddcd410f491ddf2339f42b9f" group-title="Test - LG Favorites",TRT Turk [08616fb7]
+https://tv-trtturk.medya.trt.com.tr/master.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="996999db7e533ad27fc02ec08846cbde730d965f88cfd6a3694c2ebcdb72b7aa" group-title="Test - LG Favorites",TRT Avaz [996999db]
+https://tv-trtavaz.medya.trt.com.tr/master.m3u8
 #EXTINF:-1 tvg-id="bbb-archive-full" tvg-year="2008" tvg-type="movie" group-title="Open Movies",Big Buck Bunny (2008)
 https://archive.org/download/BigBuckBunny_124/Content/big_buck_bunny_720p_surround.mp4
 #EXTINF:-1 tvg-id="caminandes-archive-1" tvg-year="2013" tvg-type="serie" group-title="Open Series" tvg-serie="caminandes" tvg-season="1" tvg-episode="1" serie-title="Llama Drama",Caminandes S01E01

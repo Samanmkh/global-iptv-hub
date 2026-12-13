@@ -311,6 +311,42 @@
       "url": "https://stream.live12.ir/hls2/persiana.m3u8",
       "source": "https://github.com/IR-Playlist/Selection/blob/main/Iran-Selection.m3u",
       "manifest_check": "public_media_playlist"
+    },
+    {
+      "name": "TRT Spor",
+      "url": "https://tv-trtspor1.medya.trt.com.tr/master.m3u8",
+      "source": "https://www.trt.net.tr/yayin-akisi",
+      "manifest_check": "public_media_playlist"
+    },
+    {
+      "name": "TRT Spor (fixed variant)",
+      "url": "https://tv-trtspor1.medya.trt.com.tr/master_720.m3u8",
+      "source": "https://www.trt.net.tr/yayin-akisi",
+      "manifest_check": "public_media_playlist"
+    },
+    {
+      "name": "TRT Spor Yildiz",
+      "url": "https://tv-trtspor2.medya.trt.com.tr/master.m3u8",
+      "source": "https://www.trt.net.tr/yayin-akisi",
+      "manifest_check": "public_media_playlist"
+    },
+    {
+      "name": "TRT Belgesel",
+      "url": "https://tv-trtbelgesel.medya.trt.com.tr/master.m3u8",
+      "source": "https://www.trt.net.tr/yayin-akisi",
+      "manifest_check": "public_media_playlist"
+    },
+    {
+      "name": "TRT Turk",
+      "url": "https://tv-trtturk.medya.trt.com.tr/master.m3u8",
+      "source": "https://www.trt.net.tr/yayin-akisi",
+      "manifest_check": "public_media_playlist"
+    },
+    {
+      "name": "TRT Avaz",
+      "url": "https://tv-trtavaz.medya.trt.com.tr/master.m3u8",
+      "source": "https://www.trt.net.tr/yayin-akisi",
+      "manifest_check": "public_media_playlist"
     }
   ]
 }
