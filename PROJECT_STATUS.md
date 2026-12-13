@@ -714,3 +714,5 @@ Next: reconcile Probe 49139982913 after persistence, then prioritize permitted P
 
 ### SS IPTV IRIB stalls — 2026-12-13 Istanbul
 Owner tested the project playlist on LG 55QNED86T6A/webOS 26 in SS IPTV on 2026-12-13. IRIB 1, IRIB 2, IRIB 3, IRIB 4 and IRIB Mostanad start and then stall; around 10 seconds reported for IRIB 1, with the same behavior reported for the other four channels. Owner reported all displayed IRIB 1 variants affected; counts and exact stream hashes are unverified. Scope is these five channels. Prior comparison: Android 9Xtream played smoothly on the same network, and an alternate subscription played IRIB on this LG (owner observations, exact feeds unknown). Probe 49139982913 persisted 104/200; all four Iranian sustained results were unpaced-only, with exact linkage to these LG tests unverified. Preserve current ranking until exact identity is established. Next compare matching variant transport/cadence and review permitted alternate origins.
+
+Owner follow-up on 2026-12-13: playback on the phone is smooth with no stalls in the comparison with LG SS IPTV. Exact cross-device URL matching and phone app for this follow-up were not confirmed.
