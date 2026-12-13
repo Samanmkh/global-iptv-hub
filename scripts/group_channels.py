@@ -4,10 +4,14 @@ import json
 from collections import Counter
 from pathlib import Path
 
+from irib_channels import IRIB_GROUP, is_irib
+
 ROOT=Path(__file__).resolve().parents[1]
 TOPICS={"news":"News","movies":"Movies","series":"Series","sports":"Sports","football":"Football","documentary":"Documentary","kids":"Kids","music":"Music","travel":"Travel","cooking":"Cooking","education":"Education","entertainment":"Entertainment","general":"General","science":"Science","culture":"Culture","local":"Local TV","lifestyle":"Lifestyle","nature":"Nature & Wildlife","history":"History","business":"Business","religious":"Religious","shopping":"Shopping","animation":"Animation","weather":"Weather","comedy":"Comedy","auto":"Automotive"}
 
 def groups(row):
+    if is_irib(row):
+        return [IRIB_GROUP]
     country=(row.get("country") or "UNKNOWN").upper()
     langs=set(row.get("languages") or [])
     topics={TOPICS[c] for c in row.get("categories",[]) if c in TOPICS} or {"Unclassified"}
@@ -20,6 +24,8 @@ def groups(row):
         if langs&codes:
             out.update(prefix+" - "+t for t in topics)
     network=row.get("network")
+    if isinstance(network, str) and network.strip().casefold() == "irib":
+        network = None
     if network and isinstance(network,str):
         network=" ".join(network.split())
         if network:

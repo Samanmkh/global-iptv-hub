@@ -27,6 +27,25 @@ class BrowsingGroupsTests(unittest.TestCase):
     def test_unknown_country(self):
         self.assertEqual(browsing_group({"country":"ZZ","categories":["general"]},"P3"),"Unknown Country (ZZ) - General")
 
+    def test_irib_roster_and_unaffiliated_channels(self):
+        from group_channels import groups
+
+        for name, country in (("Abadan TV", "IR"), ("Press TV French", "FR"),
+                              ("Al-Kawthar TV", "IR"), ("Telewebion Sport 2", "IR"),
+                              ("Noor TV", "IR"), ("شبکه مستند", "IR")):
+            row = {"name": name, "country": country}
+            with self.subTest(name=name):
+                self.assertEqual(browsing_group(row, "P0"), "Iran - IRIB")
+                self.assertEqual(groups(row), ["Iran - IRIB"])
+
+        for name, country in (("Meta Film TV", "IR"), ("Iran International", "UK"),
+                              ("Jaam-e Jam", "US"), ("Noor TV", "AF"),
+                              ("Unknown IRIB", "IR")):
+            row = {"name": name, "country": country, "network": "IRIB"}
+            with self.subTest(name=name):
+                self.assertNotEqual(browsing_group(row, "P0"), "Iran - IRIB")
+                self.assertFalse(any("IRIB" in group for group in groups(row)))
+
     def test_irib_provincial_and_non_persian(self):
         self.assertEqual(browsing_group({"channel_id":"IRIBBaran.ir","country":"IR"},"P0"),"Iran - IRIB")
         self.assertEqual(browsing_group({"channel_id":"IRIBArabic.ir","country":"IR","languages":["ara"]},"P3"),"Iran - IRIB")

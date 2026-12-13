@@ -718,3 +718,6 @@ Owner tested the project playlist on LG 55QNED86T6A/webOS 26 in SS IPTV on 2026-
 Owner follow-up on 2026-12-13: playback on the phone is smooth with no stalls in the comparison with LG SS IPTV. Exact cross-device URL matching and phone app for this follow-up were not confirmed.
 
 Owner confirmed Meta Film plays smoothly on the same LG/SS IPTV setup. Use it as a non-IRIB comparison; exact variant and measured duration were not supplied. Broadcaster affiliation does not establish the technical cause of the IRIB stalls.
+
+### Dedicated IRIB television grouping — 2026-12-13 Istanbul
+Owner requested a dedicated IRIB television group. Added config/irib_channels.json with reviewed national, provincial/local, international, online and historical identities. Exact catalog IDs or normalized aliases control membership in Iran - IRIB; ambiguous aliases use Iran country metadata where required. Experimental playlist generation and inventory grouping share the classifier. Current experimental playlists were regrouped in place (116 IRIB rows, 100 stable-test IRIB rows); group updates retain entry order, URLs, IDs and recheck evidence. Meta Film and other unaffiliated channels keep their existing groups. Roster records without available feeds do not become playlist entries. Focused local suite passed (28 tests).

@@ -118,6 +118,10 @@ Owner follow-up on 2026-12-13: playback on the phone is smooth with no stalls in
 
 Owner confirmed Meta Film plays smoothly on the same LG/SS IPTV setup. Use it as a non-IRIB comparison; exact variant and measured duration were not supplied. Broadcaster affiliation does not establish the technical cause of the IRIB stalls.
 
+## IRIB playlist grouping
+
+Owner requested a dedicated IRIB television group. Added config/irib_channels.json with reviewed national, provincial/local, international, online and historical identities. Exact catalog IDs or normalized aliases control membership in Iran - IRIB; ambiguous aliases use Iran country metadata where required. Experimental playlist generation and inventory grouping share the classifier. Current experimental playlists were regrouped in place (116 IRIB rows, 100 stable-test IRIB rows); group updates retain entry order, URLs, IDs and recheck evidence. Meta Film and other unaffiliated channels keep their existing groups. Roster records without available feeds do not become playlist entries. Focused local suite passed (28 tests).
+
 ## Other workstreams / open blockers
 - Live probe and VOD workflows automated; owner schedule: probe even Istanbul hours at :23, VOD every six hours at 03/09/15/21 (verify current workflow/automation before relying). Persistence conflict mitigation uses bounded fetch/rebase/push, no force. Verify actual runs rather than assuming schedule.
 - Football: independent cached event review, EPG proposals and historical health handoff implemented; reviewed schedule evidence, actual match-time playback and commentary verification pending. API-Football tomorrow request rejected by plan; supplemental current Istanbul day only. See config/football_discovery.json.

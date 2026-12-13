@@ -22,14 +22,16 @@ def coverage(config, playlist):
             continue
         name=re.sub(r"\s+\[[a-fA-F0-9]{8}\]$","",match.group(1)).strip()
         group=re.search(r'group-title="([^"]*)"',line)
-        rows.append((name,group.group(1) if group else ""))
+        recheck = (group is not None and group.group(1) == "Test - Recheck") or \
+            ' x-iptv-recheck="true"' in line[:match.start(1) - 1]
+        rows.append((name, recheck))
     targets=[]
     for group in config["groups"]:
         for target in group["names"]:
             keys={norm(x) for x in [target,target+" TV",*ALIASES.get(target,[])]}
             hits=[(n,g) for n,g in rows if norm(n) in keys]
             targets.append({"target":target,"priority":group["priority"],"matches":sorted({n for n,g in hits}),
-                            "entries":len(hits),"recheck_entries":sum(g=="Test - Recheck" for n,g in hits)})
+                            "entries":len(hits),"recheck_entries":sum(recheck for _, recheck in hits)})
     return {"version":1,"source":"global-test.m3u","method":"Exact normalized labels and explicit aliases; not playback or rights proof",
             "entries":len(rows),"targets":targets,"matched_targets":sum(t["entries"]>0 for t in targets)}
 def history_summary(db, hashes):

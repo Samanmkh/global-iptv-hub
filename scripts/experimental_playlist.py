@@ -6,6 +6,7 @@ from pathlib import Path
 from playlist_guard import atomic_write
 from build_playlist import clean
 from discovery_queue import public_candidate
+from irib_channels import IRIB_GROUP, is_irib
 
 ROOT=Path(__file__).resolve().parents[1]
 GROUPS={"P0":"Test - Persian","P1":"Test - Sports","P2":"Test - English","P3":"Test - Other"}
@@ -277,13 +278,10 @@ def browsing_group(item, priority):
     from identity import normalize
     from group_channels import TOPICS
     categories=set(item.get("categories") or [])
-    cid=str(item.get("channel_id") or "").casefold()
     name=normalize(item.get("name"))
     network=normalize(item.get("network"))
-    # Explicit IRIB identity, not merely the country or language of a channel.
-    national={"nasim.ir","nasimtv.ir","tamasha.ir","tamashatv.ir","ifilm.ir","ifilmpersian.ir","varzeshtv.ir","pooyatv.ir","nahaltv.ir","ofoghtv.ir","shomatv.ir","salamattv.ir","salamat.ir","ofogh.ir","pooya.ir","nahal.ir","shoma.ir"}
-    if cid in national or (cid.endswith(".ir") and cid.startswith("irib")) or network=="irib":
-        return "Iran - IRIB"
+    if is_irib(item):
+        return IRIB_GROUP
     if persian:
         for brand,label in (("gem","GEM"),("persiana","Persiana"),("ava","AVA"),("arax","ARAX")):
             if network==brand or name==brand or name.startswith(brand+" "):
@@ -308,7 +306,7 @@ def browsing_group(item, priority):
             return prefix+" - "+TOPICS[c]
     return prefix+" - General"
 
-def build(rows, db, inventory, authorized, tv=None, stability=None, grouped=False):
+def build(rows, db, inventory, authorized, tv=None, stability=None, grouped=False, recheck_hashes=None):
     tv=tv or {}
     stability=stability or {}
     if authorized is not True:
@@ -339,19 +337,24 @@ def build(rows, db, inventory, authorized, tv=None, stability=None, grouped=Fals
         ok,result=latest[row["id"]]
         group=GROUPS.get(row.get("priority"),"Test - Other") if cid else "Test - Unidentified"
         if grouped and cid:
-            group=browsing_group(metadata.get((cid,h)),row.get("priority"))
+            item=metadata.get((cid,h)) or {"channel_id":cid}
+            group=browsing_group(item,row.get("priority"))
         if not ok or tv.get(h) in ("stalled","no_playback") or stability.get(h) is False:
-            group="Test - Recheck"
+            if group != IRIB_GROUP:
+                group="Test - Recheck"
+            elif recheck_hashes is not None:
+                recheck_hashes.add(h)
         name=clean(names.get((cid,h)) or cid or "Unknown "+h[:10])
         name+=" ["+h[:8]+"]"
         out.append((group,name,url,h,ok))
     out.sort()
     return out,dict(ever_successful=len(history),included=len(out),latest_success=sum(r[4] for r in out),groups=dict(Counter(r[0] for r in out)),not_recovered=len(set(history.values())-seen))
 
-def render(rows):
+def render(rows, recheck_hashes=()):
     lines=["#EXTM3U"]
     for group,name,url,h,_ in rows:
-        lines.extend([f'#EXTINF:-1 tvg-id="{h}" group-title="{group}",{name}',url])
+        status = ' x-iptv-recheck="true"' if h in recheck_hashes else ""
+        lines.extend([f'#EXTINF:-1 tvg-id="{h}" group-title="{group}"{status},{name}',url])
     return "\n".join(lines)+"\n"
 
 def publish_test(rows,db):
@@ -360,11 +363,13 @@ def publish_test(rows,db):
     observations=json.loads((ROOT/"data/tv_observations.json").read_text())["observations"]
     tv={h:o["status"] for o in observations if o.get("identity_exact") for h in o.get("stream_hashes",[])}
     stability={h:bool(ok) for h,ok in db.execute("SELECT url_hash,success FROM stability_checks ORDER BY checked_at,id")}
-    output,report=build(rows,db,inventory,policy.get("owner_authorized"),tv,stability,grouped=True)
+    recheck_hashes = set()
+    output,report=build(rows,db,inventory,policy.get("owner_authorized"),tv,stability,
+                        grouped=True,recheck_hashes=recheck_hashes)
     stable=[r for r in output if r[4] and stability.get(r[3]) is True and tv.get(r[3]) not in ("stalled","no_playback")]
     atomic_write(ROOT/"global-stable-test.m3u",render(stable))
     report["stable_test_count"]=len(stable)
-    atomic_write(ROOT/"global-test.m3u",render(output))
+    atomic_write(ROOT/"global-test.m3u",render(output, recheck_hashes))
     report["rights_basis"]="Project owner attestation; not independently verified"
     report["path"]="global-test.m3u"
     (ROOT/"reports/test_playlist_summary.json").write_text(json.dumps(report,indent=2)+"\n")
