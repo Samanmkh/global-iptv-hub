@@ -760,3 +760,5 @@ Owner's local PowerShell request completed with the script's generic connection/
 Owner's credential-free curl check returned error 7 connecting to the Novin hostname on TCP port 443. The request failed before authentication; no credential verdict or upstream origin can be inferred. Owner prefers the supplied username/password login when the provider's working Xtream server URL and port have been established. No account details recorded.
 
 Credential-free HTTP HEAD to the provider hostname on port 80 returned nginx HTTP 401 from the executor. This proves an HTTP listener responded from that environment, not that plain HTTP is the provider-approved account URL or that authentication works. Confirm the supplied Xtream server scheme and port before using credentials.
+
+Owner's local request to the full Novin M3U URL over HTTP received nonstandard status 884; no M3U was delivered. Unlike the prior HTTPS connection failure, the request received a server/intermediary response. Provider meaning remains unverified. Ask provider to explain 884 and supply the supported secure export or Xtream URL. No credentials or upstream metadata recorded.
