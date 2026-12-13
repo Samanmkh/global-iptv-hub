@@ -663,3 +663,7 @@ Owner supplied screenshot and health-pilot.zip for Probe #64 run 49031033269. Di
 
 ### Persian target diagnostic refinement
 2026-12-13: owner confirmed last 100-capacity Probe was manually selected; keep default 200 until actual 200-run measurements. Cloudflare payload not verified. Target snapshot shows 11 inventory sources, 10 technically eligible, 20 attempts and zero successes across OXIR/4U/YourTime/Arax/AFRA/AVA/Cafe Film; eight latest decode failures had both AV and zero exit. Source references updated in 909cb9a1, not permission evidence. Diagnostic-only changes 2c4c878f and tests 3bd93c3d: count zero-exit both-AV decode failures with recorded stderr separately from missing/zero stderr evidence, add exact 4U Plus aliases. No change to success predicate, source selection or publication. Tests not yet executed. Next: validate on CI, inspect actual diagnostic counts, and research independently permitted broadcaster/distributor sources; approved diagnostic registry remains empty.
+
+
+### Probe validation failure and fix
+Probe run 49045061926 failed before any playback or publication: 247/248 unit tests passed, both new tests passed, legacy test_channel_target_coverage.test_failure_diagnostics_are_bounded_and_distinguish_missing expected old exact dict. Fixed expected schema with zero_exit_both_av_with_stderr=0 and zero_exit_both_av_stderr_unknown=1 in commit 1abf2e92; rerun from latest main required, not old failed revision. No production logic or capacity changed. Validation pending.
