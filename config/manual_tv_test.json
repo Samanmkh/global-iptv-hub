@@ -1,0 +1,29 @@
+{
+  "streams": [
+    {
+      "name": "OXIR TV",
+      "url": "https://hls.oxir.live/hls/stream.m3u8",
+      "source": "https://oxir.live/"
+    },
+    {
+      "name": "Arax TV",
+      "url": "https://araxhls.wns.live/hls/stream.m3u8",
+      "source": "https://arax.wns.live/"
+    },
+    {
+      "name": "4U TV",
+      "url": "https://hls.4utv.live/hls/stream.m3u8",
+      "source": "https://4utv.tv/live/"
+    },
+    {
+      "name": "4U Family",
+      "url": "https://familyhls.4utv.live/hls/stream.m3u8",
+      "source": "https://4utv.tv/live/"
+    },
+    {
+      "name": "4U Plus",
+      "url": "https://bravoohls.wns.live/hls/stream.m3u8",
+      "source": "https://4utv.tv/live/"
+    }
+  ]
+}

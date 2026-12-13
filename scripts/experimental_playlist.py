@@ -357,6 +357,18 @@ def render(rows, recheck_hashes=()):
         lines.extend([f'#EXTINF:-1 tvg-id="{h}" group-title="{group}"{status},{name}',url])
     return "\n".join(lines)+"\n"
 
+def manual_tv_rows(streams):
+    result = {}
+    for stream in streams:
+        if not public_candidate(stream, {}):
+            raise ValueError("Manual TV test requires a public HTTPS HLS URL")
+        url = stream["url"]
+        key = hashlib.sha256(url.encode()).hexdigest()
+        name = clean(stream["name"]) + " [" + key[:8] + "]"
+        result[key] = ("Test - LG Persian", name, url, key, False)
+    return result
+
+
 def publish_test(rows,db):
     policy=json.loads((ROOT/"config/test_playlist_policy.json").read_text())
     inventory=json.loads((ROOT/"reports/channel_inventory.json").read_text())
@@ -369,7 +381,11 @@ def publish_test(rows,db):
     stable=[r for r in output if r[4] and stability.get(r[3]) is True and tv.get(r[3]) not in ("stalled","no_playback")]
     atomic_write(ROOT/"global-stable-test.m3u",render(stable))
     report["stable_test_count"]=len(stable)
-    atomic_write(ROOT/"global-test.m3u",render(output, recheck_hashes))
+    manual_config = ROOT / "config/manual_tv_test.json"
+    manual = manual_tv_rows(json.loads(manual_config.read_text())["streams"])
+    report["manual_tv_test_count"] = len(manual)
+    output = [row for row in output if row[3] not in manual]
+    atomic_write(ROOT/"global-test.m3u",render(output + list(manual.values()), recheck_hashes))
     report["rights_basis"]="Project owner attestation; not independently verified"
     report["path"]="global-test.m3u"
     (ROOT/"reports/test_playlist_summary.json").write_text(json.dumps(report,indent=2)+"\n")
