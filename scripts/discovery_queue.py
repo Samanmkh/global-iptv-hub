@@ -3,7 +3,7 @@
 No discovered URL is published or written to an artifact. Explicit host rules are optional in automatic technical screening mode.
 """
 import hashlib
-from urllib.parse import urlsplit
+from urllib.parse import parse_qsl, unquote, urlsplit
 
 def candidate(row, meta, rule):
     url=row.get("url","")
@@ -24,7 +24,7 @@ def candidate(row, meta, rule):
         status="test_only",public_access=True,unencrypted=True,
         review_evidence=rule["review_evidence"])
 
-def public_candidate(row, meta):
+def public_candidate(row, meta, *, reviewed_media=False):
     """Screen public listing candidates for technical testing, not publication."""
     import ipaddress
     import re
@@ -32,7 +32,16 @@ def public_candidate(row, meta):
     try:
         p=urlsplit(url)
         host=p.hostname or ""
-        if p.scheme!="https" or p.username or p.password or p.query or p.fragment or p.port not in (None,443):
+        standard_ports = {"https": 443, "http": 80}
+        allowed_schemes = standard_ports if reviewed_media else {"https"}
+        if p.scheme not in allowed_schemes or p.username or p.password or p.fragment:
+            return None
+        if p.port not in (None, standard_ports[p.scheme]):
+            return None
+        if p.query and (not reviewed_media or not all(
+            key in {"quality", "resolution", "format", "variant"} and re.fullmatch(r"[\w.-]{1,32}", value, re.ASCII)
+            for key, value in parse_qsl(p.query, strict_parsing=True, max_num_fields=4)
+        )):
             return None
         if "." not in host or host.endswith((".local",".internal",".localhost")):
             return None
@@ -41,9 +50,9 @@ def public_candidate(row, meta):
             return None
         except ValueError:
             pass
-        if not re.fullmatch(r"[a-zA-Z0-9.-]+",host) or not p.path.lower().endswith(".m3u8"):
+        if not re.fullmatch(r"[a-zA-Z0-9.-]+",host) or (not reviewed_media and not p.path.lower().endswith(".m3u8")):
             return None
-        if re.search(r"(?i)(?:password|token|secret|/get\.php|/live/[^/]+/[^/]+/[^/]+\.ts)",p.path):
+        if re.search(r"(?i)(?:password|token|secret|/get\.php|/live/[^/]+/[^/]+/[^/]+\.ts)",unquote(p.path)) or any(char.isspace() for char in url):
             return None
     except (ValueError,TypeError):
         return None
