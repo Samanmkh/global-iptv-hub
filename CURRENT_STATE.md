@@ -126,6 +126,10 @@ Owner requested a dedicated IRIB television group. Added config/irib_channels.js
 
 Owner confirmed SS IPTV refresh now separates Namayesh/IRIB from ITN; ITN appears under Entertainment. IRIB playback is smooth on phone and still stalls on LG TV. Owner reports desired lineup remains broadly missing despite large catalogue. Next prioritize explicitly requested Persian targets and permitted sources over catalogue breadth; retain IRIB grouping and track LG compatibility separately.
 
+## OXIR and Arax priority follow-up
+
+Follow-up on OXIR and Arax: both broadcaster-announced public viewing pages were reachable and indexed with their station titles (oxir.live and arax.wns.live); playback itself was not measured. A third-party OXIR directory identified hls.oxir.live as directly served from the branded domain; this is origin corroboration only, with no independent backup or external-player permission established. The latest target snapshot still has one eligible candidate per station, two failed historical attempts each, and zero playlist entries. Both latest failures recorded AV and zero FFmpeg exit with stderr; detailed lines were not retained. Prioritize a current broadcaster-approved direct-player endpoint or explicit permission, then isolated diagnostics. No playlist source was added.
+
 ## Other workstreams / open blockers
 - Live probe and VOD workflows automated; owner schedule: probe even Istanbul hours at :23, VOD every six hours at 03/09/15/21 (verify current workflow/automation before relying). Persistence conflict mitigation uses bounded fetch/rebase/push, no force. Verify actual runs rather than assuming schedule.
 - Football: independent cached event review, EPG proposals and historical health handoff implemented; reviewed schedule evidence, actual match-time playback and commentary verification pending. API-Football tomorrow request rejected by plan; supplemental current Istanbul day only. See config/football_discovery.json.
