@@ -86,6 +86,9 @@ Owner supplied screenshot and health-pilot.zip for Probe #64 run 49031033269. Di
 ## Probe validation failure and fix
 Probe run 49045061926 failed before any playback or publication: 247/248 unit tests passed, both new tests passed, legacy test_channel_target_coverage.test_failure_diagnostics_are_bounded_and_distinguish_missing expected old exact dict. Fixed expected schema with zero_exit_both_av_with_stderr=0 and zero_exit_both_av_stderr_unknown=1 in commit 1abf2e92; rerun from latest main required, not old failed revision. No production logic or capacity changed. Validation pending.
 
+## Cine Film and Cine Series P0
+Owner requested Cine Film and Cine Series in Persian P0. Historical broadcaster-branded Telegram announcements (https://t.me/s/cinefilmfarsi?before=1940 and ?before=2965) identify distinct film/series channels and offered free VLC/online playback historically; current operation and endpoints not verified. Added both to P0 config f68adb0a, reference registry 36dd25af, exact distinct HD/SD/FHD aliases 3e3e6443, regression test 96a8ea77. No stream added or publication changed. In-progress Probe started before these commits may not include changes; next run on main validates new test and reports target coverage.
+
 ## Other workstreams / open blockers
 - Live probe and VOD workflows automated; owner schedule: probe even Istanbul hours at :23, VOD every six hours at 03/09/15/21 (verify current workflow/automation before relying). Persistence conflict mitigation uses bounded fetch/rebase/push, no force. Verify actual runs rather than assuming schedule.
 - Football: independent cached event review, EPG proposals and historical health handoff implemented; reviewed schedule evidence, actual match-time playback and commentary verification pending. API-Football tomorrow request rejected by plan; supplemental current Istanbul day only. See config/football_discovery.json.
