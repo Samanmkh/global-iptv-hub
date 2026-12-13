@@ -359,6 +359,30 @@
       "url": "https://nethls.wns.live/hls/stream.m3u8",
       "source": "https://www.irani.live/en/live/nettv/",
       "manifest_check": "public_media_playlist"
+    },
+    {
+      "name": "A Spor",
+      "url": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/aspor/aspor.m3u8",
+      "source": "https://www.aspor.com.tr/video/canli-yayin",
+      "manifest_check": "public_media_playlist"
+    },
+    {
+      "name": "Sportitalia SoloCalcio",
+      "url": "https://italiansport-solocalcio-samsung.amagi.tv/playlist.m3u8",
+      "source": "https://www.sportitalia.com/",
+      "manifest_check": "public_media_playlist"
+    },
+    {
+      "name": "FIFA+ (English FAST)",
+      "url": "https://a62dad94.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWV1X0ZJRkFQbHVzRW5nbGlzaF9ITFM/playlist.m3u8",
+      "source": "https://www.dazn.com/en-ES/help/articles/36029102113053-fifa-on-dazn-everything-you-need-to-know",
+      "manifest_check": "public_media_playlist"
+    },
+    {
+      "name": "beIN SPORTS XTRA (English)",
+      "url": "https://bein-xtra-bein.amagi.tv/playlist.m3u8",
+      "source": "https://www.beinsportsxtra.com/en/beinsportsxtra/about-us",
+      "manifest_check": "public_media_playlist"
     }
   ]
 }

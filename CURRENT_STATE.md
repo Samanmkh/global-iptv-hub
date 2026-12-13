@@ -196,6 +196,10 @@ Probe #77 (49156088332) on 2026-12-13 Istanbul failed only at Persist health his
 
 Owner reported all newly added LG Favorites entries played on the TV, understood as the latest TRT batch plus Arko TV and Net TV. Per-entry duration and exact stream hashes were not supplied; do not promote to sustained or apply to ranking solely on this report. At Actions check, no Probe run was active; last Probe #77 failed only at persistence. A fresh main dispatch at 200 is suitable if no scheduled Probe is active, while avoiding edits to generated outputs during the run.
 
+## Sports favorites review
+
+Owner asked to prioritize sports before any new Probe dispatch. Retested and moved four existing sports feeds into LG Favorites (64 entries total): A Spor, Sportitalia SoloCalcio, FIFA+ English FAST and beIN SPORTS XTRA English. Each sampled HLS media playlist returned segments without an advertised encryption tag. They are separate from the precise Novin favorites; LG playback, territory and live fixture availability remain unverified. HT Spor and main Sportitalia failed manifest screening; CBS Golazo is advertised for the US and was not moved to the Türkiye test group. No verified suitable public direct feed found for the exact beIN 1 EN, Sky Calcio, TNT Sports, ESPN Premium, SuperSport Albania or Astro targets. Do not confuse beIN XTRA with beIN 1 EN. No Probe dispatched during the edit.
+
 ## Other workstreams / open blockers
 - Live probe and VOD workflows automated; owner schedule: probe even Istanbul hours at :23, VOD every six hours at 03/09/15/21 (verify current workflow/automation before relying). Persistence conflict mitigation uses bounded fetch/rebase/push, no force. Verify actual runs rather than assuming schedule.
 - Football: independent cached event review, EPG proposals and historical health handoff implemented; reviewed schedule evidence, actual match-time playback and commentary verification pending. API-Football tomorrow request rejected by plan; supplemental current Istanbul day only. See config/football_discovery.json.
