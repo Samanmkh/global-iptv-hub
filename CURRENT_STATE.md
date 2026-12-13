@@ -150,6 +150,10 @@ Used broadcaster player HTML, archived redirect lookup and satellite listings fo
 
 Verified 52 rows in Test - LG Favorites on main, including the updated FX 1 adaptive and 480p entries. See PROJECT_STATUS.md for run, search and device evidence. Await owner results on LG. The existing Novin metadata reference is partial and based on screenshots. Any provider-supported export should stay private; only a sanitized channel inventory can be used as a project coverage checklist. Preserve the subscription's TV setup.
 
+## Novin origin comparison
+
+Owner requested origin comparison for the purchased Novin lineup. Existing data/novin_reference.json contains screenshot-derived labels only and cannot establish any upstream origin. Intake: provider-supported M3U export or source attribution, with access material kept private. Resolve each exact channel/feed, compare any visible direct host with the broadcaster's documented public viewing source, and record whether the host is broadcaster-confirmed, catalog-only, or a subscription gateway with unknown upstream. Matching labels, logos, or programme content alone do not identify the upstream. A gateway URL is not evidence of upstream ownership or permission. Use independently authorized direct sources in the project and keep paid playback within the subscription. No Novin service, URLs or credentials were accessed during this stage.
+
 ## Other workstreams / open blockers
 - Live probe and VOD workflows automated; owner schedule: probe even Istanbul hours at :23, VOD every six hours at 03/09/15/21 (verify current workflow/automation before relying). Persistence conflict mitigation uses bounded fetch/rebase/push, no force. Verify actual runs rather than assuming schedule.
 - Football: independent cached event review, EPG proposals and historical health handoff implemented; reviewed schedule evidence, actual match-time playback and commentary verification pending. API-Football tomorrow request rejected by plan; supplemental current Istanbul day only. See config/football_discovery.json.

@@ -401,3 +401,6 @@ Owner requested a dedicated IRIB television group. Added config/irib_channels.js
 
 ### 2026-12-13 — LG favorites and subscription reference
 Owner confirmed IRIB separation and reported LG-specific stalls for five tested IRIB channels. Expanded manual favorites to 52 test rows, with a broadcaster-linked FX 1 master and 480p variant. Documented the provider-authorized subscription transfer options and metadata-only project comparison. See [PROJECT_STATUS.md](PROJECT_STATUS.md) for commit and playback evidence. This checkpoint updates documentation only.
+
+### Novin origin comparison — 2026-12-13 Istanbul
+Documented the owner's requested channel-by-channel origin comparison. Existing Novin evidence is titles only; no upstream source established. See [PROJECT_STATUS.md](PROJECT_STATUS.md).
