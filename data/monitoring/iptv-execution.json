@@ -133,7 +133,8 @@
       "progress_checked_at": "2026-12-14T01:12:32.989995+00:00",
       "tested": 200,
       "passed": 103,
-      "reason": "Scheduled processing resumed; job and Persist health history step completed successfully. Expected slot and sustained regularity not established."
+      "reason": "Scheduled processing resumed; job and Persist health history step completed successfully. Expected slot and sustained regularity not established.",
+      "started_at": "2026-12-14T01:12:01Z"
     },
     {
       "key": "probe:49208462952:success",
@@ -147,7 +148,8 @@
       "progress_checked_at": "2026-12-14T03:55:18.925433+00:00",
       "tested": 100,
       "passed": 42,
-      "reason": "Job and Persist health history step completed successfully; trigger confirmed by progress.json."
+      "reason": "Job and Persist health history step completed successfully; trigger confirmed by progress.json.",
+      "started_at": "2026-12-14T03:53:45Z"
     },
     {
       "key": "probe:49222842733:success",
@@ -161,7 +163,8 @@
       "progress_checked_at": "2026-12-14T05:54:23.241807+00:00",
       "tested": 100,
       "passed": 61,
-      "reason": "Job and Persist health history step completed successfully; trigger confirmed by progress.json. Run start time unavailable."
+      "reason": "Job and Persist health history step completed successfully; trigger confirmed by progress.json. Run start time unavailable.",
+      "started_at": "2026-12-14T05:53:46Z"
     },
     {
       "key": "probe:49244790535:success",
@@ -175,7 +178,8 @@
       "progress_checked_at": "2026-12-14T08:31:14.220854+00:00",
       "tested": 200,
       "passed": 111,
-      "reason": "Job and Persist health history step completed successfully; trigger confirmed by progress.json. Run start time unavailable."
+      "reason": "Job and Persist health history step completed successfully; trigger confirmed by progress.json. Run start time unavailable.",
+      "started_at": "2026-12-14T08:30:34Z"
     },
     {
       "key": "probe:49259056376:success",
@@ -189,7 +193,56 @@
       "progress_checked_at": "2026-12-14T09:54:24.825353+00:00",
       "tested": 100,
       "passed": 56,
-      "reason": "Job and Persist health history step completed successfully; trigger confirmed by progress.json. Run start time unavailable."
+      "reason": "Job and Persist health history step completed successfully; trigger confirmed by progress.json. Run start time unavailable.",
+      "started_at": "2026-12-14T09:53:46Z"
+    },
+    {
+      "key": "vod:49242376518:success",
+      "workflow": "Refresh VOD catalog",
+      "run_id": 49242376518,
+      "trigger": "schedule",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-14T08:15:18Z",
+      "evidence": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/49242376518",
+      "progress_json_status": "not applicable",
+      "reason": "Scheduled processing resumed; exact expected slot and sustained regularity not established."
+    },
+    {
+      "key": "probe:49239136593:failure",
+      "workflow": "Probe streams",
+      "run_id": 49239136593,
+      "trigger": "workflow_dispatch",
+      "status": "completed",
+      "conclusion": "failure",
+      "started_at": "2026-12-14T07:53:45Z",
+      "evidence": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/49239136593",
+      "progress_json_status": "not reflected in latest snapshot; failed before persistence",
+      "reason": "Job step Run python -m unittest discover -s tests -v failed; underlying test cause not verified."
+    },
+    {
+      "key": "probe:2026-12-14T09:23:00Z:scheduled_overdue",
+      "workflow": "Probe streams",
+      "run_id": null,
+      "trigger": "schedule",
+      "status": "overdue_not_observed",
+      "expected_at": "2026-12-14T09:23:00Z",
+      "observed_at": "2026-12-14T12:10:30Z",
+      "last_observed_scheduled_run_id": 49190082268,
+      "evidence": "https://github.com/Samanmkh/global-iptv-hub/actions",
+      "reason": "No newer Probe streams scheduled run in repository history filtered by schedule; permanent omission not established.",
+      "progress_json_status": "latest snapshot is workflow_dispatch"
+    },
+    {
+      "key": "probe:49280134109:in_progress",
+      "workflow": "Probe streams",
+      "run_id": 49280134109,
+      "trigger": "workflow_dispatch",
+      "status": "in_progress",
+      "conclusion": null,
+      "started_at": "2026-12-14T11:53:46Z",
+      "evidence": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/49280134109",
+      "progress_json_status": "not yet reflected in latest snapshot"
     }
   ],
   "persisted": {
