@@ -871,3 +871,6 @@ Run 49174367672 logged ten strict failures with previous exact LG playback. Eigh
 
 ## 2026-12-14 — Probe false-negative correction and football attribution
 Short Probe accepts a zero-exit decode with frames from both audio and video when the only diagnostic is the exact H.264 buffering SPS warning. Mixed or unknown errors, nonzero exit, and missing decoded audio or video still fail. If FFprobe returns nonzero for an exact URL previously reported played on LG, FFmpeg can directly validate it, while preserving a separate sanitized metadata failure record. Recent buffering-warning observations get priority within existing sustained-test limits. Football intake reports reviewed feed names, URL hashes, enrollment, selection, and short outcome; it does not add raw URLs or claim fixture playback. Nine local mocked playback cases passed and all three changed Python modules compiled. Fresh Actions and live sustained outcomes remain pending.
+
+## 2026-12-14 — Scheduled Probe regression test mismatch
+Run 49239136593 stopped at unit tests before stream probing. 252 of 253 passed; the previous warning test still asserted failure for the documented warning-only success case. Aligned that assertion and test name in 7851b3f1. No health snapshot from the failed run. Fresh Actions validation pending.
