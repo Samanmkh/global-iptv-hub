@@ -446,6 +446,21 @@
       "evidence": "https://github.com/Samanmkh/global-iptv-hub/actions",
       "reason": "No scheduled VOD run after expected slot in latest 30 repository runs covering the slot; permanent omission not established.",
       "progress_json_status": "not applicable"
+    },
+    {
+      "key": "probe:49378101647:success",
+      "workflow": "Probe streams",
+      "run_id": 49378101647,
+      "trigger": "workflow_dispatch",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-14T19:53:46Z",
+      "evidence": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/49378101647",
+      "progress_json_status": "confirmed",
+      "progress_checked_at": "2026-12-14T19:54:36.894346+00:00",
+      "tested": 100,
+      "passed": 62,
+      "reason": "All returned job steps including Persist health history succeeded; matching progress.json run ID."
     }
   ],
   "persisted": {
