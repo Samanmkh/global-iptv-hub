@@ -174,9 +174,10 @@ def check(url,duration=DURATION):
                   accepted_unpaced=accepted_unpaced,success=bool(paced_qualified or unpaced_qualified))
     return result
 
-def choose(rows, passed, prior, observations, limit=LIMIT):
+def choose(rows, passed, prior, observations, limit=LIMIT, *, decode_review=()):
     tv={h:o["status"] for o in observations if o.get("identity_exact") for h in o.get("stream_hashes",[])}
     now=dt.datetime.now(dt.timezone.utc)
+    decode_review = set(decode_review)
     candidates=[]
     for r in rows:
         h=hashlib.sha256(r["url"].encode()).hexdigest()
@@ -189,7 +190,7 @@ def choose(rows, passed, prior, observations, limit=LIMIT):
     def key(pair):
         r,h=pair
         state=tv.get(h)
-        return (not (h in PAIR_HASHES and prior.get(h,{}).get("method")!=IRAN_METHOD),prior.get(h,{}).get("method")== (IRAN_METHOD if is_iran(r) else "realtime_v2"),0 if state in ("stalled","no_playback") else 1 if state=="played" else 2,
+        return (not (h in PAIR_HASHES and prior.get(h,{}).get("method")!=IRAN_METHOD),h not in decode_review,prior.get(h,{}).get("method")== (IRAN_METHOD if is_iran(r) else "realtime_v2"),0 if state in ("stalled","no_playback") else 1 if state=="played" else 2,
                 persian_rank(r) if r.get("priority")=="P0" else 2,prior.get(h,{}).get("checked_at",""),r.get("priority","P3"),h)
     hosts=Counter()
     out=[]
@@ -217,7 +218,14 @@ def run_stability(rows,db):
     for h,t,ok,raw in db.execute("SELECT url_hash,checked_at,success,result FROM stability_checks ORDER BY checked_at,id"):
         prior[h]=dict(checked_at=t,success=bool(ok),method=json.loads(raw).get("method"),duration=json.loads(raw).get("duration",DURATION))
     observations=json.loads((ROOT/"data/tv_observations.json").read_text())["observations"]
-    batch=choose(rows,passed,prior,observations)
+    decode_review = {
+        h for h, raw in db.execute("""
+            SELECT s.url_hash, c.result FROM streams s JOIN checks c ON c.stream_id=s.id
+            WHERE c.id=(SELECT MAX(latest.id) FROM checks latest WHERE latest.stream_id=s.id)
+        """)
+        if json.loads(raw).get("decode_observation") == "decoded_av_with_h264_buffering_warning"
+    }
+    batch=choose(rows,passed,prior,observations,decode_review=decode_review)
     results=[]
     with concurrent.futures.ThreadPoolExecutor(max_workers=WORKERS) as pool:
         for (_,h),result in zip(batch,pool.map(lambda pair:check(pair[0]["url"],IRAN_DURATION if is_iran(pair[0]) else DURATION),batch)):
