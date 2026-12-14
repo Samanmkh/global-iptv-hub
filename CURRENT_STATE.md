@@ -14,6 +14,10 @@ The latest four sports additions played on LG per owner report. The hourly footb
 ## Football monitor to Probe
 The live collector now enrolls matching reviewed LG HLS feeds as P1 technical candidates. Local verification: 18 findings, three matched records and three eligible feeds. Probe run 49222842733 completed successfully (workflow_dispatch, actual limit 100). Persisted results: 61/100 passed; 60 new and 40 retries; sports P1 2/12. Job log confirms football_monitor_intake: 3 matched findings, 3 eligible reviewed feeds, 1 new to Probe inventory. Enrollment is verified; selection and playback of the specific newly enrolled feed were not established. Artifact health-pilot 16723096284; production publication flag false. See PROJECT_STATUS.md.
 
+
+## 2026-12-14 — Probe false-negative correction and football attribution
+Short Probe accepts a zero-exit decode with frames from both audio and video when the only diagnostic is the exact H.264 buffering SPS warning. Mixed or unknown errors, nonzero exit, and missing decoded audio or video still fail. If FFprobe returns nonzero for an exact URL previously reported played on LG, FFmpeg can directly validate it, while preserving a separate sanitized metadata failure record. Recent buffering-warning observations get priority within existing sustained-test limits. Football intake reports reviewed feed names, URL hashes, enrollment, selection, and short outcome; it does not add raw URLs or claim fixture playback. Nine local mocked playback cases passed and all three changed Python modules compiled. Fresh Actions and live sustained outcomes remain pending.
+
 ## Hourly monitoring intake
 
 Read both [Football monitoring](https://chatgpt.com/c/6b1b627a-d488-83eb-8b3b-2b650ad11f52) and [IPTV execution monitoring](https://chatgpt.com/c/6b1b073e-8a64-83eb-880a-f291c52e8a70) on session startup and before decisions in their areas. Verify fixture leads and Actions alerts at source. Record new actionable evidence once in PROJECT_STATUS.md. See its Hourly monitoring intake entry for details.
