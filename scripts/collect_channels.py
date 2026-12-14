@@ -94,7 +94,7 @@ def football_monitor_candidates(findings, favorites):
             url = favorite["url"]
             candidate = public_candidate({"url": url}, {"priority": "P1"})
             if candidate:
-                seen[url] = candidate
+                seen[url] = dict(candidate, monitor_feed_name=favorite["name"])
                 matched.add(str(finding.get("key") or finding["evidence_url"]))
     return list(seen.values()), len(matched)
 
@@ -215,6 +215,11 @@ def main():
             "matched_findings": matched_findings,
             "eligible_reviewed_feeds": len(monitor_candidates),
             "new_to_probe_inventory": len(new_monitor_candidates),
+            "feeds": [
+                {"name": row["monitor_feed_name"], "url_hash": digest(row["url"]),
+                 "new_to_probe_inventory": row["url"] not in known_urls}
+                for row in monitor_candidates
+            ],
         }
         summary["unidentified_probe_candidates"]=sum(not r.get("channel_id") for r in candidates)
         summary["probe_priorities"]=dict(Counter(r["priority"] for r in candidates))
