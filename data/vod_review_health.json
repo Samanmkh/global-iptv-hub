@@ -5072,19 +5072,35 @@
         "approved": false,
         "episode_hint": null
       },
-      "checked_at": "2026-12-12T00:16:41.278685+00:00",
-      "success": false,
-      "reason": "metadata_failed",
-      "diagnostics": {
-        "exit_code": 1,
-        "error_lines": 3,
-        "signatures": [
-          "tls"
-        ],
-        "classes": [
-          "network"
-        ]
-      }
+      "checked_at": "2026-12-14T01:09:41.530947+00:00",
+      "success": true,
+      "start_ok": true,
+      "midpoint_ok": true,
+      "duration": 227.276916,
+      "width": 1920,
+      "height": 1080,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "checks": [
+        {
+          "position": 0,
+          "video_frames": 150,
+          "audio_frames": 216,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        },
+        {
+          "position": 113,
+          "video_frames": 150,
+          "audio_frames": 216,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        }
+      ]
     },
     "d6f3b8ebcc06fb69f6ac4fc6a28783020050d96841e3231e0a3160a6e7bc8811": {
       "candidate": {
@@ -5131,8 +5147,8 @@
     }
   },
   "last_report": {
-    "tested": 0,
-    "passed": 0,
+    "tested": 1,
+    "passed": 1,
     "total": 121,
     "approved_rechecks": 0,
     "series_review": 0,
