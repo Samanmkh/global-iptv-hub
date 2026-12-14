@@ -874,3 +874,6 @@ Short Probe accepts a zero-exit decode with frames from both audio and video whe
 
 ## 2026-12-14 — Scheduled Probe regression test mismatch
 Run 49239136593 stopped at unit tests before stream probing. 252 of 253 passed; the previous warning test still asserted failure for the documented warning-only success case. Aligned that assertion and test name in 7851b3f1. No health snapshot from the failed run. Fresh Actions validation pending.
+
+## 2026-12-14 — Probe #85 verification
+Manual Probe #85 (49244790535) passed CI and persisted: 111/200 short, sports 2/19, sustained 7/12 including Iran 4/4. Two live H.264 warning-only cases passed. Football report identified TRT Spor fixed variant as new to runtime inventory; none of the three matched feeds was selected for short Probe, leaving their new live outcomes pending.
