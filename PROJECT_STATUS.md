@@ -877,3 +877,6 @@ Run 49239136593 stopped at unit tests before stream probing. 252 of 253 passed; 
 
 ## 2026-12-14 — Probe #85 verification
 Manual Probe #85 (49244790535) passed CI and persisted: 111/200 short, sports 2/19, sustained 7/12 including Iran 4/4. Two live H.264 warning-only cases passed. Football report identified TRT Spor fixed variant as new to runtime inventory; none of the three matched feeds was selected for short Probe, leaving their new live outcomes pending.
+
+## 2026-12-14 — Expanded LG sports test batch
+Added seven existing inventory feeds to the manual LG Favorites configuration: FIFA+ Women (Samsung UK), Sportitalia main, three alternative beIN SPORTS XTRA feeds, and two XTRA Español feeds. Their prior inventory evidence was reused, including Recheck feeds for direct device evaluation. No current playback, fixture, or regional-access result was inferred. Varzesh TV stays in the IRIB group. Existing Probe #86 was in progress at the time of the configuration change.
