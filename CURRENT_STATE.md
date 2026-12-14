@@ -12,7 +12,7 @@ Updated: 2026-12-14 (Istanbul). Read this file FIRST at the start of every new p
 The latest four sports additions played on LG per owner report. The hourly football monitor uses the configured league list as priorities and checks other competitions as well as live / next 24h / previous 24h. Include authorized free offerings of normally paid networks. Probe artifacts now include both monitoring inputs for review. See PROJECT_STATUS.md for changes and verification.
 
 ## Football monitor to Probe
-The live collector now enrolls matching reviewed LG HLS feeds as P1 technical candidates. Local verification: 18 findings, three matched records and three eligible feeds. GitHub Actions execution still pending. See PROJECT_STATUS.md.
+The live collector now enrolls matching reviewed LG HLS feeds as P1 technical candidates. Local verification: 18 findings, three matched records and three eligible feeds. Probe run 49222842733 completed successfully (workflow_dispatch, actual limit 100). Persisted results: 61/100 passed; 60 new and 40 retries; sports P1 2/12. Job log confirms football_monitor_intake: 3 matched findings, 3 eligible reviewed feeds, 1 new to Probe inventory. Enrollment is verified; selection and playback of the specific newly enrolled feed were not established. Artifact health-pilot 16723096284; production publication flag false. See PROJECT_STATUS.md.
 
 ## Hourly monitoring intake
 
