@@ -1,97 +1,96 @@
 {
-  "eligible": 14369,
+  "eligible": 14370,
   "tested_this_run": 100,
-  "successful_this_run": 62,
-  "new_this_run": 60,
-  "retries_this_run": 40,
-  "unseen_remaining": 7974,
-  "historical_tested": 6409,
-  "historical_ever_successful": 3722,
+  "successful_this_run": 59,
+  "new_this_run": 54,
+  "retries_this_run": 46,
+  "unseen_remaining": 7937,
+  "historical_tested": 6463,
+  "historical_ever_successful": 3761,
   "queue_by_priority": {
     "P0": {
-      "eligible": 312,
-      "unseen": 0,
-      "due": 6,
-      "deferred": 306,
-      "selected": 5,
-      "host_blocked": 1
+      "eligible": 313,
+      "unseen": 17,
+      "due": 10,
+      "deferred": 286,
+      "selected": 25,
+      "host_blocked": 2
     },
     "P1": {
-      "eligible": 521,
+      "eligible": 512,
       "unseen": 0,
-      "due": 187,
-      "deferred": 334,
-      "selected": 20,
-      "host_blocked": 0
+      "due": 198,
+      "deferred": 314,
+      "selected": 37,
+      "host_blocked": 1
     },
     "P2": {
-      "eligible": 3563,
+      "eligible": 3570,
       "unseen": 834,
-      "due": 2386,
-      "deferred": 343,
-      "selected": 5,
-      "host_blocked": 838
+      "due": 2424,
+      "deferred": 312,
+      "selected": 0,
+      "host_blocked": 834
     },
     "P3": {
-      "eligible": 9973,
-      "unseen": 7200,
-      "due": 1146,
-      "deferred": 1627,
-      "selected": 70,
-      "host_blocked": 406
+      "eligible": 9975,
+      "unseen": 7140,
+      "due": 1286,
+      "deferred": 1549,
+      "selected": 38,
+      "host_blocked": 403
     }
   },
   "source_candidate_priorities": {
-    "P0": 312,
-    "P1": 515,
-    "P2": 3563,
-    "P3": 9973
+    "P0": 313,
+    "P1": 506,
+    "P2": 3570,
+    "P3": 9975
   },
   "successful_rechecks": 20,
   "by_priority": {
     "P0": {
-      "tested": 5,
-      "passed": 0
+      "tested": 25,
+      "passed": 25
     },
     "P1": {
-      "tested": 20,
-      "passed": 20
+      "tested": 37,
+      "passed": 14
     },
     "P2": {
-      "tested": 5,
-      "passed": 1
+      "tested": 0,
+      "passed": 0
     },
     "P3": {
-      "tested": 70,
-      "passed": 41
+      "tested": 38,
+      "passed": 20
     }
   },
   "failures": {
-    "metadata_failed": 17,
-    "missing_av_stream": 10,
-    "timeout": 9,
+    "timeout": 6,
+    "metadata_failed": 25,
+    "missing_av_stream": 8,
     "decode_failed": 2
   },
   "probe_lg_comparison": {
-    "decoded_av_with_h264_buffering_warning": 1,
+    "decoded_av_with_h264_buffering_warning": 2,
     "lg_played_at_previous_test": 0,
     "lg_played_but_strict_failed": 0,
     "lg_no_playback_at_previous_test": 0
   },
-  "source_documents": 27,
-  "source_errors": 1,
-  "unique_url_hashes": 22190,
+  "source_documents": 26,
+  "source_errors": 2,
+  "unique_url_hashes": 22191,
   "published": false,
   "playlist_selected": 0,
   "iran_stability": {
     "iran_duration": 300,
     "iran_tested": 4,
-    "iran_passed": 3,
+    "iran_passed": 4,
     "iran_paired_targets_tested": 0,
     "diagnostics": {
-      "unpaced_only_realtime_rate": 2,
       "both_passed": 1,
-      "both_failed": 1
+      "unpaced_only_realtime_rate": 3
     }
   },
   "core_identity_coverage": {
@@ -659,9 +658,9 @@
     "EN - Religious": 208,
     "EN - Science": 6,
     "EN - Series": 211,
-    "EN - Sports": 161,
+    "EN - Sports": 160,
     "EN - Travel": 32,
-    "EN - Unclassified": 400,
+    "EN - Unclassified": 401,
     "EN - Weather": 10,
     "ER - General": 1,
     "ES - 3Cat Group": 8,
@@ -684,7 +683,7 @@
     "ES - Love Travel & Taste Group": 1,
     "ES - Movies": 12,
     "ES - Music": 15,
-    "ES - News": 23,
+    "ES - News": 22,
     "ES - News 360 Group": 1,
     "ES - OcioNews Group": 1,
     "ES - PTV Group": 4,
@@ -1409,12 +1408,12 @@
     "PL - Polsat Group": 1,
     "PL - Religious": 1,
     "PL - Series": 5,
-    "PL - Sports": 14,
+    "PL - Sports": 13,
     "PL - TVN Group": 4,
     "PL - TVP Group": 9,
     "PL - Telewizja BTB Group": 2,
     "PL - Travel": 1,
-    "PL - Unclassified": 68,
+    "PL - Unclassified": 69,
     "PL - mediateka Group": 1,
     "PR - Business": 1,
     "PR - Educational Group": 1,
@@ -1926,7 +1925,7 @@
     "VN - VTVcab Group": 4,
     "VN - Vinh Long TV Group": 5,
     "WORLD - Football": 6,
-    "WORLD - Sports": 456,
+    "WORLD - Sports": 455,
     "WORLD - Sports - A21 Network": 1,
     "WORLD - Sports - Antena Group": 1,
     "WORLD - Sports - Antena TV Group": 1,
@@ -1996,9 +1995,9 @@
     "ZW - Religious": 1
   },
   "backup_preview_summary": {
-    "identities_tested": 3789,
-    "with_primary": 1437,
-    "with_two_backup_hosts": 26,
+    "identities_tested": 3813,
+    "with_primary": 1350,
+    "with_two_backup_hosts": 23,
     "core": {
       "IRIB2.ir": {
         "tested_variants": 2,
@@ -2146,20 +2145,20 @@
     "note": "Host diversity is not proof of independent origin or identical feed; preview only."
   },
   "quality_preview_summary": {
-    "feeds": 3789,
-    "with_options": 1477,
-    "with_three_distinct_host_options": 30,
+    "feeds": 3813,
+    "with_options": 1393,
+    "with_three_distinct_host_options": 28,
     "independent_origins_verified": false,
     "publication_approved": false
   },
   "media_recency_summary": {
-    "checked_at": "2026-12-14T20:15:34.851026+00:00",
+    "checked_at": "2026-12-14T22:15:58.440589+00:00",
     "feeds": 0,
     "recent_candidates": 0,
     "reserved_selected": 0,
     "playback_verified": false
   },
   "trigger": "workflow_dispatch",
-  "run_id": "49378101647",
-  "checked_at": "2026-12-14T19:54:36.894346+00:00"
+  "run_id": "49402261175",
+  "checked_at": "2026-12-14T21:54:37.999115+00:00"
 }
