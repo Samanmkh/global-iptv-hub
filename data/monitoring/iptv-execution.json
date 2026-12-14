@@ -282,6 +282,18 @@
       "evidence": "https://github.com/Samanmkh/global-iptv-hub/actions",
       "reason": "No newer Probe streams scheduled run in latest 30 repository runs covering expected slot; permanent omission not established.",
       "progress_json_status": "latest snapshot is workflow_dispatch"
+    },
+    {
+      "key": "vod:49293401860:success",
+      "workflow": "Refresh VOD catalog",
+      "run_id": 49293401860,
+      "trigger": "workflow_dispatch",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-14T13:07:52Z",
+      "evidence": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/49293401860",
+      "progress_json_status": "not applicable",
+      "reason": "All returned jobs and Persist discovery catalog step completed successfully."
     }
   ],
   "persisted": {
