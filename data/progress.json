@@ -1,42 +1,42 @@
 {
   "eligible": 14369,
   "tested_this_run": 100,
-  "successful_this_run": 56,
+  "successful_this_run": 62,
   "new_this_run": 60,
   "retries_this_run": 40,
-  "unseen_remaining": 8388,
-  "historical_tested": 5995,
-  "historical_ever_successful": 3449,
+  "unseen_remaining": 8328,
+  "historical_tested": 6055,
+  "historical_ever_successful": 3490,
   "queue_by_priority": {
     "P0": {
       "eligible": 312,
       "unseen": 0,
-      "due": 34,
-      "deferred": 278,
-      "selected": 20,
-      "host_blocked": 14
+      "due": 32,
+      "deferred": 280,
+      "selected": 21,
+      "host_blocked": 10
     },
     "P1": {
       "eligible": 521,
       "unseen": 0,
-      "due": 232,
-      "deferred": 289,
-      "selected": 1,
+      "due": 245,
+      "deferred": 276,
+      "selected": 10,
       "host_blocked": 0
     },
     "P2": {
       "eligible": 3563,
       "unseen": 834,
-      "due": 2118,
-      "deferred": 611,
-      "selected": 18,
-      "host_blocked": 844
+      "due": 2147,
+      "deferred": 582,
+      "selected": 8,
+      "host_blocked": 840
     },
     "P3": {
       "eligible": 9973,
-      "unseen": 7614,
-      "due": 891,
-      "deferred": 1468,
+      "unseen": 7554,
+      "due": 941,
+      "deferred": 1478,
       "selected": 61,
       "host_blocked": 350
     }
@@ -50,31 +50,31 @@
   "successful_rechecks": 20,
   "by_priority": {
     "P0": {
-      "tested": 20,
-      "passed": 20
+      "tested": 21,
+      "passed": 21
     },
     "P1": {
-      "tested": 1,
+      "tested": 10,
       "passed": 0
     },
     "P2": {
-      "tested": 18,
-      "passed": 1
+      "tested": 8,
+      "passed": 0
     },
     "P3": {
       "tested": 61,
-      "passed": 35
+      "passed": 41
     }
   },
   "failures": {
-    "timeout": 5,
-    "metadata_failed": 30,
-    "missing_av_stream": 7,
+    "metadata_failed": 22,
+    "missing_av_stream": 8,
+    "timeout": 6,
     "decode_failed": 2
   },
   "probe_lg_comparison": {
     "decoded_av_with_h264_buffering_warning": 3,
-    "lg_played_at_previous_test": 1,
+    "lg_played_at_previous_test": 0,
     "lg_played_but_strict_failed": 0,
     "lg_no_playback_at_previous_test": 0
   },
@@ -1994,7 +1994,7 @@
     "ZW - Religious": 1
   },
   "backup_preview_summary": {
-    "identities_tested": 3526,
+    "identities_tested": 3567,
     "with_primary": 1515,
     "with_two_backup_hosts": 34,
     "core": {
@@ -2018,10 +2018,12 @@
       },
       "IRIB3.ir": {
         "tested_variants": 2,
-        "latest_success_variants": 1,
-        "distinct_success_hosts": 1,
+        "latest_success_variants": 2,
+        "distinct_success_hosts": 2,
         "primary_candidate": "discovered-b44099cc383d1ce530fa74c1e6f1c0af4561581c4984aa10c6cf8b20c527bdca",
-        "backup_candidates": []
+        "backup_candidates": [
+          "discovered-0239fbdd8cb5eb8af01d0a88785e78c570757929966eeb913643925d7100234a"
+        ]
       },
       "IRIB1.ir": {
         "tested_variants": 2,
@@ -2142,20 +2144,20 @@
     "note": "Host diversity is not proof of independent origin or identical feed; preview only."
   },
   "quality_preview_summary": {
-    "feeds": 3526,
-    "with_options": 1533,
+    "feeds": 3567,
+    "with_options": 1532,
     "with_three_distinct_host_options": 35,
     "independent_origins_verified": false,
     "publication_approved": false
   },
   "media_recency_summary": {
-    "checked_at": "2026-12-14T10:15:07.696590+00:00",
+    "checked_at": "2026-12-14T12:15:41.774172+00:00",
     "feeds": 0,
     "recent_candidates": 0,
     "reserved_selected": 0,
     "playback_verified": false
   },
   "trigger": "workflow_dispatch",
-  "run_id": "49259056376",
-  "checked_at": "2026-12-14T09:54:24.825353+00:00"
+  "run_id": "49280134109",
+  "checked_at": "2026-12-14T11:54:22.593858+00:00"
 }
