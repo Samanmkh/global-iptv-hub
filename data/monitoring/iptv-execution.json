@@ -134,6 +134,20 @@
       "tested": 200,
       "passed": 103,
       "reason": "Scheduled processing resumed; job and Persist health history step completed successfully. Expected slot and sustained regularity not established."
+    },
+    {
+      "key": "probe:49208462952:success",
+      "workflow": "Probe streams",
+      "run_id": 49208462952,
+      "trigger": "workflow_dispatch",
+      "status": "completed",
+      "conclusion": "success",
+      "evidence": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/49208462952",
+      "progress_json_status": "confirmed",
+      "progress_checked_at": "2026-12-14T03:55:18.925433+00:00",
+      "tested": 100,
+      "passed": 42,
+      "reason": "Job and Persist health history step completed successfully; trigger confirmed by progress.json."
     }
   ],
   "persisted": {
