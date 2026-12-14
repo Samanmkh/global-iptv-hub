@@ -1,86 +1,86 @@
 {
-  "eligible": 14367,
-  "tested_this_run": 100,
-  "successful_this_run": 52,
-  "new_this_run": 54,
-  "retries_this_run": 46,
-  "unseen_remaining": 8796,
-  "historical_tested": 5585,
-  "historical_ever_successful": 3220,
+  "eligible": 14368,
+  "tested_this_run": 200,
+  "successful_this_run": 103,
+  "new_this_run": 120,
+  "retries_this_run": 80,
+  "unseen_remaining": 8677,
+  "historical_tested": 5705,
+  "historical_ever_successful": 3283,
   "queue_by_priority": {
     "P0": {
       "eligible": 312,
       "unseen": 0,
-      "due": 55,
-      "deferred": 257,
-      "selected": 15,
-      "host_blocked": 5
+      "due": 86,
+      "deferred": 226,
+      "selected": 54,
+      "host_blocked": 11
     },
     "P1": {
       "eligible": 521,
       "unseen": 0,
-      "due": 240,
-      "deferred": 281,
-      "selected": 17,
+      "due": 242,
+      "deferred": 279,
+      "selected": 19,
       "host_blocked": 0
     },
     "P2": {
       "eligible": 3563,
       "unseen": 834,
-      "due": 1904,
-      "deferred": 825,
-      "selected": 8,
+      "due": 1953,
+      "deferred": 776,
+      "selected": 3,
       "host_blocked": 834
     },
     "P3": {
-      "eligible": 9971,
-      "unseen": 8016,
-      "due": 498,
-      "deferred": 1457,
-      "selected": 60,
-      "host_blocked": 309
+      "eligible": 9972,
+      "unseen": 7963,
+      "due": 629,
+      "deferred": 1380,
+      "selected": 124,
+      "host_blocked": 319
     }
   },
   "source_candidate_priorities": {
     "P0": 312,
     "P1": 515,
     "P2": 3563,
-    "P3": 9971
+    "P3": 9972
   },
-  "successful_rechecks": 20,
+  "successful_rechecks": 40,
   "by_priority": {
     "P0": {
-      "tested": 15,
-      "passed": 5
+      "tested": 54,
+      "passed": 34
     },
     "P1": {
-      "tested": 17,
-      "passed": 1
+      "tested": 19,
+      "passed": 0
     },
     "P2": {
-      "tested": 8,
-      "passed": 8
+      "tested": 3,
+      "passed": 2
     },
     "P3": {
-      "tested": 60,
-      "passed": 38
+      "tested": 124,
+      "passed": 67
     }
   },
   "failures": {
-    "decode_failed": 12,
-    "metadata_failed": 23,
-    "timeout": 7,
-    "missing_av_stream": 6
+    "metadata_failed": 53,
+    "decode_failed": 25,
+    "missing_av_stream": 7,
+    "timeout": 12
   },
   "probe_lg_comparison": {
-    "decoded_av_with_h264_buffering_warning": 10,
-    "lg_played_at_previous_test": 5,
+    "decoded_av_with_h264_buffering_warning": 20,
+    "lg_played_at_previous_test": 6,
     "lg_played_but_strict_failed": 5,
     "lg_no_playback_at_previous_test": 0
   },
   "source_documents": 28,
   "source_errors": 0,
-  "unique_url_hashes": 22180,
+  "unique_url_hashes": 22186,
   "published": false,
   "playlist_selected": 0,
   "iran_stability": {
@@ -89,7 +89,8 @@
     "iran_passed": 4,
     "iran_paired_targets_tested": 0,
     "diagnostics": {
-      "unpaced_only_realtime_rate": 4
+      "unpaced_only_realtime_rate": 3,
+      "both_passed": 1
     }
   },
   "core_identity_coverage": {
@@ -142,12 +143,12 @@
     "AE - Documentary": 2,
     "AE - Entertainment": 4,
     "AE - General": 10,
-    "AE - Kids": 3,
+    "AE - Kids": 5,
     "AE - Movies": 2,
     "AE - Music": 3,
     "AE - National Geographic Group": 1,
     "AE - News": 6,
-    "AE - Nickelodeon Group": 1,
+    "AE - Nickelodeon Group": 3,
     "AE - Religious": 9,
     "AE - Sports": 7,
     "AE - Unclassified": 5,
@@ -439,13 +440,13 @@
     "CL - Comedy": 1,
     "CL - Culture": 10,
     "CL - Education": 6,
-    "CL - Entertainment": 12,
+    "CL - Entertainment": 13,
     "CL - General": 74,
     "CL - ITV Group": 1,
     "CL - Kids": 1,
     "CL - Lifestyle": 2,
     "CL - Movies": 1,
-    "CL - Music": 25,
+    "CL - Music": 26,
     "CL - News": 14,
     "CL - Religious": 12,
     "CL - Series": 3,
@@ -649,7 +650,7 @@
     "EN - Entertainment": 230,
     "EN - Football": 5,
     "EN - General": 307,
-    "EN - Kids": 138,
+    "EN - Kids": 140,
     "EN - Lifestyle": 56,
     "EN - Movies": 177,
     "EN - Music": 183,
@@ -859,7 +860,7 @@
     "HU - National Geographic Group": 2,
     "HU - News": 2,
     "HU - Nickelodeon Group": 3,
-    "HU - Religious": 3,
+    "HU - Religious": 4,
     "HU - Science": 1,
     "HU - Series": 2,
     "HU - Sports": 8,
@@ -899,7 +900,7 @@
     "IL - General": 2,
     "IL - News": 7,
     "IL - Religious": 3,
-    "IL - Unclassified": 3,
+    "IL - Unclassified": 4,
     "IN - 9X Media Group": 4,
     "IN - ABP Group": 6,
     "IN - Aastha Group": 8,
@@ -1497,7 +1498,7 @@
     "RO - RCS-RDS Group": 1,
     "RO - Religious": 5,
     "RO - Series": 3,
-    "RO - Sports": 16,
+    "RO - Sports": 17,
     "RO - Travel": 3,
     "RO - Unclassified": 26,
     "RS - Cooking": 1,
@@ -1924,7 +1925,7 @@
     "VN - VTVcab Group": 4,
     "VN - Vinh Long TV Group": 5,
     "WORLD - Football": 6,
-    "WORLD - Sports": 455,
+    "WORLD - Sports": 456,
     "WORLD - Sports - A21 Network": 1,
     "WORLD - Sports - Antena Group": 1,
     "WORLD - Sports - Antena TV Group": 1,
@@ -1994,9 +1995,9 @@
     "ZW - Religious": 1
   },
   "backup_preview_summary": {
-    "identities_tested": 3259,
-    "with_primary": 1486,
-    "with_two_backup_hosts": 41,
+    "identities_tested": 3343,
+    "with_primary": 1512,
+    "with_two_backup_hosts": 36,
     "core": {
       "IRIB1.ir": {
         "tested_variants": 2,
@@ -2142,20 +2143,20 @@
     "note": "Host diversity is not proof of independent origin or identical feed; preview only."
   },
   "quality_preview_summary": {
-    "feeds": 3259,
-    "with_options": 1507,
-    "with_three_distinct_host_options": 41,
+    "feeds": 3343,
+    "with_options": 1531,
+    "with_three_distinct_host_options": 36,
     "independent_origins_verified": false,
     "publication_approved": false
   },
   "media_recency_summary": {
-    "checked_at": "2026-12-14T00:15:14.709889+00:00",
+    "checked_at": "2026-12-14T01:35:59.422946+00:00",
     "feeds": 0,
     "recent_candidates": 0,
     "reserved_selected": 0,
     "playback_verified": false
   },
-  "trigger": "workflow_dispatch",
-  "run_id": "49181483238",
-  "checked_at": "2026-12-13T23:54:22.034548+00:00"
+  "trigger": "schedule",
+  "run_id": "49190082268",
+  "checked_at": "2026-12-14T01:12:32.989995+00:00"
 }
