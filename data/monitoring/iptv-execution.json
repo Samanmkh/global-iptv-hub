@@ -176,6 +176,20 @@
       "tested": 200,
       "passed": 111,
       "reason": "Job and Persist health history step completed successfully; trigger confirmed by progress.json. Run start time unavailable."
+    },
+    {
+      "key": "probe:49259056376:success",
+      "workflow": "Probe streams",
+      "run_id": 49259056376,
+      "trigger": "workflow_dispatch",
+      "status": "completed",
+      "conclusion": "success",
+      "evidence": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/49259056376",
+      "progress_json_status": "confirmed",
+      "progress_checked_at": "2026-12-14T09:54:24.825353+00:00",
+      "tested": 100,
+      "passed": 56,
+      "reason": "Job and Persist health history step completed successfully; trigger confirmed by progress.json. Run start time unavailable."
     }
   ],
   "persisted": {
