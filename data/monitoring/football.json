@@ -1395,7 +1395,15 @@
       "playback_verified": false,
       "probe_status": "unknown_not_checked",
       "lg_status": "unknown_not_checked",
-      "event_live_verified": false
+      "event_live_verified": false,
+      "event_status": "postponed",
+      "event_status_verified": true,
+      "event_status_evidence_urls": [
+        "https://www.lfafotbal.cz/clanek/1000-utkani-zlina-s-plzni-bylo-kvuli-hromadnemu-onemocneni-v-kadru-hostu-odlozeno",
+        "https://www.fczlin.com/aktuality/novinky/pondelni-utkani-s-viktorii-plzen-bylo-odlozeno.html"
+      ],
+      "rescheduled_kickoff_utc": null,
+      "event_status_note": "Original kickoff cancelled; not a technical playback failure."
     },
     {
       "key": "2026-12-14t20:00:00z|hull city|tottenham|bein sports 3|tr|www.stats-365.com",
@@ -1621,6 +1629,33 @@
       "watch_url_type": "official_service_homepage",
       "direct_m3u": null,
       "access": "free_to_air_tv_online_unverified",
+      "playback_verified": false,
+      "probe_status": "unknown_not_checked",
+      "lg_status": "unknown_not_checked",
+      "event_live_verified": false
+    },
+    {
+      "key": "2026-12-14t20:15:00z|benfica|braga|dazn|es|www.partidostv.com",
+      "home": "Benfica",
+      "away": "Braga",
+      "competition": "Primeira Liga",
+      "match_id": "11408",
+      "kickoff_utc": "2026-12-14T20:15:00Z",
+      "broadcaster": "DAZN",
+      "territory": "ES",
+      "commentary_language": null,
+      "coverage_type": "scheduled_live_match",
+      "status": "documented_lead",
+      "schedule_verified": false,
+      "evidence_url": "https://www.partidostv.com/partido/benfica-braga-138682",
+      "additional_evidence_urls": [
+        "https://www.mundodeportivo.com/guia-tv/equipo/benfica",
+        "https://www.slbenfica.pt/es-es/?language=264"
+      ],
+      "watch_url": "https://www.dazn.com/es-ES/",
+      "watch_url_type": "official_service_homepage",
+      "direct_m3u": null,
+      "access": "subscription",
       "playback_verified": false,
       "probe_status": "unknown_not_checked",
       "lg_status": "unknown_not_checked",
