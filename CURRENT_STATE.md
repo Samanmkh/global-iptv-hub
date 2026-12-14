@@ -18,6 +18,9 @@ The live collector now enrolls matching reviewed LG HLS feeds as P1 technical ca
 ## 2026-12-14 — Probe false-negative correction and football attribution
 Short Probe accepts a zero-exit decode with frames from both audio and video when the only diagnostic is the exact H.264 buffering SPS warning. Mixed or unknown errors, nonzero exit, and missing decoded audio or video still fail. If FFprobe returns nonzero for an exact URL previously reported played on LG, FFmpeg can directly validate it, while preserving a separate sanitized metadata failure record. Recent buffering-warning observations get priority within existing sustained-test limits. Football intake reports reviewed feed names, URL hashes, enrollment, selection, and short outcome; it does not add raw URLs or claim fixture playback. Nine local mocked playback cases passed and all three changed Python modules compiled. Fresh Actions and live sustained outcomes remain pending.
 
+## Probe #85 verification
+Manual Probe #85 (49244790535) passed CI and persisted: 111/200 short, sports 2/19, sustained 7/12 including Iran 4/4. Two live H.264 warning-only cases passed. Football report identified TRT Spor fixed variant as new to runtime inventory; none of the three matched feeds was selected for short Probe, leaving their new live outcomes pending.
+
 ## Hourly monitoring intake
 
 Read both [Football monitoring](https://chatgpt.com/c/6b1b627a-d488-83eb-8b3b-2b650ad11f52) and [IPTV execution monitoring](https://chatgpt.com/c/6b1b073e-8a64-83eb-880a-f291c52e8a70) on session startup and before decisions in their areas. Verify fixture leads and Actions alerts at source. Record new actionable evidence once in PROJECT_STATUS.md. See its Hourly monitoring intake entry for details.
