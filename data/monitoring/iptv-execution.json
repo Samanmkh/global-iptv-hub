@@ -120,6 +120,20 @@
       "evidence": "https://github.com/Samanmkh/global-iptv-hub/actions",
       "reason": "No scheduled run observed in latest 30 repository runs after expected time; permanent omission not established.",
       "progress_json_status": "latest snapshot is workflow_dispatch"
+    },
+    {
+      "key": "probe:49190082268:success",
+      "workflow": "Probe streams",
+      "run_id": 49190082268,
+      "trigger": "schedule",
+      "status": "completed",
+      "conclusion": "success",
+      "evidence": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/49190082268",
+      "progress_json_status": "confirmed",
+      "progress_checked_at": "2026-12-14T01:12:32.989995+00:00",
+      "tested": 200,
+      "passed": 103,
+      "reason": "Scheduled processing resumed; job and Persist health history step completed successfully. Expected slot and sustained regularity not established."
     }
   ],
   "persisted": {
