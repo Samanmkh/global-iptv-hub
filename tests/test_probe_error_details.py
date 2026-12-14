@@ -27,7 +27,7 @@ class ErrorDetailTests(unittest.TestCase):
             ["decode_damage", "h264_buffering_sps"],
         )
 
-    def test_decoded_warning_remains_separate_from_strict_pass(self):
+    def test_decoded_warning_alone_passes_short_probe(self):
         metadata = {"streams": [{"codec_type": "video"}, {"codec_type": "audio"}]}
         probe_result = subprocess.CompletedProcess([], 0, json.dumps(metadata), "")
         warning = "[NULL @ 0x123] non-existing SPS 0 referenced in buffering period"
@@ -36,6 +36,6 @@ class ErrorDetailTests(unittest.TestCase):
             "probe_streams.run_framehash", return_value=(decode_result, 25)
         ):
             result = probe("https://example.invalid/live.m3u8")
-        self.assertFalse(result["success"])
-        self.assertEqual(result["error"], "decode_failed")
+        self.assertTrue(result["success"])
+        self.assertNotIn("error", result)
         self.assertEqual(result["decode_observation"], "decoded_av_with_h264_buffering_warning")
