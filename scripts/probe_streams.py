@@ -82,7 +82,7 @@ def error_diagnostics(stderr, returncode):
         error_classes=sorted(k for k,terms in patterns.items() if any(t in text for t in terms)) or (["other"] if text.strip() else []),
         error_details=sorted(details))
 
-def probe(url, local=False):
+def probe(url, local=False, *, metadata_fallback=False):
     started=time.monotonic()
     protocols="file" if local else "http,https,tcp,tls"
     common=["-v","error","-protocol_whitelist",protocols]
@@ -91,10 +91,13 @@ def probe(url, local=False):
         p=run(["ffprobe",*common,"-rw_timeout","8000000","-analyzeduration","5000000","-probesize","5000000","-show_streams","-show_format","-of","json",url],20)
         result["metadata_ms"]=round((time.monotonic()-started)*1000)
         if p.returncode:
-            result.update(error_diagnostics(p.stderr,p.returncode))
-            result["error"]="metadata_failed"
-            return result
-        metadata=json.loads(p.stdout)
+            diagnostics = error_diagnostics(p.stderr, p.returncode)
+            if not metadata_fallback:
+                result.update(diagnostics)
+                result["error"] = "metadata_failed"
+                return result
+            result["metadata_diagnostics"] = diagnostics
+        metadata = {} if p.returncode else json.loads(p.stdout)
         streams=metadata.get("streams",[])
         video=next((s for s in streams if s.get("codec_type")=="video" and not s.get("disposition",{}).get("attached_pic")),{})
         audio=next((s for s in streams if s.get("codec_type")=="audio"),{})
@@ -109,11 +112,11 @@ def probe(url, local=False):
 
         # Track declarations are hints, not speech recognition.
         result["audio_language_tags"]=sorted({v.lower() for track in streams if track.get("codec_type")=="audio" for v in [track.get("tags",{}).get("language","")] if isinstance(v,str) and v.isascii() and v.isalpha() and len(v) in (2,3) and v.lower()!="und"})
-        if not video or not audio:
+        if not result.get("metadata_diagnostics") and (not video or not audio):
             result["error"]="missing_av_stream"
             return result
         # Frame hashes demonstrate that frames from both streams were actually decoded.
-        p,startup_ms=run_framehash(["ffmpeg","-nostdin",*common,"-rw_timeout","8000000","-i",url,"-map","0:v:0","-map","0:a:0","-t","8","-flush_packets","1","-f","framehash","-"],30)
+        p,startup_ms=run_framehash(["ffmpeg","-nostdin",*common,"-rw_timeout","8000000","-i",url,"-map","0:V:0","-map","0:a:0","-t","8","-flush_packets","1","-f","framehash","-"],30)
         frames=[x.split(",") for x in p.stdout.splitlines() if x and not x.startswith("#")]
         # Exact decoded frame hashes can corroborate identical content, never identity.
         # Retain only bounded hash samples, not copyrighted frames or audio.
@@ -124,8 +127,10 @@ def probe(url, local=False):
         result["video"]=result["video_frames"]>0
         result["audio"]=result["audio_frames"]>0
         result.update(error_diagnostics(p.stderr,p.returncode))
-        result["success"]=p.returncode==0 and result["video"] and result["audio"] and not p.stderr.strip()
-        if p.returncode == 0 and result["video"] and result["audio"] and result["error_details"] == ["h264_buffering_sps"]:
+        decoded = p.returncode == 0 and result["video"] and result["audio"]
+        warning_only = result["error_details"] == ["h264_buffering_sps"]
+        result["success"] = decoded and (not p.stderr.strip() or warning_only)
+        if decoded and warning_only:
             result["decode_observation"] = "decoded_av_with_h264_buffering_warning"
         if result["success"]:
             from ranking import decoded_frame_rate
@@ -206,8 +211,13 @@ def main():
         results=[]
         observations_document = json.loads((ROOT/"data/tv_observations.json").read_text())
         lg_observations = observations_document.get("lg_favorites_observations", {})
+        def probe_row(row):
+            url = row["url"]
+            observed = lg_observations.get(hashlib.sha256(url.encode()).hexdigest(), {})
+            return probe(url, metadata_fallback=observed.get("status") == "played")
+
         with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
-            for row,result in zip(batch,pool.map(lambda r:probe(r["url"]),batch)):
+            for row,result in zip(batch,pool.map(probe_row,batch)):
                 db.execute("INSERT INTO checks(stream_id,checked_at,success,result) VALUES(?,?,?,?)",(row["id"],dt.datetime.now(dt.timezone.utc).isoformat(),int(result["success"]),json.dumps(result)))
                 url_hash = hashlib.sha256(row["url"].encode()).hexdigest()
                 if url_hash in lg_observations:
@@ -234,6 +244,21 @@ def main():
     report={"capacity":args.limit,"schedule":schedule,"workers":MAX_WORKERS,"eligible":len(selected),"tested":len(results),"successful":sum(r["success"] for r in results),"results":results,"history":history,"rankings":rankings,"status":"completed" if results else "no_due_candidates","published_streams":0}
     (ROOT/"reports").mkdir(exist_ok=True)
     (ROOT/"reports/health_summary.json").write_text(json.dumps(report,indent=2)+"\n")
+    collection = ROOT / "reports/collection_summary.json"
+    if collection.exists():
+        intake = json.loads(collection.read_text()).get("football_monitor_intake", {})
+        results_by_hash = {
+            hashlib.sha256(row["url"].encode()).hexdigest(): result
+            for row, result in zip(batch, results)
+        }
+        for feed in intake.get("feeds", []):
+            result = results_by_hash.get(feed["url_hash"])
+            feed["short_probe"] = (
+                "not_selected" if result is None else "passed" if result["success"] else "failed"
+            )
+            if result and not result["success"]:
+                feed["probe_error"] = result.get("error")
+        report["football_monitor_intake"] = intake
     # Preview only: group exact channel IDs, keep separate host candidates and no raw URLs.
     from backup_ranking import choose_hosts
     observations=json.loads((ROOT/"data/tv_observations.json").read_text())["observations"]
