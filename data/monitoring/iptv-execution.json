@@ -372,6 +372,44 @@
       "started_at": "2026-12-14T07:07:52Z",
       "evidence": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/49232618492",
       "progress_json_status": "not applicable"
+    },
+    {
+      "key": "probe:49353393115:success",
+      "workflow": "Probe streams",
+      "run_id": 49353393115,
+      "trigger": "workflow_dispatch",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-14T17:53:46Z",
+      "evidence": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/49353393115",
+      "progress_json_status": "confirmed",
+      "progress_checked_at": "2026-12-14T17:54:29.703277Z",
+      "tested": 100,
+      "passed": 54
+    },
+    {
+      "key": "vod:49368689773:in_progress",
+      "workflow": "Refresh VOD catalog",
+      "run_id": 49368689773,
+      "trigger": "workflow_dispatch",
+      "status": "in_progress",
+      "conclusion": null,
+      "started_at": "2026-12-14T19:07:52Z",
+      "evidence": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/49368689773",
+      "progress_json_status": "not applicable"
+    },
+    {
+      "key": "probe:2026-12-14T17:23:00Z:scheduled_overdue",
+      "workflow": "Probe streams",
+      "run_id": null,
+      "trigger": "schedule",
+      "status": "overdue_not_observed",
+      "expected_at": "2026-12-14T17:23:00Z",
+      "observed_at": "2026-12-14T19:10:29Z",
+      "last_observed_scheduled_run_id": 49328242483,
+      "evidence": "https://github.com/Samanmkh/global-iptv-hub/actions",
+      "reason": "No scheduled Probe streams run after expected slot in latest 30 repository runs covering the slot; permanent omission not established.",
+      "progress_json_status": "latest snapshot is workflow_dispatch"
     }
   ],
   "persisted": {
