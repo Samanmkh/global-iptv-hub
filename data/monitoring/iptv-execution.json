@@ -912,6 +912,32 @@
       "progress_json_status": "confirmed",
       "tested": 200,
       "passed": 122
+    },
+    {
+      "key": "probe:49599398193:failure",
+      "workflow": "Probe streams",
+      "run_id": 49599398193,
+      "trigger": "workflow_dispatch",
+      "status": "completed",
+      "conclusion": "failure",
+      "started_at": "2026-12-15T17:12:47Z",
+      "evidence": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/49599398193",
+      "reason": "GitHub Jobs confirms failure at python -m unittest discover -s tests -v; probe and Persist health history skipped. Specific failing assertion not verified.",
+      "progress_json_status": "not persisted; persistence step skipped"
+    },
+    {
+      "key": "probe:49600073029:success",
+      "workflow": "Probe streams",
+      "run_id": 49600073029,
+      "trigger": "workflow_dispatch",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-15T17:15:54Z",
+      "evidence": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/49600073029",
+      "reason": "GitHub Jobs confirms all steps succeeded including unit tests and Persist health history; main progress.json matches run ID and trigger.",
+      "progress_json_status": "confirmed",
+      "tested": 20,
+      "passed": 13
     }
   ],
   "persisted": {
