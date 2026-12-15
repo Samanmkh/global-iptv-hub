@@ -106,6 +106,8 @@ def main():
     path = Path(__file__).resolve().parents[1] / "data/monitoring/football.json"
     curated = json.loads(path.read_text())["findings"] if path.exists() else []
     supplement(report, now, fixture, curated, payload=payload)
+    from fixture_guide import write_guide
+    write_guide(path.parents[2], OUTPUT, fixture, curated, report, now)
     print("Football evidence:", report["by_source"], "fallback:", report.get("fallback_status"))
     write("football.json", report)
 

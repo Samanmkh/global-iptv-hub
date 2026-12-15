@@ -7,6 +7,8 @@ on:
       - 'scripts/independent_monitor_report.py'
       - 'scripts/archive_monitoring.py'
       - 'scripts/monitor_football.py'
+      - 'scripts/fixture_guide.py'
+      - 'config/fixture_listings.json'
   workflow_dispatch:
   workflow_run:
     workflows: ["Refresh football fixtures"]
@@ -82,7 +84,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: independent-iptv-monitoring
-          path: monitoring/*.json
+          path: |
+            monitoring/*.json
+            monitoring/football-guide.md
           retention-days: 7
           if-no-files-found: error
       - name: File new scheduled execution alerts
@@ -127,6 +131,10 @@ jobs:
             git checkout --detach FETCH_HEAD
             python3 scripts/archive_monitoring.py "$RUNNER_TEMP/reports" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
             git add -f -- data/monitoring/independent-history.json
+            if [ -s "$RUNNER_TEMP/reports/football-guide.md" ]; then
+              cp "$RUNNER_TEMP/reports/football-guide.md" data/monitoring/football-guide.md
+              git add -f -- data/monitoring/football-guide.md
+            fi
             if git diff --cached --quiet; then exit 0; fi
             git commit -m "Archive IPTV monitor run $GITHUB_RUN_ID attempt $GITHUB_RUN_ATTEMPT"
             if git push origin HEAD:refs/heads/main; then exit 0; fi
