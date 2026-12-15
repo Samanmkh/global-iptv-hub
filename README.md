@@ -10,7 +10,7 @@ Start with [Current state](CURRENT_STATE.md) for the latest verified results and
 
 - [Combined test playlist](https://raw.githubusercontent.com/Samanmkh/global-iptv-hub/main/global-test.m3u)
 - [Stable test subset](https://raw.githubusercontent.com/Samanmkh/global-iptv-hub/main/global-stable-test.m3u)
-- [SS IPTV delivery endpoint](https://global-iptv-player.cyrusdylman1.workers.dev/ssiptv.m3u) — deployed revision still needs verification.
+- [SS IPTV delivery endpoint](https://global-iptv-player.cyrusdylman1.workers.dev/ssiptv.m3u) — all 4,394 entries matched main in the [16 December delivery audit](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49663972190).
 
 ## Monitoring
 
