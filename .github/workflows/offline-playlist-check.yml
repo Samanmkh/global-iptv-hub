@@ -1,0 +1,42 @@
+name: Offline playlist check
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tools/GEM-Local.html', '.github/workflows/offline-playlist-check.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test local selection and export in headless Chrome
+        run: |
+          cp tools/GEM-Local.html "$RUNNER_TEMP/local.html"
+          cat >> "$RUNNER_TEMP/local.html" <<'END'
+          <script>
+          (async()=>{
+            let count=0;
+            const transfer=new DataTransfer();
+            const sample=['IR - GEM Film','GEM TV +','GEM Series FHD','IR - GEM Series Plus HD','GEM Drama','GEM Shopping Network','9Gem'];
+            const data=sample.map((x,i)=>'#EXTINF:-1,'+x+'\nhttps://example.invalid/'+i+'\n').join('');
+            transfer.items.add(new File([data],'sample.m3u'));
+            el('src').files=transfer.files;
+            await el('src').onchange();
+            if(document.querySelectorAll('#list input').length!==5||output().length!==54)throw Error('merge');
+            const original=URL.createObjectURL;
+            URL.createObjectURL=blob=>{count=blob.size;return original(blob)};
+            el('save').click();
+            if(count<1000)throw Error('export');
+            el('mix').checked=false;
+            if(output().length!==5||!output().some(x=>x.title==='GEM Series + (HD)'))throw Error('selection');
+            document.title="LOCAL_TEST_PASSED";
+          })()
+          </script>
+          END
+          google-chrome --headless --disable-gpu --disable-background-networking --virtual-time-budget=8000 --dump-dom "file://$RUNNER_TEMP/local.html" > "$RUNNER_TEMP/check.out"
+          grep -q '<title>LOCAL_TEST_PASSED</title>' "$RUNNER_TEMP/check.out"

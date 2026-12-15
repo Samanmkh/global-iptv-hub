@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GEM | فهرست شخصی</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:760px;padding:24px 16px 50px;background:#101720;color:#eef6fc;font:16px/1.95 Tahoma,Arial,sans-serif}header{color:#5ce8c8;font:bold 13px Arial;letter-spacing:2px}
+h1{font-size:26px;margin:16px 0 4px}p{margin:4px 0 12px;color:#c6d5e4}section{background:#1a2635;border-radius:16px;padding:18px;margin-top:16px}input[type=file]{width:100%;direction:ltr;margin:10px 0;padding:14px;border:1px dashed #73a4ba;border-radius:10px}button,input::file-selector-button{color:#11242a;background:#60e4c5;border:0;border-radius:8px;padding:9px 13px;font:inherit;cursor:pointer}button:disabled{opacity:.4}label{display:block;cursor:pointer}input{accent-color:#48dec2}#list{max-height:295px;overflow:auto;font:15px/2.2 Arial;overflow-wrap:anywhere}#list label{border-bottom:1px solid #344557;padding:4px}strong,output{color:#71e9d1}aside{color:#ffda9a;font-size:14px;margin:12px 0}small{color:#b2c6d9}button{width:100%;font-weight:bold}
+</style>
+<header dir="ltr">GLOBAL IPTV HUB &nbsp; / &nbsp; PRIVATE</header>
+<h1>شبکه‌های GEM در فهرست شخصی</h1>
+<p>فقط برای فایل رسمی اشتراک خودت که اجازهٔ استفاده در پلیر خارجی دارد. ابزار آفلاین است و فایل را جایی نمی‌فرستد.</p>
+<section><strong>۱. فایل اشتراک را انتخاب کن</strong>
+<input aria-label="فایل اشتراک" id="src" type="file" accept=".m3u,.m3u8,.txt">
+<small>فایل فهرست شبکه‌ها با فرمت M3U یا M3U8 لازم است. نیازی به وارد کردن رمز یا توکن نیست.</small>
+<div><output id="msg" aria-live="polite"></output></div>
+<div id="list" dir="ltr"></div></section>
+<section><strong>۲. خروجی برای SS IPTV</strong>
+<label><input type="checkbox" id="mix" checked> ۴۹ ورودی فعلی Iran - All را هم اضافه کن</label>
+<small>نسخهٔ ثابت ۱۶ دسامبر ۲۰۲۶ است. پلی‌لیست اصلی و به‌روزرسانی خودکار آن دست‌نخورده می‌مانند.</small>
+<aside>خروجی شامل آدرس‌های خصوصی اشتراک است و ممکن است اطلاعات ورود داشته باشد. آن را منتشر نکن. بارگذاری در ویرایشگر SS IPTV فایل را به آن سرویس می‌دهد و فهرست داخلی قبلی پخش زنده را جایگزین می‌کند.</aside>
+<output id="stats"></output>
+<button id="save" disabled>ذخیرهٔ فهرست شخصی</button></section>
+<script>
+"use strict";
+const base="#EXTINF:-1 tvg-type=\"live\" tvg-id=\"4e889d31cdfcfbb59c01d7b4ee9479e7fa4abb47347bb103ee994eed4da098ea\" group-title=\"Iran - All\",247 Box TV [4e889d31]\nhttps://hls.247box.live/hls/stream.m3u8\n#EXTINF:-1 tvg-type=\"live\" tvg-id=\"8878da076dbdae78d92db6d9dcb9b51dbe7f86d5f4df7db0a624a31104c9e826\" group-title=\"Iran - All\",4U Family [8878da07]\nhttps://familyhls.4utv.live/hls/stream.m3u8\n#EXTINF:-1 tvg-type=\"live\" tvg-id=\"8f12561a7500b6671fdea74df8baa514cfec21729ab6876d151509fd5d77be6d\" group-title=\"Iran - All\",4U Plus [8f12561a]\nhttps://bravoohls.wns.live/hls/stream.m3u8\n#EXTINF:-1 tvg-type=\"live\" tvg-id=\"17de203d858346c7672ec39d72a68edeec9d10e24daaed81bd0e51b05e5f6d18\" group-title=\"Iran - All\",4U TV [17de203d]\nhttps://hls.4utv.live/hls/stream.m3u8\n#EXTINF:-1 tvg-type=\"live\" tvg-id=\"7a14bd3281a71731590a521b8a8cbd8a77be908826cc91ed0fd7e66aeb48fdc6\" group-title=\"Iran - All\",AFRA Film [7a14bd32]\nhttps://afrafhls.wns.live/hls/stream.m3u8\n#EXTINF:-1 tvg-type=\"live\" tvg-id=\"7c1c871a29e6d1bd924bf686ec2c59ee37729ea05ca33d940ab2d846a348a271\" group-title=\"Iran - All\",AFRA Series [7c1c871a]\nhttps://afrashls.wns.live/hls/stream.m3u8\n#EXTINF:-1 tvg-type=\"live\" tvg-id=\"9debc3f184da51b55388c19564f9756640b0a6ecbf821afdd48df41c161a64c9\" group-title=\"Iran - All\",Arax TV [9debc3f1]\nhttps://araxhls.wns.live/hls/stream.m3u8\n#EXTINF:-1 tvg-type=\"live\" tvg-id=\"d8ad4e8da723bf7710bc26d67a31933835b8b0955ad4db063692694c7aef285c\" group-title=\"Iran - All\",Arko TV [d8ad4e8d]\nhttps://arkhls.wns.live/hls/stream.m3u8\n#EXTINF:-1 tvg-type=\"live\" tvg-id=\"03275cb260784ade57c93bcefbbe57a7e8e977e42d94e8c605eb73f3ffdffdd5\" group-title=\"Iran - All\",Arvan TV [03275cb2]\nhttps://me2hls.wns.live/hls/stream.m3u8\n#EXTINF:-1 tvg-type=\"live\" tvg-id=\"556ce4c1d459750b2eb4b85a214d92be6ea8fcd7064cfd27c786992034c9f392\" group-title=\"Iran - All\",AVA Family [556ce4c1]\nhttps://familyhls.avatv.live/hls/stream.m3u8\n#EXTINF:-1 tvg-type=\"live\" tvg-id=\"03ca652a1ae0a675e050fe20e4eb8c876711a5827f7d4b1397803d4a1cf59482\" group-title=\"Iran - All\",AVA Series [03ca652a]\nhttps://avaserieshls.wns.live/hls/stream.m3u8\n#EXTINF:-1 tvg-type=\"live\" tvg-id=\"75e119fe0ad1a56ee148500c16b8ee7a11d1cbc406249ca762f3a1f6faf3101c\" group-title=\"Iran - All\",Cafe Film [75e119fe]\nhttps://cafefhls.wns.live/hls/stream.m3u8\n#EXTINF:-1 tvg-type=\"live\" tvg-id=\"1c06c4ed8b4868163d53326c85542624ab8087725cf007182ae7bced6a229add\" group-title=\"Iran - All\",Classic TV [1c06c4ed]\nhttps://clshls.wns.live/hls/stream.m3u8\n#EXTINF:-1 tvg-type=\"live\" tvg-id=\"0d4a1183fa2c9d19a608c5b80a4029c3637a378bd4051866ea914b0d1effdfc9\" group-title=\"Iran - All\",Datis TV [0d4a1183]\nhttps://ronhls.wns.live/hls/stream.m3u8\n#EXTINF:-1 tvg-type=\"live\" tvg-id=\"3205aefb3d560de3af05860824779ff5f3d0b5d387ebd66e59c1e371bf75a4d1\" group-title=\"Iran - All\",Datis TV [3205aefb]\nhttps://dathls.wns.live/hls/stream.m3u8\n#EXTINF:-1 tvg-type=\"live\" tvg-id=\"e21e9f707d4bac7f016e29f01f7ad54659f64d9048bc2d48bade272538a2b429\" group-title=\"Iran - All\",FX 1 [e21e9f70]\nhttps://fxhls.wns.live/hls/stream.m3u8\n#EXTINF:-1 tvg-type=\"live\" tvg-id=\"b267f60af291317335225195b5f195eea75ee4cd4758cd32df16f4b7f7cd83b3\" group-title=\"Iran - All\",FX 1 (480p) [b267f60a]\nhttps://fxhls.wns.live/hls/stream_ssd.m3u8\n#EXTINF:-1 tvg-type=\"live\" tvg-id=\"56afa399417f2d92fdde32d4c3c7bdfe684b5460959e3fa38edcd3672307105f\" group-title=\"Iran - All\",FX 2 [56afa399]\nhttps://toonixhls.wns.live/hls/stream.m3u8\n#EXTINF:-1 tvg-type=\"live\" tvg-id=\"c992c65af21469bb7369371b9ee5f0e01b584177952a3e2a129db7c7ae05991b\" group-title=\"Iran - All\",Gold Star [c992c65a]\nhttps://moviethls.wns.live/hls/stream.m3u8\n#EXTINF:-1 tvg-type=\"live\" tvg-id=\"1f807216f86660c98d11b7bc483d9054beb0d00d495c29b29de5583938345ed2\" group-title=\"Iran - All\",Grand Cinema [1f807216]\nhttps://gcinemahls.wns.live/hls/stream.m3u8\n#EXTINF:-1 tvg-type=\"live\" tvg-id=\"2f957430a211ea85b7ccaf5798127924391ad5654b2310c9bdb835124b0f5695\" group-title=\"Iran - All\",Maah TV [2f957430]\nhttps://hls.maahtv.live/hls/stream.m3u8\n#EXTINF:-1 tvg-type=\"live\" tvg-id=\"98992a6475010cd793e3c2234244418ad7af215aabf58906b672bc1e505dbda9\" group-title=\"Iran - All\",MBC Persia [98992a64]\nhttps://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-persia/818ee8e4b592dc497608f066d825bfb4/index.m3u8\n#EXTINF:-1 tvg-type=\"live\" tvg-id=\"05fb070a9a3eefb969d888408f97f4bc07e632c364b5be2feb421a92535c3b2a\" group-title=\"Iran - All\",MBC Persia (alternate) [05fb070a]\nhttps://hls.mbcpersia.live/hls/stream.m3u8\n#EXTINF:-1 tvg-type=\"live\" tvg-id=\"66ca3d8500430c97a4ddbf05a8402c3d1186820f92b9a5f9ccf4cbdad4a4ed33\" group-title=\"Iran - All\",Meta Film TV [66ca3d85]\nhttps://metafilmhls.wns.live/hls/stream.m3u8\n#EXTINF:-1 tvg-type=\"live\" tvg-id=\"d2d930ae8f0e483a9ac4bcdaa3334ed3eacb195b939868dfcc981f884ad2b470\" group-title=\"Iran - All\",Net TV [d2d930ae]\nhttps://nethls.wns.live/hls/stream.m3u8\n#EXTINF:-1 tvg-type=\"live\" tvg-id=\"2fef9b076d0f17636ef867687483f182ea11776289ceeee38358978b66513dad\" group-title=\"Iran - All\",Novin TV [2fef9b07]\nhttps://stream.novin.live/hls/playlist.m3u8\n#EXTINF:-1 tvg-type=\"live\" tvg-id=\"c49bb0a93661e40cb625826c77388e6f0343392871d95db32f7f7f829dce916b\" group-title=\"Iran - All\",OXIR TV [c49bb0a9]\nhttps://hls.oxir.live/hls/stream.m3u8\n#EXTINF:-1 tvg-type=\"live\" tvg-id=\"16546f3f1a8f944d5da164aa7be3afbc31fede5946f6f34e56443d7063e7e7e7\" group-title=\"Iran - All\",Payam Javan TV [16546f3f]\nhttps://uni01rtmp.tulix.tv/kensecure/pjtv.stream/playlist.m3u8\n#EXTINF:-1 tvg-type=\"live\" tvg-id=\"fe84cccd4dfde6ededd398a6a7be5216dac2b392d635926d959692df54bfed9f\" group-title=\"Iran - All\",Persiana China [fe84cccd]\nhttps://chinahls.persiana.live/hls/stream.m3u8\n#EXTINF:-1 tvg-type=\"live\" tvg-id=\"9b02a1c5e573eb8eeda6be5b7bd33fdf16fd6d00275edc0b973be7e978759aa6\" group-title=\"Iran - All\",Persiana Cinema [9b02a1c5]\nhttps://cinehls.persiana.live/hls/stream.m3u8\n#EXTINF:-1 tvg-type=\"live\" tvg-id=\"9e8718bf5fd2724f3fa731c6d08216b8638945a7905114edad99f732c24394ff\" group-title=\"Iran - All\",Persiana Comedy [9e8718bf]\nhttps://comedyhls.persiana.live/hls/stream.m3u8\n#EXTINF:-1 tvg-type=\"live\" tvg-id=\"8851089efeb8b4893d445092068a36a8ae613d1bcc1f236cc435e6fd71755213\" group-title=\"Iran - All\",Persiana Docs [8851089e]\nhttps://scihls.persiana.live/hls/stream.m3u8\n#EXTINF:-1 tvg-type=\"live\" tvg-id=\"9ac16b56af9620f8a3b9d0de41d5c6b708bbaaee3609cabc9715d95a16b75d85\" group-title=\"Iran - All\",Persiana Family [9ac16b56]\nhttps://familyhls.persiana.live/hls/stream.m3u8\n#EXTINF:-1 tvg-type=\"live\" tvg-id=\"a0b9a94ef726c0e46ebd8e77a04ec089cc42e18a76465682a7b68e3de5ed7c67\" group-title=\"Iran - All\",Persiana Fight [a0b9a94e]\nhttps://fighthls.persiana.live/hls/stream.m3u8\n#EXTINF:-1 tvg-type=\"live\" tvg-id=\"b2fc09dd4613a04b38d4ddfdb0801f85761f68511aa597a4a7e858b31c37e956\" group-title=\"Iran - All\",Persiana Iranian [b2fc09dd]\nhttps://irhls.persiana.live/hls/stream.m3u8\n#EXTINF:-1 tvg-type=\"live\" tvg-id=\"566b817d3259ed6480e48402f3e09ca6ef2539c4a631a77b43dbb77389e34bad\" group-title=\"Iran - All\",Persiana Junior [566b817d]\nhttps://junhls.persiana.live/hls/stream.m3u8\n#EXTINF:-1 tvg-type=\"live\" tvg-id=\"b1c0aebc858ad6bb3ccac8a241690d92c136434034c41c00f69e68a724ff2799\" group-title=\"Iran - All\",Persiana Korea [b1c0aebc]\nhttps://korhls.persiana.live/hls/stream.m3u8\n#EXTINF:-1 tvg-type=\"live\" tvg-id=\"3f67f0ad29be5f1311aa189a59bbf53b6d838df2ac0986d9f3ef5b8999ac4f2b\" group-title=\"Iran - All\",Persiana Medical [3f67f0ad]\nhttps://phd2hls.persiana.live/hls/stream.m3u8\n#EXTINF:-1 tvg-type=\"live\" tvg-id=\"ffe5d956c48a21241c4a2825eafcb6e766b039ec2eaceb33a22958233166f4fa\" group-title=\"Iran - All\",Persiana Nostalgia [ffe5d956]\nhttps://noshls.persiana.live/hls/stream.m3u8\n#EXTINF:-1 tvg-type=\"live\" tvg-id=\"e27a774057cfc1460a5e8625466d3dd477135ccdaa45874cb0e2f18f01c57382\" group-title=\"Iran - All\",Persiana Plus [e27a7740]\nhttps://euhls.persiana.live/hls/stream.m3u8\n#EXTINF:-1 tvg-type=\"live\" tvg-id=\"cd20a7a720fb5ba5288da45d86734abc76ffcee0d5a13ac7173be4d93504931c\" group-title=\"Iran - All\",Persiana Series [cd20a7a7]\nhttps://onehls.persiana.live/hls/stream.m3u8\n#EXTINF:-1 tvg-type=\"live\" tvg-id=\"06e9011ba5d7b7515336544ce04e7080afe887521c1071de5a4bb0351c4daca4\" group-title=\"Iran - All\",Persiana Travel [06e9011b]\nhttps://mardomhls.wns.live/hls/stream.m3u8\n#EXTINF:-1 tvg-type=\"live\" tvg-id=\"5dcb0c6fab2ee1356217b5223a4780e1a098c3a83ca515a34f3de9a958e3a6b3\" group-title=\"Iran - All\",Persiana Travel [5dcb0c6f]\nhttps://ptravelhls.persiana.live/hls/stream.m3u8\n#EXTINF:-1 tvg-type=\"live\" tvg-id=\"a607efbc3d033688bf01475a0e313d7f080ffe517aaa83f2f2d6f2efb39fc45e\" group-title=\"Iran - All\",Persiana Turkiye [a607efbc]\nhttps://turkhls.persiana.live/hls/stream.m3u8\n#EXTINF:-1 tvg-type=\"live\" tvg-id=\"6dc21e70a3c04029d3894b681216fb3b9349034922299343d7103640c5a4f6ba\" group-title=\"Iran - All\",Persiana Voyage [6dc21e70]\nhttps://voyhls.persiana.live/hls/stream.m3u8\n#EXTINF:-1 tvg-type=\"live\" tvg-id=\"923d26f786102f3b82c8bf9f169530a598dfe7eafcdd7f3abc596b7d0cfcfd08\" group-title=\"Iran - All\",SL 1 [923d26f7]\nhttps://slonehls.wns.live/hls/stream.m3u8\n#EXTINF:-1 tvg-type=\"live\" tvg-id=\"94b8d72cf35f61a754c18c943a29eeb0049da4135c4b21fd795b8ad401c5280a\" group-title=\"Iran - All\",SL 2 [94b8d72c]\nhttps://sltwohls.wns.live/hls/stream.m3u8\n#EXTINF:-1 tvg-type=\"live\" tvg-id=\"e5d548c9816b79205e6624a8d5d13f0241cdd5bd330a39f7575f27a4ff886a80\" group-title=\"Iran - All\",TV ITN [e5d548c9]\nhttps://itnhls.wns.live/hls/stream.m3u8\n#EXTINF:-1 tvg-type=\"live\" tvg-id=\"179c2e407aa62a64a1c3ff00ae7190a489be568123949cb707553f9b63b2a363\" group-title=\"Iran - All\",YourTime TV [179c2e40]\nhttps://live.yourtime.tv/hls/stream.m3u8\n";
+const names=["GEM 24B","GEM Arabia","GEM AZ","GEM Bollywood","GEM Classic","GEM Comedy","GEM Documentary","GEM Drama","GEM Drama +","GEM Entertainment","GEM Film","GEM Fit","GEM Food","GEM Junior","GEM Kids","GEM Latino","GEM Life","GEM Mifa","GEM Mifa +","GEM Modern Economy","GEM Nature","GEM Onyx","GEM Pixel","GEM River","GEM River +","GEM Rubix","GEM Rubix +","GEM Series","GEM Series +","GEM Sport","GEM TV","GEM TV +"];
+const el=id=>document.getElementById(id);
+const slug=s=>s.toLowerCase().replace(/\+/g,'plus').replace(/[^a-z0-9]/g,'');
+const aliases=new Map(names.map(n=>[slug(n),n]));
+function parse(text,personal){
+ const seen=new Set(), rows=[]; let name='',blocked=false,skipped=0;
+ for(const raw of text.split(/\r?\n/)){
+  const line=raw.trim();
+  if(!line)continue;
+  if(line.startsWith('#EXTINF:')){
+   const m=line.match(/^(?:[^",]|"[^"]*")*,(.*)$/);
+   name=m?m[1].trim():'';
+   blocked=/tvg-type="(?:movie|serie|series|vod)"/i.test(line);
+   continue;
+  }
+  if(line.startsWith('#')){
+   if(/^#(?:KODIPROP|EXTVLCOPT|EXT-X-KEY|EXTHTTP)/i.test(line))blocked=true;
+   continue;
+  }
+  const title=name; name='';
+  if(!title || seen.has(line))continue;
+  let display=title;
+  if(personal){
+    const cleaned=title.replace(/^(?:(?:IR|IRAN|FARSI|PERSIAN|TR)\s*[-:|]\s*)+/i,'').replace(/^\s*\|IR\|\s*/i,'');
+    const plain=cleaned.replace(/(?:[\s_|()[\].-]*(?:FHD|UHD|4K|HD|SD|HEVC|H\.?265|H\.?264|1080P|720P|480P|BACKUP|SERVER\s*\d+)[\s_|()[\].-]*)+$/i,'');
+    const match=aliases.get(slug(plain));
+    if(!match){if(/^gem/i.test(cleaned))skipped++;continue}
+    const tags=cleaned.slice(plain.length).match(/FHD|UHD|4K|HD|SD|HEVC|H\.?265|H\.?264|1080P|720P|480P|BACKUP|SERVER\s*\d+/gi);
+    display=match+(tags?' ('+tags.join(' ')+')':'');
+  }
+  if(blocked || !/^https?:\/\/[^\s|<>]+$/i.test(line) || /\/(?:movie|series)\//i.test(line)){skipped++;continue}
+  try{new URL(line)}catch{skipped++;continue}
+  seen.add(line); rows.push({title:display,url:line});
+ }
+ return {rows,skipped};
+}
+let options=[],version=0;
+function output(){
+ const rows=options.filter(x=>x.box.checked).map(x=>x.row);
+ el('save').disabled=!rows.length;
+ return [...new Map(rows.concat(el('mix').checked?parse(base,false).rows:[]).map(r=>[r.url,r])).values()].sort((a,b)=>a.title.localeCompare(b.title,'en',{numeric:true}));
+}
+function update(){
+ const rows=output();el('stats').textContent=el('save').disabled?'':rows.length+' ورودی در Iran - All';
+}
+el('src').onchange=async()=>{
+ const v=++version;options=[];el('list').replaceChildren();update();
+ const file=el('src').files[0]; if(!file)return;
+ if(file.size>64000000){el('msg').textContent='فایل بزرگ‌تر از ۶۴ مگابایت است.';return}
+ try{
+ const {rows,skipped}=parse(await file.text(),true);
+ if(v!==version)return;
+ const counts=new Map();
+ for(const row of rows){
+  const n=(counts.get(row.title)||0)+1;counts.set(row.title,n);
+  if(n>1)row.title+=' #'+n;
+  const label=document.createElement('label'),box=document.createElement('input');
+  box.type='checkbox';box.checked=true;box.onchange=update;
+  label.append(box,document.createTextNode(' '+row.title));el('list').append(label);options.push({row,box});
+ }
+ el('msg').textContent=(rows.length?rows.length+' ورودی GEM پیدا شد.':'ورودی سازگار پیدا نشد.')+' موارد رد شده یا نامشخص: '+skipped;
+ update();
+ }catch{el('msg').textContent='خواندن فایل ممکن نشد.'}
+};
+el('mix').onchange=update;
+el('save').onclick=()=>{
+ const text='#EXTM3U\n'+output().map(x=>'#EXTINF:-1 tvg-type="live" group-title="Iran - All",'+x.title+'\n'+x.url+'\n').join('');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'application/octet-stream'}));a.download='Iran-All-private.m3u';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+};
+</script></html>
