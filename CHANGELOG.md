@@ -1,5 +1,9 @@
 # Changelog
 
+## 16 December 2026 — Scheduler audit
+
+Added read-only workflow 141c3b2 and identified client 3e3251c. [Audit 49663972190](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49663972190) confirmed delivery parity and sparse native schedules. See [current state](CURRENT_STATE.md).
+
 ## Monitoring and system review · 16 December 2026
 
 [Run 49662798679](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49662798679) started on a main code push. The archive job committed 78ef8e2 automatically. All 91 football rows, four execution findings and two alerts matched the downloaded artifact. The [history](data/monitoring/independent-history.json) contains four attempts at this checkpoint. Earlier fallback runs 49642672179 and 49654587400 preceded archive deployment. Verify the next fixture-triggered write separately from native :53 scheduling.
