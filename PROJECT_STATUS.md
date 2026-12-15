@@ -898,3 +898,6 @@ Manual run 49587594108 succeeded with all steps green. Downloaded and inspected 
 
 ### 2026-12-15 — LG sports batch results
 Owner reported six of seven published LG Favorites variants playable: FIFA+ Women Samsung UK and all five additional beIN SPORTS XTRA English/Spanish variants. Sportitalia main feed did not play. Results are recorded by exact URL hash in data/tv_observations.json. Duration and failure cause were not reported. Earlier SoloCalcio observation remains separate.
+
+### IRIB folder audit and naming
+Audited the published test and stable test playlists and the reviewed IRIB registry. The former Iran - IRIB group contains 129 test entries for 68 names and 106 stable-test entries for 66 names. Outside the group, the ambiguous bare matches Shams TV (Iraq) and Noor TV (UK) were verified by their playlist country context and left out. Independent Persian stations remain in their existing groups. Renamed the shared group constant to IRIB (e5e7aa9), used by diagnostic and grouping code. Probe 49588457987 was running during the change; generated playlist publication from a revision with the new constant remains pending.
