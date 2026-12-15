@@ -262,3 +262,7 @@ Read `data/monitoring/football.json` and `data/monitoring/iptv-execution.json` f
 - data/channel_target_snapshot.json, scripts/channel_target_coverage.py, scripts/probe_streams.py, config/channel_expansion_targets.json
 - config/football_discovery.json, config/origin_reviews.json, config/modern_media_references.json, config/approved_streams.json
 - GitHub Actions run history and relevant generated progress reports.
+
+
+## 2026-12-15 — Iran favorites
+fb4be3d routes Arvan TV, Datis TV, Payam Javan TV and Persiana Travel to Iran - All, preserving recheck flags. 3a554ce moved four entries, retaining existing variants. Main verified, 50 Iran - All entries. Six isolated grouping checks passed. Full CI and TV refresh pending. Next: independent monitoring handoff.
