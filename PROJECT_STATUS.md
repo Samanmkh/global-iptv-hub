@@ -916,3 +916,6 @@ Run 49599398193 failed prior to probing: seven of 253 tests in test_browsing_gro
 
 ### Confirmed Iran and Football playlist publication
 Probe 49600073029 persisted 13/20 short passes. Verified the published global-test.m3u groups: Iran - All 58, Iran - IRIB 129, Iran - Other 51, Football 26 feed entries. Novin TV and NewFlix are in Iran - All; TRT Spor variants and FIFA+ Women are in Football. Device refresh and playback are separate from the repository verification.
+
+### Subscription handoff audit
+Subscription handoff audit: scheduled Probe 49550237129 and scheduled VOD 49517122339 succeeded. Current Iran/Football playlist layout is published after Probe 49600073029. Both ChatGPT monitoring tasks were active. Independent GitHub monitor has verified manual run 49587594108 (four execution findings, zero alerts, zero football matches). No scheduled independent monitoring run was found across the recent commit refs checked; canonical monitoring JSON cutover and live issue delivery are still pending. Cloudflare delivery endpoint was not reverified in this check.
