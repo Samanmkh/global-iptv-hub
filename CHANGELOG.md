@@ -1,5 +1,11 @@
 # Changelog
 
+## Verified fixture handoff · 16 December 2026
+
+At 01:42 Istanbul [fixture dispatch 49665952633](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49665952633) triggered [monitor and archive 49666038953](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49666038953). Both jobs succeeded. Commit 44430e1 added attempt five to the history with one provider-only lead and 90 curated listings. The time aligns with the backup, but dispatch origin requires private Worker logs. The supplemental API returned category access. Five primary fixtures were outside the 24-hour window. Investigate account access without exposing keys and address infrequent provider and review runs.
+
+A Microsoft feed HTTP 403 broke FFmpeg installation on the initial check runner. Shared helper 47c99ee selects signed Ubuntu sources for this installation only. Applied to Probe, VOD, live diagnostics and project checks. [Final validation 49664289589](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49664289589) installed FFmpeg, passed 261 tests and synthetic playback. Separate production runs of all consumers are still pending.
+
 ## 16 December 2026 — Scheduler audit
 
 Added read-only workflow 141c3b2 and identified client 3e3251c. [Audit 49663972190](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49663972190) confirmed delivery parity and sparse native schedules. See [current state](CURRENT_STATE.md).
