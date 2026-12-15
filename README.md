@@ -14,4 +14,4 @@ Start with [Current state](CURRENT_STATE.md) for the latest verified results and
 
 ## Monitoring
 
-As of 16 December 2026, the [independent monitor](https://github.com/Samanmkh/global-iptv-hub/actions/workflows/independent-iptv-monitoring.yml) has completed an automatic fallback run and opened alerts. Keep both existing ChatGPT monitors active during validation. Review [Actions](https://github.com/Samanmkh/global-iptv-hub/actions) and [issues](https://github.com/Samanmkh/global-iptv-hub/issues) for current results.
+As of 16 December 2026, the [independent monitor](https://github.com/Samanmkh/global-iptv-hub/actions/workflows/independent-iptv-monitoring.yml) has completed two fallback runs and opened alerts. [Persistent history](data/monitoring/independent-history.json) includes three reports. First automatic archive push pending. Keep both existing ChatGPT monitors active during validation. Review [Actions](https://github.com/Samanmkh/global-iptv-hub/actions) and [issues](https://github.com/Samanmkh/global-iptv-hub/issues) for current results.
