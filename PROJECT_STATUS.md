@@ -886,3 +886,6 @@ Scheduled Probe 49550237129 succeeded and persisted 113/200 short passes (sports
 
 ## Independent monitoring trial
 Added .github/workflows/independent-iptv-monitoring.yml (9374b93): hourly read-only GitHub report of Probe/VOD status and latest football event review artifact. Uses only the built-in GitHub token; existing native football jobs retain their own provider dependencies. Outputs are separate artifacts and job summaries. Alerts, canonical JSON writers, and equivalence with ChatGPT web discovery remain pending. Keep existing hourly tasks during comparison. First scheduled Actions execution not yet verified.
+
+### Independent monitoring validation checkpoint
+Commits 816f4d23 and 282aa55f add migration-report artifacts (football.json and iptv-execution.json) and deduplicated GitHub Issues for scheduled execution failures or delays. The native workflow uses the built-in GitHub token. Fresh football guides up to 24 hours old are retained as schedule leads with attribution and no playback claim. A local fixture passed the scheduled failure, overdue, separate dispatch and football-report checks. Native Actions execution, issue permission and real provider output remain unverified. The two ChatGPT tasks still own the canonical data/monitoring inputs until native output is validated; the GitHub workflow writes separate artifacts during this period.
