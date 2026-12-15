@@ -1,0 +1,70 @@
+name: Scheduler and delivery audit
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/scheduler-audit.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Inspect run history without dispatch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for name in probe_streams vod_refresh football-fixtures football-event-review broadcast-provider-trial independent-iptv-monitoring; do
+            echo "HISTORY $name"
+            gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$name.yml" --jq '.state'
+            gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$name.yml/runs?branch=main&per_page=100" --jq '.workflow_runs[] | [.id,.event,.created_at,.updated_at,(.conclusion // .status)] | @tsv'
+          done
+      - name: Check public Worker responses and playlist parity
+        if: ${{ !cancelled() }}
+        run: |
+          python3 - <<'PY'
+          import urllib.request as http
+          from pathlib import Path
+          from collections import Counter
+
+          class NoRedirect(http.HTTPRedirectHandler):
+              def redirect_request(self, *args):
+                  return None
+
+          def rows(data):
+              return [s.strip() for s in data.decode("utf-8-sig").splitlines() if s.strip()]
+
+          def links(lines):
+              return Counter(s for s in lines if not s.startswith("#"))
+
+          origin = rows(Path("global-test.m3u").read_bytes())
+          bad = []
+          for name, path in [("scheduler", "/"), ("player", "/health"), ("player", "/ssiptv.m3u")]:
+              try:
+                  url = "https://global-iptv-" + name + ".cyrusdylman1.workers.dev" + path
+                  req = http.Request(url, headers={"Origin": "https://ss-iptv.com"})
+                  with http.build_opener(NoRedirect).open(req, timeout=25) as response:
+                      data = response.read(8000001)
+                      cors = response.headers.get("Access-Control-Allow-Origin")
+                      print("CHECK", name, path, response.status, len(data), "cors", cors in ("*", "https://ss-iptv.com"))
+                      if path == "/":
+                          print("SCHEDULER", {w: w.lower().encode() in data.lower() for w in ["online","Live TV","VOD","Football"]})
+                      if path.endswith(".m3u"):
+                          live = rows(data)
+                          expected, actual = links(origin), links(live)
+                          print("PARITY", len(list(actual.elements())), sum(expected.values()), "missing", sum((expected-actual).values()), "extra", sum((actual-expected).values()), "same_lines", live == origin)
+                          print("FORMAT", live[0].startswith("#EXTM3U"), sum(x.startswith("#EXTINF") for x in live), "NewFlixOther", any("NewFlix" in x and "Iran - Other" in x for x in live))
+                          if not live[0].startswith("#EXTM3U") or not actual or cors not in ("*", "https://ss-iptv.com"):
+                              bad.append(path)
+              except Exception as exc:
+                  print("CHECK_ERROR", name, path, type(exc).__name__, getattr(exc, "code", None))
+                  bad.append(path)
+          if bad:
+              raise SystemExit("Review failed public checks: " + str(bad))
+          PY
