@@ -23,28 +23,57 @@ jobs:
           
           links={v["id"]:v["url"] for v in json.loads(Path("config/sources.yml").read_text())["sources"] if v["id"] in "iptv_org_persian iptv_org_global shayanline vidarco doubo_football streamline_sports free_tv_playlist nexonic_verified nexus_full".split()}
           links.update(gem="https://www.gemgroup.tv/en/live/gem/gemtv",channels="https://www.gemgroup.tv/en/channels",ht="https://www.htspor.com/canli-yayin",dubai="https://www.dubaisports.ae/content/dubaisports/livestreaming/channel-1.amp.html")
-          def check(pair):
-              key,url=pair
+          
+          import time, hashlib
+          from urllib.parse import urljoin
+          class NoRedirect(http.HTTPRedirectHandler):
+              def redirect_request(self,*args):
+                  return None
+          def get(url,limit):
+              with http.build_opener(NoRedirect).open(http.Request(url,headers={"User-Agent":"Global-IPTV-Hub-Channel-Review/1.0"}),timeout=9) as r:
+                  return r.read(limit)
+          allowed=set("ca-rt.onetv.app glserver1.tamashaland.com ciner.daioncdn.net liveeu-gcp.alkassdigital.net vo-live.cdb.cdn.orange.com dmitnthfr.cdn.mgmlcdn.com dmitwlvvll.cdn.mangomolo.com rmtv.akamaized.net d3k8wzt41aflvx.cloudfront.net fastly.live.brightcove.com amg19223-amg19223c3-amgplt0351.playout.now3.amagi.tv amg19223-amg19223c4-amgplt0351.playout.now3.amagi.tv dq37unyetkpcz.cloudfront.net r.eu.cdn-redge.media di-g7ij0rwh.vo.lswcdn.net distribution.sportitalialive.it".split())
+          def valid(url):
+              p=urlsplit(url)
+              return p.netloc in allowed and p.scheme=="https" and not p.query and not p.fragment and re.fullmatch(r"/[a-zA-Z0-9./_-]+\.m3u8",p.path) and not re.search(r'(?i)token|secret|password|[a-z0-9]{39,}',p.path)
+          def test(url):
+              time.sleep(.45)
               try:
-                  with http.urlopen(http.Request(url,headers={"User-Agent":"Global-IPTV-Hub-Schedule-Review/1.0"}),timeout=22) as r:
-                      text=r.read(16000000).decode(errors="replace")
-                  if key in ("gem","channels","ht","dubai"):
-                      page=html.unescape(text.replace("\\/","/"))
-                      print("PAGE",key,len(page),sorted(set(re.findall(r'/(?:en/)?(?:live|channel-details)/[A-Za-z0-9_/-]+',page)))[:90])
-                      print("ORIGIN",key,sorted(set(urlsplit(x).hostname or "" for x in re.findall(r'https://[^\s<>"]+?\.m3u8',page)))[:20])
-                      print("NAMES",key," ".join(re.sub("<[^>]+>"," ",re.sub(r"(?is)<(script|style)\b.*?</\1>","",page)).split())[:650])
-                      return
-                  name=""
-                  for line in text.splitlines():
-                      if line.startswith("#EXTINF"):
-                          name=line.split('",')[-1].split(",")[-1].strip()
-                      if line.startswith("https://") and name:
-                          host=urlsplit(line).hostname
-                          if re.search(r'(?i)^(gem\b|gemtv|gemseries|جم |rubix|onyx|ht ?spor|alkass|dubai sports|abu dhabi sport|qatar sport|real madrid|barca tv|liverpool tv|chelsea tv|mu ?tv|lfc ?tv|man city|sport tv|onefootball|gol ?tv|soccer|football|tnt sports|sky sports football|sky sport calcio|bein sports [123] en|fubo sports|l.equipe|sportitalia|sportdigital|dazn|canal goat|caz[eé]tv|fifa|iran.*sport)',name) or key=="doubo_football":
-                              print("ROW",key,name[:68],host)
-                          name=""
+                  raw=get(url,400000).decode(errors="replace")
+                  if not raw.lstrip().startswith('#EXTM3U'):return "not_hls"
+                  if '#EXT-X-KEY:' in raw or '#EXT-X-SESSION-KEY:' in raw:return "key_tag"
+                  lines=[l.strip() for l in raw.splitlines() if l and not l.startswith('#')]
+                  if "#EXT-X-STREAM-INF" in raw and lines:
+                      child=urljoin(url,lines[0])
+                      if not valid(child) or urlsplit(child).netloc!=urlsplit(url).netloc:return "master_only"
+                      raw=get(child,400000).decode(errors="replace")
+                  if "#EXT-X-KEY:" in raw:return "key_tag"
+                  return "media" if "#EXTINF:" in raw and "#EXT-X-ENDLIST" not in raw else "other"
               except Exception as e:
-                  print("ERR",key,type(e).__name__,getattr(e,"code",None))
+                  return str(getattr(e,"code",type(e).__name__))
+          def examine(pair):
+              host,items=pair
+              for name,url in items[:32]:
+                  print("TEST",name,"|",url,"|",test(url),flush=True)
+          groups={}
+          seen=set()
+          for k in ("ht","iptv_org_persian","free_tv_playlist","doubo_football","iptv_org_global","nexonic_verified"):
+              try:
+                  body=get(links[k],16000000).decode(errors="replace")
+                  if k=="ht":
+                      body="\n".join("#EXTINF:-1,HT Spor\n"+x for x in re.findall(r'https://ciner\.daioncdn\.net/[^"\'?\s]+?\.m3u8',body.replace("\\/","/")))
+                  name=""
+                  for line in body.splitlines():
+                      if line.startswith("#EXTINF"):
+                          name=line.split(",")[-1].strip()
+                      if line.startswith("https://") and name and re.search(r"(?i)^(gem |HT ?spor|alkass|abu dhabi sports|dubai sports|real madrid|inter TV|MUTV|Premier Sports|L'Equipe|Sportitalia live24|Sportitalia solocalcio)",name) and "Geo-blocked" not in name:
+                          if valid(line) and line not in seen:
+                              seen.add(line)
+                              groups.setdefault(urlsplit(line).hostname,[]).append((name,line))
+                          elif not valid(line):
+                              print("MISS",name,urlsplit(line).hostname)
+              except Exception as e:
+                  print("ERR",k,type(e).__name__)
           with concurrent.futures.ThreadPoolExecutor(4) as pool:
-              list(pool.map(check,links.items()))
+              list(pool.map(examine,groups.items()))
           PY
