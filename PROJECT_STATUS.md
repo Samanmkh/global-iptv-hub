@@ -907,3 +907,6 @@ The experimental SS IPTV playlist uses IRIB for reviewed IRIB identities, Test -
 
 ### LG favorites, IRIB and Football naming
 Add the exact Novin TV inventory feed to manual favorites. The favorites folder is Iran - All, reviewed state stations are Iran - IRIB, and other Iran/Persian channels keep Iran - Other. Football metadata and explicit manual football feeds use Football; IRIB takes precedence. Group sort keeps Iran folders adjacent. GEM Group official live page was inaccessible to the web connector and FATV's GEM Film page did not expose a direct HLS URL in the retrieved text. No new GEM feed verified. Python syntax and unique manual URLs checked locally; generated playlist refresh remains pending.
+
+### Probe and playlist publication follow-up
+Probe 49588457987 completed successfully and persisted 122/200 passes (sports 10/21). The published test playlist still has Novin TV in Persian - General, NewFlix in Persian - Movies & Series, and the old Test - LG Favorites folder. Iran - All, Iran - Other and Football layout requires a fresh render from the updated configuration. No playlist refresh was confirmed for this layout.
