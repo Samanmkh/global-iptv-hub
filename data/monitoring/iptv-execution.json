@@ -938,6 +938,30 @@
       "progress_json_status": "confirmed",
       "tested": 20,
       "passed": 13
+    },
+    {
+      "key": "probe:2026-12-15T17:23:00Z:scheduled_overdue",
+      "workflow": "Probe streams",
+      "run_id": null,
+      "trigger": "schedule",
+      "status": "overdue_not_observed",
+      "expected_at": "2026-12-15T17:23:00Z",
+      "observed_at": "2026-12-15T19:10:29Z",
+      "evidence": "https://github.com/Samanmkh/global-iptv-hub/actions",
+      "reason": "Main cron unchanged; latest 30 repository runs cover expected slot; no scheduled Probe run observed after it. Permanent omission not established.",
+      "progress_json_status": "latest snapshot remains dispatch 49600073029"
+    },
+    {
+      "key": "vod:49623385990:success",
+      "workflow": "Refresh VOD catalog",
+      "run_id": 49623385990,
+      "trigger": "workflow_dispatch",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-15T19:07:52Z",
+      "evidence": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/49623385990",
+      "reason": "Repository Actions run history confirms success; dispatch does not substitute for schedule.",
+      "progress_json_status": "not applicable to Live progress.json; VOD output not independently verified"
     }
   ],
   "persisted": {
