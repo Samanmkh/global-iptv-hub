@@ -282,6 +282,10 @@ def browsing_group(item, priority):
     if item.get("football_candidate") or "football" in categories:
         return "Football"
     if persian or country == "IR":
+        if str(item.get("name") or "").strip().casefold() in {
+            "arvan tv", "datis tv", "payam javan", "payam javan tv", "persiana travel",
+        }:
+            return "Iran - All"
         return "Iran - Other"
     prefix=country_name(country)
     for c in ("football","sports","news","movies","series","documentary","kids","music","entertainment","general"):
@@ -323,7 +327,7 @@ def build(rows, db, inventory, authorized, tv=None, stability=None, grouped=Fals
             item=metadata.get((cid,h)) or {"channel_id":cid}
             group=browsing_group(item,row.get("priority"))
         if not ok or tv.get(h) in ("stalled","no_playback") or stability.get(h) is False:
-            if group not in (IRIB_GROUP, "Iran - Other", "Football"):
+            if group not in (IRIB_GROUP, "Iran - All", "Iran - Other", "Football"):
                 group="Test - Recheck"
             elif recheck_hashes is not None:
                 recheck_hashes.add(h)
