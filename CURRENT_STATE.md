@@ -2,6 +2,23 @@
 
 Updated 16 December 2026, Istanbul. This checkpoint supersedes older status summaries. See [Project status](PROJECT_STATUS.md) for historical evidence.
 
+## Scheduler audit · 16 December 2026
+
+[Read-only audit 49663972190](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49663972190) checked the preceding 24 hours ending 01:31 Istanbul. All six scheduled workflows were active. The native column counts GitHub schedule events only. The next column counts successful dispatches at the documented backup minute. Timing alone cannot identify the caller.
+
+| Workflow | Istanbul timing | Native runs | Backup-minute successes |
+| --- | --- | ---: | ---: |
+| Probe | Even hours :23, backup :53 | 1 | 8 |
+| VOD | 03/09/15/21:37, backup 04/10/16/22:07 | 1 | 4 |
+| Fixtures | Hourly :12, backup :42 | 1 | 23 |
+| Event review | :04, :19, :34, :49 | 1 | — |
+| Broadcast metadata | 03:45, 11:45, 19:45 | 1 | — |
+| Independent monitor | :53 plus fixture completion | 0 | Two successful workflow_run events |
+
+Probe had 13 successes in 14 attempts including ad hoc runs. VOD had five successes and fixtures had 24. The monitor also ran once on dispatch and once on push. Last event review 49473334850 and provider trial 49472753302 were nearly 17 hours old. Prioritize recovery of these two workflows and verify archive writes on fixture completion. Do not disable existing ChatGPT monitors yet.
+
+The first HTTP client received 403. The identified project client returned HTTP 200 for the scheduler, player health and SS IPTV. The scheduler advertised Live TV, VOD and Football. The playlist passed the tested CORS check and matched all 4,394 entries and normalized lines on main. No channel playback or private Cloudflare logs were checked. The audit can be rerun via workflow_dispatch. No Cloudflare settings or existing schedules changed.
+
 ## Monitoring and system review · 16 December 2026
 
 [Run 49662798679](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49662798679) started on a main code push. The archive job committed 78ef8e2 automatically. All 91 football rows, four execution findings and two alerts matched the downloaded artifact. The [history](data/monitoring/independent-history.json) contains four attempts at this checkpoint. Earlier fallback runs 49642672179 and 49654587400 preceded archive deployment. Verify the next fixture-triggered write separately from native :53 scheduling.
@@ -12,7 +29,7 @@ The prior reviews reused one empty guide. Fixture artifact 16933227576 had five 
 
 ## Next checks
 
-Check archive continuity and provider diagnostics first. Keep archived observations separate from curated inputs. Then validate LG refresh, GEM coverage and IRIB playback.
+Check archive continuity and provider diagnostics first. Keep archived observations separate from curated inputs. Cloudflare output matched main at 01:31. Then validate LG refresh, GEM coverage and IRIB playback.
 
 ## Verified outputs
 
