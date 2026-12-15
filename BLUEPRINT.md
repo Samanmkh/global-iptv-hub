@@ -1,13 +1,23 @@
 # Global IPTV Hub — Project Blueprint
 **Design checkpoint · 16 December 2026 · Experimental**
 
+## Public fixture sources · 16 December 2026
+
+API-Football is disabled by owner request (1a07595). The workflow no longer reads its secret. No key was deleted. The offline adapter and tests retain historical behavior. No support action is planned.
+
+Changes 9c76737 and bc07218 keep football-data.org primary and add an experimental ESPN single-day scoreboard reader for today and tomorrow UTC. TheSportsDB next-game metadata covers Iran and supplements Turkey, Saudi Arabia and Coppa Italia when no other fixtures were found for the competition. Season trials returned only the first 15 entries. These sources are best effort. Avoid claiming full season coverage. Requests use fixed hosts, a time budget and provider-specific stop conditions. No new service subscription is required for the tested paths. Carabao Cup brings the target list to 28 competitions.
+
+[Fixture run 49668869906](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49668869906) contained 28 distinct team/time tuples (5 primary, 21 ESPN, 2 TheSportsDB). Added 11 Copa del Rey, 5 Saudi, 3 Carabao, 2 Coppa Italia, 1 Iranian and 1 Turkish league fixtures. One Copa del Rey row was rejected, leaving partial coverage. [Checks 49668870058](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49668870058) passed 270 tests plus synthetic playback. Verify future refreshes, inspect the rejected record with sanitized diagnostics, and separately match schedules to broadcaster evidence. Fixture metadata alone does not establish stream or TV availability.
+
+[Monitor and archive 49668953503](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49668953503) succeeded with 21 fixtures within ±24 hours. Its 90 curated and one provider-only broadcaster rows are separate from fixture counts. Keep current ChatGPT checks during validation.
+
 ## Football handoff · 16 December 2026
 
 Commit 3730fc1 passed [264 tests and synthetic playback](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49666855820). Earlier Project checks failures 49662423424 and 49663972242 involved FFmpeg setup. The independent monitoring job now refreshes the broadcaster feed and runs event review inline using one metadata request. Exact matches and unmatched provider leads remain separate. Existing native schedules are unchanged.
 
 [Fixtures](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49666855839) passed 27 tests and triggered [monitor and archive](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49666905877). That report selected the inline review for fixture run 49666855839. Both it and 49666855756 persisted successfully. History retained 91 distinct football keys across both reports, one provider-only lead and 90 curated rows. None of the five primary fixtures were within 24 hours.
 
-API-Football rejected the status endpoint under access. The sanitized hint inactive_account groups several possible messages and does not establish an exact cause. Check account status with the provider without sharing credentials. Keep both ChatGPT monitors during coverage validation. Recheck with fresh fixtures, including events beyond existing curated records.
+API-Football rejected the status endpoint under access. The sanitized hint inactive_account groups several possible messages and does not establish an exact cause. The API-Football integration was subsequently disabled. Keep both ChatGPT monitors during coverage validation. Recheck with fresh fixtures, including events beyond existing curated records.
 
 ## Current operating rules
 
