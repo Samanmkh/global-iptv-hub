@@ -1,5 +1,12 @@
 name: Independent IPTV monitoring
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/independent-iptv-monitoring.yml'
+      - 'scripts/independent_monitor_report.py'
+      - 'scripts/archive_monitoring.py'
+      - 'scripts/monitor_football.py'
   workflow_dispatch:
   workflow_run:
     workflows: ["Refresh football fixtures"]
@@ -56,7 +63,17 @@ jobs:
         with:
           path: monitor-code
           persist-credentials: false
-      - name: Build migration reports
+      - name: Read current fixture context separately from the cached review
+        env:
+          SOURCE_RUN: ${{ github.event.workflow_run.id }}
+        run: |
+          if [ -z "$SOURCE_RUN" ]; then
+            SOURCE_RUN=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/football-fixtures.yml/runs?branch=main&status=success&per_page=1" --jq '.workflow_runs[0].id // empty' || true)
+          fi
+          if [[ "$SOURCE_RUN" =~ ^[0-9]+$ ]] && gh run download "$SOURCE_RUN" --repo "$GITHUB_REPOSITORY" --name football-fixtures --dir "$RUNNER_TEMP/fixtures"; then
+            cp "$RUNNER_TEMP/fixtures/football_fixtures.json" monitoring/football_fixtures.json
+          fi
+      - name: Build independent reports
         run: python3 monitor-code/scripts/independent_monitor_report.py
       - uses: actions/upload-artifact@v4
         with:
