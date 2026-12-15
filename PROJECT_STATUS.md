@@ -880,3 +880,6 @@ Manual Probe #85 (49244790535) passed CI and persisted: 111/200 short, sports 2/
 
 ## 2026-12-14 — Expanded LG sports test batch
 Added seven existing inventory feeds to the manual LG Favorites configuration: FIFA+ Women (Samsung UK), Sportitalia main, three alternative beIN SPORTS XTRA feeds, and two XTRA Español feeds. Their prior inventory evidence was reused, including Recheck feeds for direct device evaluation. No current playback, fixture, or regional-access result was inferred. Varzesh TV stays in the IRIB group. Existing Probe #86 was in progress at the time of the configuration change.
+
+## 2026-12-15 — Operational handoff
+Scheduled Probe 49550237129 succeeded and persisted 113/200 short passes (sports 10/15). Verified all seven new sports entries are published in Test - LG Favorites; owner device results pending. Probe and VOD have native GitHub schedules independent of ChatGPT billing. Hourly ChatGPT monitoring and its GitHub connector remain account-dependent; do not promise hourly continuity after downgrade. Cloudflare playlist delivery is separately hosted; verify the deployed test path against the published playlist. Close this phase after device feedback and document any monitoring migration separately.
