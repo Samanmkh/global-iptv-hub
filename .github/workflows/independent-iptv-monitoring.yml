@@ -1,0 +1,54 @@
+name: Independent IPTV monitoring
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '53 * * * *'
+permissions:
+  actions: read
+  contents: read
+concurrency:
+  group: independent-iptv-monitor
+  cancel-in-progress: false
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Collect IPTV execution evidence
+        run: |
+          mkdir -p monitoring
+          for workflow in probe_streams.yml vod_refresh.yml; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$workflow/runs?branch=main&per_page=15" \
+              --jq '[.workflow_runs[] | {id,event,status,conclusion,created_at,updated_at,html_url}]' \
+              > "monitoring/${workflow%.yml}.json"
+          done
+          {
+            echo '## IPTV execution'
+            for file in monitoring/probe_streams.json monitoring/vod_refresh.json; do
+              echo "### $(basename "$file" .json)"
+              jq -r '.[:5][] | "- \(.created_at) · \(.event) · \(.conclusion // .status) · [run \(.id)](\(.html_url))"' "$file"
+            done
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Collect latest football review
+        run: |
+          run_id=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/football-event-review.yml/runs?branch=main&status=success&per_page=1" --jq '.workflow_runs[0].id // empty')
+          if [ -n "$run_id" ] && gh run download "$run_id" --repo "$GITHUB_REPOSITORY" --name football-event-review --dir monitoring; then
+            jq -n --arg id "$run_id" '{status:"available", source_run_id:$id}' > monitoring/football-status.json
+          else
+            jq -n '{status:"review_unavailable"}' > monitoring/football-status.json
+          fi
+          {
+            echo '## Football review'
+            jq -r '"Status: \(.status)"' monitoring/football-status.json
+            if [ -n "$run_id" ]; then
+              echo "[Source run](https://github.com/$GITHUB_REPOSITORY/actions/runs/$run_id)"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: independent-iptv-monitoring
+          path: monitoring/*.json
+          retention-days: 7
+          if-no-files-found: error
