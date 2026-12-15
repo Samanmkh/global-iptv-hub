@@ -434,3 +434,7 @@ Short Probe accepts a zero-exit decode with frames from both audio and video whe
 
 ## 2026-12-15 — Manual channel folders
 Renderer 7a599c2 and playlist a7fb594 moved six Turkish feeds (TRT 1, 2, Belgesel, Turk, Avaz and Kanal D) to Turkey - General, MBC 1/4/Bollywood/Drama to Saudi Arabia - General and BBC News Persian plus Iran International to Iran - Other. Both MBC Persia variants stay in Iran - All. Football flags retain precedence for TRT Spor. Verified main playlist (46 Iran - All, 53 Iran - Other), Python syntax and isolated routing counts. Next Probe regeneration and device refresh unverified. Resume independent monitoring handoff.
+
+
+## 2026-12-15 — Iran favorites
+fb4be3d routes Arvan TV, Datis TV, Payam Javan TV and Persiana Travel to Iran - All, preserving recheck flags. 3a554ce moved four entries, retaining existing variants. Main verified, 50 Iran - All entries. Six isolated grouping checks passed. Full CI and TV refresh pending. Next: independent monitoring handoff.
