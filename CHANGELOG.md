@@ -442,3 +442,7 @@ fb4be3d routes Arvan TV, Datis TV, Payam Javan TV and Persiana Travel to Iran - 
 
 ## 2026-12-15 23:26 Istanbul — Independent monitoring fallback
 Actions UI showed only manual 49587594108 after four :53 slots. Cause unknown. e163abd retains cron and dispatch, adds trusted main Refresh football fixtures completion (scheduled/dispatched, including failure). YAML parsed and main read back. Separate checks may run twice per hour. Verify workflow_run jobs and artifacts, then scheduled history and alert delivery before cutover. ChatGPT tasks unchanged.
+
+
+## 2026-12-16 — Alphabetical live channels
+5ec7928, 6b07a29, 550f74b: NewFlix in Iran - Other. Both live exports sort within each folder by case-insensitive display name then stream ID. 4354 live entries across 389 groups plus three unchanged VOD entries in global-test, 423 live in stable. Verified main readback and isolated render check. Device refresh and next Probe pending.
