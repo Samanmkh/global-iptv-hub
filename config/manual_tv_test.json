@@ -425,6 +425,12 @@
       "url": "https://d9ssxzmclhfo4.cloudfront.net/bein_sports.m3u8",
       "source": "https://github.com/Samanmkh/global-iptv-hub/blob/main/global-test.m3u",
       "manifest_check": "historical_probe_inventory"
+    },
+    {
+      "name": "NewFlix",
+      "url": "https://newfhls.wns.live/hls/stream.m3u8",
+      "source": "https://github.com/Samanmkh/global-iptv-hub/blob/main/global-test.m3u",
+      "manifest_check": "historical_probe_inventory"
     }
   ]
 }
