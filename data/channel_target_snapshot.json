@@ -2,7 +2,7 @@
   "version": 1,
   "source": "global-test.m3u",
   "method": "Exact normalized labels and explicit aliases; not playback or rights proof",
-  "entries": 4139,
+  "entries": 4215,
   "targets": [
     {
       "target": "OXIR",
@@ -600,7 +600,7 @@
         "IRIB 3"
       ],
       "entries": 2,
-      "recheck_entries": 0,
+      "recheck_entries": 1,
       "inventory_labels": [
         "IRIB 3"
       ],
@@ -609,21 +609,27 @@
       "eligible_history": {
         "tested": 2,
         "untested": 0,
-        "latest_passed": 2,
-        "latest_failed": 0,
-        "attempts": 14,
+        "latest_passed": 1,
+        "latest_failed": 1,
+        "attempts": 15,
         "successes": 9,
-        "failure_reasons": {},
+        "failure_reasons": {
+          "timeout": 1
+        },
         "stable_latest_passed": 2,
-        "last_checked_at": "2026-12-15T09:55:08.380305+00:00",
+        "last_checked_at": "2026-12-15T13:24:38.783942+00:00",
         "stable_latest_tested": 2,
         "latest_failure_diagnostics": {
           "error_classes": {},
-          "decoded_av": {},
-          "exit_status": {},
-          "class_evidence_missing": 0,
+          "decoded_av": {
+            "unknown": 1
+          },
+          "exit_status": {
+            "unknown": 1
+          },
+          "class_evidence_missing": 1,
           "error_details": {},
-          "detail_evidence_missing": 0,
+          "detail_evidence_missing": 1,
           "zero_exit_both_av_with_stderr": 0,
           "zero_exit_both_av_stderr_unknown": 0
         }
@@ -1090,5 +1096,5 @@
   "matched_targets": 19,
   "history_note": "Historical exact-hash checks for currently eligible sources only; latest outcomes are not live playback or retry schedule proof. Diagnostic classes can overlap; missing evidence is not a clean decode.",
   "inventory_note": "Exact display label matches among resolved identities; eligibility is technical screening, not approval or playback.",
-  "checked_at": "2026-12-15T11:43:53.463937+00:00"
+  "checked_at": "2026-12-15T13:47:42.745305+00:00"
 }
