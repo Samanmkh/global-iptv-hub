@@ -1,5 +1,8 @@
 name: Refresh football fixtures
 on:
+  push:
+    branches: [main]
+    paths: ['scripts/api_football_fixtures.py']
   workflow_dispatch:
   schedule:
     - cron: '12 * * * *'

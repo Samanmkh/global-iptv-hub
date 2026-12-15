@@ -43,3 +43,28 @@ class FootballMonitoring(unittest.TestCase):
         self.assertEqual(report["by_source"], {"curated_schedule": 1})
         self.assertEqual(report["fallback_status"], "TimeoutError")
         self.assertFalse(report["findings"][0]["playback_verified"])
+
+    @patch("monitor_football.urllib.request.urlopen")
+    def test_one_payload_keeps_unmatched_coverage(self, request):
+        verified = {"key": "matched", "status": "documented_lead",
+                    "evidence_url": "https://timezone.football/match/2"}
+        self.data["matches"].append(dict(self.match, url="/match/2"))
+        result = supplement(dict(status="available", findings=[verified]), self.now, {}, [], self.data)
+        self.assertEqual(result["by_source"], {"documented_lead": 1, "provider_only": 1})
+        request.assert_not_called()
+
+    @patch("api_football_fixtures.urllib.request.urlopen")
+    def test_access_error_is_sanitized(self, call):
+        from api_football_fixtures import request, ProviderResponseError
+        call.return_value.__enter__.return_value.read.return_value = (
+            b'{"errors":{"access":"API key X-PRIVATE is invalid"}}')
+        with self.assertRaises(ProviderResponseError) as exc:
+            request("status", "test")
+        self.assertEqual(exc.exception.details["resource"], "status")
+        self.assertEqual(exc.exception.details["hint"], "credentials")
+        self.assertNotIn("X-PRIVATE", str(exc.exception.details))
+
+    def test_review_with_stale_fixture_keeps_provider_independent(self):
+        from independent_monitor_report import refresh_review
+        review = refresh_review({}, self.data, self.now)
+        self.assertEqual(review["status"], "fixture_cache_stale_or_missing")

@@ -42,7 +42,19 @@ def request(resource,key,params=None):
         known={"plan","requests","rateLimit","token","date","timezone","season","league","access","page"}
         errors=data["errors"]
         categories=sorted(set(errors)&known) if isinstance(errors,dict) else []
-        raise ProviderResponseError("provider_error",{"categories":categories})
+        details={"categories": categories}
+        if "access" in categories:
+            # Only fixed labels reach logs, even if the remote error echoes a key.
+            message=str(errors["access"]).casefold()
+            details["resource"]="status" if resource=="status" else "fixtures"
+            details["hint"]=next((label for label, words in (
+                ("origin_restriction", ("ip address", "allowed ip", "domain", "whitelist")),
+                ("inactive_account", ("suspended", "disabled", "inactive", "blocked")),
+                ("subscription", ("subscription", "plan", "expired")),
+                ("credentials", ("api key", "api-key", "apikey", "token", "key is")),
+                ("quota", ("quota", "limit", "requests")),
+            ) if any(word in message for word in words)), "unspecified")
+        raise ProviderResponseError("provider_error", details)
     try:
         pages=int((data.get("paging") or {}).get("total",1))
     except (TypeError,ValueError):

@@ -23,7 +23,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   monitor:
-    if: github.event_name != 'workflow_run' || (github.event.workflow_run.head_repository.full_name == github.repository && (github.event.workflow_run.event == 'schedule' || github.event.workflow_run.event == 'workflow_dispatch'))
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.head_repository.full_name == github.repository && (github.event.workflow_run.event == 'schedule' || github.event.workflow_run.event == 'workflow_dispatch' || github.event.workflow_run.event == 'push'))
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
@@ -72,8 +72,12 @@ jobs:
           fi
           if [[ "$SOURCE_RUN" =~ ^[0-9]+$ ]] && gh run download "$SOURCE_RUN" --repo "$GITHUB_REPOSITORY" --name football-fixtures --dir "$RUNNER_TEMP/fixtures"; then
             cp "$RUNNER_TEMP/fixtures/football_fixtures.json" monitoring/football_fixtures.json
+            jq --arg id "$SOURCE_RUN" '.fixture_run_id=$id' monitoring/football-status.json > monitoring/context.tmp
+            mv monitoring/context.tmp monitoring/football-status.json
           fi
       - name: Build independent reports
+        env:
+          GH_TOKEN: ""
         run: python3 monitor-code/scripts/independent_monitor_report.py
       - uses: actions/upload-artifact@v4
         with:

@@ -42,7 +42,22 @@ def execution_report(now):
     return findings, alerts
 
 
-from monitor_football import supplement, timestamp
+from monitor_football import supplement, timestamp, fetch_provider
+
+
+def refresh_review(fixture, payload, now):
+    from football_event_review import build_review, licensed_viewing_guide, read_json
+    from broadcast_provider_trial import fixture_comparison
+    data = Path(__file__).resolve().parents[1] / "data"
+    review = build_review(fixture, read_json(data / "football_channel_snapshot.json"),
+                          read_json(data / "football_schedule_evidence.json").get("records", []),
+                          read_json(data / "football_epg_snapshot.json"), now)
+    if review["status"] == "ok":
+        comparison = fixture_comparison(payload, fixture, now, include_listings=True)
+        provider = {"Timezone Football": {"status": "json_received", "fixture_comparison": comparison}}
+        review["licensed_viewing_guide"] = licensed_viewing_guide(fixture.get("matches", []), provider, now)
+        review["provider_comparison"] = comparison.get("status")
+    return review
 
 
 def main():
@@ -52,6 +67,23 @@ def main():
     write("iptv-execution.json", {"version": 1, "monitor": "iptv-execution",
                                  "as_of": stamp, "findings": findings, "alerts": alerts})
     review = read("football_event_review.json") or {}
+    fixture = read("football_fixtures.json") or {}
+    payload = {}
+    context = read("football-status.json") or {}
+    try:
+        payload = fetch_provider()
+        now = datetime.now(timezone.utc)
+        current = refresh_review(fixture, payload, now)
+        write("current_review.json", current)
+        context["inline_review"] = current["status"]
+        context["comparison"] = current.get("provider_comparison")
+        if current.get("licensed_viewing_guide", {}).get("status") == "ok":
+            review = current
+            context["selected"] = "inline"
+    except (OSError, TypeError, ValueError, KeyError, AttributeError) as exc:
+        context["refresh_error"] = type(exc).__name__
+    context.setdefault("selected", "cached_or_unavailable")
+    write("football-status.json", context)
     guide = review.get("licensed_viewing_guide") or {}
     generated = guide.get("generated")
     fresh = False
@@ -73,7 +105,7 @@ def main():
                             else "unavailable_or_stale"}
     path = Path(__file__).resolve().parents[1] / "data/monitoring/football.json"
     curated = json.loads(path.read_text())["findings"] if path.exists() else []
-    supplement(report, now, read("football_fixtures.json") or {}, curated)
+    supplement(report, now, fixture, curated, payload=payload)
     print("Football evidence:", report["by_source"], "fallback:", report.get("fallback_status"))
     write("football.json", report)
 

@@ -61,26 +61,34 @@ def provider_leads(payload, now):
     return list(rows.values()), "leads" if rows else "no_eligible_listings"
 
 
-def supplement(report, now, fixture, curated):
+def fetch_provider():
+    req = urllib.request.Request(PROVIDERS["Timezone Football"],
+        headers={"Accept": "application/json", "User-Agent": "Global-IPTV-Hub-schedule-metadata/1.0"})
+    with urllib.request.urlopen(req, timeout=20) as response:
+        raw = response.read(MAX_BYTES + 1)
+    if len(raw) > MAX_BYTES:
+        raise ValueError("Schedule too large")
+    payload = json.loads(raw)
+    if not isinstance(payload, dict):
+        raise ValueError("Expected schedule object")
+    return payload
+
+
+def supplement(report, now, fixture, curated, payload=None):
     matches = fixture.get("matches") or []
     report["fixture_cache"] = dict(checked_at=fixture.get("checked_at"), total=len(matches),
         within_24h=sum(in_window(m.get("kickoff_utc"), now) for m in matches),
         supplemental_status=(fixture.get("supplemental") or {}).get("status"))
     report["guide_status"] = report["status"]
     report["matched_count"] = len(report["findings"])
-    if not report["findings"]:
+    if payload is not None or not report["findings"]:
         try:
-            req = urllib.request.Request(PROVIDERS["Timezone Football"],
-                headers={"Accept": "application/json", "User-Agent": "Global-IPTV-Hub-schedule-metadata/1.0"})
-            with urllib.request.urlopen(req, timeout=20) as response:
-                raw = response.read(MAX_BYTES + 1)
-            if len(raw) > MAX_BYTES:
-                raise ValueError("Schedule too large")
-            payload = json.loads(raw)
+            payload = fetch_provider() if payload is None else payload
             rows, status = provider_leads(payload, now)
             report["fallback_generated"] = payload.get("generated")
             report["fallback_status"] = status
-            report["findings"].extend(rows)
+            seen = {x.get("evidence_url") for x in report["findings"]}
+            report["findings"].extend(row for row in rows if row["evidence_url"] not in seen)
         except (ValueError, KeyError, TypeError, AttributeError, OSError) as exc:
             report["fallback_status"] = type(exc).__name__
     # Reuse previously reviewed listings only within the requested match window.
