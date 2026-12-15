@@ -1,84 +1,86 @@
 {
-  "eligible": 14425,
-  "tested_this_run": 20,
-  "successful_this_run": 13,
-  "new_this_run": 12,
-  "retries_this_run": 8,
-  "unseen_remaining": 7143,
-  "historical_tested": 7315,
-  "historical_ever_successful": 4305,
+  "eligible": 14426,
+  "tested_this_run": 100,
+  "successful_this_run": 49,
+  "new_this_run": 53,
+  "retries_this_run": 47,
+  "unseen_remaining": 7090,
+  "historical_tested": 7368,
+  "historical_ever_successful": 4332,
   "queue_by_priority": {
     "P0": {
       "eligible": 313,
       "unseen": 0,
-      "due": 9,
-      "deferred": 304,
-      "selected": 5,
-      "host_blocked": 3
+      "due": 18,
+      "deferred": 295,
+      "selected": 13,
+      "host_blocked": 5
     },
     "P1": {
       "eligible": 525,
       "unseen": 0,
-      "due": 140,
-      "deferred": 385,
-      "selected": 0,
-      "host_blocked": 0
+      "due": 166,
+      "deferred": 359,
+      "selected": 27,
+      "host_blocked": 1
     },
     "P2": {
       "eligible": 3566,
       "unseen": 834,
-      "due": 2456,
-      "deferred": 276,
-      "selected": 2,
+      "due": 2472,
+      "deferred": 260,
+      "selected": 3,
       "host_blocked": 834
     },
     "P3": {
-      "eligible": 10021,
-      "unseen": 6321,
-      "due": 2176,
-      "deferred": 1524,
-      "selected": 13,
-      "host_blocked": 434
+      "eligible": 10022,
+      "unseen": 6309,
+      "due": 2267,
+      "deferred": 1446,
+      "selected": 57,
+      "host_blocked": 512
     }
   },
   "source_candidate_priorities": {
     "P0": 313,
     "P1": 519,
     "P2": 3566,
-    "P3": 10021
+    "P3": 10022
   },
-  "successful_rechecks": 4,
+  "successful_rechecks": 20,
   "by_priority": {
     "P0": {
-      "tested": 5,
-      "passed": 5
+      "tested": 13,
+      "passed": 12
     },
     "P1": {
-      "tested": 0,
-      "passed": 0
+      "tested": 27,
+      "passed": 8
     },
     "P2": {
-      "tested": 2,
-      "passed": 0
+      "tested": 3,
+      "passed": 3
     },
     "P3": {
-      "tested": 13,
-      "passed": 8
+      "tested": 57,
+      "passed": 26
     }
   },
   "failures": {
-    "timeout": 5,
-    "metadata_failed": 2
+    "metadata_failed": 24,
+    "timeout": 16,
+    "missing_av_stream": 9,
+    "decode_failed": 2
   },
   "probe_lg_comparison": {
-    "decoded_av_with_h264_buffering_warning": 0,
-    "lg_played_at_previous_test": 0,
+    "decoded_av_with_h264_buffering_warning": 5,
+    "lg_played_at_previous_test": 3,
     "lg_played_but_strict_failed": 0,
     "lg_no_playback_at_previous_test": 0
   },
   "source_documents": 27,
   "source_errors": 1,
-  "unique_url_hashes": 22165,
+  "unique_url_hashes": 22166,
   "published": false,
   "playlist_selected": 0,
   "iran_stability": {
@@ -87,7 +89,8 @@
     "iran_passed": 4,
     "iran_paired_targets_tested": 0,
     "diagnostics": {
-      "both_passed": 4
+      "both_passed": 2,
+      "unpaced_only_realtime_rate": 2
     }
   },
   "core_identity_coverage": {
@@ -1996,9 +1999,9 @@
     "ZW - Religious": 1
   },
   "backup_preview_summary": {
-    "identities_tested": 4335,
-    "with_primary": 1335,
-    "with_two_backup_hosts": 14,
+    "identities_tested": 4365,
+    "with_primary": 1281,
+    "with_two_backup_hosts": 15,
     "core": {
       "IRIB1.ir": {
         "tested_variants": 2,
@@ -2136,20 +2139,20 @@
     "note": "Host diversity is not proof of independent origin or identical feed; preview only."
   },
   "quality_preview_summary": {
-    "feeds": 4335,
-    "with_options": 1410,
+    "feeds": 4365,
+    "with_options": 1358,
     "with_three_distinct_host_options": 23,
     "independent_origins_verified": false,
     "publication_approved": false
   },
   "media_recency_summary": {
-    "checked_at": "2026-12-15T17:33:43.326464+00:00",
+    "checked_at": "2026-12-15T20:15:07.295949+00:00",
     "feeds": 0,
     "recent_candidates": 0,
     "reserved_selected": 0,
     "playback_verified": false
   },
   "trigger": "workflow_dispatch",
-  "run_id": "49600073029",
-  "checked_at": "2026-12-15T17:16:37.613120+00:00"
+  "run_id": "49632801443",
+  "checked_at": "2026-12-15T19:54:28.276001+00:00"
 }
