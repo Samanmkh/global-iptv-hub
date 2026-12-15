@@ -24,35 +24,22 @@ jobs:
                   return response.read(cap).decode(errors="replace")
           def reason(e):
               return str(getattr(e,"code",type(getattr(e,"reason",e)).__name__))
-          for page in ["https://www.livefarsi.com/live-tv/gem-tv.html","https://www.livefarsi.com/live-tv/gem-series.html","https://fatv.live/fa/watch/gem-film-1ka06e2","https://babaktv.com/gem-series/","https://www.gemgroup.tv/en/channel-details/gem-tv","https://www.gemgroup.tv/en/live/gem/gemtv","https://www.caspianlive.com/language/fas"]:
+          pages=["https://www.livefarsi.com/live-tv/gem-tv.html","https://www.livefarsi.com/live-tv/gem-series.html","https://fatv.live/fa/watch/gem-film-1ka06e2","https://www.gemgroup.tv/en/channel-details/gem-tv"]
+          for page in pages:
               try:
-                  body=html.unescape(get(page).replace("\\/","/"))
-                  media=re.findall(r'https://([\w.-]+)/[^ \t\n"<>]+?\.m3u8',body)
-                  frame=re.findall(r'<iframe[^>]*src=["\x27]https://([\w.-]+)/',body)
-                  print("PAGE",urlsplit(page).hostname,len(body),"manifest domains",sorted(set(media))[:10],"frames",sorted(set(frame))[:5])
-              except Exception as e:
-                  print("PAGE",urlsplit(page).hostname,reason(e))
-          # Read complete published playlist entries unchanged. No account data or headers.
-          source="https://iptv-org.github.io/iptv/languages/fas.m3u"
-          name=""
-          entries={}
-          for line in get(source).splitlines():
-              if line.startswith("#EXTINF:"):
-                  name=line.rsplit(",",1)[-1].strip()
-              if name.startswith("GEM ") and line.startswith("https://"):
-                  p=urlsplit(line)
-                  if p.netloc=="ca-rt.onetv.app" and p.path.endswith(".m3u8") and not p.fragment:
-                      entries[name]=line
-          print("CHECK public GEM count",len(entries))
-          errors=0
-          for name in sorted(entries,key=lambda n:n not in ("GEM TV","GEM Film","GEM Drama")):
-              try:
-                  time.sleep(.8)
-                  data=get(entries[name],180000)
-                  print("CHECK",name,"HLS",data.lstrip().startswith("#EXTM3U"),"segments",data.count("#EXTINF:"),"master",data.count("#EXT-X-STREAM-INF:"),"encrypted", "#EXT-X-KEY:" in data)
-                  errors=0
-              except Exception as e:
-                  print("CHECK",name,reason(e))
-                  errors+=1
-                  if errors>=3 or reason(e) in ("401","403","429"): break
+                  body=html.unescape(get(page).replace("\\/","/").replace('\\"','"'))
+                  paths=re.findall(r'https://[A-Za-z0-9.-]+/[^\s"<>\\\x27]+',body)
+                  for u in sorted(set(paths)):
+                      p=urlsplit(u)
+                      if not p.path.endswith('.m3u8') or ("fatv.live" in page and not re.search("gem|rubix|onyx",p.path,re.I)):continue
+                      clean=re.sub(r"[\w-]{25,}", "[id]",p.path)
+                      print("PAGE",page.split("/")[-1],p.hostname,clean[:110],"query",bool(p.query))
+                  print("CHECK",sorted(set(re.findall(r'href="((?:https://www.livefarsi.com)?/live-tv/[^"/?]*(?:gem|onyx|rubix|mifa|river)[^"/?]*)"',body,re.I)))[:40])
+                  if "fatv.live" in page:
+                      for match in list(re.finditer('GEM Film',body))[-8:]:
+                          section=body[match.start()-430:match.end()+490]
+                          print("CHECK",match.start(),list(set(re.findall(r'"([a-zA-Z_]+)":',section)))[:22],list(set(re.findall(r'https://([\w.-]+)',section)))[:8])
+                  if "gemgroup" in page:
+                      print("CHECK",sorted(set(re.findall(r'href="([^"]*/live/[^"?]{1,70})"',body)))[:5])
+              except Exception as e: print("PAGE",page,reason(e))
           PY
