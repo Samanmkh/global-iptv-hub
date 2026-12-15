@@ -340,6 +340,21 @@ def render(rows, recheck_hashes=()):
         lines.extend([f'#EXTINF:-1 tvg-id="{h}" group-title="{group}"{status},{name}',url])
     return "\n".join(lines)+"\n"
 
+def manual_group(stream):
+    if is_irib(stream):
+        return IRIB_GROUP
+    if stream.get("football") is True:
+        return "Football"
+    name = stream["name"].strip()
+    if name.startswith("TRT ") or name == "Kanal D":
+        return "Turkey - General"
+    if name in {"MBC 1", "MBC 4", "MBC Bollywood", "MBC Drama"}:
+        return "Saudi Arabia - General"
+    if name in {"BBC News Persian", "Iran International"}:
+        return "Iran - Other"
+    return "Iran - All"
+
+
 def manual_tv_rows(streams):
     result = {}
     for stream in streams:
@@ -351,7 +366,7 @@ def manual_tv_rows(streams):
         url = stream["url"]
         key = hashlib.sha256(url.encode()).hexdigest()
         name = clean(stream["name"]) + " [" + key[:8] + "]"
-        group = IRIB_GROUP if is_irib(stream) else "Football" if stream.get("football") is True else "Iran - All"
+        group = manual_group(stream)
         result[key] = (group, name, url, key, False)
     return result
 
