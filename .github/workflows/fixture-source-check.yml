@@ -15,11 +15,10 @@ jobs:
           python3 - <<'PY'
           import json, datetime as dt, urllib.request as http, time
           today = dt.datetime.now(dt.timezone.utc).date()
-          dates = today.strftime("%Y%m%d")
-          urls = {code:"https://site.api.espn.com/apis/site/v2/sports/soccer/"+code+"/scoreboard?dates="+dates for code in ["tur.1","eng.league_cup","all"]}
-          base="https://www.thesportsdb.com/api/v1/json/123/"
-          urls.update({league:base+"eventsseason.php?id="+league+"&s=2026-2027" for league in ("4742","4339","4668","4506")})
-          urls["leagues"]=base+"all_leagues.php"
+          dates = today.strftime("%Y%m%d")+"-"+(today+dt.timedelta(days=3)).strftime("%Y%m%d")
+          base="https://site.api.espn.com/apis/site/v2/sports/soccer/"
+          urls = {code:base+code+"/scoreboard?dates="+dates for code in ["tur.1","ksa.1","esp.copa_del_rey","ita.coppa_italia","eng.fa","uefa.europa.conf"]}
+          urls["all"]=base+"all/scoreboard?dates="+today.strftime("%Y%m%d")+"&limit=150"
           for name,url in urls.items():
               try:
                   with http.urlopen(http.Request(url,headers={"User-Agent":"Global-IPTV-Hub-fixture-check/1.0"}),timeout=9) as r:
@@ -29,11 +28,14 @@ jobs:
                       continue
                   rows=data.get("events") or data.get("matches") or []
                   print("RESULT",name,[(v.get("slug"),v.get("name")) for v in data.get("leagues",[])],len(rows))
+                  if rows and name=="all":
+                      e=rows[0]
+                      print("SAMPLE",list(e),list(e["competitions"][0]),str(e.get("league"))[:220],str(e.get("season"))[:180],str(e.get("links"))[:220])
                   if rows:
                       e=rows[0]
                       print("SAMPLE",name,{k:e[k] for k in ("id","date","name","strLeague","idLeague","strTimestamp","dateEvent","strTime","strStatus","time") if k in e})
               except http.HTTPError as e:
-                  print("ERROR",name,e.code,e.read(160).decode(errors="replace"))
+                  print("ERROR",name,e.code,"unavailable")
               except Exception as e:
                   print("SOURCE",name,type(e).__name__,getattr(e,"code",None))
               time.sleep(.5)
