@@ -2,7 +2,7 @@
 
 **New chat entry point:** read [CURRENT_STATE.md](CURRENT_STATE.md) first; this file is the full historical log.
 
-Updated 16 December 2026. The log below runs from older to newer entries. [Jump to the latest handoff](#december-16-handoff).
+Updated 16 December 2026. The log below runs from older to newer entries. [Jump to the latest handoff](#16-december-2026--independent-monitoring-archive).
 
 ## Completed
 - ChatGPT project and initial blueprint established (user confirmed).
@@ -949,3 +949,11 @@ Combined feed counts are 49 Iran - All, 129 Iran - IRIB, 53 Iran - Other and 26 
 On 15 December at 23:42 Istanbul, [fixture dispatch 49642603477](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49642603477) triggered [monitor 49642672179](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49642672179) automatically. Artifact 16928407275 contained four execution findings and zero football leads. [Issue 1](https://github.com/Samanmkh/global-iptv-hub/issues/1) and [issue 2](https://github.com/Samanmkh/global-iptv-hub/issues/2) reported late native Probe and VOD schedules. Both had successful dispatches. The upstream dispatch's initiator is unconfirmed.
 
 Next verify recurring triggers, nonempty football evidence and persistent JSON handoff. Keep the ChatGPT tasks active. See [current state](CURRENT_STATE.md).
+
+## 16 December 2026 — Independent monitoring archive
+
+[History](data/monitoring/independent-history.json) now retains reports from 49587594108, 49642672179 and 49654587400. Fixture dispatch 49654515547 triggered the second successful fallback at 00:42 Istanbul. Six distinct execution records and two alerts were retained. All three reports referenced football review 49473334850 and returned zero leads. Native :53 execution remains unconfirmed.
+
+The archive script (33dccf4), tests (ba27388), backfill (69f8870) and workflow (74b4e7e) are on main. Each run/attempt maps record keys to zero-based revision indices. Empty batches preserve history. The archive job retries normal pushes against fresh main up to four times. Seven-day artifacts remain for diagnostics. Existing curated inputs stay separate. Four local tests and a local Git push/replay passed. Verify the first Actions archive push and a nonempty football report before switching consumers.
+
+Probe 49656782217 passed 60/100. Verified live ordering in both exports and NewFlix in Iran - Other. See CURRENT_STATE.md for updated counts.
