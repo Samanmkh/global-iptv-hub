@@ -1,0 +1,37 @@
+name: Project checks
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/**'
+      - 'scripts/**'
+      - 'tests/**'
+      - 'config/**'
+permissions:
+  contents: read
+concurrency:
+  group: project-checks-main
+  cancel-in-progress: true
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check source and settings
+        run: |
+          git ls-files scripts tests config .github/workflows
+          python -m compileall -q scripts tests
+          python -c 'import json,pathlib; [json.loads(p.read_text()) for p in pathlib.Path("config").rglob("*.json")]'
+      - name: Run regression suite
+        if: ${{ !cancelled() }}
+        run: python -m unittest discover -s tests -v
+      - name: Run synthetic playback check
+        if: ${{ !cancelled() }}
+        run: python scripts/probe_streams.py --self-test
