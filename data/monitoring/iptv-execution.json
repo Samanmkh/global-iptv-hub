@@ -835,6 +835,21 @@
       "evidence": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/49547262572",
       "reason": "Repository runs API confirms successful dispatch; origin not established.",
       "progress_json_status": "not applicable (Live snapshot); VOD persistence not independently verified"
+    },
+    {
+      "key": "probe:49550237129:success",
+      "workflow": "Probe streams",
+      "run_id": 49550237129,
+      "trigger": "schedule",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": null,
+      "observed_at": "2026-12-15T14:10:31Z",
+      "evidence": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/49550237129",
+      "reason": "Job API confirms successful probe and Persist health history; main progress.json matches run ID and reports schedule trigger. Exact start time and cron occurrence not verified; regular recovery not established.",
+      "progress_json_status": "confirmed",
+      "tested": 200,
+      "passed": 113
     }
   ],
   "persisted": {
