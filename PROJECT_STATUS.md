@@ -913,3 +913,6 @@ Probe 49588457987 completed successfully and persisted 122/200 passes (sports 10
 
 ### Probe #104 grouping test correction
 Run 49599398193 failed prior to probing: seven of 253 tests in test_browsing_groups still expected the former Persian and split Football folders. The assertions now reflect Iran - Other and Football. IRIB and unrelated grouping assertions remain in place. No playlist was published by the failed run; fresh Actions validation is pending.
+
+### Confirmed Iran and Football playlist publication
+Probe 49600073029 persisted 13/20 short passes. Verified the published global-test.m3u groups: Iran - All 58, Iran - IRIB 129, Iran - Other 51, Football 26 feed entries. Novin TV and NewFlix are in Iran - All; TRT Spor variants and FIFA+ Women are in Football. Device refresh and playback are separate from the repository verification.
