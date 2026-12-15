@@ -12,6 +12,11 @@ Actions UI showed only manual 49587594108 after four :53 slots. Cause unknown. e
 ## 2026-12-16 — First verified automatic handoff
 At 23:42 Istanbul Dec 15, fixture dispatch 49642603477 triggered workflow_run 49642672179 successfully. Artifact 16928407275 had four execution findings and zero football leads (available). Issues #1/#2 verified for late native Probe/VOD schedules despite successful dispatches. No 23:53 cron seen at midnight. Verify repetition and football coverage before cutover.
 
+
+
+## 2026-12-16 — Alphabetical live channels
+5ec7928, 6b07a29, 550f74b: NewFlix in Iran - Other. Both live exports sort within each folder by case-insensitive display name then stream ID. 4354 live entries across 389 groups plus three unchanged VOD entries in global-test, 423 live in stable. Verified main readback and isolated render check. Device refresh and next Probe pending.
+
 ## Continuity protocol
 1. Read this file, then latest commits and relevant generated reports/config/code. Consult PROJECT_STATUS.md selectively for historical details. Do not load the entire history or raw SQLite into chat unnecessarily.
 2. Distinguish implemented, committed, CI-tested, persisted, and device-verified changes. Never infer successful execution from a commit.
