@@ -6,6 +6,7 @@ on:
 permissions:
   actions: read
   contents: read
+  issues: write
 concurrency:
   group: independent-iptv-monitor
   cancel-in-progress: false
@@ -46,9 +47,27 @@ jobs:
               echo "[Source run](https://github.com/$GITHUB_REPOSITORY/actions/runs/$run_id)"
             fi
           } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/checkout@v4
+        with:
+          path: monitor-code
+          persist-credentials: false
+      - name: Build migration reports
+        run: python3 monitor-code/scripts/independent_monitor_report.py
       - uses: actions/upload-artifact@v4
         with:
           name: independent-iptv-monitoring
           path: monitoring/*.json
           retention-days: 7
           if-no-files-found: error
+      - name: File new scheduled execution alerts
+        run: |
+          jq -c '.alerts[]' monitoring/iptv-execution.json | while IFS= read -r alert; do
+            key=$(jq -r '.key' <<< "$alert")
+            title="[IPTV monitor] $key"
+            existing=$(gh issue list --repo "$GITHUB_REPOSITORY" --state all --search "$key in:title" --json title --jq '.[].title')
+            if grep -Fxq "$title" <<< "$existing"; then
+              continue
+            fi
+            jq -r '.workflow + ": " + .message + "\n\n" + .url' <<< "$alert" > monitoring/alert.md
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body-file monitoring/alert.md
+          done
