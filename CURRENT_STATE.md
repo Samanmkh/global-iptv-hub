@@ -2,6 +2,12 @@
 
 Updated 16 December 2026, Istanbul. This checkpoint supersedes older status summaries. See [Project status](PROJECT_STATUS.md) for historical evidence.
 
+## Verified fixture handoff · 16 December 2026
+
+At 01:42 Istanbul [fixture dispatch 49665952633](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49665952633) triggered [monitor and archive 49666038953](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49666038953). Both jobs succeeded. Commit 44430e1 added attempt five to the history with one provider-only lead and 90 curated listings. The time aligns with the backup, but dispatch origin requires private Worker logs. The supplemental API returned category access. Five primary fixtures were outside the 24-hour window. Investigate account access without exposing keys and address infrequent provider and review runs.
+
+A Microsoft feed HTTP 403 broke FFmpeg installation on the initial check runner. Shared helper 47c99ee selects signed Ubuntu sources for this installation only. Applied to Probe, VOD, live diagnostics and project checks. [Final validation 49664289589](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49664289589) installed FFmpeg, passed 261 tests and synthetic playback. Separate production runs of all consumers are still pending.
+
 ## Scheduler audit · 16 December 2026
 
 [Read-only audit 49663972190](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49663972190) checked the preceding 24 hours ending 01:31 Istanbul. All six scheduled workflows were active. The native column counts GitHub schedule events only. The next column counts successful dispatches at the documented backup minute. Timing alone cannot identify the caller.
@@ -15,13 +21,13 @@ Updated 16 December 2026, Istanbul. This checkpoint supersedes older status summ
 | Broadcast metadata | 03:45, 11:45, 19:45 | 1 | — |
 | Independent monitor | :53 plus fixture completion | 0 | Two successful workflow_run events |
 
-Probe had 13 successes in 14 attempts including ad hoc runs. VOD had five successes and fixtures had 24. The monitor also ran once on dispatch and once on push. Last event review 49473334850 and provider trial 49472753302 were nearly 17 hours old. Prioritize recovery of these two workflows and verify archive writes on fixture completion. Do not disable existing ChatGPT monitors yet.
+Probe had 13 successes in 14 attempts including ad hoc runs. VOD had five successes and fixtures had 24. The monitor also ran once on dispatch and once on push. Last event review 49473334850 and provider trial 49472753302 were nearly 17 hours old. Prioritize recovery of these two workflows and monitor continued archive writes. Do not disable existing ChatGPT monitors yet.
 
 The first HTTP client received 403. The identified project client returned HTTP 200 for the scheduler, player health and SS IPTV. The scheduler advertised Live TV, VOD and Football. The playlist passed the tested CORS check and matched all 4,394 entries and normalized lines on main. No channel playback or private Cloudflare logs were checked. The audit can be rerun via workflow_dispatch. No Cloudflare settings or existing schedules changed.
 
 ## Monitoring and system review · 16 December 2026
 
-[Run 49662798679](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49662798679) started on a main code push. The archive job committed 78ef8e2 automatically. All 91 football rows, four execution findings and two alerts matched the downloaded artifact. The [history](data/monitoring/independent-history.json) contains four attempts at this checkpoint. Earlier fallback runs 49642672179 and 49654587400 preceded archive deployment. Verify the next fixture-triggered write separately from native :53 scheduling.
+[Run 49662798679](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49662798679) started on a main code push. The archive job committed 78ef8e2 automatically. All 91 football rows, four execution findings and two alerts matched the downloaded artifact. The [history](data/monitoring/independent-history.json) contains four attempts at this checkpoint. Earlier fallback runs 49642672179 and 49654587400 preceded archive deployment. The later fixture-triggered write is confirmed above.
 
 The prior reviews reused one empty guide. Fixture artifact 16933227576 had five finished matches outside the 24-hour window and a supplemental provider error. Changes 4220be6, f5ae016, d10181c and f824231 use fresh review timestamps, fixture context and an independent schedule lookup when matches are missing. The latest batch had one provider-only lead (Man City v Bradford City) and 90 previously curated listings, not 91 unique matches. Neither source confirms playback. Check the next fixture job for sanitized error categories (b8dd94b). Keep both ChatGPT monitors until fresh coverage, consumption of independent evidence and Cloudflare delivery are validated.
 
