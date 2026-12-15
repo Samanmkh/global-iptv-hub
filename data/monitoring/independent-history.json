@@ -1,0 +1,190 @@
+{
+  "records": {
+    "football.findings": {},
+    "iptv-execution.alerts": {
+      "probe_streams-late-after-49550237129": [
+        {
+          "key": "probe_streams-late-after-49550237129",
+          "message": "Latest visible scheduled run is past the configured interval plus 90 minutes.",
+          "url": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/49550237129",
+          "workflow": "Probe streams"
+        }
+      ],
+      "vod_refresh-late-after-49517122339": [
+        {
+          "key": "vod_refresh-late-after-49517122339",
+          "message": "Latest visible scheduled run is past the configured interval plus 90 minutes.",
+          "url": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/49517122339",
+          "workflow": "Refresh VOD catalog"
+        }
+      ]
+    },
+    "iptv-execution.findings": {
+      "probe_streams:49550237129": [
+        {
+          "conclusion": "success",
+          "created_at": "2026-12-15T13:23:34Z",
+          "event": "schedule",
+          "html_url": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/49550237129",
+          "id": 49550237129,
+          "key": "probe_streams:49550237129",
+          "status": "completed",
+          "updated_at": "2026-12-15T13:47:56Z",
+          "workflow": "Probe streams"
+        }
+      ],
+      "probe_streams:49581931402": [
+        {
+          "conclusion": "success",
+          "created_at": "2026-12-15T15:53:46Z",
+          "event": "workflow_dispatch",
+          "html_url": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/49581931402",
+          "id": 49581931402,
+          "key": "probe_streams:49581931402",
+          "status": "completed",
+          "updated_at": "2026-12-15T16:14:14Z",
+          "workflow": "Probe streams"
+        }
+      ],
+      "probe_streams:49632801443": [
+        {
+          "conclusion": "success",
+          "created_at": "2026-12-15T19:53:46Z",
+          "event": "workflow_dispatch",
+          "html_url": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/49632801443",
+          "id": 49632801443,
+          "key": "probe_streams:49632801443",
+          "status": "completed",
+          "updated_at": "2026-12-15T20:15:24Z",
+          "workflow": "Probe streams"
+        }
+      ],
+      "vod_refresh:49517122339": [
+        {
+          "conclusion": "success",
+          "created_at": "2026-12-15T10:18:46Z",
+          "event": "schedule",
+          "html_url": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/49517122339",
+          "id": 49517122339,
+          "key": "vod_refresh:49517122339",
+          "status": "completed",
+          "updated_at": "2026-12-15T10:21:34Z",
+          "workflow": "Refresh VOD catalog"
+        }
+      ],
+      "vod_refresh:49547262572": [
+        {
+          "conclusion": "success",
+          "created_at": "2026-12-15T13:07:52Z",
+          "event": "workflow_dispatch",
+          "html_url": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/49547262572",
+          "id": 49547262572,
+          "key": "vod_refresh:49547262572",
+          "status": "completed",
+          "updated_at": "2026-12-15T13:09:38Z",
+          "workflow": "Refresh VOD catalog"
+        }
+      ],
+      "vod_refresh:49623385990": [
+        {
+          "conclusion": "success",
+          "created_at": "2026-12-15T19:07:52Z",
+          "event": "workflow_dispatch",
+          "html_url": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/49623385990",
+          "id": 49623385990,
+          "key": "vod_refresh:49623385990",
+          "status": "completed",
+          "updated_at": "2026-12-15T19:10:10Z",
+          "workflow": "Refresh VOD catalog"
+        }
+      ]
+    }
+  },
+  "runs": {
+    "49587594108:1": {
+      "football": {
+        "as_of": "2026-12-15T16:19:17.046508+00:00",
+        "findings": {},
+        "monitor": "football",
+        "provider_generated": "2026-12-15T02:00:47.367000+00:00",
+        "status": "available",
+        "version": 1
+      },
+      "iptv-execution": {
+        "alerts": {},
+        "as_of": "2026-12-15T16:19:17.046508+00:00",
+        "findings": {
+          "probe_streams:49550237129": 0,
+          "probe_streams:49581931402": 0,
+          "vod_refresh:49517122339": 0,
+          "vod_refresh:49547262572": 0
+        },
+        "monitor": "iptv-execution",
+        "version": 1
+      },
+      "review": {
+        "source_run_id": "49473334850",
+        "status": "available"
+      }
+    },
+    "49642672179:1": {
+      "football": {
+        "as_of": "2026-12-15T20:42:44.778191+00:00",
+        "findings": {},
+        "monitor": "football",
+        "provider_generated": "2026-12-15T02:00:47.367000+00:00",
+        "status": "available",
+        "version": 1
+      },
+      "iptv-execution": {
+        "alerts": {
+          "probe_streams-late-after-49550237129": 0,
+          "vod_refresh-late-after-49517122339": 0
+        },
+        "as_of": "2026-12-15T20:42:44.778191+00:00",
+        "findings": {
+          "probe_streams:49550237129": 0,
+          "probe_streams:49632801443": 0,
+          "vod_refresh:49517122339": 0,
+          "vod_refresh:49623385990": 0
+        },
+        "monitor": "iptv-execution",
+        "version": 1
+      },
+      "review": {
+        "source_run_id": "49473334850",
+        "status": "available"
+      }
+    },
+    "49654587400:1": {
+      "football": {
+        "as_of": "2026-12-15T21:42:43.141049+00:00",
+        "findings": {},
+        "monitor": "football",
+        "provider_generated": "2026-12-15T02:00:47.367000+00:00",
+        "status": "available",
+        "version": 1
+      },
+      "iptv-execution": {
+        "alerts": {
+          "probe_streams-late-after-49550237129": 0,
+          "vod_refresh-late-after-49517122339": 0
+        },
+        "as_of": "2026-12-15T21:42:43.141049+00:00",
+        "findings": {
+          "probe_streams:49550237129": 0,
+          "probe_streams:49632801443": 0,
+          "vod_refresh:49517122339": 0,
+          "vod_refresh:49623385990": 0
+        },
+        "monitor": "iptv-execution",
+        "version": 1
+      },
+      "review": {
+        "source_run_id": "49473334850",
+        "status": "available"
+      }
+    }
+  },
+  "version": 1
+}
