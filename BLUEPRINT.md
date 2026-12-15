@@ -6,7 +6,13 @@
 - Preserve the combined and stable test URLs. The combined export merges manual and eligible inventory feeds. The stable subset uses stability evidence. Sort each live folder by case-folded display name without the trailing hash, then by stream ID. Keep VOD ordering separate.
 - Iran - All is the owner's favorites folder. Iran - IRIB holds reviewed state channels. Iran - Other includes NewFlix and the two Persian news selections. Preserve football flags, recheck metadata and distinct feed variants. See [current mappings](CURRENT_STATE.md).
 - Independent monitoring uses the hourly :53 schedule, dispatch and trusted main-branch fixture completion (e163abd). The fixture workflow schedules at :12. Check the upstream result separately because completion can include failure. Both triggers can fire within the same hour.
-- A late native schedule and a successful backup can coexist. Preserve trigger provenance and deduplicate issues. Seven-day reports still require durable integration before switching off existing monitors.
+- A late native schedule and a successful backup can coexist. Preserve trigger provenance and deduplicate issues. Verify automatic archive writes and downstream integration before switching off existing monitors.
+
+## 16 December 2026 — Independent monitoring archive
+
+[History](data/monitoring/independent-history.json) now retains reports from 49587594108, 49642672179 and 49654587400. Fixture dispatch 49654515547 triggered the second successful fallback at 00:42 Istanbul. Six distinct execution records and two alerts were retained. All three reports referenced football review 49473334850 and returned zero leads. Native :53 execution remains unconfirmed.
+
+The archive script (33dccf4), tests (ba27388), backfill (69f8870) and workflow (74b4e7e) are on main. Each run/attempt maps record keys to zero-based revision indices. Empty batches preserve history. The archive job retries normal pushes against fresh main up to four times. Seven-day artifacts remain for diagnostics. Existing curated inputs stay separate. Four local tests and a local Git push/replay passed. Verify the first Actions archive push and a nonempty football report before switching consumers.
 
 ## Historical design baseline · 0.19 · 9 December 2026
 
