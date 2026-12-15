@@ -1,5 +1,11 @@
 # Changelog
 
+## 16 December 2026 — Independent monitoring archive
+
+[History](data/monitoring/independent-history.json) now retains reports from 49587594108, 49642672179 and 49654587400. Fixture dispatch 49654515547 triggered the second successful fallback at 00:42 Istanbul. Six distinct execution records and two alerts were retained. All three reports referenced football review 49473334850 and returned zero leads. Native :53 execution remains unconfirmed.
+
+The archive script (33dccf4), tests (ba27388), backfill (69f8870) and workflow (74b4e7e) are on main. Each run/attempt maps record keys to zero-based revision indices. Empty batches preserve history. The archive job retries normal pushes against fresh main up to four times. Seven-day artifacts remain for diagnostics. Existing curated inputs stay separate. Four local tests and a local Git push/replay passed. Verify the first Actions archive push and a nonempty football report before switching consumers.
+
 ## 2026-12-16 — Monitoring and live folder checkpoint
 
 - Added fixture-completion fallback (e163abd). Run 49642672179 verified automatic report generation and delivery of issues #1 and #2. Recurrence, durable storage and football coverage remain open.
