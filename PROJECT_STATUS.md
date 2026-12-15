@@ -910,3 +910,6 @@ Add the exact Novin TV inventory feed to manual favorites. The favorites folder 
 
 ### Probe and playlist publication follow-up
 Probe 49588457987 completed successfully and persisted 122/200 passes (sports 10/21). The published test playlist still has Novin TV in Persian - General, NewFlix in Persian - Movies & Series, and the old Test - LG Favorites folder. Iran - All, Iran - Other and Football layout requires a fresh render from the updated configuration. No playlist refresh was confirmed for this layout.
+
+### Probe #104 grouping test correction
+Run 49599398193 failed prior to probing: seven of 253 tests in test_browsing_groups still expected the former Persian and split Football folders. The assertions now reflect Iran - Other and Football. IRIB and unrelated grouping assertions remain in place. No playlist was published by the failed run; fresh Actions validation is pending.
