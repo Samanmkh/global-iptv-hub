@@ -1,6 +1,10 @@
 name: Independent IPTV monitoring
 on:
   workflow_dispatch:
+  workflow_run:
+    workflows: ["Refresh football fixtures"]
+    types: [completed]
+    branches: [main]
   schedule:
     - cron: '53 * * * *'
 permissions:
@@ -12,6 +16,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   monitor:
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.head_repository.full_name == github.repository && (github.event.workflow_run.event == 'schedule' || github.event.workflow_run.event == 'workflow_dispatch'))
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
