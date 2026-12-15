@@ -2,7 +2,7 @@
 
 **New chat entry point:** read [CURRENT_STATE.md](CURRENT_STATE.md) first; this file is the full historical log.
 
-Updated: 2026-12-11
+Updated 16 December 2026. The log below runs from older to newer entries. [Jump to the latest handoff](#december-16-handoff).
 
 ## Completed
 - ChatGPT project and initial blueprint established (user confirmed).
@@ -939,3 +939,13 @@ At 23:42 Istanbul Dec 15, fixture dispatch 49642603477 triggered workflow_run 49
 
 ## 2026-12-16 — Alphabetical live channels
 5ec7928, 6b07a29, 550f74b: NewFlix in Iran - Other. Both live exports sort within each folder by case-insensitive display name then stream ID. 4354 live entries across 389 groups plus three unchanged VOD entries in global-test, 423 live in stable. Verified main readback and isolated render check. Device refresh and next Probe pending.
+
+## December 16 handoff
+
+[global-test.m3u](global-test.m3u) contains 4,354 live entries in 389 folders plus three VOD entries. [global-stable-test.m3u](global-stable-test.m3u) contains 423 live entries in 87 folders. Counts include feed variants.
+
+Combined feed counts are 49 Iran - All, 129 Iran - IRIB, 53 Iran - Other and 26 Football. The next Probe and LG refresh remain to be checked after 5ec7928, 6b07a29 and 550f74b.
+
+On 15 December at 23:42 Istanbul, [fixture dispatch 49642603477](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49642603477) triggered [monitor 49642672179](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49642672179) automatically. Artifact 16928407275 contained four execution findings and zero football leads. [Issue 1](https://github.com/Samanmkh/global-iptv-hub/issues/1) and [issue 2](https://github.com/Samanmkh/global-iptv-hub/issues/2) reported late native Probe and VOD schedules. Both had successful dispatches. The upstream dispatch's initiator is unconfirmed.
+
+Next verify recurring triggers, nonempty football evidence and persistent JSON handoff. Keep the ChatGPT tasks active. See [current state](CURRENT_STATE.md).
