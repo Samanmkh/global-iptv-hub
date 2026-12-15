@@ -33,7 +33,7 @@ jobs:
         if: ${{ !cancelled() }}
         run: python -m unittest discover -s tests -v
       - name: Ensure playback test dependencies
-        run: command -v ffmpeg && command -v ffprobe || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+        run: bash scripts/ensure_ffmpeg.sh
       - name: Run synthetic playback check
         if: ${{ !cancelled() }}
         run: python scripts/probe_streams.py --self-test
