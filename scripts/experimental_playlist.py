@@ -339,7 +339,7 @@ def build(rows, db, inventory, authorized, tv=None, stability=None, grouped=Fals
 
 def render(rows, recheck_hashes=()):
     lines=["#EXTM3U"]
-    for group,name,url,h,_ in rows:
+    for group,name,url,h,_ in sorted(rows, key=lambda row: (row[0], row[1].rsplit(" [", 1)[0].casefold(), row[3])):
         status = ' x-iptv-recheck="true"' if h in recheck_hashes else ""
         lines.extend([f'#EXTINF:-1 tvg-id="{h}" group-title="{group}"{status},{name}',url])
     return "\n".join(lines)+"\n"
@@ -354,7 +354,7 @@ def manual_group(stream):
         return "Turkey - General"
     if name in {"MBC 1", "MBC 4", "MBC Bollywood", "MBC Drama"}:
         return "Saudi Arabia - General"
-    if name in {"BBC News Persian", "Iran International"}:
+    if name in {"BBC News Persian", "Iran International", "NewFlix"}:
         return "Iran - Other"
     return "Iran - All"
 
@@ -391,7 +391,7 @@ def publish_test(rows,db):
     manual = manual_tv_rows(json.loads(manual_config.read_text())["streams"])
     report["manual_tv_test_count"] = len(manual)
     output = [row for row in output if row[3] not in manual]
-    atomic_write(ROOT/"global-test.m3u",render(sorted(output + list(manual.values()), key=lambda row: row[0]), recheck_hashes))
+    atomic_write(ROOT/"global-test.m3u",render(output + list(manual.values()), recheck_hashes))
     report["rights_basis"]="Project owner attestation; not independently verified"
     report["path"]="global-test.m3u"
     (ROOT/"reports/test_playlist_summary.json").write_text(json.dumps(report,indent=2)+"\n")
