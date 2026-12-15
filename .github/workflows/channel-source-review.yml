@@ -14,66 +14,52 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Compare public channel data
+      - run: bash scripts/ensure_ffmpeg.sh
+      - name: Validate shortlisted public feeds
         run: |
           python3 - <<'PY'
-          import json, urllib.request as http, re, html, concurrent.futures
-          from urllib.parse import urlsplit
-          from pathlib import Path
-          
-          links={v["id"]:v["url"] for v in json.loads(Path("config/sources.yml").read_text())["sources"] if v["id"] in "iptv_org_persian iptv_org_global shayanline vidarco doubo_football streamline_sports free_tv_playlist nexonic_verified nexus_full".split()}
-          links.update(gem="https://www.gemgroup.tv/en/live/gem/gemtv",channels="https://www.gemgroup.tv/en/channels",ht="https://www.htspor.com/canli-yayin",dubai="https://www.dubaisports.ae/content/dubaisports/livestreaming/channel-1.amp.html")
-          
-          import time, hashlib
-          from urllib.parse import urljoin
+          """Test only fixed HTTPS manifests and same-origin TS media. No redirects, keys or saved media."""
+          import urllib.request as http
+          import subprocess, json, concurrent.futures, time
+          from urllib.parse import urljoin, urlsplit
           class NoRedirect(http.HTTPRedirectHandler):
               def redirect_request(self,*args):
                   return None
           def get(url,limit):
               with http.build_opener(NoRedirect).open(http.Request(url,headers={"User-Agent":"Global-IPTV-Hub-Channel-Review/1.0"}),timeout=9) as r:
                   return r.read(limit)
-          allowed=set("ca-rt.onetv.app glserver1.tamashaland.com ciner.daioncdn.net liveeu-gcp.alkassdigital.net vo-live.cdb.cdn.orange.com dmitnthfr.cdn.mgmlcdn.com dmitwlvvll.cdn.mangomolo.com rmtv.akamaized.net d3k8wzt41aflvx.cloudfront.net fastly.live.brightcove.com amg19223-amg19223c3-amgplt0351.playout.now3.amagi.tv amg19223-amg19223c4-amgplt0351.playout.now3.amagi.tv dq37unyetkpcz.cloudfront.net r.eu.cdn-redge.media di-g7ij0rwh.vo.lswcdn.net distribution.sportitalialive.it".split())
-          def valid(url):
-              p=urlsplit(url)
-              return p.netloc in allowed and p.scheme=="https" and not p.query and not p.fragment and re.fullmatch(r"/[a-zA-Z0-9./_-]+\.m3u8",p.path) and not re.search(r'(?i)token|secret|password|[a-z0-9]{39,}',p.path)
-          def test(url):
-              time.sleep(.45)
+          targets = [["Inter TV (1080p)","https://d3k8wzt41aflvx.cloudfront.net/INTERTV/Live.m3u8"],["Premier Sports (1080p)","https://amg19223-amg19223c3-amgplt0351.playout.now3.amagi.tv/playlist/amg19223-amg19223c3-amgplt0351/playlist.m3u8"],["Premier Sports 2 (1080p)","https://amg19223-amg19223c4-amgplt0351.playout.now3.amagi.tv/playlist/amg19223-amg19223c4-amgplt0351/playlist.m3u8"],["Real Madrid TV (726p)","https://rmtv.akamaized.net/hls/live/2043153/rmtv-es-web/master.m3u8"],["Real Madrid TV English HD (1080p)","https://rmtv.akamaized.net/hls/live/2043154/rmtv-en-web/master.m3u8"],["Real Madrid TV English","https://rmtv.akamaized.net/hls/live/2043154/rmtv-en-web/bitrate_3.m3u8"],["HT Spor","https://ciner-live.ercdn.net/htspor/htspor.m3u8"],["HT Spor","https://ciner-live.daioncdn.net/ht-spor/ht-spor.m3u8"],["HT Spor","https://ciner-live.ercdn.net/htSPOR/htSPOR.m3u8"],["Sports TV","https://live.sportstv.com.tr/hls/low/sportstv_hd/index.m3u8"],["GEM Sport","https://cdn.sainaertebat.com/hls/gemsport/stream.m3u8"],["Dubai Sports","https://dmitnthfrta.cdn.mgmlcdn.com/dubaisports/smil:dubaisports.stream.smil/chunklist.m3u8"],["Dubai Sports","https://dmitwlvvll.cdn.mgmlcdn.com/dubaisportshd/smil:dubaisportshd.smil/chunklist.m3u8"],["Dubai Sports","https://dmitwlvvll.cdn.mangomolo.com/dubaisportshd/smil:dubaisportshd.smil/.m3u8"],["Dubai Sports","https://dmitwlvvll.cdn.mangomolo.com/dubaisportshd5/smil:dubaisportshd5.smil/.m3u8"],["Dubai Sports","https://dmitnthvll.cdn.mangomolo.com/dubaisports/smil:dubaisports.smil/index.m3u8"]]
+          def check(i):
+              name, url = targets[i]
+              origin = urlsplit(url).netloc
               try:
-                  raw=get(url,400000).decode(errors="replace")
-                  if not raw.lstrip().startswith('#EXTM3U'):return "not_hls"
-                  if '#EXT-X-KEY:' in raw or '#EXT-X-SESSION-KEY:' in raw:return "key_tag"
-                  lines=[l.strip() for l in raw.splitlines() if l and not l.startswith('#')]
-                  if "#EXT-X-STREAM-INF" in raw and lines:
-                      child=urljoin(url,lines[0])
-                      if not valid(child) or urlsplit(child).netloc!=urlsplit(url).netloc:return "master_only"
-                      raw=get(child,400000).decode(errors="replace")
-                  if "#EXT-X-KEY:" in raw:return "key_tag"
-                  return "media" if "#EXTINF:" in raw and "#EXT-X-ENDLIST" not in raw else "other"
-              except Exception as e:
-                  return str(getattr(e,"code",type(e).__name__))
-          def examine(pair):
-              host,items=pair
-              for name,url in items[:32]:
-                  print("TEST",name,"|",url,"|",test(url),flush=True)
-          groups={}
-          seen=set()
-          for k in ("ht","iptv_org_persian","free_tv_playlist","doubo_football","iptv_org_global","nexonic_verified"):
-              try:
-                  body=get(links[k],16000000).decode(errors="replace")
-                  if k=="ht":
-                      body="\n".join("#EXTINF:-1,HT Spor\n"+x for x in re.findall(r'https://ciner\.daioncdn\.net/[^"\'?\s]+?\.m3u8',body.replace("\\/","/")))
-                  name=""
-                  for line in body.splitlines():
-                      if line.startswith("#EXTINF"):
-                          name=line.split(",")[-1].strip()
-                      if line.startswith("https://") and name and re.search(r"(?i)^(gem |HT ?spor|alkass|abu dhabi sports|dubai sports|real madrid|inter TV|MUTV|Premier Sports|L'Equipe|Sportitalia live24|Sportitalia solocalcio)",name) and "Geo-blocked" not in name:
-                          if valid(line) and line not in seen:
-                              seen.add(line)
-                              groups.setdefault(urlsplit(line).hostname,[]).append((name,line))
-                          elif not valid(line):
-                              print("MISS",name,urlsplit(line).hostname)
-              except Exception as e:
-                  print("ERR",k,type(e).__name__)
-          with concurrent.futures.ThreadPoolExecutor(4) as pool:
-              list(pool.map(examine,groups.items()))
+                  for depth in range(3):
+                      body=get(url,300000).decode(errors="replace")
+                      if not body.lstrip().startswith("#EXTM3U") or "#EXT-X-KEY:" in body or "#EXT-X-SESSION-KEY" in body or "#EXT-X-ENDLIST" in body:
+                          return "not_clear_live"
+                      rows=[x.strip() for x in body.splitlines() if x and not x.startswith("#")]
+                      if not rows: return "empty"
+                      master="#EXT-X-STREAM-INF" in body
+                      child=urljoin(url,rows[0] if master else rows[max(0,len(rows)-3)])
+                      p=urlsplit(child)
+                      if p.scheme!="https" or p.netloc!=origin or p.query or p.fragment: return "external_or_dynamic"
+                      url=child
+                      if not master:
+                          if "#EXTINF:" not in body: return "no_media"
+                          data=get(url,4000000)
+                          proc=subprocess.run(["ffprobe","-v","error","-protocol_whitelist","pipe","-f","mpegts","-show_entries","stream=codec_type,codec_name,height","-of","json","pipe:0"],input=data,capture_output=True,timeout=8)
+                          items=json.loads(proc.stdout).get("streams",[])
+                          kinds={x.get("codec_type") for x in items}
+                          if not {"audio","video"} <= kinds: return "media_unverified"
+                          run=subprocess.run(["ffmpeg","-nostdin","-v","error","-protocol_whitelist","pipe","-f","mpegts","-i","pipe:0","-map","0:v:0","-map","0:a:0","-t","1","-f","framehash","-"],input=data,capture_output=True,timeout=9)
+                          decoded={line.split(b",",1)[0] for line in run.stdout.splitlines() if not line.startswith(b"#")}
+                          ok=run.returncode==0 and {b"0",b"1"}<=decoded
+                          return ("decoded" if ok else "metadata_only")+(" warning" if run.stderr else "")+" "+str([(x.get("codec_name"),x.get("height")) for x in items[:4]])
+                  return "depth"
+              except Exception as exc:
+                  return str(getattr(exc,"code",type(exc).__name__))
+          with concurrent.futures.ThreadPoolExecutor(2) as pool:
+              for i,result in enumerate(pool.map(check,range(len(targets)))):
+                  print("RESULT",i,targets[i][0],result)
+          
           PY
