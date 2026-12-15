@@ -430,3 +430,7 @@ Locally checked the actual 01:23 Istanbul snapshot: 18 leads, three matched reco
 
 ## 2026-12-14 — Probe false-negative correction and football attribution
 Short Probe accepts a zero-exit decode with frames from both audio and video when the only diagnostic is the exact H.264 buffering SPS warning. Mixed or unknown errors, nonzero exit, and missing decoded audio or video still fail. If FFprobe returns nonzero for an exact URL previously reported played on LG, FFmpeg can directly validate it, while preserving a separate sanitized metadata failure record. Recent buffering-warning observations get priority within existing sustained-test limits. Football intake reports reviewed feed names, URL hashes, enrollment, selection, and short outcome; it does not add raw URLs or claim fixture playback. Nine local mocked playback cases passed and all three changed Python modules compiled. Fresh Actions and live sustained outcomes remain pending.
+
+
+## 2026-12-15 — Manual channel folders
+Renderer 7a599c2 and playlist a7fb594 moved six Turkish feeds (TRT 1, 2, Belgesel, Turk, Avaz and Kanal D) to Turkey - General, MBC 1/4/Bollywood/Drama to Saudi Arabia - General and BBC News Persian plus Iran International to Iran - Other. Both MBC Persia variants stay in Iran - All. Football flags retain precedence for TRT Spor. Verified main playlist (46 Iran - All, 53 Iran - Other), Python syntax and isolated routing counts. Next Probe regeneration and device refresh unverified. Resume independent monitoring handoff.
