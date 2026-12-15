@@ -2,6 +2,18 @@
 
 [Fixture guide](data/monitoring/football-guide.md) · [Channel targets](config/channel_expansion_targets.json) · [Screenshot inventory](data/sports_reference.json)
 
+## Private GEM playlist · 16 December 2026
+
+[Offline builder](tools/GEM-Local.html) · [Download HTML](https://github.com/Samanmkh/global-iptv-hub/raw/main/tools/GEM-Local.html)
+
+Save the HTML and open it locally. Select an authorized external-player M3U export already supplied by the subscriber's provider. Select only desired GEM rows and save the private M3U. The optional Iran - All snapshot has 49 entries dated 16 December. It does not auto-refresh. The builder uses a 32-name allowlist, ignores non-HTTP and player-specific entries and keeps Plus feeds separate. It makes no remote requests. Never commit the generated M3U or send account data. It can contain credentials.
+
+[SS IPTV instructions](https://ss-iptv.com/en/users/documents/how-to-upload-playlist) allow multiple external lists or one internal live list. Only use the editor if the provider permits it and you accept sharing the file with SS IPTV. Back up the internal list before replacing it. Existing external project URLs remain independent. Subscription expiry, player restrictions and temporary URLs can interrupt playback. No changes were made to the public playlist, Cloudflare, or the subscriber's TV.
+
+[Public health check](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49675671393) saw the default nginx page for OneTV web, HTTP 404 at the official GEM live page and DNS failure for three alternative directory samples. No authenticated endpoints or broadcast media were requested. No free direct GEM URL was verified.
+
+[Chrome check](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49676269495) verified both exports (54 combined, five selected) with synthetic data and no HTTP requests. [Project checks](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49676269157) passed. Real subscription and TV playback remain unverified.
+
 ## LG viewing checklist
 
 Refresh the existing SS IPTV playlist. Open Football and check HT Spor and the Real Madrid variants for at least two minutes each. Record the suffix, start time, picture, sound and any freeze. The English variants share an origin. A club channel can carry archive and studio programmes. See the fixture guide for event evidence.

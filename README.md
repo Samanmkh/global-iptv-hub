@@ -8,6 +8,8 @@ Start with [Current state](CURRENT_STATE.md) for the latest verified results and
 
 ## Football
 
+[Offline private GEM builder instructions](FOOTBALL_GEM.md#private-gem-playlist--16-december-2026). Keep exported files private.
+
 [Football entries, GEM directory and test results](FOOTBALL_GEM.md)
 
 [Fixture guide with Istanbul times, TV sources and playlist candidates](data/monitoring/football-guide.md). Check the snapshot timestamp and provisional labels before viewing.

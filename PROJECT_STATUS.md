@@ -2,7 +2,7 @@
 
 **New chat entry point:** read [CURRENT_STATE.md](CURRENT_STATE.md) first; this file is the full historical log.
 
-Updated 16 December 2026. The log below runs from older to newer entries. [Jump to the latest handoff](#football-and-gem--16-december-2026).
+Updated 16 December 2026. The log below runs from older to newer entries. [Jump to the latest handoff](#private-gem-playlist--16-december-2026).
 
 ## Completed
 - ChatGPT project and initial blueprint established (user confirmed).
@@ -1018,3 +1018,15 @@ Changes 9c76737 and bc07218 keep football-data.org primary and add an experiment
 [Channel report and LG checklist](FOOTBALL_GEM.md). Commit 590f958 added HT Spor and three Real Madrid TV entries. HT Spor decoded with warnings. Tivibu Spor, TOP Barca, Al Iraqia Sport, KTV Sport and two Fubo Sports Network links remain in their country groups and also appear in Football. The stable subset was unchanged. [Checks](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49671917424) passed 275 tests and synthetic playback. [Cloudflare readback](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49671995634) matched all 4,404 entries, including 36 distinct Football URLs, 14 marked for recheck. Physical LG playback is pending.
 
 32 official GEM targets are tracked separately, including Plus labels. No GEM feed passed direct-link checks. The next Probe will regenerate target statistics. Preserve the existing subscription. Review newly discovered sources without treating a target, stream listing or sample as proof of playback permission.
+
+## Private GEM playlist · 16 December 2026
+
+[Offline builder](tools/GEM-Local.html) · [Download HTML](https://github.com/Samanmkh/global-iptv-hub/raw/main/tools/GEM-Local.html)
+
+Save the HTML and open it locally. Select an authorized external-player M3U export already supplied by the subscriber's provider. Select only desired GEM rows and save the private M3U. The optional Iran - All snapshot has 49 entries dated 16 December. It does not auto-refresh. The builder uses a 32-name allowlist, ignores non-HTTP and player-specific entries and keeps Plus feeds separate. It makes no remote requests. Never commit the generated M3U or send account data. It can contain credentials.
+
+[SS IPTV instructions](https://ss-iptv.com/en/users/documents/how-to-upload-playlist) allow multiple external lists or one internal live list. Only use the editor if the provider permits it and you accept sharing the file with SS IPTV. Back up the internal list before replacing it. Existing external project URLs remain independent. Subscription expiry, player restrictions and temporary URLs can interrupt playback. No changes were made to the public playlist, Cloudflare, or the subscriber's TV.
+
+[Public health check](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49675671393) saw the default nginx page for OneTV web, HTTP 404 at the official GEM live page and DNS failure for three alternative directory samples. No authenticated endpoints or broadcast media were requested. No free direct GEM URL was verified.
+
+[Chrome check](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49676269495) verified both exports (54 combined, five selected) with synthetic data and no HTTP requests. [Project checks](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49676269157) passed. Real subscription and TV playback remain unverified.

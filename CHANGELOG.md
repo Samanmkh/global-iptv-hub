@@ -1,5 +1,9 @@
 # Changelog
 
+## 16 December 2026 — Private GEM builder
+
+Added offline selection and optional static Iran - All merge. Chrome validated both synthetic downloads. No external project playlist changes.
+
 ## Football and GEM · 16 December 2026
 
 [Channel report and LG checklist](FOOTBALL_GEM.md). Commit 590f958 added HT Spor and three Real Madrid TV entries. HT Spor decoded with warnings. Tivibu Spor, TOP Barca, Al Iraqia Sport, KTV Sport and two Fubo Sports Network links remain in their country groups and also appear in Football. The stable subset was unchanged. [Checks](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49671917424) passed 275 tests and synthetic playback. [Cloudflare readback](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49671995634) matched all 4,404 entries, including 36 distinct Football URLs, 14 marked for recheck. Physical LG playback is pending.
