@@ -863,6 +863,17 @@
       "evidence": "https://github.com/Samanmkh/global-iptv-hub/actions",
       "reason": "Main workflow cron unchanged; latest 30 repository runs cover expected slot and show no scheduled VOD run after it. Dispatch 49547262572 is not a scheduled run. Permanent omission not established.",
       "progress_json_status": "not applicable (Live snapshot)"
+    },
+    {
+      "key": "probe:49581931402:in_progress",
+      "workflow": "Probe streams",
+      "run_id": 49581931402,
+      "trigger": "workflow_dispatch",
+      "status": "in_progress",
+      "conclusion": null,
+      "started_at": "2026-12-15T15:53:46Z",
+      "evidence": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/49581931402",
+      "progress_json_status": "not yet reflected in latest snapshot"
     }
   ],
   "persisted": {
