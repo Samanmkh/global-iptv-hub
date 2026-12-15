@@ -138,27 +138,7 @@ def main():
        not_confirmed=sorted(set(config["competitions"])-{TARGETS[c] for c in codes}),
        matches=matches,due_windows=due_windows(matches,now),
        note="Schedule metadata only. Status may be delayed. Windows are pending review, not executed tests.")
-    supplemental_key=os.environ.get("API_FOOTBALL_KEY")
-    if supplemental_key:
-        from api_football_fixtures import collect, ProviderResponseError
-        try:
-            extra, supplemental=collect(supplemental_key,now,include_tomorrow=config.get('supplemental_include_tomorrow',False))
-            # Avoid cross-provider duplicates by using the primary provider for its confirmed competitions.
-            primary=set(report["mapped_available"])
-            extra=[m for m in extra if m["competition"] not in primary]
-            matches.extend(extra)
-            report["matches"]=sorted(matches,key=lambda m:(m["kickoff_utc"],m["id"]))
-            report["due_windows"]=due_windows(matches,now)
-            supplemental["added_matches"]=len(extra)
-            report["supplemental"]=supplemental
-        except ProviderResponseError as exc:
-            # The adapter supplies fixed error categories, never raw response text.
-            report["supplemental"] = {"status": "error", "error": type(exc).__name__,
-                                      "reason": exc.reason, "details": exc.details}
-        except Exception as exc:
-            report["supplemental"]={"status":"error","error":type(exc).__name__}
-    else:
-        report["supplemental"]={"status":"missing_secret"}
+    report["supplemental"]={"status":"disabled","provider":"API-Football"}
     print(json.dumps({"supplemental":report["supplemental"]}))
     report["broadcaster_review"]=broadcaster_review(matches,report["due_windows"],config["sources"])
     report["review_agenda"]=review_agenda(matches,now)

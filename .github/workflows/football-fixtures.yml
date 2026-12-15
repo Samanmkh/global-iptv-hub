@@ -2,7 +2,7 @@ name: Refresh football fixtures
 on:
   push:
     branches: [main]
-    paths: ['scripts/api_football_fixtures.py']
+    paths: ['scripts/football_fixtures.py', 'scripts/public_fixtures.py', 'config/football_discovery.json']
   workflow_dispatch:
   schedule:
     - cron: '12 * * * *'
@@ -25,7 +25,6 @@ jobs:
       - name: Fetch schedules
         env:
           FOOTBALL_DATA_API_TOKEN: ${{ secrets.FOOTBALL_DATA_API_TOKEN }}
-          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
         run: python scripts/football_fixtures.py
       - uses: actions/upload-artifact@v4
         with:
