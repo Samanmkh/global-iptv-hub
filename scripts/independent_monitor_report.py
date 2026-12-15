@@ -42,6 +42,9 @@ def execution_report(now):
     return findings, alerts
 
 
+from monitor_football import supplement, timestamp
+
+
 def main():
     now = datetime.now(timezone.utc)
     stamp = now.isoformat()
@@ -52,9 +55,10 @@ def main():
     guide = review.get("licensed_viewing_guide") or {}
     generated = guide.get("generated")
     fresh = False
-    if generated:
-        age = now - datetime.fromisoformat(generated)
-        fresh = timedelta(0) <= age <= timedelta(hours=24)
+    if timestamp(generated) and timestamp(review.get("checked_at")):
+        age = now - timestamp(generated)
+        fresh = (timedelta(0) <= age <= timedelta(hours=24) and
+                 timedelta(0) <= now - timestamp(review["checked_at"]) <= timedelta(hours=2))
     findings = [
         {"key": f"timezone-football:{match['match_id']}",
          "fixture_id": match["match_id"],
@@ -63,10 +67,15 @@ def main():
          "status": "documented_lead", "playback_verified": False}
         for match in guide.get("matches", [])
     ] if fresh and guide.get("status") == "ok" else []
-    write("football.json", {"version": 1, "monitor": "football", "as_of": stamp,
+    report = {"version": 1, "monitor": "football", "as_of": stamp,
                             "provider_generated": generated, "findings": findings,
                             "status": "available" if fresh and guide.get("status") == "ok"
-                            else "unavailable_or_stale"})
+                            else "unavailable_or_stale"}
+    path = Path(__file__).resolve().parents[1] / "data/monitoring/football.json"
+    curated = json.loads(path.read_text())["findings"] if path.exists() else []
+    supplement(report, now, read("football_fixtures.json") or {}, curated)
+    print("Football evidence:", report["by_source"], "fallback:", report.get("fallback_status"))
+    write("football.json", report)
 
 
 if __name__ == "__main__":
