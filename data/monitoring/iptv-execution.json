@@ -843,13 +843,26 @@
       "trigger": "schedule",
       "status": "completed",
       "conclusion": "success",
-      "started_at": null,
+      "started_at": "2026-12-15T13:23:34Z",
       "observed_at": "2026-12-15T14:10:31Z",
       "evidence": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/49550237129",
-      "reason": "Job API confirms successful probe and Persist health history; main progress.json matches run ID and reports schedule trigger. Exact start time and cron occurrence not verified; regular recovery not established.",
+      "reason": "Job API confirms successful probe and Persist health history; main progress.json matches run ID and reports schedule trigger. Exact start time and cron occurrence not verified; regular recovery not established. Subsequent repository runs API confirms run_started_at and created_at 13:23:34 UTC, 34 seconds after expected slot; exact cron occurrence not independently identified.",
       "progress_json_status": "confirmed",
       "tested": 200,
-      "passed": 113
+      "passed": 113,
+      "expected_at": "2026-12-15T13:23:00Z"
+    },
+    {
+      "key": "vod:2026-12-15T12:37:00Z:scheduled_overdue",
+      "workflow": "Refresh VOD catalog",
+      "run_id": null,
+      "trigger": "schedule",
+      "status": "overdue_not_observed",
+      "expected_at": "2026-12-15T12:37:00Z",
+      "observed_at": "2026-12-15T15:10:29Z",
+      "evidence": "https://github.com/Samanmkh/global-iptv-hub/actions",
+      "reason": "Main workflow cron unchanged; latest 30 repository runs cover expected slot and show no scheduled VOD run after it. Dispatch 49547262572 is not a scheduled run. Permanent omission not established.",
+      "progress_json_status": "not applicable (Live snapshot)"
     }
   ],
   "persisted": {
