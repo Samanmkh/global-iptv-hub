@@ -1,5 +1,16 @@
 # Global IPTV Hub — Project Blueprint
-**Version 0.19 | 2026-12-09 | Experimental; no public playlist deployed**
+**Design checkpoint · 16 December 2026 · Experimental**
+
+## Current operating rules
+
+- Preserve the combined and stable test URLs. The combined export merges manual and eligible inventory feeds. The stable subset uses stability evidence. Sort each live folder by case-folded display name without the trailing hash, then by stream ID. Keep VOD ordering separate.
+- Iran - All is the owner's favorites folder. Iran - IRIB holds reviewed state channels. Iran - Other includes NewFlix and the two Persian news selections. Preserve football flags, recheck metadata and distinct feed variants. See [current mappings](CURRENT_STATE.md).
+- Independent monitoring uses the hourly :53 schedule, dispatch and trusted main-branch fixture completion (e163abd). The fixture workflow schedules at :12. Check the upstream result separately because completion can include failure. Both triggers can fire within the same hour.
+- A late native schedule and a successful backup can coexist. Preserve trigger provenance and deduplicate issues. Seven-day reports still require durable integration before switching off existing monitors.
+
+## Historical design baseline · 0.19 · 9 December 2026
+
+Later decisions supersede conflicting baseline details.
 
 ## Objective and requirements
 Free automatically maintained worldwide M3U for LG webOS 26 / SmartOne IPTV, no VPS, no video proxy or retransmission. Prioritize actual playback and reliability over raw count. Keep paid Novin separate. Persian first, English worldwide and English football, then other languages and countries, including AU/NZ/CA/US/UK/IE. Preserve actual country/language separate from browsing country; Persian networks may be grouped under IR by explicit rule. Group by country+topic and country+network (e.g. IR - GEM Group, IR - Persiana Group, UK - BBC, TR - TRT). English category labels: General, Movies, Series, Sports, Football, Documentary, Entertainment, Music, News, Kids, Cooking, Travel, Lifestyle, Education, Culture, Business, Religious, Others. Intentional cross-group membership allowed, no duplicates within a group. Evidence-based identities and networks, alternate streams, measured quality, matching logos/EPG, no invented schedules or subtitle/dubbing claims. Stable HTTPS M3U with optional smaller country outputs.
