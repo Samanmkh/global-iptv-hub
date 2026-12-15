@@ -1,0 +1,50 @@
+name: Channel source review
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/channel-source-review.yml']
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compare public channel data
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request as http, re, html, concurrent.futures
+          from urllib.parse import urlsplit
+          from pathlib import Path
+          
+          links={v["id"]:v["url"] for v in json.loads(Path("config/sources.yml").read_text())["sources"] if v["id"] in "iptv_org_persian iptv_org_global shayanline vidarco doubo_football streamline_sports free_tv_playlist nexonic_verified nexus_full".split()}
+          links.update(gem="https://www.gemgroup.tv/en/live/gem/gemtv",channels="https://www.gemgroup.tv/en/channels",ht="https://www.htspor.com/canli-yayin",dubai="https://www.dubaisports.ae/content/dubaisports/livestreaming/channel-1.amp.html")
+          def check(pair):
+              key,url=pair
+              try:
+                  with http.urlopen(http.Request(url,headers={"User-Agent":"Global-IPTV-Hub-Schedule-Review/1.0"}),timeout=22) as r:
+                      text=r.read(16000000).decode(errors="replace")
+                  if key in ("gem","channels","ht","dubai"):
+                      page=html.unescape(text.replace("\\/","/"))
+                      print("PAGE",key,len(page),sorted(set(re.findall(r'/(?:en/)?(?:live|channel-details)/[A-Za-z0-9_/-]+',page)))[:90])
+                      print("ORIGIN",key,sorted(set(urlsplit(x).hostname or "" for x in re.findall(r'https://[^\s<>"]+?\.m3u8',page)))[:20])
+                      print("NAMES",key," ".join(re.sub("<[^>]+>"," ",re.sub(r"(?is)<(script|style)\b.*?</\1>","",page)).split())[:650])
+                      return
+                  name=""
+                  for line in text.splitlines():
+                      if line.startswith("#EXTINF"):
+                          name=line.split('",')[-1].split(",")[-1].strip()
+                      if line.startswith("https://") and name:
+                          host=urlsplit(line).hostname
+                          if re.search(r'(?i)^(gem\b|gemtv|gemseries|جم |rubix|onyx|ht ?spor|alkass|dubai sports|abu dhabi sport|qatar sport|real madrid|barca tv|liverpool tv|chelsea tv|mu ?tv|lfc ?tv|man city|sport tv|onefootball|gol ?tv|soccer|football|tnt sports|sky sports football|sky sport calcio|bein sports [123] en|fubo sports|l.equipe|sportitalia|sportdigital|dazn|canal goat|caz[eé]tv|fifa|iran.*sport)',name) or key=="doubo_football":
+                              print("ROW",key,name[:68],host)
+                          name=""
+              except Exception as e:
+                  print("ERR",key,type(e).__name__,getattr(e,"code",None))
+          with concurrent.futures.ThreadPoolExecutor(4) as pool:
+              list(pool.map(check,links.items()))
+          PY
