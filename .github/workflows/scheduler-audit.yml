@@ -48,7 +48,10 @@ jobs:
           for name, path in [("scheduler", "/"), ("player", "/health"), ("player", "/ssiptv.m3u")]:
               try:
                   url = "https://global-iptv-" + name + ".cyrusdylman1.workers.dev" + path
-                  req = http.Request(url, headers={"Origin": "https://ss-iptv.com"})
+                  headers = {"User-Agent": "Global-IPTV-Hub-HealthCheck/1.0 (+https://github.com/Samanmkh/global-iptv-hub)"}
+                  if path.endswith(".m3u"):
+                      headers["Origin"] = "https://ss-iptv.com"
+                  req = http.Request(url, headers=headers)
                   with http.build_opener(NoRedirect).open(req, timeout=25) as response:
                       data = response.read(8000001)
                       cors = response.headers.get("Access-Control-Allow-Origin")
@@ -63,6 +66,11 @@ jobs:
                           if not live[0].startswith("#EXTM3U") or not actual or cors not in ("*", "https://ss-iptv.com"):
                               bad.append(path)
               except Exception as exc:
+                  if hasattr(exc, "headers") and exc.headers:
+                      import re
+                      body = exc.read(8192)
+                      codes = re.findall(rb'\b10[0-9]{2}\b', body)
+                      print("CHECK_DETAILS", name, exc.headers.get("server"), exc.headers.get("cf-mitigated"), codes[:3])
                   print("CHECK_ERROR", name, path, type(exc).__name__, getattr(exc, "code", None))
                   bad.append(path)
           if bad:
