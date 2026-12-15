@@ -889,3 +889,6 @@ Added .github/workflows/independent-iptv-monitoring.yml (9374b93): hourly read-o
 
 ### Independent monitoring validation checkpoint
 Commits 816f4d23 and 282aa55f add migration-report artifacts (football.json and iptv-execution.json) and deduplicated GitHub Issues for scheduled execution failures or delays. The native workflow uses the built-in GitHub token. Fresh football guides up to 24 hours old are retained as schedule leads with attribution and no playback claim. A local fixture passed the scheduled failure, overdue, separate dispatch and football-report checks. Native Actions execution, issue permission and real provider output remain unverified. The two ChatGPT tasks still own the canonical data/monitoring inputs until native output is validated; the GitHub workflow writes separate artifacts during this period.
+
+### Independent monitoring handoff status
+Independent IPTV monitoring is configured hourly in GitHub Actions. Build and synthetic validation are recorded; no run was found among the checked recent commit refs for schedule or workflow_dispatch. First live artifact, real football provider output and issue delivery remain unverified. Existing ChatGPT tasks and canonical monitoring files stay in service during the trial. No workflow, playlist or automation edits in this checkpoint.
