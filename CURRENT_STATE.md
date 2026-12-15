@@ -24,6 +24,9 @@ Manual Probe #85 (49244790535) passed CI and persisted: 111/200 short, sports 2/
 ## Independent monitoring handoff
 Independent IPTV monitoring is configured hourly in GitHub Actions. Build and synthetic validation are recorded; no run was found among the checked recent commit refs for schedule or workflow_dispatch. First live artifact, real football provider output and issue delivery remain unverified. Existing ChatGPT tasks and canonical monitoring files stay in service during the trial. No workflow, playlist or automation edits in this checkpoint.
 
+## Subscription handoff audit
+Subscription handoff audit: scheduled Probe 49550237129 and scheduled VOD 49517122339 succeeded. Current Iran/Football playlist layout is published after Probe 49600073029. Both ChatGPT monitoring tasks were active. Independent GitHub monitor has verified manual run 49587594108 (four execution findings, zero alerts, zero football matches). No scheduled independent monitoring run was found across the recent commit refs checked; canonical monitoring JSON cutover and live issue delivery are still pending. Cloudflare delivery endpoint was not reverified in this check.
+
 ## Hourly monitoring intake
 
 Read both [Football monitoring](https://chatgpt.com/c/6b1b627a-d488-83eb-8b3b-2b650ad11f52) and [IPTV execution monitoring](https://chatgpt.com/c/6b1b073e-8a64-83eb-880a-f291c52e8a70) on session startup and before decisions in their areas. Verify fixture leads and Actions alerts at source. Record new actionable evidence once in PROJECT_STATUS.md. See its Hourly monitoring intake entry for details.
