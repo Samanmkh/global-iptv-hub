@@ -21,6 +21,9 @@ Short Probe accepts a zero-exit decode with frames from both audio and video whe
 ## Probe #85 verification
 Manual Probe #85 (49244790535) passed CI and persisted: 111/200 short, sports 2/19, sustained 7/12 including Iran 4/4. Two live H.264 warning-only cases passed. Football report identified TRT Spor fixed variant as new to runtime inventory; none of the three matched feeds was selected for short Probe, leaving their new live outcomes pending.
 
+## Independent monitoring handoff
+Independent IPTV monitoring is configured hourly in GitHub Actions. Build and synthetic validation are recorded; no run was found among the checked recent commit refs for schedule or workflow_dispatch. First live artifact, real football provider output and issue delivery remain unverified. Existing ChatGPT tasks and canonical monitoring files stay in service during the trial. No workflow, playlist or automation edits in this checkpoint.
+
 ## Hourly monitoring intake
 
 Read both [Football monitoring](https://chatgpt.com/c/6b1b627a-d488-83eb-8b3b-2b650ad11f52) and [IPTV execution monitoring](https://chatgpt.com/c/6b1b073e-8a64-83eb-880a-f291c52e8a70) on session startup and before decisions in their areas. Verify fixture leads and Actions alerts at source. Record new actionable evidence once in PROJECT_STATUS.md. See its Hourly monitoring intake entry for details.
