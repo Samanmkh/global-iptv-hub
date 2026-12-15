@@ -4,42 +4,83 @@ on:
   push:
     branches: [main]
     paths: ['.github/workflows/gem-source-review.yml']
-permissions: {}
+permissions:
+  contents: read
 jobs:
   review:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: bash scripts/ensure_ffmpeg.sh
       - name: Verify public GEM channel listings
         run: |
           python3 - <<'PY'
-          import re, time, urllib.request as http, html
-          from urllib.parse import urlsplit
-          from collections import Counter
-          class Stop(http.HTTPRedirectHandler):
-              def redirect_request(self,*args): return None
-          def get(url,cap=1200000):
-              req=http.Request(url,headers={"User-Agent":"Global-IPTV-Hub-Channel-Review/1.0"})
-              with http.build_opener(Stop).open(req,timeout=9) as response:
-                  return response.read(cap).decode(errors="replace")
-          def reason(e):
-              return str(getattr(e,"code",type(getattr(e,"reason",e)).__name__))
-          pages=["https://www.livefarsi.com/live-tv/gem-tv.html","https://www.livefarsi.com/live-tv/gem-series.html","https://fatv.live/fa/watch/gem-film-1ka06e2","https://www.gemgroup.tv/en/channel-details/gem-tv"]
-          for page in pages:
+          """Test only fixed HTTPS manifests and same-origin TS media. No redirects, keys or saved media."""
+          import urllib.request as http
+          import subprocess, json, concurrent.futures, time
+          from urllib.parse import urljoin, urlsplit
+          class NoRedirect(http.HTTPRedirectHandler):
+              def redirect_request(self,*args):
+                  return None
+          def get(url,limit):
+              with http.build_opener(NoRedirect).open(http.Request(url,headers={"User-Agent":"Global-IPTV-Hub-Channel-Review/1.0"}),timeout=9) as r:
+                  return r.read(limit)
+          import re,html
+          targets=[]
+          source="https://fatv.live/fa/watch/gem-film-1ka06e2"
+          body=html.unescape(get(source,1400000).decode(errors="replace").replace("\\/","/").replace('\\"','"'))
+          for m in re.finditer(r'"url":"(https://ib\.abntv\.live/hls/gem[a-z0-9]+\.m3u8)"',body):
+              part=body[:m.start()].rsplit('{"id":',1)[-1][-1600:]
+              names=re.findall(r'"name":"(GEM [^"]{1,30})"',part)
+              if names:
+                  pair=(names[-1],m[1])
+                  if pair not in targets: targets.append(pair)
+          print("CHECK metadata",[(n,u.split('/')[-1]) for n,u in targets])
+          if not targets:
+              targets=[(x,x) for x in sorted(set(re.findall(r'https://ib\.abntv\.live/hls/gem[a-z0-9]+\.m3u8',body)))]
+          for page in ["gem-tv","gem-series","gem-tv-sport"]:
               try:
-                  body=html.unescape(get(page).replace("\\/","/").replace('\\"','"'))
-                  paths=re.findall(r'https://[A-Za-z0-9.-]+/[^\s"<>\\\x27]+',body)
-                  for u in sorted(set(paths)):
-                      p=urlsplit(u)
-                      if not p.path.endswith('.m3u8') or ("fatv.live" in page and not re.search("gem|rubix|onyx",p.path,re.I)):continue
-                      clean=re.sub(r"[\w-]{25,}", "[id]",p.path)
-                      print("PAGE",page.split("/")[-1],p.hostname,clean[:110],"query",bool(p.query))
-                  print("CHECK",sorted(set(re.findall(r'href="((?:https://www.livefarsi.com)?/live-tv/[^"/?]*(?:gem|onyx|rubix|mifa|river)[^"/?]*)"',body,re.I)))[:40])
-                  if "fatv.live" in page:
-                      for match in list(re.finditer('GEM Film',body))[-8:]:
-                          section=body[match.start()-430:match.end()+490]
-                          print("CHECK",match.start(),list(set(re.findall(r'"([a-zA-Z_]+)":',section)))[:22],list(set(re.findall(r'https://([\w.-]+)',section)))[:8])
-                  if "gemgroup" in page:
-                      print("CHECK",sorted(set(re.findall(r'href="([^"]*/live/[^"?]{1,70})"',body)))[:5])
-              except Exception as e: print("PAGE",page,reason(e))
+                  live=html.unescape(get("https://www.livefarsi.com/live-tv/"+page+".html",250000).decode(errors="replace").replace("\\/","/"))
+                  for item in re.findall(r'https://aparatchi-hls-proxy\.mushtaba\.workers\.dev/[^"<> \x27]+',live)[:2]:
+                      p=urlsplit(item)
+                      print("PAGE",page,"path length",len(p.path),"static HLS",p.path.endswith(".m3u8"),"has query",bool(p.query))
+              except Exception as e: print("PAGE",page,type(e).__name__)
+          def check(i):
+              name, url = targets[i]
+              origin = urlsplit(url).netloc
+              try:
+                  for depth in range(3):
+                      body=get(url,300000).decode(errors="replace")
+                      if not body.lstrip().startswith("#EXTM3U") or "#EXT-X-KEY:" in body or "#EXT-X-SESSION-KEY" in body or "#EXT-X-ENDLIST" in body:
+                          return "not_clear_live"
+                      rows=[x.strip() for x in body.splitlines() if x and not x.startswith("#")]
+                      if not rows: return "empty"
+                      master="#EXT-X-STREAM-INF" in body
+                      child=urljoin(url,rows[0] if master else rows[max(0,len(rows)-3)])
+                      p=urlsplit(child)
+                      if p.scheme!="https" or p.netloc!=origin or p.query or p.fragment: return "external_or_dynamic"
+                      url=child
+                      if not master:
+                          if "#EXTINF:" not in body: return "no_media"
+                          data=get(url,4000000)
+                          proc=subprocess.run(["ffprobe","-v","error","-protocol_whitelist","pipe","-f","mpegts","-show_entries","stream=codec_type,codec_name,height","-of","json","pipe:0"],input=data,capture_output=True,timeout=8)
+                          items=json.loads(proc.stdout).get("streams",[])
+                          kinds={x.get("codec_type") for x in items}
+                          if not {"audio","video"} <= kinds: return "media_unverified"
+                          run=subprocess.run(["ffmpeg","-nostdin","-v","error","-protocol_whitelist","pipe","-f","mpegts","-i","pipe:0","-map","0:v:0","-map","0:a:0","-t","1","-f","framehash","-"],input=data,capture_output=True,timeout=9)
+                          decoded={line.split(b",",1)[0] for line in run.stdout.splitlines() if not line.startswith(b"#")}
+                          ok=run.returncode==0 and {b"0",b"1"}<=decoded
+                          return ("decoded" if ok else "metadata_only")+(" warning" if run.stderr else "")+" "+str([(x.get("codec_name"),x.get("height")) for x in items[:4]])
+                  return "depth"
+              except Exception as exc:
+                  return str(getattr(exc,"code",type(exc).__name__))
+          
+          for i,t in enumerate(targets[:16]):
+              result=check(i)
+              print("CHECK",t[0],result)
+              if result in ("401","403","429"):break
+              time.sleep(.8)
           PY
