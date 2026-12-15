@@ -2,6 +2,11 @@
 
 Updated: 2026-12-14 (Istanbul). Read this file FIRST at the start of every new project chat. GitHub is the durable source of truth; PROJECT_STATUS.md is the full historical log. This checkpoint describes the last documented state, not live telemetry.
 
+
+
+## 2026-12-15 23:26 Istanbul — Independent monitoring fallback
+Actions UI showed only manual 49587594108 after four :53 slots. Cause unknown. e163abd retains cron and dispatch, adds trusted main Refresh football fixtures completion (scheduled/dispatched, including failure). YAML parsed and main read back. Separate checks may run twice per hour. Verify workflow_run jobs and artifacts, then scheduled history and alert delivery before cutover. ChatGPT tasks unchanged.
+
 ## Continuity protocol
 1. Read this file, then latest commits and relevant generated reports/config/code. Consult PROJECT_STATUS.md selectively for historical details. Do not load the entire history or raw SQLite into chat unnecessarily.
 2. Distinguish implemented, committed, CI-tested, persisted, and device-verified changes. Never infer successful execution from a commit.
