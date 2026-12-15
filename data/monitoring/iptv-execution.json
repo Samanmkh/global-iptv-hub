@@ -962,6 +962,45 @@
       "evidence": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/49623385990",
       "reason": "Repository Actions run history confirms success; dispatch does not substitute for schedule.",
       "progress_json_status": "not applicable to Live progress.json; VOD output not independently verified"
+    },
+    {
+      "key": "probe:2026-12-15T19:23:00Z:scheduled_overdue",
+      "workflow": "Probe streams",
+      "run_id": null,
+      "trigger": "schedule",
+      "status": "overdue_not_observed",
+      "expected_at": "2026-12-15T19:23:00Z",
+      "observed_at": "2026-12-15T21:10:29Z",
+      "evidence": "https://github.com/Samanmkh/global-iptv-hub/actions",
+      "reason": "Main cron unchanged; latest 30 repository runs cover expected slot; no scheduled run for this workflow observed after it. Permanent omission not established.",
+      "progress_json_status": "latest snapshot matches dispatch 49632801443"
+    },
+    {
+      "key": "vod:2026-12-15T18:37:00Z:scheduled_overdue",
+      "workflow": "Refresh VOD catalog",
+      "run_id": null,
+      "trigger": "schedule",
+      "status": "overdue_not_observed",
+      "expected_at": "2026-12-15T18:37:00Z",
+      "observed_at": "2026-12-15T21:10:29Z",
+      "evidence": "https://github.com/Samanmkh/global-iptv-hub/actions",
+      "reason": "Main cron unchanged; latest 30 repository runs cover expected slot; no scheduled run for this workflow observed after it. Permanent omission not established.",
+      "progress_json_status": "not applicable to Live progress.json"
+    },
+    {
+      "key": "probe:49632801443:success",
+      "workflow": "Probe streams",
+      "run_id": 49632801443,
+      "trigger": "workflow_dispatch",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-15T19:53:46Z",
+      "completed_at": "2026-12-15T20:15:24Z",
+      "evidence": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/49632801443",
+      "reason": "Repository runs and jobs confirm success including Persist health history; main progress.json matches run ID and trigger. Dispatch origin not established.",
+      "progress_json_status": "confirmed",
+      "tested": 100,
+      "passed": 49
     }
   ],
   "persisted": {
