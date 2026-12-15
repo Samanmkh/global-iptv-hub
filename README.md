@@ -1,2 +1,17 @@
-# global-iptv-hub
-Automated global IPTV playlist organized by country, category and TV network, with stream health monitoring.
+# Global IPTV Hub
+
+Experimental Live TV and VOD playlists for LG webOS and other IPTV clients. GitHub Actions checks streams and refreshes the catalog. Playback depends on the player, device and region.
+
+## Project guide
+
+Start with [Current state](CURRENT_STATE.md) for the latest verified results and next checks. See [Blueprint](BLUEPRINT.md) for design decisions, [Project status](PROJECT_STATUS.md) for the implementation history and [Changelog](CHANGELOG.md) for changes.
+
+## Playlist access
+
+- [Combined test playlist](https://raw.githubusercontent.com/Samanmkh/global-iptv-hub/main/global-test.m3u)
+- [Stable test subset](https://raw.githubusercontent.com/Samanmkh/global-iptv-hub/main/global-stable-test.m3u)
+- [SS IPTV delivery endpoint](https://global-iptv-player.cyrusdylman1.workers.dev/ssiptv.m3u) — deployed revision still needs verification.
+
+## Monitoring
+
+As of 16 December 2026, the [independent monitor](https://github.com/Samanmkh/global-iptv-hub/actions/workflows/independent-iptv-monitoring.yml) has completed an automatic fallback run and opened alerts. Keep both existing ChatGPT monitors active during validation. Review [Actions](https://github.com/Samanmkh/global-iptv-hub/actions) and [issues](https://github.com/Samanmkh/global-iptv-hub/issues) for current results.
