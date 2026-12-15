@@ -2,7 +2,7 @@
 
 **New chat entry point:** read [CURRENT_STATE.md](CURRENT_STATE.md) first; this file is the full historical log.
 
-Updated 16 December 2026. The log below runs from older to newer entries. [Jump to the latest handoff](#scheduler-audit--16-december-2026).
+Updated 16 December 2026. The log below runs from older to newer entries. [Jump to the latest handoff](#verified-fixture-handoff--16-december-2026).
 
 ## Completed
 - ChatGPT project and initial blueprint established (user confirmed).
@@ -982,3 +982,9 @@ The prior reviews reused one empty guide. Fixture artifact 16933227576 had five 
 Probe had 13 successes in 14 attempts including ad hoc runs. VOD had five successes and fixtures had 24. The monitor also ran once on dispatch and once on push. Last event review 49473334850 and provider trial 49472753302 were nearly 17 hours old. Prioritize recovery of these two workflows and verify archive writes on fixture completion. Do not disable existing ChatGPT monitors yet.
 
 The first HTTP client received 403. The identified project client returned HTTP 200 for the scheduler, player health and SS IPTV. The scheduler advertised Live TV, VOD and Football. The playlist passed the tested CORS check and matched all 4,394 entries and normalized lines on main. No channel playback or private Cloudflare logs were checked. The audit can be rerun via workflow_dispatch. No Cloudflare settings or existing schedules changed.
+
+## Verified fixture handoff · 16 December 2026
+
+At 01:42 Istanbul [fixture dispatch 49665952633](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49665952633) triggered [monitor and archive 49666038953](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49666038953). Both jobs succeeded. Commit 44430e1 added attempt five to the history with one provider-only lead and 90 curated listings. The time aligns with the backup, but dispatch origin requires private Worker logs. The supplemental API returned category access. Five primary fixtures were outside the 24-hour window. Investigate account access without exposing keys and address infrequent provider and review runs.
+
+A Microsoft feed HTTP 403 broke FFmpeg installation on the initial check runner. Shared helper 47c99ee selects signed Ubuntu sources for this installation only. Applied to Probe, VOD, live diagnostics and project checks. [Final validation 49664289589](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49664289589) installed FFmpeg, passed 261 tests and synthetic playback. Separate production runs of all consumers are still pending.
