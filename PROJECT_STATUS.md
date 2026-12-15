@@ -901,3 +901,6 @@ Owner reported six of seven published LG Favorites variants playable: FIFA+ Wome
 
 ### IRIB folder audit and naming
 Audited the published test and stable test playlists and the reviewed IRIB registry. The former Iran - IRIB group contains 129 test entries for 68 names and 106 stable-test entries for 66 names. Outside the group, the ambiguous bare matches Shams TV (Iraq) and Noor TV (UK) were verified by their playlist country context and left out. Independent Persian stations remain in their existing groups. Renamed the shared group constant to IRIB (e5e7aa9), used by diagnostic and grouping code. Probe 49588457987 was running during the change; generated playlist publication from a revision with the new constant remains pending.
+
+### Three-folder Iranian TV organization
+The experimental SS IPTV playlist uses IRIB for reviewed IRIB identities, Test - LG Favorites for the existing handpicked URLs, and Iran - Other for the remaining identified Iran/Persian feeds. NewFlix was the sole entry in Persian - Movies & Series and moves by exact URL into LG Favorites. Iranian/IRIB entries requiring recheck retain their home group with a recheck marker. Existing international folders are unaffected. Four local grouping cases passed; refreshed generated playlist pending a Probe from the new revision.
