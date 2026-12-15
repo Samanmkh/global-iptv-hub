@@ -1,44 +1,44 @@
 {
   "eligible": 14423,
   "tested_this_run": 100,
-  "successful_this_run": 59,
+  "successful_this_run": 61,
   "new_this_run": 60,
   "retries_this_run": 40,
-  "unseen_remaining": 7753,
-  "historical_tested": 6703,
-  "historical_ever_successful": 3921,
+  "unseen_remaining": 7693,
+  "historical_tested": 6763,
+  "historical_ever_successful": 3961,
   "queue_by_priority": {
     "P0": {
       "eligible": 313,
       "unseen": 1,
-      "due": 16,
-      "deferred": 296,
-      "selected": 15,
-      "host_blocked": 2
+      "due": 10,
+      "deferred": 302,
+      "selected": 8,
+      "host_blocked": 3
     },
     "P1": {
       "eligible": 525,
       "unseen": 0,
-      "due": 151,
-      "deferred": 374,
-      "selected": 9,
-      "host_blocked": 0
+      "due": 150,
+      "deferred": 375,
+      "selected": 18,
+      "host_blocked": 1
     },
     "P2": {
       "eligible": 3565,
       "unseen": 834,
-      "due": 2492,
-      "deferred": 239,
-      "selected": 12,
+      "due": 2502,
+      "deferred": 229,
+      "selected": 14,
       "host_blocked": 838
     },
     "P3": {
       "eligible": 10020,
-      "unseen": 6978,
-      "due": 1614,
-      "deferred": 1428,
-      "selected": 64,
-      "host_blocked": 452
+      "unseen": 6918,
+      "due": 1655,
+      "deferred": 1447,
+      "selected": 60,
+      "host_blocked": 445
     }
   },
   "source_candidate_priorities": {
@@ -50,43 +50,43 @@
   "successful_rechecks": 20,
   "by_priority": {
     "P0": {
-      "tested": 15,
-      "passed": 15
+      "tested": 8,
+      "passed": 7
     },
     "P1": {
-      "tested": 9,
-      "passed": 5
+      "tested": 18,
+      "passed": 13
     },
     "P2": {
-      "tested": 12,
-      "passed": 0
+      "tested": 14,
+      "passed": 1
     },
     "P3": {
-      "tested": 64,
-      "passed": 39
+      "tested": 60,
+      "passed": 40
     }
   },
   "failures": {
     "timeout": 7,
-    "metadata_failed": 23,
-    "missing_av_stream": 9,
+    "metadata_failed": 19,
+    "missing_av_stream": 11,
     "decode_failed": 2
   },
   "probe_lg_comparison": {
-    "decoded_av_with_h264_buffering_warning": 1,
+    "decoded_av_with_h264_buffering_warning": 0,
     "lg_played_at_previous_test": 1,
     "lg_played_but_strict_failed": 0,
     "lg_no_playback_at_previous_test": 0
   },
   "source_documents": 27,
   "source_errors": 1,
-  "unique_url_hashes": 22146,
+  "unique_url_hashes": 22246,
   "published": false,
   "playlist_selected": 0,
   "iran_stability": {
     "iran_duration": 300,
     "iran_tested": 4,
-    "iran_passed": 2,
+    "iran_passed": 4,
     "iran_paired_targets_tested": 0,
     "diagnostics": {
       "unpaced_only_realtime_rate": 4
@@ -732,6 +732,7 @@
     "FI - Unclassified": 11,
     "FR - Africanews Group": 1,
     "FR - Animation": 2,
+    "FR - Automotive": 1,
     "FR - Az\u00e9na M\u00e9dias Group": 1,
     "FR - BFM R\u00e9gions Group": 10,
     "FR - Business": 1,
@@ -739,7 +740,7 @@
     "FR - Comedy": 2,
     "FR - Cooking": 1,
     "FR - Culture": 2,
-    "FR - Documentary": 6,
+    "FR - Documentary": 7,
     "FR - Education": 2,
     "FR - Entertainment": 14,
     "FR - Euronews Group": 9,
@@ -756,7 +757,7 @@
     "FR - Religious": 2,
     "FR - Science": 1,
     "FR - Series": 12,
-    "FR - Sports": 10,
+    "FR - Sports": 11,
     "FR - TV5 Monde+ Group": 1,
     "FR - Unclassified": 22,
     "FR - Vi\u00e0Occitanie Group": 1,
@@ -1927,7 +1928,7 @@
     "VN - VTVcab Group": 4,
     "VN - Vinh Long TV Group": 5,
     "WORLD - Football": 6,
-    "WORLD - Sports": 451,
+    "WORLD - Sports": 452,
     "WORLD - Sports - A21 Network": 1,
     "WORLD - Sports - Antena Group": 1,
     "WORLD - Sports - Antena TV Group": 1,
@@ -1997,9 +1998,9 @@
     "ZW - Religious": 1
   },
   "backup_preview_summary": {
-    "identities_tested": 3965,
-    "with_primary": 1259,
-    "with_two_backup_hosts": 16,
+    "identities_tested": 4004,
+    "with_primary": 1278,
+    "with_two_backup_hosts": 18,
     "core": {
       "IRIB1.ir": {
         "tested_variants": 2,
@@ -2145,20 +2146,20 @@
     "note": "Host diversity is not proof of independent origin or identical feed; preview only."
   },
   "quality_preview_summary": {
-    "feeds": 3965,
-    "with_options": 1309,
-    "with_three_distinct_host_options": 22,
+    "feeds": 4004,
+    "with_options": 1332,
+    "with_three_distinct_host_options": 24,
     "independent_origins_verified": false,
     "publication_approved": false
   },
   "media_recency_summary": {
-    "checked_at": "2026-12-15T04:16:46.475832+00:00",
+    "checked_at": "2026-12-15T06:16:42.101272+00:00",
     "feeds": 0,
     "recent_candidates": 0,
     "reserved_selected": 0,
     "playback_verified": false
   },
   "trigger": "workflow_dispatch",
-  "run_id": "49458651470",
-  "checked_at": "2026-12-15T03:54:33.605145+00:00"
+  "run_id": "49474695467",
+  "checked_at": "2026-12-15T05:54:34.783234+00:00"
 }
