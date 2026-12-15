@@ -8,6 +8,11 @@ Updated: 2026-12-14 (Istanbul). Read this file FIRST at the start of every new p
 3. After each meaningful stage, update this file with the latest verified state, blockers, exact next action and evidence references; append historical details to PROJECT_STATUS.md. Keep this file concise, replacing stale facts rather than appending indefinitely.
 4. Avoid unnecessary changes during workflow execution; preserve existing endpoints, schedules, and owner decisions unless explicitly agreed. Do not expose credentials or raw private data.
 
+
+
+## 2026-12-15 — Manual channel folders
+Renderer 7a599c2 and playlist a7fb594 moved six Turkish feeds (TRT 1, 2, Belgesel, Turk, Avaz and Kanal D) to Turkey - General, MBC 1/4/Bollywood/Drama to Saudi Arabia - General and BBC News Persian plus Iran International to Iran - Other. Both MBC Persia variants stay in Iran - All. Football flags retain precedence for TRT Spor. Verified main playlist (46 Iran - All, 53 Iran - Other), Python syntax and isolated routing counts. Next Probe regeneration and device refresh unverified. Resume independent monitoring handoff.
+
 ## Latest scope and LG checkpoint
 The latest four sports additions played on LG per owner report. The hourly football monitor uses the configured league list as priorities and checks other competitions as well as live / next 24h / previous 24h. Include authorized free offerings of normally paid networks. Probe artifacts now include both monitoring inputs for review. See PROJECT_STATUS.md for changes and verification.
 
