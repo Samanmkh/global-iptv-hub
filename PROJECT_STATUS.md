@@ -2,7 +2,7 @@
 
 **New chat entry point:** read [CURRENT_STATE.md](CURRENT_STATE.md) first; this file is the full historical log.
 
-Updated 16 December 2026. The log below runs from older to newer entries. [Jump to the latest handoff](#monitoring-and-system-review--16-december-2026).
+Updated 16 December 2026. The log below runs from older to newer entries. [Jump to the latest handoff](#scheduler-audit--16-december-2026).
 
 ## Completed
 - ChatGPT project and initial blueprint established (user confirmed).
@@ -965,3 +965,20 @@ Probe 49656782217 passed 60/100. Verified live ordering in both exports and NewF
 The prior reviews reused one empty guide. Fixture artifact 16933227576 had five finished matches outside the 24-hour window and a supplemental provider error. Changes 4220be6, f5ae016, d10181c and f824231 use fresh review timestamps, fixture context and an independent schedule lookup when matches are missing. The latest batch had one provider-only lead (Man City v Bradford City) and 90 previously curated listings, not 91 unique matches. Neither source confirms playback. Check the next fixture job for sanitized error categories (b8dd94b). Keep both ChatGPT monitors until fresh coverage, consumption of independent evidence and Cloudflare delivery are validated.
 
 [Project checks 49662986677](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49662986677) passed compilation, config JSON parsing, 261 tests and synthetic FFmpeg playback. The read-only checks run on main code/config changes (acd4965, 715e137). Local checks parsed 11 workflows and syntax-checked 63 shell steps. Six M3U exports passed entry pairing and within-folder URL uniqueness. Catalog persistence (766c015) now retries unrelated updates and refuses conflicting catalog writes. Both cases passed locally. Live catalog contention, individual stream playback and physical LG behavior remain untested in this review.
+
+## Scheduler audit · 16 December 2026
+
+[Read-only audit 49663972190](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49663972190) checked the preceding 24 hours ending 01:31 Istanbul. All six scheduled workflows were active. The native column counts GitHub schedule events only. The next column counts successful dispatches at the documented backup minute. Timing alone cannot identify the caller.
+
+| Workflow | Istanbul timing | Native runs | Backup-minute successes |
+| --- | --- | ---: | ---: |
+| Probe | Even hours :23, backup :53 | 1 | 8 |
+| VOD | 03/09/15/21:37, backup 04/10/16/22:07 | 1 | 4 |
+| Fixtures | Hourly :12, backup :42 | 1 | 23 |
+| Event review | :04, :19, :34, :49 | 1 | — |
+| Broadcast metadata | 03:45, 11:45, 19:45 | 1 | — |
+| Independent monitor | :53 plus fixture completion | 0 | Two successful workflow_run events |
+
+Probe had 13 successes in 14 attempts including ad hoc runs. VOD had five successes and fixtures had 24. The monitor also ran once on dispatch and once on push. Last event review 49473334850 and provider trial 49472753302 were nearly 17 hours old. Prioritize recovery of these two workflows and verify archive writes on fixture completion. Do not disable existing ChatGPT monitors yet.
+
+The first HTTP client received 403. The identified project client returned HTTP 200 for the scheduler, player health and SS IPTV. The scheduler advertised Live TV, VOD and Football. The playlist passed the tested CORS check and matched all 4,394 entries and normalized lines on main. No channel playback or private Cloudflare logs were checked. The audit can be rerun via workflow_dispatch. No Cloudflare settings or existing schedules changed.
