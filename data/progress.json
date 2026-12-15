@@ -1,44 +1,44 @@
 {
   "eligible": 14425,
-  "tested_this_run": 100,
-  "successful_this_run": 54,
-  "new_this_run": 60,
-  "retries_this_run": 40,
-  "unseen_remaining": 7275,
-  "historical_tested": 7183,
-  "historical_ever_successful": 4214,
+  "tested_this_run": 200,
+  "successful_this_run": 122,
+  "new_this_run": 120,
+  "retries_this_run": 80,
+  "unseen_remaining": 7155,
+  "historical_tested": 7303,
+  "historical_ever_successful": 4297,
   "queue_by_priority": {
     "P0": {
       "eligible": 313,
       "unseen": 0,
-      "due": 6,
-      "deferred": 307,
-      "selected": 6,
-      "host_blocked": 0
+      "due": 40,
+      "deferred": 273,
+      "selected": 31,
+      "host_blocked": 9
     },
     "P1": {
       "eligible": 525,
       "unseen": 0,
-      "due": 133,
-      "deferred": 392,
-      "selected": 17,
-      "host_blocked": 1
+      "due": 161,
+      "deferred": 364,
+      "selected": 21,
+      "host_blocked": 0
     },
     "P2": {
       "eligible": 3566,
       "unseen": 834,
-      "due": 2487,
-      "deferred": 245,
-      "selected": 13,
+      "due": 2480,
+      "deferred": 252,
+      "selected": 24,
       "host_blocked": 838
     },
     "P3": {
       "eligible": 10021,
-      "unseen": 6501,
-      "due": 2039,
-      "deferred": 1481,
-      "selected": 64,
-      "host_blocked": 491
+      "unseen": 6441,
+      "due": 2180,
+      "deferred": 1400,
+      "selected": 124,
+      "host_blocked": 513
     }
   },
   "source_candidate_priorities": {
@@ -47,34 +47,34 @@
     "P2": 3566,
     "P3": 10021
   },
-  "successful_rechecks": 20,
+  "successful_rechecks": 40,
   "by_priority": {
     "P0": {
-      "tested": 6,
-      "passed": 6
+      "tested": 31,
+      "passed": 29
     },
     "P1": {
-      "tested": 17,
+      "tested": 21,
       "passed": 10
     },
     "P2": {
-      "tested": 13,
-      "passed": 7
+      "tested": 24,
+      "passed": 13
     },
     "P3": {
-      "tested": 64,
-      "passed": 31
+      "tested": 124,
+      "passed": 70
     }
   },
   "failures": {
-    "timeout": 8,
-    "decode_failed": 3,
-    "metadata_failed": 28,
-    "missing_av_stream": 7
+    "timeout": 17,
+    "metadata_failed": 51,
+    "missing_av_stream": 9,
+    "decode_failed": 1
   },
   "probe_lg_comparison": {
-    "decoded_av_with_h264_buffering_warning": 4,
-    "lg_played_at_previous_test": 0,
+    "decoded_av_with_h264_buffering_warning": 16,
+    "lg_played_at_previous_test": 6,
     "lg_played_but_strict_failed": 0,
     "lg_no_playback_at_previous_test": 0
   },
@@ -86,11 +86,10 @@
   "iran_stability": {
     "iran_duration": 300,
     "iran_tested": 4,
-    "iran_passed": 3,
+    "iran_passed": 4,
     "iran_paired_targets_tested": 0,
     "diagnostics": {
-      "both_passed": 3,
-      "unpaced_only_realtime_rate": 1
+      "both_passed": 4
     }
   },
   "core_identity_coverage": {
@@ -1999,9 +1998,9 @@
     "ZW - Religious": 1
   },
   "backup_preview_summary": {
-    "identities_tested": 4254,
-    "with_primary": 1254,
-    "with_two_backup_hosts": 12,
+    "identities_tested": 4329,
+    "with_primary": 1327,
+    "with_two_backup_hosts": 14,
     "core": {
       "IRIB1.ir": {
         "tested_variants": 2,
@@ -2105,16 +2104,16 @@
         "primary_candidate": null,
         "backup_candidates": []
       },
+      "AVASeries.ir": {
+        "tested_variants": 1,
+        "latest_success_variants": 1,
+        "distinct_success_hosts": 1,
+        "primary_candidate": "discovered-03ca652a1ae0a675e050fe20e4eb8c876711a5827f7d4b1397803d4a1cf59482",
+        "backup_candidates": []
+      },
       "VarzeshTV.ir": {
         "tested_variants": 3,
         "latest_success_variants": 1,
-        "distinct_success_hosts": 0,
-        "primary_candidate": null,
-        "backup_candidates": []
-      },
-      "AVASeries.ir": {
-        "tested_variants": 1,
-        "latest_success_variants": 0,
         "distinct_success_hosts": 0,
         "primary_candidate": null,
         "backup_candidates": []
@@ -2137,20 +2136,20 @@
     "note": "Host diversity is not proof of independent origin or identical feed; preview only."
   },
   "quality_preview_summary": {
-    "feeds": 4254,
-    "with_options": 1325,
-    "with_three_distinct_host_options": 20,
+    "feeds": 4329,
+    "with_options": 1402,
+    "with_three_distinct_host_options": 23,
     "independent_origins_verified": false,
     "publication_approved": false
   },
   "media_recency_summary": {
-    "checked_at": "2026-12-15T16:13:54.942304+00:00",
+    "checked_at": "2026-12-15T16:45:28.923314+00:00",
     "feeds": 0,
     "recent_candidates": 0,
     "reserved_selected": 0,
     "playback_verified": false
   },
   "trigger": "workflow_dispatch",
-  "run_id": "49581931402",
-  "checked_at": "2026-12-15T15:54:28.841165+00:00"
+  "run_id": "49588457987",
+  "checked_at": "2026-12-15T16:23:46.738706+00:00"
 }
