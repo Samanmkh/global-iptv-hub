@@ -883,3 +883,6 @@ Added seven existing inventory feeds to the manual LG Favorites configuration: F
 
 ## 2026-12-15 — Operational handoff
 Scheduled Probe 49550237129 succeeded and persisted 113/200 short passes (sports 10/15). Verified all seven new sports entries are published in Test - LG Favorites; owner device results pending. Probe and VOD have native GitHub schedules independent of ChatGPT billing. Hourly ChatGPT monitoring and its GitHub connector remain account-dependent; do not promise hourly continuity after downgrade. Cloudflare playlist delivery is separately hosted; verify the deployed test path against the published playlist. Close this phase after device feedback and document any monitoring migration separately.
+
+## Independent monitoring trial
+Added .github/workflows/independent-iptv-monitoring.yml (9374b93): hourly read-only GitHub report of Probe/VOD status and latest football event review artifact. Uses only the built-in GitHub token; existing native football jobs retain their own provider dependencies. Outputs are separate artifacts and job summaries. Alerts, canonical JSON writers, and equivalence with ChatGPT web discovery remain pending. Keep existing hourly tasks during comparison. First scheduled Actions execution not yet verified.
