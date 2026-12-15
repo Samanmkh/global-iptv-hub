@@ -111,7 +111,8 @@
     "Liga MX",
     "Copa Libertadores",
     "FIFA Club World Cup",
-    "World Cup qualifying"
+    "World Cup qualifying",
+    "Carabao Cup"
   ],
   "verification": {
     "event_live": false,
@@ -122,12 +123,17 @@
     {
       "name": "TheSportsDB",
       "url": "https://www.thesportsdb.com/docs/api",
-      "status": "review free tier coverage and terms; not connected"
+      "status": "Enabled for limited next-game metadata only. Truncated season lists are excluded."
     },
     {
       "name": "API-Football",
       "url": "https://www.api-football.com/",
-      "status": "review season restrictions and quota; not connected"
+      "status": "Disabled. No credential passed to workflow."
+    },
+    {
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/",
+      "status": "Best-effort single-day scoreboard metadata. Unofficial interface, no availability guarantee."
     }
   ],
   "supplemental_include_tomorrow": false,

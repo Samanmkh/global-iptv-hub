@@ -94,8 +94,7 @@ def competition_coverage(targets, mapped_primary, matches, supplemental=None):
     from collections import Counter
     counts=Counter(m["competition"] for m in matches)
     supplemental=supplemental or {}
-    from api_football_fixtures import TARGETS as SUPPLEMENTAL_TARGETS
-    mapped_secondary=set(SUPPLEMENTAL_TARGETS.values())
+    from public_fixtures import MAPPED as mapped_secondary
     return [dict(competition=name,primary_mapping_available=name in mapped_primary,
                  supplemental_mapping_defined=name in mapped_secondary,
                  observation_state="fixtures_observed" if counts[name] else "no_fixtures_observed" if name in mapped_primary else "supplemental_incomplete" if name in mapped_secondary and supplemental.get("status")!="ok" else "no_fixtures_observed" if name in mapped_secondary else "mapping_missing",
@@ -138,7 +137,11 @@ def main():
        not_confirmed=sorted(set(config["competitions"])-{TARGETS[c] for c in codes}),
        matches=matches,due_windows=due_windows(matches,now),
        note="Schedule metadata only. Status may be delayed. Windows are pending review, not executed tests.")
-    report["supplemental"]={"status":"disabled","provider":"API-Football"}
+    from public_fixtures import collect_public
+    extra, report["supplemental"] = collect_public(now, report["mapped_available"])
+    matches.extend(extra)
+    report["matches"] = sorted(matches, key=lambda m: (m["kickoff_utc"], m["id"]))
+    report["due_windows"] = due_windows(matches, now)
     print(json.dumps({"supplemental":report["supplemental"]}))
     report["broadcaster_review"]=broadcaster_review(matches,report["due_windows"],config["sources"])
     report["review_agenda"]=review_agenda(matches,now)
