@@ -15,18 +15,25 @@ jobs:
           python3 - <<'PY'
           import json, datetime as dt, urllib.request as http, time
           today = dt.datetime.now(dt.timezone.utc).date()
-          dates = (today-dt.timedelta(days=1)).strftime("%Y%m%d")+"-"+(today+dt.timedelta(days=7)).strftime("%Y%m%d")
-          urls = {code:"https://site.api.espn.com/apis/site/v2/sports/soccer/"+code+"/scoreboard?dates="+dates+"&limit=100" for code in ["tur.1","ksa.1","irn.1","eng.fa","eng.league_cup","esp.copa_del_rey","ita.coppa_italia","uefa.europa","uefa.europa.conf","afc.champions"]}
-          urls.update(iran="https://www.thesportsdb.com/api/v1/json/123/eventsnextleague.php?id=4742",day="https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d="+today.isoformat()+"&s=Soccer",turkey="https://raw.githubusercontent.com/openfootball/football.json/master/2026-27/tr.1.json")
+          dates = today.strftime("%Y%m%d")
+          urls = {code:"https://site.api.espn.com/apis/site/v2/sports/soccer/"+code+"/scoreboard?dates="+dates for code in ["tur.1","eng.league_cup","all"]}
+          base="https://www.thesportsdb.com/api/v1/json/123/"
+          urls.update({league:base+"eventsseason.php?id="+league+"&s=2026-2027" for league in ("4742","4339","4668","4506")})
+          urls["leagues"]=base+"all_leagues.php"
           for name,url in urls.items():
               try:
                   with http.urlopen(http.Request(url,headers={"User-Agent":"Global-IPTV-Hub-fixture-check/1.0"}),timeout=9) as r:
                       data=json.loads(r.read(5000000))
+                  if name=="leagues":
+                      print("LEAGUES",[(x["idLeague"],x["strLeague"]) for x in data.get("leagues",[]) if x.get("strSport")=="Soccer" and any(w in x["strLeague"].lower() for w in ("fa cup","copa del rey","coppa italia","league cup","efl cup","europa league","conference league","afc champions","turkish cup","king cup","hazfi"))][:40])
+                      continue
                   rows=data.get("events") or data.get("matches") or []
                   print("RESULT",name,[(v.get("slug"),v.get("name")) for v in data.get("leagues",[])],len(rows))
                   if rows:
                       e=rows[0]
                       print("SAMPLE",name,{k:e[k] for k in ("id","date","name","strLeague","idLeague","strTimestamp","dateEvent","strTime","strStatus","time") if k in e})
+              except http.HTTPError as e:
+                  print("ERROR",name,e.code,e.read(160).decode(errors="replace"))
               except Exception as e:
                   print("SOURCE",name,type(e).__name__,getattr(e,"code",None))
               time.sleep(.5)
