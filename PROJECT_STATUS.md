@@ -2,7 +2,7 @@
 
 **New chat entry point:** read [CURRENT_STATE.md](CURRENT_STATE.md) first; this file is the full historical log.
 
-Updated 16 December 2026. The log below runs from older to newer entries. [Jump to the latest handoff](#16-december-2026--independent-monitoring-archive).
+Updated 16 December 2026. The log below runs from older to newer entries. [Jump to the latest handoff](#monitoring-and-system-review--16-december-2026).
 
 ## Completed
 - ChatGPT project and initial blueprint established (user confirmed).
@@ -957,3 +957,11 @@ Next verify recurring triggers, nonempty football evidence and persistent JSON h
 The archive script (33dccf4), tests (ba27388), backfill (69f8870) and workflow (74b4e7e) are on main. Each run/attempt maps record keys to zero-based revision indices. Empty batches preserve history. The archive job retries normal pushes against fresh main up to four times. Seven-day artifacts remain for diagnostics. Existing curated inputs stay separate. Four local tests and a local Git push/replay passed. Verify the first Actions archive push and a nonempty football report before switching consumers.
 
 Probe 49656782217 passed 60/100. Verified live ordering in both exports and NewFlix in Iran - Other. See CURRENT_STATE.md for updated counts.
+
+## Monitoring and system review · 16 December 2026
+
+[Run 49662798679](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49662798679) started on a main code push. The archive job committed 78ef8e2 automatically. All 91 football rows, four execution findings and two alerts matched the downloaded artifact. The [history](data/monitoring/independent-history.json) contains four attempts at this checkpoint. Earlier fallback runs 49642672179 and 49654587400 preceded archive deployment. Verify the next fixture-triggered write separately from native :53 scheduling.
+
+The prior reviews reused one empty guide. Fixture artifact 16933227576 had five finished matches outside the 24-hour window and a supplemental provider error. Changes 4220be6, f5ae016, d10181c and f824231 use fresh review timestamps, fixture context and an independent schedule lookup when matches are missing. The latest batch had one provider-only lead (Man City v Bradford City) and 90 previously curated listings, not 91 unique matches. Neither source confirms playback. Check the next fixture job for sanitized error categories (b8dd94b). Keep both ChatGPT monitors until fresh coverage, consumption of independent evidence and Cloudflare delivery are validated.
+
+[Project checks 49662986677](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49662986677) passed compilation, config JSON parsing, 261 tests and synthetic FFmpeg playback. The read-only checks run on main code/config changes (acd4965, 715e137). Local checks parsed 11 workflows and syntax-checked 63 shell steps. Six M3U exports passed entry pairing and within-folder URL uniqueness. Catalog persistence (766c015) now retries unrelated updates and refuses conflicting catalog writes. Both cases passed locally. Live catalog contention, individual stream playback and physical LG behavior remain untested in this review.
