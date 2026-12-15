@@ -16,27 +16,31 @@ jobs:
           persist-credentials: false
       - name: Test local selection and export in headless Chrome
         run: |
-          cp tools/GEM-Local.html "$RUNNER_TEMP/local.html"
-          cat >> "$RUNNER_TEMP/local.html" <<'END'
-          <script>
-          (async()=>{
-            let count=0;
-            const transfer=new DataTransfer();
-            const sample=['IR - GEM Film','GEM TV +','GEM Series FHD','IR - GEM Series Plus HD','GEM Drama','GEM Shopping Network','9Gem'];
-            const data=sample.map((x,i)=>'#EXTINF:-1,'+x+'\nhttps://example.invalid/'+i+'\n').join('');
-            transfer.items.add(new File([data],'sample.m3u'));
-            el('src').files=transfer.files;
-            await el('src').onchange();
-            if(document.querySelectorAll('#list input').length!==5||output().length!==54)throw Error('merge');
-            const original=URL.createObjectURL;
-            URL.createObjectURL=blob=>{count=blob.size;return original(blob)};
-            el('save').click();
-            if(count<1000)throw Error('export');
-            el('mix').checked=false;
-            if(output().length!==5||!output().some(x=>x.title==='GEM Series + (HD)'))throw Error('selection');
-            document.title="LOCAL_TEST_PASSED";
-          })()
-          </script>
-          END
-          google-chrome --headless --disable-gpu --disable-background-networking --virtual-time-budget=8000 --dump-dom "file://$RUNNER_TEMP/local.html" > "$RUNNER_TEMP/check.out"
-          grep -q '<title>LOCAL_TEST_PASSED</title>' "$RUNNER_TEMP/check.out"
+          python3 -m venv "$RUNNER_TEMP/browser-env"
+          source "$RUNNER_TEMP/browser-env/bin/activate"
+          pip install --quiet playwright==1.55.0
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          import pathlib
+          with sync_playwright() as p:
+              chrome=p.chromium.launch(channel="chrome", headless=True)
+              tab=chrome.new_page()
+              calls=[]
+              tab.on("request",lambda r: calls.append(r.url))
+              tab.goto(pathlib.Path("tools/GEM-Local.html").resolve().as_uri())
+              sample=["IR - GEM Film","GEM TV +","GEM Series FHD","IR - GEM Series Plus HD","GEM Drama","GEM Shopping Network","9Gem"]
+              rows="".join(f"#EXTINF:-1,{n}\nhttps://example.invalid/{i}\n" for i,n in enumerate(sample))
+              tab.locator("#src").set_input_files(dict(name="sample.m3u",mimeType="text/plain",buffer=rows.encode()))
+              tab.wait_for_selector("#save:enabled",timeout=5000)
+              assert tab.locator("#list input").count()==5
+              for count in (54,5):
+                  with tab.expect_download(timeout=5000) as dl:
+                      tab.click("#save")
+                  text=dl.value.path().read_text()
+                  assert text.count("#EXTINF:")==count and text.count("example.invalid")==5
+                  assert "GEM Series + (HD)" in text and "9Gem" not in text
+                  tab.uncheck("#mix")
+              assert not any(x.startswith(("https:","http:")) for x in calls)
+              print("Offline merge, filtering and both downloads verified")
+              chrome.close()
+          PY
