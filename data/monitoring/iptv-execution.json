@@ -757,6 +757,21 @@
       "started_at": "2026-12-15T09:53:45Z",
       "evidence": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/49512571904",
       "progress_json_status": "not yet reflected in latest snapshot"
+    },
+    {
+      "key": "probe:49512571904:success",
+      "workflow": "Probe streams",
+      "run_id": 49512571904,
+      "trigger": "workflow_dispatch",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-15T09:53:45Z",
+      "evidence": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/49512571904",
+      "progress_json_status": "confirmed",
+      "progress_checked_at": "2026-12-15T11:10:31Z",
+      "tested": 100,
+      "passed": 46,
+      "reason": "GitHub run jobs confirms probe job and Persist health history success; main data/progress.json matches run ID and trigger."
     }
   ],
   "persisted": {
