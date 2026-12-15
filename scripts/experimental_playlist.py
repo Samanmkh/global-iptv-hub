@@ -275,29 +275,12 @@ def browsing_group(item, priority):
         return GROUPS.get(priority,"Test - Other")
     country=str(item.get("country") or "UNKNOWN").upper()
     persian=priority=="P0" or bool(set(item.get("languages") or []) & {"fas","pes"})
-    from identity import normalize
     from group_channels import TOPICS
     categories=set(item.get("categories") or [])
-    name=normalize(item.get("name"))
-    network=normalize(item.get("network"))
     if is_irib(item):
         return IRIB_GROUP
-    if persian:
-        for brand,label in (("gem","GEM"),("persiana","Persiana"),("ava","AVA"),("arax","ARAX")):
-            if network==brand or name==brand or name.startswith(brand+" "):
-                return "Persian - "+label
-        if "football" in categories or "sports" in categories or item.get("football_candidate"):
-            return "Persian - Sports"
-        if "news" in categories:
-            return "Persian - News"
-        if categories & {"movies","series"}:
-            return "Persian - Movies & Series"
-        for c in ("documentary","kids","music","entertainment"):
-            if c in categories:
-                return "Persian - "+TOPICS[c]
-        if country=="IR" and "local" in categories:
-            return "Persian - Unclassified"
-        return "Persian - General"
+    if persian or country == "IR":
+        return "Iran - Other"
     if item.get("football_candidate") or "football" in categories:
         return "Football - English" if "eng" in (item.get("languages") or []) else "Football - International"
     prefix=country_name(country)
@@ -340,7 +323,7 @@ def build(rows, db, inventory, authorized, tv=None, stability=None, grouped=Fals
             item=metadata.get((cid,h)) or {"channel_id":cid}
             group=browsing_group(item,row.get("priority"))
         if not ok or tv.get(h) in ("stalled","no_playback") or stability.get(h) is False:
-            if group != IRIB_GROUP:
+            if group not in (IRIB_GROUP, "Iran - Other"):
                 group="Test - Recheck"
             elif recheck_hashes is not None:
                 recheck_hashes.add(h)
