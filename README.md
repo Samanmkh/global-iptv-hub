@@ -6,6 +6,10 @@ Experimental Live TV and VOD playlists for LG webOS and other IPTV clients. GitH
 
 Start with [Current state](CURRENT_STATE.md) for the latest verified results and next checks. See [Blueprint](BLUEPRINT.md) for design decisions, [Project status](PROJECT_STATUS.md) for the implementation history and [Changelog](CHANGELOG.md) for changes.
 
+## Football
+
+[Fixture guide with Istanbul times, TV sources and playlist candidates](data/monitoring/football-guide.md). Check the snapshot timestamp and provisional labels before viewing.
+
 ## Playlist access
 
 - [Combined test playlist](https://raw.githubusercontent.com/Samanmkh/global-iptv-hub/main/global-test.m3u)
@@ -14,4 +18,4 @@ Start with [Current state](CURRENT_STATE.md) for the latest verified results and
 
 ## Monitoring
 
-As of 16 December 2026, the [independent monitor](https://github.com/Samanmkh/global-iptv-hub/actions/workflows/independent-iptv-monitoring.yml) has completed three fallback runs and opened alerts. [Persistent history](data/monitoring/independent-history.json) includes the [first automatic archive commit](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49662798679) from a code push and the [verified fixture-triggered write](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49666038953). [Project checks](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49668870058) passed 270 tests and synthetic playback. Inline review and archiving succeeded. API-Football is disabled. ESPN and TheSportsDB provide experimental supplemental fixture data. Keep both existing ChatGPT monitors active during validation. Review [Actions](https://github.com/Samanmkh/global-iptv-hub/actions) and [issues](https://github.com/Samanmkh/global-iptv-hub/issues) for current results.
+As of 16 December 2026, the [independent monitor](https://github.com/Samanmkh/global-iptv-hub/actions/workflows/independent-iptv-monitoring.yml) has completed three fallback runs and opened alerts. [Persistent history](data/monitoring/independent-history.json) includes the [first automatic archive commit](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49662798679) from a code push and the [verified fixture-triggered write](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49666038953). [Project checks](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49669789299) passed 273 tests and synthetic playback. Inline review and archiving succeeded. API-Football is disabled. ESPN and TheSportsDB provide experimental supplemental fixture data. Keep both existing ChatGPT monitors active during validation. Review [Actions](https://github.com/Samanmkh/global-iptv-hub/actions) and [issues](https://github.com/Samanmkh/global-iptv-hub/issues) for current results.

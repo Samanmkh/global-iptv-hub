@@ -1,6 +1,12 @@
 # Global IPTV Hub — Project Blueprint
 **Design checkpoint · 16 December 2026 · Experimental**
 
+## Football viewing guide · 16 December 2026
+
+[Open the Istanbul guide](data/monitoring/football-guide.md). Commit a38fa81 matches competition, ordered teams and kickoff with scoped aliases. Regional broadcaster rules accept exact playlist labels only. Third-party listings, official schedules and conflicting reports retain their own evidence. A channel label does not confirm playback, rights or commentary. Missing mappings are not proof of absence. The archive job retains the last guide if fixtures are missing or stale.
+
+[Monitor and archive 49669789240](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49669789240) persisted 28 fixtures with at least one listing each. Four had playlist candidates, including two completed fixtures. For Napoli v Fiorentina check both Football / TRT Spor variants at 23:00 Istanbul on 16 December. Tractor v Nassaji has conflicting times and only provisional Sahand and Varzesh leads. [Checks 49669789299](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49669789299) passed 273 tests and synthetic playback. No playlist changes. Next verify live viewing and expand reviewed regional identities. Preserve existing monitors while curated coverage is still needed.
+
 ## Public fixture sources · 16 December 2026
 
 API-Football is disabled by owner request (1a07595). The workflow no longer reads its secret. No key was deleted. The offline adapter and tests retain historical behavior. No support action is planned.

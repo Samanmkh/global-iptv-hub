@@ -2,7 +2,7 @@
 
 **New chat entry point:** read [CURRENT_STATE.md](CURRENT_STATE.md) first; this file is the full historical log.
 
-Updated 16 December 2026. The log below runs from older to newer entries. [Jump to the latest handoff](#public-fixture-sources--16-december-2026).
+Updated 16 December 2026. The log below runs from older to newer entries. [Jump to the latest handoff](#football-viewing-guide--16-december-2026).
 
 ## Completed
 - ChatGPT project and initial blueprint established (user confirmed).
@@ -1006,3 +1006,9 @@ Changes 9c76737 and bc07218 keep football-data.org primary and add an experiment
 [Fixture run 49668869906](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49668869906) contained 28 distinct team/time tuples (5 primary, 21 ESPN, 2 TheSportsDB). Added 11 Copa del Rey, 5 Saudi, 3 Carabao, 2 Coppa Italia, 1 Iranian and 1 Turkish league fixtures. One Copa del Rey row was rejected, leaving partial coverage. [Checks 49668870058](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49668870058) passed 270 tests plus synthetic playback. Verify future refreshes, inspect the rejected record with sanitized diagnostics, and separately match schedules to broadcaster evidence. Fixture metadata alone does not establish stream or TV availability.
 
 [Monitor and archive 49668953503](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49668953503) succeeded with 21 fixtures within ±24 hours. Its 90 curated and one provider-only broadcaster rows are separate from fixture counts. Keep current ChatGPT checks during validation.
+
+## Football viewing guide · 16 December 2026
+
+[Open the Istanbul guide](data/monitoring/football-guide.md). Commit a38fa81 matches competition, ordered teams and kickoff with scoped aliases. Regional broadcaster rules accept exact playlist labels only. Third-party listings, official schedules and conflicting reports retain their own evidence. A channel label does not confirm playback, rights or commentary. Missing mappings are not proof of absence. The archive job retains the last guide if fixtures are missing or stale.
+
+[Monitor and archive 49669789240](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49669789240) persisted 28 fixtures with at least one listing each. Four had playlist candidates, including two completed fixtures. For Napoli v Fiorentina check both Football / TRT Spor variants at 23:00 Istanbul on 16 December. Tractor v Nassaji has conflicting times and only provisional Sahand and Varzesh leads. [Checks 49669789299](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49669789299) passed 273 tests and synthetic playback. No playlist changes. Next verify live viewing and expand reviewed regional identities. Preserve existing monitors while curated coverage is still needed.
