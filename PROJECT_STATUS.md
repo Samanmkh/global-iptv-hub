@@ -892,3 +892,6 @@ Commits 816f4d23 and 282aa55f add migration-report artifacts (football.json and 
 
 ### Independent monitoring handoff status
 Independent IPTV monitoring is configured hourly in GitHub Actions. Build and synthetic validation are recorded; no run was found among the checked recent commit refs for schedule or workflow_dispatch. First live artifact, real football provider output and issue delivery remain unverified. Existing ChatGPT tasks and canonical monitoring files stay in service during the trial. No workflow, playlist or automation edits in this checkpoint.
+
+### First live independent monitoring verification
+Manual run 49587594108 succeeded with all steps green. Downloaded and inspected artifact 16902499817: 15 traffic-independent workflow records each for Probe and VOD, 4 classified execution findings, 0 alerts; football source run 49473334850 downloaded successfully, provider timestamp 2026-12-15T02:00:47Z, guide available with zero matched findings. The alert step succeeded without creating an issue because there were no alert conditions. Scheduled triggering, non-empty football coverage, and actual alert delivery are still unverified. No production cutover.
