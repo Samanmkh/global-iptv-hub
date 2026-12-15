@@ -1001,6 +1001,18 @@
       "progress_json_status": "confirmed",
       "tested": 100,
       "passed": 49
+    },
+    {
+      "key": "probe:49656782217:in_progress",
+      "workflow": "Probe streams",
+      "run_id": 49656782217,
+      "trigger": "workflow_dispatch",
+      "status": "in_progress",
+      "conclusion": null,
+      "started_at": "2026-12-15T21:53:45Z",
+      "evidence": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/49656782217",
+      "reason": "Repository run history and job steps confirm active probing; Persist health history pending. Dispatch origin not established.",
+      "progress_json_status": "not yet reflected in latest snapshot"
     }
   ],
   "persisted": {
