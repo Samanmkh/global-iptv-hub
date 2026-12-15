@@ -919,3 +919,7 @@ Probe 49600073029 persisted 13/20 short passes. Verified the published global-te
 
 ### Subscription handoff audit
 Subscription handoff audit: scheduled Probe 49550237129 and scheduled VOD 49517122339 succeeded. Current Iran/Football playlist layout is published after Probe 49600073029. Both ChatGPT monitoring tasks were active. Independent GitHub monitor has verified manual run 49587594108 (four execution findings, zero alerts, zero football matches). No scheduled independent monitoring run was found across the recent commit refs checked; canonical monitoring JSON cutover and live issue delivery are still pending. Cloudflare delivery endpoint was not reverified in this check.
+
+
+## 2026-12-15 — Manual channel folders
+Renderer 7a599c2 and playlist a7fb594 moved six Turkish feeds (TRT 1, 2, Belgesel, Turk, Avaz and Kanal D) to Turkey - General, MBC 1/4/Bollywood/Drama to Saudi Arabia - General and BBC News Persian plus Iran International to Iran - Other. Both MBC Persia variants stay in Iran - All. Football flags retain precedence for TRT Spor. Verified main playlist (46 Iran - All, 53 Iran - Other), Python syntax and isolated routing counts. Next Probe regeneration and device refresh unverified. Resume independent monitoring handoff.
