@@ -895,3 +895,6 @@ Independent IPTV monitoring is configured hourly in GitHub Actions. Build and sy
 
 ### First live independent monitoring verification
 Manual run 49587594108 succeeded with all steps green. Downloaded and inspected artifact 16902499817: 15 traffic-independent workflow records each for Probe and VOD, 4 classified execution findings, 0 alerts; football source run 49473334850 downloaded successfully, provider timestamp 2026-12-15T02:00:47Z, guide available with zero matched findings. The alert step succeeded without creating an issue because there were no alert conditions. Scheduled triggering, non-empty football coverage, and actual alert delivery are still unverified. No production cutover.
+
+### 2026-12-15 — LG sports batch results
+Owner reported six of seven published LG Favorites variants playable: FIFA+ Women Samsung UK and all five additional beIN SPORTS XTRA English/Spanish variants. Sportitalia main feed did not play. Results are recorded by exact URL hash in data/tv_observations.json. Duration and failure cause were not reported. Earlier SoloCalcio observation remains separate.
