@@ -2,29 +2,35 @@
 
 Updated 16 December 2026, Istanbul. This checkpoint supersedes older status summaries. See [Project status](PROJECT_STATUS.md) for historical evidence.
 
+## 16 December 2026 — Independent monitoring archive
+
+[History](data/monitoring/independent-history.json) now retains reports from 49587594108, 49642672179 and 49654587400. Fixture dispatch 49654515547 triggered the second successful fallback at 00:42 Istanbul. Six distinct execution records and two alerts were retained. All three reports referenced football review 49473334850 and returned zero leads. Native :53 execution remains unconfirmed.
+
+The archive script (33dccf4), tests (ba27388), backfill (69f8870) and workflow (74b4e7e) are on main. Each run/attempt maps record keys to zero-based revision indices. Empty batches preserve history. The archive job retries normal pushes against fresh main up to four times. Seven-day artifacts remain for diagnostics. Existing curated inputs stay separate. Four local tests and a local Git push/replay passed. Verify the first Actions archive push and a nonempty football report before switching consumers.
+
 ## Resume here — validate independent monitoring
 
 On 15 December at 23:42 Istanbul, [fixture dispatch 49642603477](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49642603477) triggered [monitor 49642672179](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49642672179) automatically. Artifact 16928407275 contained four execution findings and zero football leads. [Issue 1](https://github.com/Samanmkh/global-iptv-hub/issues/1) and [issue 2](https://github.com/Samanmkh/global-iptv-hub/issues/2) reported late native Probe and VOD schedules. Both had successful dispatches. The upstream dispatch's initiator is unconfirmed.
 
 1. Check [monitor runs](https://github.com/Samanmkh/global-iptv-hub/actions/workflows/independent-iptv-monitoring.yml) across successive hours. Distinguish native :53 schedule, fixture-completion fallback and manual dispatch. Native :53 execution remains unverified in the recent commit checks. No routine manual launch is needed.
 2. Inspect football provider freshness and verify a real fixture with broadcaster evidence. A successful job with zero leads leaves coverage unresolved.
-3. Preserve deduplicated findings beyond seven-day artifact retention. Verify canonical JSON updates, Cloudflare scheduling and delivery before retiring either ChatGPT task. Leave both active for now.
-4. After the next Probe, verify sorting and NewFlix placement again, then confirm SS IPTV refresh on LG. Continue GEM discovery and investigate LG IRIB freezes without removing Android-compatible feeds.
+3. Confirm the next automatic archive commit and compare its run ID against Actions. Verify canonical JSON updates, Cloudflare scheduling and delivery before retiring either ChatGPT task. Leave both active for now.
+4. Sorting and NewFlix verified after Probe 49656782217. Confirm SS IPTV refresh on LG. Continue GEM discovery and investigate LG IRIB freezes without removing Android-compatible feeds.
 
 ## Verified outputs
 
-[global-test.m3u](global-test.m3u) contains 4,354 live entries in 389 folders plus three VOD entries. [global-stable-test.m3u](global-stable-test.m3u) contains 423 live entries in 87 folders. Counts include feed variants.
+[global-test.m3u](global-test.m3u) contains 4,391 live entries in 393 folders plus three VOD entries. [global-stable-test.m3u](global-stable-test.m3u) contains 433 live entries in 90 folders. Counts include feed variants.
 
 | Combined folder | Entries |
 | --- | ---: |
 | Iran - All | 49 |
-| Iran - IRIB | 129 |
-| Iran - Other | 53 |
+| Iran - IRIB | 131 |
+| Iran - Other | 54 |
 | Football | 26 |
 
 Renderer 5ec7928 and exports 6b07a29 / 550f74b sort live entries within folders. NewFlix, BBC News Persian and Iran International are in Iran - Other. Iran - All includes Arvan TV, Payam Javan TV and both variants each of Datis TV, Persiana Travel and MBC Persia. TRT Spor stays in Football. The six moved Turkish entries and four Saudi MBC entries use their respective country folders. VOD order is unchanged.
 
-[Probe 49632801443](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49632801443) predates the sorting update. [Saved progress](data/progress.json) shows 49/100 short passes, 7,368 historically tested variants, 4,332 ever successful and 7,090 unseen. LG playback remains a separate check.
+[Probe 49656782217](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49656782217) verified both sorted exports. [Saved progress](data/progress.json) shows 60/100 short passes, 7,421 historically tested variants, 4,370 ever successful and 7,038 unseen. LG playback remains a separate check.
 
 ## Continuity protocol
 1. Read this file, then latest commits and relevant generated reports/config/code. Consult PROJECT_STATUS.md selectively for historical details. Do not load the entire history or raw SQLite into chat unnecessarily.
