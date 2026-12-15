@@ -8,13 +8,15 @@ Start with [Current state](CURRENT_STATE.md) for the latest verified results and
 
 ## Football
 
+[Football entries, GEM directory and test results](FOOTBALL_GEM.md)
+
 [Fixture guide with Istanbul times, TV sources and playlist candidates](data/monitoring/football-guide.md). Check the snapshot timestamp and provisional labels before viewing.
 
 ## Playlist access
 
 - [Combined test playlist](https://raw.githubusercontent.com/Samanmkh/global-iptv-hub/main/global-test.m3u)
 - [Stable test subset](https://raw.githubusercontent.com/Samanmkh/global-iptv-hub/main/global-stable-test.m3u)
-- [SS IPTV delivery endpoint](https://global-iptv-player.cyrusdylman1.workers.dev/ssiptv.m3u) — all 4,394 entries matched main in the [16 December delivery audit](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49663972190).
+- [SS IPTV delivery endpoint](https://global-iptv-player.cyrusdylman1.workers.dev/ssiptv.m3u) — all 4,404 entries matched main in the [16 December delivery audit](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49671995634).
 
 ## Monitoring
 

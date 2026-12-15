@@ -2,7 +2,7 @@
 
 **New chat entry point:** read [CURRENT_STATE.md](CURRENT_STATE.md) first; this file is the full historical log.
 
-Updated 16 December 2026. The log below runs from older to newer entries. [Jump to the latest handoff](#football-viewing-guide--16-december-2026).
+Updated 16 December 2026. The log below runs from older to newer entries. [Jump to the latest handoff](#football-and-gem--16-december-2026).
 
 ## Completed
 - ChatGPT project and initial blueprint established (user confirmed).
@@ -1012,3 +1012,9 @@ Changes 9c76737 and bc07218 keep football-data.org primary and add an experiment
 [Open the Istanbul guide](data/monitoring/football-guide.md). Commit a38fa81 matches competition, ordered teams and kickoff with scoped aliases. Regional broadcaster rules accept exact playlist labels only. Third-party listings, official schedules and conflicting reports retain their own evidence. A channel label does not confirm playback, rights or commentary. Missing mappings are not proof of absence. The archive job retains the last guide if fixtures are missing or stale.
 
 [Monitor and archive 49669789240](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49669789240) persisted 28 fixtures with at least one listing each. Four had playlist candidates, including two completed fixtures. For Napoli v Fiorentina check both Football / TRT Spor variants at 23:00 Istanbul on 16 December. Tractor v Nassaji has conflicting times and only provisional Sahand and Varzesh leads. [Checks 49669789299](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49669789299) passed 273 tests and synthetic playback. No playlist changes. Next verify live viewing and expand reviewed regional identities. Preserve existing monitors while curated coverage is still needed.
+
+## Football and GEM · 16 December 2026
+
+[Channel report and LG checklist](FOOTBALL_GEM.md). Commit 590f958 added HT Spor and three Real Madrid TV entries. HT Spor decoded with warnings. Tivibu Spor, TOP Barca, Al Iraqia Sport, KTV Sport and two Fubo Sports Network links remain in their country groups and also appear in Football. The stable subset was unchanged. [Checks](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49671917424) passed 275 tests and synthetic playback. [Cloudflare readback](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49671995634) matched all 4,404 entries, including 36 distinct Football URLs, 14 marked for recheck. Physical LG playback is pending.
+
+32 official GEM targets are tracked separately, including Plus labels. No GEM feed passed direct-link checks. The next Probe will regenerate target statistics. Preserve the existing subscription. Review newly discovered sources without treating a target, stream listing or sample as proof of playback permission.

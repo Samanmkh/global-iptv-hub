@@ -1,0 +1,122 @@
+# Football and GEM · 16 December 2026
+
+[Fixture guide](data/monitoring/football-guide.md) · [Channel targets](config/channel_expansion_targets.json) · [Screenshot inventory](data/sports_reference.json)
+
+## LG viewing checklist
+
+Refresh the existing SS IPTV playlist. Open Football and check HT Spor and the Real Madrid variants for at least two minutes each. Record the suffix, start time, picture, sound and any freeze. The English variants share an origin. A club channel can carry archive and studio programmes. See the fixture guide for event evidence.
+
+| Entry | ID suffix | Test result |
+| --- | --- | --- |
+| HT Spor | 7e516907 | Short H.264/AAC decode with diagnostic warning. Retain for LG recheck. |
+| Real Madrid TV (Spanish) | fb98b6bf | Short audio and video decode |
+| Real Madrid TV English (adaptive) | 40227f33 | Short decode of one rendition |
+| Real Madrid TV English (720p) | d786c398 | Short decode at 720p |
+
+[Decode test](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49671358427) · [Official HT Spor page](https://www.htspor.com/canli-yayin) · [Real Madrid TV](https://www.realmadrid.com/en-US/real-madrid-tv)
+
+## Football folder
+
+[SS IPTV delivery](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49671995634) matched 4,404 entries on main, including these 36 unique Football URLs. Six additional group memberships retain the original country entries. A dash means no recheck marker in this export. It is not proof of playback.
+
+| Playlist label | Recheck |
+| --- | --- |
+| A Spor [60fd4b33] | — |
+| Al Iraqia Sport [e696acb5] | — |
+| beIN SPORTS XTRA (CDN alternate) [d317a538] | — |
+| beIN SPORTS XTRA (English) [6cbb62ac] | — |
+| beIN SPORTS XTRA (Fire TV) [44d8843a] | — |
+| beIN SPORTS XTRA (Xumo) [57c5d75d] | — |
+| beIN SPORTS XTRA Español (CDN) [6ae7fe14] | — |
+| beIN SPORTS XTRA Español (Xumo) [7c79d681] | — |
+| CBS Sports Golazo Network [28b86585] | Yes |
+| FIFA+ [0fa16044] | Yes |
+| FIFA+ [113002c9] | Yes |
+| FIFA+ [42eec6f2] | Yes |
+| FIFA+ [49fee1b3] | Yes |
+| FIFA+ [4c910fe5] | Yes |
+| FIFA+ [627b4e3b] | Yes |
+| FIFA+ [76a7edc0] | Yes |
+| FIFA+ [7d7615de] | Yes |
+| FIFA+ [85765fc3] | Yes |
+| FIFA+ [d692edd1] | Yes |
+| FIFA+ (English FAST) [5cfdc2e4] | Yes |
+| FIFA+ Women (Samsung UK) [fb260586] | Yes |
+| Fubo Sports Network [1cc83336] | — |
+| Fubo Sports Network [dfabbbce] | — |
+| HT Spor [7e516907] | Yes |
+| KTV Sport [a234138a] | — |
+| Persiana Sports [cbb72772] | — |
+| Real Madrid TV (Spanish) [fb98b6bf] | — |
+| Real Madrid TV English (720p) [d786c398] | — |
+| Real Madrid TV English (adaptive) [40227f33] | — |
+| Sportitalia (main feed) [d0471037] | — |
+| Sportitalia SoloCalcio [dcd29bc0] | — |
+| Tivibu Spor [fc77027f] | — |
+| TOP Barca [7723b302] | — |
+| TRT Spor [4f46a19d] | — |
+| TRT Spor (fixed variant) [e28ce300] | — |
+| TRT Spor Yildiz [251a9b1c] | — |
+
+## Screenshot priorities
+
+The saved extraction has 34 explicit labels from a screen reporting 39 favorites. The later 21 group labels are navigation hints. Separate languages, regions and paid editions. No subscription links were imported.
+
+| Family | Requested labels |
+| --- | --- |
+| Sky Sport | IT - SKY CALCIO 1 UHD, IT - SKY SPORT CALCIO UHD, Sky Sport+ 1, Sky Sport+ 2 |
+| ESPN | LAT - MXC/  ESPN DEPORTES UHD, LAT - ESPN, LAT - ESPN 2, LAT - ESPN ARGENTINA, LAT - ESPN PREMIUM, LAT - ESPN UHD |
+| SuperSport Albania | ALB - SUPER SPORT 1 UHD, ALB - SUPER SPORT 2 UHD, ALB - SUPER SPORT 3 UHD, ALB - SUPER SPORT 4 UHD, ALB - SUPER SPORT 5 UHD, ALB - SUPER SPORT 6 UHD |
+| SuperSport | UK - SUPERSPORT 4 HD |
+| beIN SPORTS | BEIN SPORTS 1 4k, BEIN SPORTS 2 4k, BEIN SPORTS 3 4k, BEIN SPORTS 4 4k, BEIN SPORTS 5 4k, BEIN SPORTS 6 4k, BEIN SPORTS 5 HEVC, UK - BEIN SPORTS 1 HD, UK - BEIN SPORT 1 EN HD, UK - BEIN SPORT 2 EN HD, UK - BEIN SPORT 3 EN HD, BEIN SPORTS 1 UHD |
+| Astro Sports | UK - ASTRO SPORTS 1 HD, UK - ASTRO SPORTS 2 HD, UK - ASTRO SPORTS 3 HD |
+| DAZN | IT - DAZN CHANNEL HD |
+| Movistar Plus+ | ES - MOVISTAR PLUS+ HD |
+| TNT Sports | Owner priority |
+
+No new matching English beIN 1–3, Sky Calcio, SuperSport Albania, Astro, ESPN Premium, Movistar or TNT match feeds passed review. [beIN free offerings](https://www.bein.com/en/ufaq/does-bein-provide-free-channels/) are distinct from numbered subscriptions. [DAZN / FIFA+](https://www.dazn.com/en-GB/help/articles/36029102113053-fifa-on-dazn-everything-you-need-to-know), [UEFA Youth League](https://www.uefa.com/uefayouthleague/news/0253-0d0486752771-231f0dccf347-1000--where-to-watch-the-games/), [Tivibu Spor](https://www.tivibu.com.tr/kanallar/tivibu-spor), [Fubo Sports](https://www.fubosportsnetwork.com/) and [TOP Barça](https://penyes.fcbarcelona.com/en/news/4148791/barca-studios-launches-top-barca-new-fast-channel-available-on-content-platforms-worldwide) are research routes. Availability varies by event and territory.
+
+[Manifest review](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49671078207) found access errors for Alkass, network failures for Abu Dhabi, and no confirmed media for several club and regional feeds. Dubai Sports and GEM Sport failed the later connection test. Premier Sports returned dynamic or cross-host variants. No permanent exclusions.
+
+## GEM Group
+
+[Official directory](https://www.gemgroup.tv/en/channels) · [Satellite information](https://www.gemgroup.tv/en/satellite-frequencies) · [Contact](https://www.gemgroup.tv/en/contact)
+
+The [directory check](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49670839791) identified 32 detail links. The official live link returned HTTP 404 from the runner. The Persian directory had 25 matching names, including 24 OneTV entries that failed static URL selection. Observed token parameters were not copied into the playlist. No passing direct GEM stream was found. The links below are channel information pages. Plus variants have independent identities. Ignore Australian 9Gem, unrelated GEM Shopping and other regions with similar names.
+
+| Name | Candidate observation |
+| --- | --- |
+| [GEM 24B](https://www.gemgroup.tv/en/channel-details/gem-24b) | OneTV listing excluded |
+| [GEM Arabia](https://www.gemgroup.tv/en/channel-details/gem-arabia) | No matching name in scanned Persian directory |
+| [GEM AZ](https://www.gemgroup.tv/en/channel-details/gem-az) | No matching name in scanned Persian directory |
+| [GEM Bollywood](https://www.gemgroup.tv/en/channel-details/gem-bollywood) | OneTV listing excluded |
+| [GEM Classic](https://www.gemgroup.tv/en/channel-details/gem-classic) | OneTV listing excluded |
+| [GEM Comedy](https://www.gemgroup.tv/en/channel-details/gem-comedy) | OneTV listing excluded |
+| [GEM Documentary](https://www.gemgroup.tv/en/channel-details/gem-documentary) | No matching name in scanned Persian directory |
+| [GEM Drama](https://www.gemgroup.tv/en/channel-details/gem-drama) | OneTV listing excluded |
+| [GEM Drama +](https://www.gemgroup.tv/en/channel-details/gem-drama-plus) | OneTV listing excluded |
+| [GEM Entertainment](https://www.gemgroup.tv/en/channel-details/gem-entertainment) | OneTV listing excluded |
+| [GEM Film](https://www.gemgroup.tv/en/channel-details/gem-film) | OneTV listing excluded |
+| [GEM Fit](https://www.gemgroup.tv/en/channel-details/gem-fit) | OneTV listing excluded |
+| [GEM Food](https://www.gemgroup.tv/en/channel-details/gem-food) | OneTV listing excluded |
+| [GEM Junior](https://www.gemgroup.tv/en/channel-details/gem-junior) | OneTV listing excluded |
+| [GEM Kids](https://www.gemgroup.tv/en/channel-details/gem-kids) | OneTV listing excluded |
+| [GEM Latino](https://www.gemgroup.tv/en/channel-details/gem-latino) | No matching name in scanned Persian directory |
+| [GEM Life](https://www.gemgroup.tv/en/channel-details/gem-life) | OneTV listing excluded |
+| [GEM Mifa](https://www.gemgroup.tv/en/channel-details/gem-mifa) | OneTV listing excluded |
+| [GEM Mifa +](https://www.gemgroup.tv/en/channel-details/gem-mifa-plus) | OneTV listing excluded |
+| [GEM Modern Economy](https://www.gemgroup.tv/en/channel-details/gem-modern-economy) | No matching name in scanned Persian directory |
+| [GEM Nature](https://www.gemgroup.tv/en/channel-details/gem-nature) | OneTV listing excluded |
+| [GEM Onyx](https://www.gemgroup.tv/en/channel-details/gem-onyx) | OneTV listing excluded |
+| [GEM Pixel](https://www.gemgroup.tv/en/channel-details/gem-pixel) | Connection failed |
+| [GEM River](https://www.gemgroup.tv/en/channel-details/gem-river) | OneTV listing excluded |
+| [GEM River +](https://www.gemgroup.tv/en/channel-details/gem-river-plus) | OneTV listing excluded |
+| [GEM Rubix](https://www.gemgroup.tv/en/channel-details/gem-rubix) | OneTV listing excluded |
+| [GEM Rubix +](https://www.gemgroup.tv/en/channel-details/gem-rubix-plus) | OneTV listing excluded |
+| [GEM Series](https://www.gemgroup.tv/en/channel-details/gem-series) | No matching name in scanned Persian directory |
+| [GEM Series +](https://www.gemgroup.tv/en/channel-details/gem-series-plus) | OneTV listing excluded |
+| [GEM Sport](https://www.gemgroup.tv/en/channel-details/gem-sport) | Connection failed |
+| [GEM TV](https://www.gemgroup.tv/en/channel-details/gem-tv) | OneTV listing excluded |
+| [GEM TV +](https://www.gemgroup.tv/en/channel-details/gem-tv-plus) | OneTV listing excluded |
+
+Next check the generated [coverage reports](data/channel_target_snapshot.json) after a Probe rebuild. For independently confirmed public HLS sources, check access, identity, territorial restrictions, publication permission and device compatibility before inclusion.
