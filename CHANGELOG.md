@@ -1,5 +1,13 @@
 # Changelog
 
+## Football handoff · 16 December 2026
+
+Commit 3730fc1 passed [264 tests and synthetic playback](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49666855820). Earlier Project checks failures 49662423424 and 49663972242 involved FFmpeg setup. The independent monitoring job now refreshes the broadcaster feed and runs event review inline using one metadata request. Exact matches and unmatched provider leads remain separate. Existing native schedules are unchanged.
+
+[Fixtures](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49666855839) passed 27 tests and triggered [monitor and archive](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49666905877). That report selected the inline review for fixture run 49666855839. Both it and 49666855756 persisted successfully. History retained 91 distinct football keys across both reports, one provider-only lead and 90 curated rows. None of the five primary fixtures were within 24 hours.
+
+API-Football rejected the status endpoint under access. The sanitized hint inactive_account groups several possible messages and does not establish an exact cause. Check account status with the provider without sharing credentials. Keep both ChatGPT monitors during coverage validation. Recheck with fresh fixtures, including events beyond existing curated records.
+
 ## Verified fixture handoff · 16 December 2026
 
 At 01:42 Istanbul [fixture dispatch 49665952633](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49665952633) triggered [monitor and archive 49666038953](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49666038953). Both jobs succeeded. Commit 44430e1 added attempt five to the history with one provider-only lead and 90 curated listings. The time aligns with the backup, but dispatch origin requires private Worker logs. The supplemental API returned category access. Five primary fixtures were outside the 24-hour window. Investigate account access without exposing keys and address infrequent provider and review runs.
