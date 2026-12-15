@@ -772,6 +772,45 @@
       "tested": 100,
       "passed": 46,
       "reason": "GitHub run jobs confirms probe job and Persist health history success; main data/progress.json matches run ID and trigger."
+    },
+    {
+      "key": "probe:2026-12-15T09:23:00Z:scheduled_overdue",
+      "workflow": "Probe streams",
+      "run_id": null,
+      "trigger": "schedule",
+      "status": "overdue_not_observed",
+      "expected_at": "2026-12-15T09:23:00Z",
+      "observed_at": "2026-12-15T12:10:29Z",
+      "evidence": "https://github.com/Samanmkh/global-iptv-hub/actions",
+      "reason": "Latest 30 repository runs cover expected slot; no scheduled Probe run observed after slot. Permanent omission not established.",
+      "progress_json_status": "latest snapshot confirms dispatch only"
+    },
+    {
+      "key": "vod:49517122339:success",
+      "workflow": "Refresh VOD catalog",
+      "run_id": 49517122339,
+      "trigger": "schedule",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-15T10:18:46Z",
+      "evidence": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/49517122339",
+      "reason": "Repository runs API confirms scheduled success; preceding expected slot 06:37 UTC, next 12:37 UTC. Start 221m46s after preceding slot; exact cron occurrence not independently established. Single success does not establish regular recovery.",
+      "progress_json_status": "not applicable (Live snapshot)"
+    },
+    {
+      "key": "probe:49527847754:success",
+      "workflow": "Probe streams",
+      "run_id": 49527847754,
+      "trigger": "workflow_dispatch",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-15T11:18:34Z",
+      "evidence": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/49527847754",
+      "progress_json_status": "confirmed",
+      "progress_checked_at": "2026-12-15T12:10:29Z",
+      "tested": 200,
+      "passed": 118,
+      "reason": "Run jobs confirms success including Persist health history; main data/progress.json matches run ID and trigger."
     }
   ],
   "persisted": {
