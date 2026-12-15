@@ -931,3 +931,7 @@ fb4be3d routes Arvan TV, Datis TV, Payam Javan TV and Persiana Travel to Iran - 
 
 ## 2026-12-15 23:26 Istanbul — Independent monitoring fallback
 Actions UI showed only manual 49587594108 after four :53 slots. Cause unknown. e163abd retains cron and dispatch, adds trusted main Refresh football fixtures completion (scheduled/dispatched, including failure). YAML parsed and main read back. Separate checks may run twice per hour. Verify workflow_run jobs and artifacts, then scheduled history and alert delivery before cutover. ChatGPT tasks unchanged.
+
+
+## 2026-12-16 — First verified automatic handoff
+At 23:42 Istanbul Dec 15, fixture dispatch 49642603477 triggered workflow_run 49642672179 successfully. Artifact 16928407275 had four execution findings and zero football leads (available). Issues #1/#2 verified for late native Probe/VOD schedules despite successful dispatches. No 23:53 cron seen at midnight. Verify repetition and football coverage before cutover.
