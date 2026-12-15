@@ -4,7 +4,7 @@ from pathlib import Path
 
 from identity import normalize
 
-IRIB_GROUP = "IRIB"
+IRIB_GROUP = "Iran - IRIB"
 REGISTRY = json.loads(
     (Path(__file__).resolve().parents[1] / "config/irib_channels.json").read_text(encoding="utf-8")
 )
