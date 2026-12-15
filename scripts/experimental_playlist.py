@@ -337,6 +337,26 @@ def build(rows, db, inventory, authorized, tv=None, stability=None, grouped=Fals
     out.sort()
     return out,dict(ever_successful=len(history),included=len(out),latest_success=sum(r[4] for r in out),groups=dict(Counter(r[0] for r in out)),not_recovered=len(set(history.values())-seen))
 
+# Keep the original country placements. Only cross-list exact reviewed labels.
+FOOTBALL_LINKS = {
+    ("Turkey - Sports", "Tivibu Spor"),
+    ("Poland - Sports", "TOP Barca"),
+    ("Iraq - Sports", "Al Iraqia Sport"),
+    ("Kuwait - Sports", "KTV Sport"),
+    ("United States - Sports", "Fubo Sports Network"),
+}
+
+
+def football_memberships(rows):
+    seen = {row[3] for row in rows if row[0] == "Football"}
+    result = list(rows)
+    for group, name, url, key, ok in rows:
+        if (group, name.rsplit(" [", 1)[0]) in FOOTBALL_LINKS and key not in seen:
+            result.append(("Football", name, url, key, ok))
+            seen.add(key)
+    return result
+
+
 def render(rows, recheck_hashes=()):
     lines=["#EXTM3U"]
     for group,name,url,h,_ in sorted(rows, key=lambda row: (row[0], row[1].rsplit(" [", 1)[0].casefold(), row[3])):
@@ -388,10 +408,13 @@ def publish_test(rows,db):
     atomic_write(ROOT/"global-stable-test.m3u",render(stable))
     report["stable_test_count"]=len(stable)
     manual_config = ROOT / "config/manual_tv_test.json"
-    manual = manual_tv_rows(json.loads(manual_config.read_text())["streams"])
+    entries = json.loads(manual_config.read_text())["streams"]
+    manual = manual_tv_rows(entries)
+    recheck_hashes.update(hashlib.sha256(entry["url"].encode()).hexdigest()
+                          for entry in entries if entry.get("short_check") == "decoded_with_warning")
     report["manual_tv_test_count"] = len(manual)
     output = [row for row in output if row[3] not in manual]
-    atomic_write(ROOT/"global-test.m3u",render(output + list(manual.values()), recheck_hashes))
+    atomic_write(ROOT/"global-test.m3u",render(football_memberships(output + list(manual.values())), recheck_hashes))
     report["rights_basis"]="Project owner attestation; not independently verified"
     report["path"]="global-test.m3u"
     (ROOT/"reports/test_playlist_summary.json").write_text(json.dumps(report,indent=2)+"\n")

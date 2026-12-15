@@ -6,6 +6,19 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
 from channel_target_coverage import coverage, history_summary
 
 class TargetCoverageTests(unittest.TestCase):
+    def test_gem_plus_and_sports_variants(self):
+        cfg={"groups":[{"priority":"P0","names":["GEM TV","GEM TV +","GEM Series","GEM Series +","Real Madrid TV English"]}]}
+        pl='\n'.join('#EXTINF:-1 group-title="Example",'+n for n in ["GEM TV +","GEM Series Plus","Real Madrid TV English (720p)"])
+        self.assertEqual([x["entries"] for x in coverage(cfg,pl)["targets"]],[0,1,0,1,1])
+
+    def test_football_memberships_keep_source(self):
+        from experimental_playlist import football_memberships
+        row=("Turkey - Sports","Tivibu Spor [abcdef12]","https://example.invalid/live","abcdef12",True)
+        result=football_memberships([row])
+        self.assertEqual([x[0] for x in result],["Turkey - Sports","Football"])
+        self.assertEqual(football_memberships(result),result)
+        self.assertEqual(len(football_memberships([("Turkey - Sports","Tivibu Spor 2",*row[2:])])),1)
+
     def test_alias_and_recheck(self):
         config={"groups":[{"priority":"P0","names":["IRIB TV1","OXIR"]}]}
         playlist='#EXTM3U\n#EXTINF:-1 group-title="Test - Recheck",IRIB 1 [abcdef12]\nhttps://example.invalid/a\n'

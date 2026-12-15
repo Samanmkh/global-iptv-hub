@@ -9,8 +9,11 @@ ROOT=Path(__file__).resolve().parents[1]
 ALIASES={"Cine Film":["CineFilm","Cine Film HD","Cine Film SD","Cine Film FHD","CineFilm HD"],"Cine Series":["CineSeries","Cine Series HD","Cine Series SD","Cine Series FHD","CineSeries HD"],"AFRA":["Afra Film","Afra Series","Afra TV"],"4U":["4U TV","4U Family","4U Plus","4U Plus TV"],"AVA":["AVA TV","AVA Family","AVA Series"],
 "TRT":["TRT 1","TRT World","TRT Haber","TRT Spor","TRT Belgesel","TRT Çocuk","TRT Türk","TRT Müzik","TRT Avaz","TRT Kurdî","TRT Arabi","TRT 2"],
 **{f"IRIB TV{i}":[f"IRIB {i}"] for i in range(1,7)}}
+ALIASES.update({"HT Spor": ["HTSpor TV"], "Real Madrid TV": ["Real Madrid TV (Spanish)"],
+                "Real Madrid TV English": ["Real Madrid TV English (adaptive)", "Real Madrid TV English (720p)"]})
+
 def norm(s):
-    return re.sub(r"[^a-z0-9]","",s.casefold())
+    return re.sub(r"[^a-z0-9]","",s.casefold().replace("+","plus"))
 def coverage(config, playlist):
     rows=[]
     for line in playlist.splitlines():

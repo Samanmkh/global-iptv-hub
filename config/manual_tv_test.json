@@ -452,6 +452,42 @@
       "url": "https://stream.novin.live/hls/playlist.m3u8",
       "source": "https://github.com/Samanmkh/global-iptv-hub/blob/main/global-test.m3u",
       "manifest_check": "historical_probe_inventory"
+    },
+    {
+      "name": "Real Madrid TV (Spanish)",
+      "url": "https://rmtv.akamaized.net/hls/live/2043153/rmtv-es-web/master.m3u8",
+      "source": "https://www.realmadrid.com/en-US/real-madrid-tv",
+      "manifest_check": "public_media_playlist",
+      "football": true,
+      "short_check": "decoded",
+      "check_run": 49671358427
+    },
+    {
+      "name": "Real Madrid TV English (adaptive)",
+      "url": "https://rmtv.akamaized.net/hls/live/2043154/rmtv-en-web/master.m3u8",
+      "source": "https://www.realmadrid.com/en-US/real-madrid-tv",
+      "manifest_check": "public_media_playlist",
+      "football": true,
+      "short_check": "decoded",
+      "check_run": 49671358427
+    },
+    {
+      "name": "Real Madrid TV English (720p)",
+      "url": "https://rmtv.akamaized.net/hls/live/2043154/rmtv-en-web/bitrate_3.m3u8",
+      "source": "https://www.realmadrid.com/en-US/real-madrid-tv",
+      "manifest_check": "public_media_playlist",
+      "football": true,
+      "short_check": "decoded",
+      "check_run": 49671358427
+    },
+    {
+      "name": "HT Spor",
+      "url": "https://ciner-live.ercdn.net/htspor/htspor.m3u8",
+      "source": "https://www.htspor.com/canli-yayin",
+      "manifest_check": "public_media_playlist",
+      "football": true,
+      "short_check": "decoded_with_warning",
+      "check_run": 49671358427
     }
   ]
 }

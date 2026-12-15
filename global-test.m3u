@@ -1017,6 +1017,8 @@ https://vod.tv7.fi/tv7-fi/_definst_/smil:tv7-fi.smil/playlist.m3u8
 https://live-fi.tvkaista.net/yle-tv2/live.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="60fd4b33c4aab41abe1230dae327b5ba79640ddae524c5eee87cb34dc4837767" group-title="Football",A Spor [60fd4b33]
 https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/aspor/aspor.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="e696acb5eed894c4e274e1dcd549af48b1d2123d3ca9cc5aab00a3914eb30001" group-title="Football",Al Iraqia Sport [e696acb5]
+https://imn-live.esite-lab.com/hls/iraqia-sports-1.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="d317a538921c256c60db6075fffc03786d9eaf80e5d026d66306accc2ca5994d" group-title="Football",beIN SPORTS XTRA (CDN alternate) [d317a538]
 https://d9ssxzmclhfo4.cloudfront.net/bein_sports.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="6cbb62ac3ee0eae38e0c7635d3b39cdd28c34dac8a158e61175a7bb9b1730dee" group-title="Football",beIN SPORTS XTRA (English) [6cbb62ac]
@@ -1055,12 +1057,30 @@ https://37b4c228.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdX
 https://a62dad94.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWV1X0ZJRkFQbHVzRW5nbGlzaF9ITFM/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="fb2605860cbbe6cbf11141d915c532182f5707895c92fd1cdfa16105bd86d8a4" group-title="Football" x-iptv-recheck="true",FIFA+ Women (Samsung UK) [fb260586]
 https://cffda8ff.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/U2Ftc3VuZy1nYl9GSUZBUGx1c3dvbWVuX0hMUw/playlist.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="1cc83336001b68af9a139d7f820eb912016b4c0ce6c7e9f90a164d749622fba7" group-title="Football",Fubo Sports Network [1cc83336]
+https://dnf08l6u6uxnz.cloudfront.net/master.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="dfabbbce1d87a299428c883c5b55ff0c15a216484e99bcd0c08e775942b0ce82" group-title="Football",Fubo Sports Network [dfabbbce]
+https://wurlfubo.global.transmit.live/hls/67eb094ee3ed1615e41629ae/v1/fubotv_fubo_sports_network_1/vizio_us/latest/main/hls/playlist.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="7e516907fd8a2416ec563f8ea18c932797cd5cdec8b78eee5e3ff41354cd82e5" group-title="Football" x-iptv-recheck="true",HT Spor [7e516907]
+https://ciner-live.ercdn.net/htspor/htspor.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="a234138a13720881507c47291b96fa81abbaae16d20c07298600175984d35ec8" group-title="Football",KTV Sport [a234138a]
+https://kwtspta.cdn.mangomolo.com/sp/smil:sp.stream.smil/chunklist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="cbb72772c9a41dd6ef6d54ba2be75bb92aafc400c38ea925d24eff7b798091b2" group-title="Football",Persiana Sports [cbb72772]
 https://stream.live12.ir/hls2/persiana.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="fb98b6bfbf1ce918044b8d0750b4a5c4ee0e72e593cae7b98698838a5761ef5e" group-title="Football",Real Madrid TV (Spanish) [fb98b6bf]
+https://rmtv.akamaized.net/hls/live/2043153/rmtv-es-web/master.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="d786c3982dc985307c12d043943d0fd3af34dacb5557faeda5e3095c6b8f2de4" group-title="Football",Real Madrid TV English (720p) [d786c398]
+https://rmtv.akamaized.net/hls/live/2043154/rmtv-en-web/bitrate_3.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="40227f339b60b59aa19d2f8467a6bf76e856f4f2ec8673f345e0f991d957eb5e" group-title="Football",Real Madrid TV English (adaptive) [40227f33]
+https://rmtv.akamaized.net/hls/live/2043154/rmtv-en-web/master.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="d0471037c50cd2fdfbbaaf7a66e4a7e14f02db5876b50bfb4f7a357b719e29a1" group-title="Football",Sportitalia (main feed) [d0471037]
 https://sportsitalia-samsungitaly.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="dcd29bc0e76e73b46bb38691834325f98f11eac48cef5a955c73ab937ae8ec04" group-title="Football",Sportitalia SoloCalcio [dcd29bc0]
 https://italiansport-solocalcio-samsung.amagi.tv/playlist.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="fc77027f5aa8a9d55945b2cb35a5110116a1fd07ff58f72edd5a8a87d3119ed7" group-title="Football",Tivibu Spor [fc77027f]
+https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/tivibusporhd.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="7723b3021264c7cc24ad18bf578657dbaee283902492c2b83ad48a174aca838c" group-title="Football",TOP Barca [7723b302]
+https://amg17560-fcb-amg17560c1-samsung-gb-9839.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="4f46a19d9129a5277677a4b2f13e6f74d79934d0e92f6f22729a7d7ff4379b5c" group-title="Football",TRT Spor [4f46a19d]
 https://tv-trtspor1.medya.trt.com.tr/master.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="e28ce300f4ea1117b09704cd4e4dd9fb49dc6b587afb9321d935cb96c6fc9eb3" group-title="Football",TRT Spor (fixed variant) [e28ce300]
