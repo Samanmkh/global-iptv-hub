@@ -438,3 +438,7 @@ Renderer 7a599c2 and playlist a7fb594 moved six Turkish feeds (TRT 1, 2, Belgese
 
 ## 2026-12-15 — Iran favorites
 fb4be3d routes Arvan TV, Datis TV, Payam Javan TV and Persiana Travel to Iran - All, preserving recheck flags. 3a554ce moved four entries, retaining existing variants. Main verified, 50 Iran - All entries. Six isolated grouping checks passed. Full CI and TV refresh pending. Next: independent monitoring handoff.
+
+
+## 2026-12-15 23:26 Istanbul — Independent monitoring fallback
+Actions UI showed only manual 49587594108 after four :53 slots. Cause unknown. e163abd retains cron and dispatch, adds trusted main Refresh football fixtures completion (scheduled/dispatched, including failure). YAML parsed and main read back. Separate checks may run twice per hour. Verify workflow_run jobs and artifacts, then scheduled history and alert delivery before cutover. ChatGPT tasks unchanged.
