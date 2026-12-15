@@ -10,44 +10,49 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Verify directory listings without sending credentials or fetching programmes
+      - name: Verify public GEM channel listings
         run: |
           python3 - <<'PY'
-          import re, time, urllib.request as http
-          from urllib.parse import urljoin, urlsplit
+          import re, time, urllib.request as http, html
+          from urllib.parse import urlsplit
+          from collections import Counter
           class Stop(http.HTTPRedirectHandler):
-              def redirect_request(self, *args):
-                  return None
-          def get(url):
-              req = http.Request(url, headers={"User-Agent":"Global-IPTV-Hub-Public-Review/1.0"})
-              with http.build_opener(Stop).open(req,timeout=7) as r:
-                  return r.read(200000).decode(errors="replace")
-          for page in ("https://webapp.onetv.app/", "https://www.gemgroup.tv/en/live/gem/gemtv"):
+              def redirect_request(self,*args): return None
+          def get(url,cap=1200000):
+              req=http.Request(url,headers={"User-Agent":"Global-IPTV-Hub-Channel-Review/1.0"})
+              with http.build_opener(Stop).open(req,timeout=9) as response:
+                  return response.read(cap).decode(errors="replace")
+          def reason(e):
+              return str(getattr(e,"code",type(getattr(e,"reason",e)).__name__))
+          for page in ["https://www.livefarsi.com/live-tv/gem-tv.html","https://www.livefarsi.com/live-tv/gem-series.html","https://fatv.live/fa/watch/gem-film-1ka06e2","https://babaktv.com/gem-series/","https://www.gemgroup.tv/en/channel-details/gem-tv","https://www.gemgroup.tv/en/live/gem/gemtv","https://www.caspianlive.com/language/fas"]:
               try:
-                  body=get(page)
-                  print("PAGE",urlsplit(page).hostname,"nginx default" if "Welcome to nginx!" in body else "responded", "GEM mentions",body.lower().count("gem "))
+                  body=html.unescape(get(page).replace("\\/","/"))
+                  media=re.findall(r'https://([\w.-]+)/[^ \t\n"<>]+?\.m3u8',body)
+                  frame=re.findall(r'<iframe[^>]*src=["\x27]https://([\w.-]+)/',body)
+                  print("PAGE",urlsplit(page).hostname,len(body),"manifest domains",sorted(set(media))[:10],"frames",sorted(set(frame))[:5])
               except Exception as e:
-                  print("PAGE",urlsplit(page).hostname,getattr(e,"code",type(e).__name__))
-          host="d2e40kvaojifd6.cloudfront.net"
-          slugs=["gem_film","gem_series","gem_tv","24b","gem_usa","gem_arabia","gem_az","gem_bollywood","gem_classic","gem_drama","gem_fit","gem_food","gem_junior","gem_kids","gem_latino","gem_life","maxx","mifa","modern_economy","gem_nature","onyx","gem_property","river","rubix","gem_travel"]
-          failed=0
-          for slug in slugs:
-              url=f"https://{host}/stream/{slug}/playlist.m3u8"
-              time.sleep(.6)
+                  print("PAGE",urlsplit(page).hostname,reason(e))
+          # Read complete published playlist entries unchanged. No account data or headers.
+          source="https://iptv-org.github.io/iptv/languages/fas.m3u"
+          name=""
+          entries={}
+          for line in get(source).splitlines():
+              if line.startswith("#EXTINF:"):
+                  name=line.rsplit(",",1)[-1].strip()
+              if name.startswith("GEM ") and line.startswith("https://"):
+                  p=urlsplit(line)
+                  if p.netloc=="ca-rt.onetv.app" and p.path.endswith(".m3u8") and not p.fragment:
+                      entries[name]=line
+          print("CHECK public GEM count",len(entries))
+          errors=0
+          for name in sorted(entries,key=lambda n:n not in ("GEM TV","GEM Film","GEM Drama")):
               try:
-                  manifest=get(url)
-                  if "#EXT-X-STREAM-INF" in manifest:
-                      url=urljoin(url,next(x for x in manifest.splitlines() if x and not x.startswith("#")))
-                      p=urlsplit(url)
-                      if p.scheme!="https" or p.netloc!=host or p.query or p.fragment or not p.path.endswith(".m3u8"):
-                          print("CHECK",slug,"dynamic or external")
-                          continue
-                      manifest=get(url)
-                  print("CHECK",slug,"HLS",manifest.startswith("#EXTM3U"),"segments",manifest.count("#EXTINF"),"key", "#EXT-X-KEY" in manifest)
-                  failed=0
+                  time.sleep(.8)
+                  data=get(entries[name],180000)
+                  print("CHECK",name,"HLS",data.lstrip().startswith("#EXTM3U"),"segments",data.count("#EXTINF:"),"master",data.count("#EXT-X-STREAM-INF:"),"encrypted", "#EXT-X-KEY:" in data)
+                  errors=0
               except Exception as e:
-                  print("CHECK",slug,getattr(e,"code",type(e).__name__),type(getattr(e,"reason",None)).__name__)
-                  failed+=1
-                  if failed>=3 or getattr(e,"code",0) in (401,403,429):
-                      break
+                  print("CHECK",name,reason(e))
+                  errors+=1
+                  if errors>=3 or reason(e) in ("401","403","429"): break
           PY
