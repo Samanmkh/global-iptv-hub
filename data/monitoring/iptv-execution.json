@@ -874,6 +874,44 @@
       "started_at": "2026-12-15T15:53:46Z",
       "evidence": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/49581931402",
       "progress_json_status": "not yet reflected in latest snapshot"
+    },
+    {
+      "key": "probe:2026-12-15T15:23:00Z:scheduled_overdue",
+      "workflow": "Probe streams",
+      "run_id": null,
+      "trigger": "schedule",
+      "status": "overdue_not_observed",
+      "expected_at": "2026-12-15T15:23:00Z",
+      "observed_at": "2026-12-15T17:10:31Z",
+      "evidence": "https://github.com/Samanmkh/global-iptv-hub/actions",
+      "reason": "Main cron unchanged; latest 30 repository runs cover expected slot and no scheduled Probe run observed after it. Two successful dispatch runs do not substitute for schedule; permanent omission not established.",
+      "progress_json_status": "latest snapshot reflects dispatch 49588457987"
+    },
+    {
+      "key": "probe:49581931402:success",
+      "workflow": "Probe streams",
+      "run_id": 49581931402,
+      "trigger": "workflow_dispatch",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-15T15:53:46Z",
+      "evidence": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/49581931402",
+      "reason": "Repository runs and jobs confirm success including Persist health history; latest snapshot belongs to subsequent run, so this run's snapshot not independently verified.",
+      "progress_json_status": "Persist health history succeeded; latest snapshot superseded"
+    },
+    {
+      "key": "probe:49588457987:success",
+      "workflow": "Probe streams",
+      "run_id": 49588457987,
+      "trigger": "workflow_dispatch",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-15T16:22:59Z",
+      "evidence": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/49588457987",
+      "reason": "Repository runs and jobs confirm success including Persist health history; main progress.json matches run ID and trigger.",
+      "progress_json_status": "confirmed",
+      "tested": 200,
+      "passed": 122
     }
   ],
   "persisted": {
