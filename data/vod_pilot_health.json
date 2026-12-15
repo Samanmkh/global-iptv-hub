@@ -1,7 +1,7 @@
 {
   "tested": 5,
-  "passed": 5,
-  "retained_unverified": 0,
+  "passed": 4,
+  "retained_unverified": 1,
   "delivered": 3,
   "results": {
     "bbb-clip-480": {
@@ -125,9 +125,9 @@
       ]
     },
     "caminandes-archive-2": {
-      "success": true,
+      "success": false,
       "start_ok": true,
-      "midpoint_ok": true,
+      "midpoint_ok": false,
       "duration": 146.041667,
       "width": 1920,
       "height": 1080,
@@ -148,9 +148,11 @@
           "video_frames": 120,
           "audio_frames": 236,
           "exit_code": 0,
-          "error_lines": 0,
+          "error_lines": 1,
           "signatures": [],
-          "classes": []
+          "classes": [
+            "network"
+          ]
         }
       ]
     }
