@@ -2,20 +2,17 @@
 
 Updated 16 December 2026, Istanbul. This checkpoint supersedes older status summaries. See [Project status](PROJECT_STATUS.md) for historical evidence.
 
-## 16 December 2026 — Independent monitoring archive
+## Monitoring and system review · 16 December 2026
 
-[History](data/monitoring/independent-history.json) now retains reports from 49587594108, 49642672179 and 49654587400. Fixture dispatch 49654515547 triggered the second successful fallback at 00:42 Istanbul. Six distinct execution records and two alerts were retained. All three reports referenced football review 49473334850 and returned zero leads. Native :53 execution remains unconfirmed.
+[Run 49662798679](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49662798679) started on a main code push. The archive job committed 78ef8e2 automatically. All 91 football rows, four execution findings and two alerts matched the downloaded artifact. The [history](data/monitoring/independent-history.json) contains four attempts at this checkpoint. Earlier fallback runs 49642672179 and 49654587400 preceded archive deployment. Verify the next fixture-triggered write separately from native :53 scheduling.
 
-The archive script (33dccf4), tests (ba27388), backfill (69f8870) and workflow (74b4e7e) are on main. Each run/attempt maps record keys to zero-based revision indices. Empty batches preserve history. The archive job retries normal pushes against fresh main up to four times. Seven-day artifacts remain for diagnostics. Existing curated inputs stay separate. Four local tests and a local Git push/replay passed. Verify the first Actions archive push and a nonempty football report before switching consumers.
+The prior reviews reused one empty guide. Fixture artifact 16933227576 had five finished matches outside the 24-hour window and a supplemental provider error. Changes 4220be6, f5ae016, d10181c and f824231 use fresh review timestamps, fixture context and an independent schedule lookup when matches are missing. The latest batch had one provider-only lead (Man City v Bradford City) and 90 previously curated listings, not 91 unique matches. Neither source confirms playback. Check the next fixture job for sanitized error categories (b8dd94b). Keep both ChatGPT monitors until fresh coverage, consumption of independent evidence and Cloudflare delivery are validated.
 
-## Resume here — validate independent monitoring
+[Project checks 49662986677](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49662986677) passed compilation, config JSON parsing, 261 tests and synthetic FFmpeg playback. The read-only checks run on main code/config changes (acd4965, 715e137). Local checks parsed 11 workflows and syntax-checked 63 shell steps. Six M3U exports passed entry pairing and within-folder URL uniqueness. Catalog persistence (766c015) now retries unrelated updates and refuses conflicting catalog writes. Both cases passed locally. Live catalog contention, individual stream playback and physical LG behavior remain untested in this review.
 
-On 15 December at 23:42 Istanbul, [fixture dispatch 49642603477](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49642603477) triggered [monitor 49642672179](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49642672179) automatically. Artifact 16928407275 contained four execution findings and zero football leads. [Issue 1](https://github.com/Samanmkh/global-iptv-hub/issues/1) and [issue 2](https://github.com/Samanmkh/global-iptv-hub/issues/2) reported late native Probe and VOD schedules. Both had successful dispatches. The upstream dispatch's initiator is unconfirmed.
+## Next checks
 
-1. Check [monitor runs](https://github.com/Samanmkh/global-iptv-hub/actions/workflows/independent-iptv-monitoring.yml) across successive hours. Distinguish native :53 schedule, fixture-completion fallback and manual dispatch. Native :53 execution remains unverified in the recent commit checks. No routine manual launch is needed.
-2. Inspect football provider freshness and verify a real fixture with broadcaster evidence. A successful job with zero leads leaves coverage unresolved.
-3. Confirm the next automatic archive commit and compare its run ID against Actions. Verify canonical JSON updates, Cloudflare scheduling and delivery before retiring either ChatGPT task. Leave both active for now.
-4. Sorting and NewFlix verified after Probe 49656782217. Confirm SS IPTV refresh on LG. Continue GEM discovery and investigate LG IRIB freezes without removing Android-compatible feeds.
+Check archive continuity and provider diagnostics first. Keep archived observations separate from curated inputs. Then validate LG refresh, GEM coverage and IRIB playback.
 
 ## Verified outputs
 
