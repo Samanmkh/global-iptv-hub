@@ -310,25 +310,29 @@
       "name": "Persiana Sports",
       "url": "https://stream.live12.ir/hls2/persiana.m3u8",
       "source": "https://github.com/IR-Playlist/Selection/blob/main/Iran-Selection.m3u",
-      "manifest_check": "public_media_playlist"
+      "manifest_check": "public_media_playlist",
+      "football": true
     },
     {
       "name": "TRT Spor",
       "url": "https://tv-trtspor1.medya.trt.com.tr/master.m3u8",
       "source": "https://www.trt.net.tr/yayin-akisi",
-      "manifest_check": "public_media_playlist"
+      "manifest_check": "public_media_playlist",
+      "football": true
     },
     {
       "name": "TRT Spor (fixed variant)",
       "url": "https://tv-trtspor1.medya.trt.com.tr/master_720.m3u8",
       "source": "https://www.trt.net.tr/yayin-akisi",
-      "manifest_check": "public_media_playlist"
+      "manifest_check": "public_media_playlist",
+      "football": true
     },
     {
       "name": "TRT Spor Yildiz",
       "url": "https://tv-trtspor2.medya.trt.com.tr/master.m3u8",
       "source": "https://www.trt.net.tr/yayin-akisi",
-      "manifest_check": "public_media_playlist"
+      "manifest_check": "public_media_playlist",
+      "football": true
     },
     {
       "name": "TRT Belgesel",
@@ -364,71 +368,88 @@
       "name": "A Spor",
       "url": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/aspor/aspor.m3u8",
       "source": "https://www.aspor.com.tr/video/canli-yayin",
-      "manifest_check": "public_media_playlist"
+      "manifest_check": "public_media_playlist",
+      "football": true
     },
     {
       "name": "Sportitalia SoloCalcio",
       "url": "https://italiansport-solocalcio-samsung.amagi.tv/playlist.m3u8",
       "source": "https://www.sportitalia.com/",
-      "manifest_check": "public_media_playlist"
+      "manifest_check": "public_media_playlist",
+      "football": true
     },
     {
       "name": "FIFA+ (English FAST)",
       "url": "https://a62dad94.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWV1X0ZJRkFQbHVzRW5nbGlzaF9ITFM/playlist.m3u8",
       "source": "https://www.dazn.com/en-ES/help/articles/36029102113053-fifa-on-dazn-everything-you-need-to-know",
-      "manifest_check": "public_media_playlist"
+      "manifest_check": "public_media_playlist",
+      "football": true
     },
     {
       "name": "beIN SPORTS XTRA (English)",
       "url": "https://bein-xtra-bein.amagi.tv/playlist.m3u8",
       "source": "https://www.beinsportsxtra.com/en/beinsportsxtra/about-us",
-      "manifest_check": "public_media_playlist"
+      "manifest_check": "public_media_playlist",
+      "football": true
     },
     {
       "name": "FIFA+ Women (Samsung UK)",
       "url": "https://cffda8ff.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/U2Ftc3VuZy1nYl9GSUZBUGx1c3dvbWVuX0hMUw/playlist.m3u8",
       "source": "https://github.com/Samanmkh/global-iptv-hub/blob/main/global-test.m3u",
-      "manifest_check": "historical_probe_inventory"
+      "manifest_check": "historical_probe_inventory",
+      "football": true
     },
     {
       "name": "Sportitalia (main feed)",
       "url": "https://sportsitalia-samsungitaly.amagi.tv/playlist.m3u8",
       "source": "https://github.com/Samanmkh/global-iptv-hub/blob/main/global-test.m3u",
-      "manifest_check": "historical_probe_inventory"
+      "manifest_check": "historical_probe_inventory",
+      "football": true
     },
     {
       "name": "beIN SPORTS XTRA (Xumo)",
       "url": "https://bein-xtra-xumo.amagi.tv/playlist.m3u8",
       "source": "https://github.com/Samanmkh/global-iptv-hub/blob/main/global-test.m3u",
-      "manifest_check": "historical_probe_inventory"
+      "manifest_check": "historical_probe_inventory",
+      "football": true
     },
     {
       "name": "beIN SPORTS XTRA Español (CDN)",
       "url": "https://dc1644a9jazgj.cloudfront.net/beIN_Sports_Xtra_Espanol.m3u8",
       "source": "https://github.com/Samanmkh/global-iptv-hub/blob/main/global-test.m3u",
-      "manifest_check": "historical_probe_inventory"
+      "manifest_check": "historical_probe_inventory",
+      "football": true
     },
     {
       "name": "beIN SPORTS XTRA Español (Xumo)",
       "url": "https://bein-esp-xumo.amagi.tv/playlist.m3u8",
       "source": "https://github.com/Samanmkh/global-iptv-hub/blob/main/global-test.m3u",
-      "manifest_check": "historical_probe_inventory"
+      "manifest_check": "historical_probe_inventory",
+      "football": true
     },
     {
       "name": "beIN SPORTS XTRA (Fire TV)",
       "url": "https://bein-beinxtrasports-firetv.amagi.tv/playlist.m3u8",
       "source": "https://github.com/Samanmkh/global-iptv-hub/blob/main/global-test.m3u",
-      "manifest_check": "historical_probe_inventory"
+      "manifest_check": "historical_probe_inventory",
+      "football": true
     },
     {
       "name": "beIN SPORTS XTRA (CDN alternate)",
       "url": "https://d9ssxzmclhfo4.cloudfront.net/bein_sports.m3u8",
       "source": "https://github.com/Samanmkh/global-iptv-hub/blob/main/global-test.m3u",
-      "manifest_check": "historical_probe_inventory"
+      "manifest_check": "historical_probe_inventory",
+      "football": true
     },
     {
       "name": "NewFlix",
       "url": "https://newfhls.wns.live/hls/stream.m3u8",
+      "source": "https://github.com/Samanmkh/global-iptv-hub/blob/main/global-test.m3u",
+      "manifest_check": "historical_probe_inventory"
+    },
+    {
+      "name": "Novin TV",
+      "url": "https://stream.novin.live/hls/playlist.m3u8",
       "source": "https://github.com/Samanmkh/global-iptv-hub/blob/main/global-test.m3u",
       "manifest_check": "historical_probe_inventory"
     }
