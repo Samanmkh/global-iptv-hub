@@ -279,10 +279,10 @@ def browsing_group(item, priority):
     categories=set(item.get("categories") or [])
     if is_irib(item):
         return IRIB_GROUP
+    if item.get("football_candidate") or "football" in categories:
+        return "Football"
     if persian or country == "IR":
         return "Iran - Other"
-    if item.get("football_candidate") or "football" in categories:
-        return "Football - English" if "eng" in (item.get("languages") or []) else "Football - International"
     prefix=country_name(country)
     for c in ("football","sports","news","movies","series","documentary","kids","music","entertainment","general"):
         if c in categories:
@@ -323,7 +323,7 @@ def build(rows, db, inventory, authorized, tv=None, stability=None, grouped=Fals
             item=metadata.get((cid,h)) or {"channel_id":cid}
             group=browsing_group(item,row.get("priority"))
         if not ok or tv.get(h) in ("stalled","no_playback") or stability.get(h) is False:
-            if group not in (IRIB_GROUP, "Iran - Other"):
+            if group not in (IRIB_GROUP, "Iran - Other", "Football"):
                 group="Test - Recheck"
             elif recheck_hashes is not None:
                 recheck_hashes.add(h)
@@ -351,7 +351,8 @@ def manual_tv_rows(streams):
         url = stream["url"]
         key = hashlib.sha256(url.encode()).hexdigest()
         name = clean(stream["name"]) + " [" + key[:8] + "]"
-        result[key] = ("Test - LG Favorites", name, url, key, False)
+        group = IRIB_GROUP if is_irib(stream) else "Football" if stream.get("football") is True else "Iran - All"
+        result[key] = (group, name, url, key, False)
     return result
 
 
@@ -371,7 +372,7 @@ def publish_test(rows,db):
     manual = manual_tv_rows(json.loads(manual_config.read_text())["streams"])
     report["manual_tv_test_count"] = len(manual)
     output = [row for row in output if row[3] not in manual]
-    atomic_write(ROOT/"global-test.m3u",render(output + list(manual.values()), recheck_hashes))
+    atomic_write(ROOT/"global-test.m3u",render(sorted(output + list(manual.values()), key=lambda row: row[0]), recheck_hashes))
     report["rights_basis"]="Project owner attestation; not independently verified"
     report["path"]="global-test.m3u"
     (ROOT/"reports/test_playlist_summary.json").write_text(json.dumps(report,indent=2)+"\n")
