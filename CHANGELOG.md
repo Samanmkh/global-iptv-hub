@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-16 — Monitoring and live folder checkpoint
+
+- Added fixture-completion fallback (e163abd). Run 49642672179 verified automatic report generation and delivery of issues #1 and #2. Recurrence, durable storage and football coverage remain open.
+- Updated Turkish, Saudi and Persian routing (7a599c2, fb4be3d). Moved NewFlix to Iran - Other and alphabetized live entries in both exports (5ec7928, 6b07a29, 550f74b).
+- Refreshed the README and [handoff](CURRENT_STATE.md). Earlier sections retain their original dates and verification scope.
+
 ## 0.19 — 2026-12-09
 
 - v0.19: real SmartOne M3U import and sample playback verified by user: 20 sampled stream variants, 13 played, six stalled after seconds (Baran twice, IRIB TV1/2/3, iFilm), one no playback (21 Jump Street). Sample not representative; observation duration unmeasured. BBC Persian three variants played and quality increased after startup. TV observations stored data/tv_observations.json (773229e), exact URL hashes only where variants unambiguous. Baran and iFilm candidates share Telewebion infrastructure; causation not confirmed. New stability.py tests up to 12 recovered previously successful streams per run, four workers, host cap three, 120 seconds target media duration, 180 seconds wall timeout, requires successful FFmpeg completion and at least 118 seconds output media duration with no stderr errors. Separate stability_checks history and summary artifact. Exact TV failures prioritized, then TV successes, then other candidates; 24h cooldown. Existing broad test playlist moves exact TV failures or latest stability failures to Test - Recheck, retains bank/history. Separate global-stable-test.m3u includes latest short-success plus latest stability-success excluding exact observed TV failures. This is not a real-time stall detector, HLS segment continuity analyzer or SmartOne emulation; server-side media duration can advance faster than wall clock. Alternative Telewebion sources and explicit freeze detection remain pending. Six new tests (98 expected, 92 verified), commits 31eadf9, 4e76ce8, ffd4790, 593bbbd, f9ced24. First sustained run and stable file generation pending.
