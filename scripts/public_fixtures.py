@@ -61,6 +61,8 @@ def parse(code, row):
               "STATUS_FULL_TIME": "FINISHED", "STATUS_HALFTIME": "PAUSED",
               "STATUS_IN_PROGRESS": "IN_PLAY", "STATUS_FIRST_HALF": "IN_PLAY",
               "STATUS_SECOND_HALF": "IN_PLAY"}.get(info["name"])
+    if info["name"] in ("STATUS_FINAL_AET", "STATUS_FINAL_PEN", "STATUS_FULL_PEN", "STATUS_FULL_AET") and info.get("completed") is True:
+        status = "FINISHED"
     teams = {x["homeAway"]: x["team"]["displayName"] for x in match["competitors"]}
     return fixture("ESPN", code, row["id"], dt.datetime.fromisoformat(row["date"]),
                    teams["home"], teams["away"], status)
@@ -71,6 +73,7 @@ def collect_public(now, primary, get=fetch, pause=time.sleep):
     start = time.monotonic()
     def read(code, url, source):
         if source in blocked or time.monotonic() - start > 90:
+            checks.append(dict(source=source, code=code, status="skipped"))
             return
         pause(.35)
         check = dict(source=source, code=code, added=0, rejected=0)
@@ -117,6 +120,6 @@ def collect_public(now, primary, get=fetch, pause=time.sleep):
     for code, name in SPORTSDB.items():
         if code != "4742" and name not in covered:
             next_game(code)
-    state = "ok" if checks and all(x["status"] == "ok" for x in checks) else "partial_or_error"
+    state = "ok" if checks and all(x["status"] == "ok" and not x["rejected"] for x in checks) else "partial_or_error"
     return list(result.values()), dict(status=state, checks=checks, added_matches=len(result),
         api_football="disabled", observed_competitions=sorted({m["competition"] for m in result.values()}))

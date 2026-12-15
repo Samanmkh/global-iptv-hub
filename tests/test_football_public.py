@@ -44,5 +44,20 @@ class PublicFixtures(unittest.TestCase):
             return {"events":[self.iran]}
         matches, report = collect_public(self.now, [], get, lambda _: None)
         self.assertEqual(len(matches), 1)
-        self.assertEqual(sum(x["source"]=="ESPN" for x in report["checks"]),1)
+        self.assertEqual(sum(x["source"]=="ESPN" and x["status"]!="skipped" for x in report["checks"]),1)
         self.assertEqual(report["status"],"partial_or_error")
+
+    def test_primary_down(self):
+        from unittest.mock import patch
+        from football_fixtures import primary_fixtures
+        with patch("football_fixtures.fetch", side_effect=TimeoutError):
+            self.assertEqual(primary_fixtures("test", "a", "b"), ([], [], "TimeoutError"))
+        self.assertEqual(primary_fixtures(None, "a", "b"), ([], [], "missing_secret"))
+
+    def test_extra_time_needs_confirmation(self):
+        match = dict(self.event["competitions"][0], status={"type":{"name":"STATUS_FULL_AET","completed":True}})
+        event = dict(self.event, competitions=[match])
+        self.assertEqual(parse("esp.copa_del_rey", event)["status"], "FINISHED")
+        match["status"]["type"]["completed"] = False
+        with self.assertRaises(ValueError):
+            parse("esp.copa_del_rey", event)

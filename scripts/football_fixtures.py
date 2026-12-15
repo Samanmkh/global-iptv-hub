@@ -116,22 +116,32 @@ def broadcaster_review(matches, windows, sources):
                         references=references,broadcast_verified=False,playback_verified=False))
     return out
 
-def main():
-    token=os.environ.get("FOOTBALL_DATA_API_TOKEN")
+def primary_fixtures(token, date_from, date_to):
     if not token:
-        raise SystemExit("FOOTBALL_DATA_API_TOKEN missing")
+        return [], [], "missing_secret"
+    try:
+        available = {c.get("code") for c in fetch("competitions", token)["competitions"]}
+        codes = sorted(set(TARGETS) & available)
+        if not codes:
+            return [], [], "unmapped"
+        data = fetch("matches", token, dict(dateFrom=date_from, dateTo=date_to,
+                                           competitions=",".join(codes)))
+        if not isinstance(data["matches"], list):
+            raise ValueError("invalid schedule")
+        return codes, normalize_matches(data["matches"]), "ok"
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
+        return [], [], type(exc).__name__
+
+
+def main():
     now=dt.datetime.now(UTC)
-    competitions=fetch("competitions",token)["competitions"]
-    available={c.get("code") for c in competitions}
-    codes=sorted(set(TARGETS)&available)
-    if not codes:
-        raise SystemExit("No mapped competitions returned by provider")
     date_from=(now-dt.timedelta(days=1)).date().isoformat()
     date_to=(now+dt.timedelta(days=3)).date().isoformat()
-    data=fetch("matches",token,dict(dateFrom=date_from,dateTo=date_to,competitions=",".join(codes)))
-    matches=normalize_matches(data["matches"])
+    codes, matches, primary_state = primary_fixtures(os.environ.get("FOOTBALL_DATA_API_TOKEN"), date_from, date_to)
+    if primary_state != "ok":
+        print("::warning::Primary schedule unavailable: " + primary_state)
     config=json.loads((ROOT/"config/football_discovery.json").read_text())
-    report=dict(provider="football-data.org",checked_at=now.isoformat(),date_from=date_from,
+    report=dict(provider="football-data.org",primary_status=primary_state,checked_at=now.isoformat(),date_from=date_from,
        date_to_exclusive=date_to,target_count=len(config["competitions"]),
        mapped_available=[TARGETS[c] for c in codes],
        not_confirmed=sorted(set(config["competitions"])-{TARGETS[c] for c in codes}),
@@ -139,9 +149,13 @@ def main():
        note="Schedule metadata only. Status may be delayed. Windows are pending review, not executed tests.")
     from public_fixtures import collect_public
     extra, report["supplemental"] = collect_public(now, report["mapped_available"])
+    if primary_state != "ok" and not extra:
+        raise SystemExit("No usable schedule source")
     matches.extend(extra)
     report["matches"] = sorted(matches, key=lambda m: (m["kickoff_utc"], m["id"]))
     report["due_windows"] = due_windows(matches, now)
+    if report["supplemental"]["status"] != "ok":
+        print("::warning::Partial supplemental coverage, see source checks")
     print(json.dumps({"supplemental":report["supplemental"]}))
     report["broadcaster_review"]=broadcaster_review(matches,report["due_windows"],config["sources"])
     report["review_agenda"]=review_agenda(matches,now)
