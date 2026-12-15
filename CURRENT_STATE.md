@@ -1,21 +1,30 @@
-# Global IPTV Hub — CURRENT STATE
+# Global IPTV Hub — Current state
 
-Updated: 2026-12-14 (Istanbul). Read this file FIRST at the start of every new project chat. GitHub is the durable source of truth; PROJECT_STATUS.md is the full historical log. This checkpoint describes the last documented state, not live telemetry.
+Updated 16 December 2026, Istanbul. This checkpoint supersedes older status summaries. See [Project status](PROJECT_STATUS.md) for historical evidence.
 
+## Resume here — validate independent monitoring
 
+On 15 December at 23:42 Istanbul, [fixture dispatch 49642603477](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49642603477) triggered [monitor 49642672179](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49642672179) automatically. Artifact 16928407275 contained four execution findings and zero football leads. [Issue 1](https://github.com/Samanmkh/global-iptv-hub/issues/1) and [issue 2](https://github.com/Samanmkh/global-iptv-hub/issues/2) reported late native Probe and VOD schedules. Both had successful dispatches. The upstream dispatch's initiator is unconfirmed.
 
-## 2026-12-15 23:26 Istanbul — Independent monitoring fallback
-Actions UI showed only manual 49587594108 after four :53 slots. Cause unknown. e163abd retains cron and dispatch, adds trusted main Refresh football fixtures completion (scheduled/dispatched, including failure). YAML parsed and main read back. Separate checks may run twice per hour. Verify workflow_run jobs and artifacts, then scheduled history and alert delivery before cutover. ChatGPT tasks unchanged.
+1. Check [monitor runs](https://github.com/Samanmkh/global-iptv-hub/actions/workflows/independent-iptv-monitoring.yml) across successive hours. Distinguish native :53 schedule, fixture-completion fallback and manual dispatch. Native :53 execution remains unverified in the recent commit checks. No routine manual launch is needed.
+2. Inspect football provider freshness and verify a real fixture with broadcaster evidence. A successful job with zero leads leaves coverage unresolved.
+3. Preserve deduplicated findings beyond seven-day artifact retention. Verify canonical JSON updates, Cloudflare scheduling and delivery before retiring either ChatGPT task. Leave both active for now.
+4. After the next Probe, verify sorting and NewFlix placement again, then confirm SS IPTV refresh on LG. Continue GEM discovery and investigate LG IRIB freezes without removing Android-compatible feeds.
 
+## Verified outputs
 
+[global-test.m3u](global-test.m3u) contains 4,354 live entries in 389 folders plus three VOD entries. [global-stable-test.m3u](global-stable-test.m3u) contains 423 live entries in 87 folders. Counts include feed variants.
 
-## 2026-12-16 — First verified automatic handoff
-At 23:42 Istanbul Dec 15, fixture dispatch 49642603477 triggered workflow_run 49642672179 successfully. Artifact 16928407275 had four execution findings and zero football leads (available). Issues #1/#2 verified for late native Probe/VOD schedules despite successful dispatches. No 23:53 cron seen at midnight. Verify repetition and football coverage before cutover.
+| Combined folder | Entries |
+| --- | ---: |
+| Iran - All | 49 |
+| Iran - IRIB | 129 |
+| Iran - Other | 53 |
+| Football | 26 |
 
+Renderer 5ec7928 and exports 6b07a29 / 550f74b sort live entries within folders. NewFlix, BBC News Persian and Iran International are in Iran - Other. Iran - All includes Arvan TV, Payam Javan TV and both variants each of Datis TV, Persiana Travel and MBC Persia. TRT Spor stays in Football. The six moved Turkish entries and four Saudi MBC entries use their respective country folders. VOD order is unchanged.
 
-
-## 2026-12-16 — Alphabetical live channels
-5ec7928, 6b07a29, 550f74b: NewFlix in Iran - Other. Both live exports sort within each folder by case-insensitive display name then stream ID. 4354 live entries across 389 groups plus three unchanged VOD entries in global-test, 423 live in stable. Verified main readback and isolated render check. Device refresh and next Probe pending.
+[Probe 49632801443](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49632801443) predates the sorting update. [Saved progress](data/progress.json) shows 49/100 short passes, 7,368 historically tested variants, 4,332 ever successful and 7,090 unseen. LG playback remains a separate check.
 
 ## Continuity protocol
 1. Read this file, then latest commits and relevant generated reports/config/code. Consult PROJECT_STATUS.md selectively for historical details. Do not load the entire history or raw SQLite into chat unnecessarily.
@@ -23,7 +32,24 @@ At 23:42 Istanbul Dec 15, fixture dispatch 49642603477 triggered workflow_run 49
 3. After each meaningful stage, update this file with the latest verified state, blockers, exact next action and evidence references; append historical details to PROJECT_STATUS.md. Keep this file concise, replacing stale facts rather than appending indefinitely.
 4. Avoid unnecessary changes during workflow execution; preserve existing endpoints, schedules, and owner decisions unless explicitly agreed. Do not expose credentials or raw private data.
 
+## Hourly monitoring intake
 
+Read both [Football monitoring](https://chatgpt.com/c/6b1b627a-d488-83eb-8b3b-2b650ad11f52) and [IPTV execution monitoring](https://chatgpt.com/c/6b1b073e-8a64-83eb-880a-f291c52e8a70) on session startup and before decisions in their areas. Verify fixture leads and Actions alerts at source. Record new actionable evidence once in PROJECT_STATUS.md. See its Hourly monitoring intake entry for details.
+
+## Owner decision: device testing and continuity
+
+Never exclude an otherwise eligible public candidate from Iran - All solely because Probe rejected it or has not tested it. Preserve the LG observation separately from strict success and sustained evidence. Record substantive project exchanges in GitHub as they occur. Both hourly monitors keep deduplicated evidence without a fixed entry cap; see PROJECT_STATUS.md for this checkpoint.
+
+## Owner priorities
+- Comprehensive Iranian/Persian live coverage P0 regardless of genre, country metadata even when language missing; Persian and English worldwide prioritized. Keep distinct regional/language feeds.
+- Football discovery records documented legal viewing routes worldwide, including paid, territory-restricted and unknown-access options. Price and Türkiye availability are descriptive fields, never discovery or reporting filters. Public playlist eligibility is a separate decision.
+- Football: collect authorized live fixture leads across all commentary languages, including unknown language. Record broadcaster listings, official viewing links, direct M3U and observed match playback separately. Football programming/replays outside match windows are acceptable.
+- VOD: verified release years descending from current year (2026) to 2000 inclusive; unknown/conflicting/future/pre-2000 excluded. Recent films preference for non-Persian live movie/series only; never restrict Persian coverage by age.
+- Optimize unique genuinely playable channels, not raw URL counts. Reliability, sustained playback, AV quality, startup, cadence, device compatibility; independent reviewed origins for backups, not merely distinct hosts.
+- Use authorized public sources; no access-control bypass, restricted/encrypted/credentialed streams or unapproved publication. Preserve existing playlist URL.
+
+<details>
+<summary>Historical checkpoints through 15 December 2026 — superseded where inconsistent with the summary above</summary>
 
 ## 2026-12-15 — Manual channel folders
 Renderer 7a599c2 and playlist a7fb594 moved six Turkish feeds (TRT 1, 2, Belgesel, Turk, Avaz and Kanal D) to Turkey - General, MBC 1/4/Bollywood/Drama to Saudi Arabia - General and BBC News Persian plus Iran International to Iran - Other. Both MBC Persia variants stay in Iran - All. Football flags retain precedence for TRT Spor. Verified main playlist (46 Iran - All, 53 Iran - Other), Python syntax and isolated routing counts. Next Probe regeneration and device refresh unverified. Resume independent monitoring handoff.
@@ -47,21 +73,6 @@ Independent IPTV monitoring is configured hourly in GitHub Actions. Build and sy
 ## Subscription handoff audit
 Subscription handoff audit: scheduled Probe 49550237129 and scheduled VOD 49517122339 succeeded. Current Iran/Football playlist layout is published after Probe 49600073029. Both ChatGPT monitoring tasks were active. Independent GitHub monitor has verified manual run 49587594108 (four execution findings, zero alerts, zero football matches). No scheduled independent monitoring run was found across the recent commit refs checked; canonical monitoring JSON cutover and live issue delivery are still pending. Cloudflare delivery endpoint was not reverified in this check.
 
-## Hourly monitoring intake
-
-Read both [Football monitoring](https://chatgpt.com/c/6b1b627a-d488-83eb-8b3b-2b650ad11f52) and [IPTV execution monitoring](https://chatgpt.com/c/6b1b073e-8a64-83eb-880a-f291c52e8a70) on session startup and before decisions in their areas. Verify fixture leads and Actions alerts at source. Record new actionable evidence once in PROJECT_STATUS.md. See its Hourly monitoring intake entry for details.
-
-## Owner decision: device testing and continuity
-
-Never exclude an otherwise eligible public candidate from Test - LG Favorites solely because Probe rejected it or has not tested it. Preserve the LG observation separately from strict success and sustained evidence. Record substantive project exchanges in GitHub as they occur. Both hourly monitors keep deduplicated evidence without a fixed entry cap; see PROJECT_STATUS.md for this checkpoint.
-
-## Owner priorities
-- Comprehensive Iranian/Persian live coverage P0 regardless of genre, country metadata even when language missing; Persian and English worldwide prioritized. Keep distinct regional/language feeds.
-- Football discovery records documented legal viewing routes worldwide, including paid, territory-restricted and unknown-access options. Price and Türkiye availability are descriptive fields, never discovery or reporting filters. Public playlist eligibility is a separate decision.
-- Football: collect authorized live fixture leads across all commentary languages, including unknown language. Record broadcaster listings, official viewing links, direct M3U and observed match playback separately. Football programming/replays outside match windows are acceptable.
-- VOD: verified release years descending from current year (2026) to 2000 inclusive; unknown/conflicting/future/pre-2000 excluded. Recent films preference for non-Persian live movie/series only; never restrict Persian coverage by age.
-- Optimize unique genuinely playable channels, not raw URL counts. Reliability, sustained playback, AV quality, startup, cadence, device compatibility; independent reviewed origins for backups, not merely distinct hosts.
-- Use authorized public sources; no access-control bypass, restricted/encrypted/credentialed streams or unapproved publication. Preserve existing playlist URL.
 
 ## Last verified metrics (snapshot, not live telemetry)
 Manual Probe #78 (49168042202) completed successfully and persisted its report. 113/200 passed strict probe, sports P1 1/18, Iran 300s 3/4. Six previously LG-playable feeds failed strict probe. Production publication flag was false.
@@ -281,3 +292,5 @@ Read `data/monitoring/football.json` and `data/monitoring/iptv-execution.json` f
 
 ## 2026-12-15 — Iran favorites
 fb4be3d routes Arvan TV, Datis TV, Payam Javan TV and Persiana Travel to Iran - All, preserving recheck flags. 3a554ce moved four entries, retaining existing variants. Main verified, 50 Iran - All entries. Six isolated grouping checks passed. Full CI and TV refresh pending. Next: independent monitoring handoff.
+
+</details>
