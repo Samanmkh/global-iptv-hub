@@ -29,30 +29,31 @@ jobs:
               with http.build_opener(NoRedirect).open(http.Request(url,headers={"User-Agent":"Global-IPTV-Hub-Channel-Review/1.0"}),timeout=9) as r:
                   return r.read(limit)
           import re,html
-          # Sources for independent checks. No automatic import.
-          # https://github.com/alireza-spec/family-night-site/blob/49742ad21557f0f520789b751b22aa4118861f83/download-data/tv-extra-channels.json
-          # https://github.com/mahvareh-online/mahvareh-online/blob/ba9cfd8b6458c1eb7aa55260f7120d464a73ee17/web/darknama-alt.m3u
-          # https://github.com/IranFilmPlus/tv/blob/5eedff97c83a3009ed79a4cd251e6e69162bf5d8/Iran.m3u
-          targets=[
-              ["GEM Series","https://cp12.adabmedia.com/hls/live1/stream.m3u8"],
-              ["GEM TV","https://cp12.adabmedia.com/hls/live4/stream.m3u8"],
-              ["GEM Rubix","https://cp12.adabmedia.com/hls/RUB/stream.m3u8"],
-              ["GEM River","https://cp12.adabmedia.com/hls/RIV/stream.m3u8"],
-              ["GEM Drama","https://cp12.adabmedia.com/hls/drama/stream.m3u8"],
-              ["GEM Series alternate","https://cp12.adabmedia.com/hls/live3/stream.m3u8"],
-              ["GEM Drama alternate","https://cp12.adabmedia.com/hls/dramap/stream.m3u8"],
-              ["GEM Series","https://cp12.adabmedia.com/hls/live1/stream.m3u8"],
-              ["GEM TV","https://cp12.adabmedia.com/hls/live4/stream.m3u8"],
-              ["GEM Rubix","https://cp12.adabmedia.com/hls/RUB/stream.m3u8"],
-              ["GEM River","https://cp12.adabmedia.com/hls/RIV/stream.m3u8"],
-              ["GEM Drama","https://cp12.adabmedia.com/hls/drama/stream.m3u8"],
-              ["GEM Drama","https://soltaan.com/iptv/gemdrama.m3u8"],
-          ]
+          # Sources: https://github.com/mahvareh-online/mahvareh-online/blob/ba9cfd8b6458c1eb7aa55260f7120d464a73ee17/web/darknama-alt.m3u
+          # Read public catalog entries at a pinned revision. Never log opaque media IDs.
+          targets=[["GEM Series","https://cp13.adabmedia.com/hls/live1/stream.m3u8"],["GEM TV","https://cp13.adabmedia.com/hls/live4/stream.m3u8"],["GEM Rubix","https://cp13.adabmedia.com/hls/RUB/stream.m3u8"],["GEM River","https://cp13.adabmedia.com/hls/RIV/stream.m3u8"],["GEM Drama","https://cp13.adabmedia.com/hls/drama/stream.m3u8"]]
+          targets.append(("GEM Drama","https://soltaan.com/iptv/gemdrama.m3u8"))
+          catalog="https://raw.githubusercontent.com/alireza-spec/family-night-site/49742ad21557f0f520789b751b22aa4118861f83/download-data/tv-extra-channels.json"
+          allowed={"gemtv.ardanmi.com","serversecond.ardanmi.com","river.ardanmi.com","main.ardanmi.com","gems1.ardanmi.com","gems1-new.ardanmi.com","10g.vitarani.com","back-tv-series.tamashaland.com"}
+          labels={"Gem TV","Gem Drama","Gem Series","Gem Onyx","Gem Sport","Gem Documentary","Gem Mifa","RUBIX TV","River","RIVER TV +"}
+          try:
+              records=json.loads(get(catalog,3000000))
+              for row in records:
+                  name=row.get("name_en")
+                  if name not in labels: continue
+                  for item in [row]+(row.get("servers") or []):
+                      url=item.get("url","")
+                      link=urlsplit(url)
+                      if link.netloc in allowed and link.scheme=="https" and not link.query and not link.fragment and re.fullmatch(r"/live/[a-zA-Z0-9_-]{20,28}/master\.m3u8",link.path) and url not in [u for n,u in targets]:
+                          targets.append((name,url))
+          except Exception as e:
+              print("PAGE catalog",type(e).__name__)
+          print("PAGE entries",len(targets))
           video_sets={}
           def check(i):
               name, url = targets[i]
               origin = urlsplit(url).netloc
-              if origin not in ["cp12.adabmedia.com","soltaan.com"]:return "outside_review"
+              if origin not in allowed | {"cp13.adabmedia.com","soltaan.com"}:return "outside_review"
               try:
                   for depth in range(3):
                       body=get(url,300000).decode(errors="replace")
@@ -84,6 +85,7 @@ jobs:
                           return str((len(frames),warnings))+" "+("decoded" if ok else "metadata_only")+(" warning" if run.stderr else "")+" "+str([(x.get("codec_name"),x.get("height")) for x in items[:4]])
                   return "depth"
               except Exception as exc:
+                  if getattr(exc,"code",0) in (301,302,307,308): return "redirect "+str(urlsplit(exc.headers.get("Location","")).hostname)
                   return str(getattr(exc,"code",type(exc).__name__)) + (" "+type(exc.reason).__name__ if hasattr(exc,"reason") else "")
           
           stopped=set()
