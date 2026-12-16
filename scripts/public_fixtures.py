@@ -85,6 +85,16 @@ def tv_listings(match):
         if (isinstance(label, str) and 0 < len(label.strip()) <= 90 and label.isprintable()
                 and isinstance(region, str) and len(region) == 2 and region.isascii() and region.isalpha()):
             result.add((region.upper(), label.strip()))
+    # Some scoreboards give names without a media type or country.
+    # Preserve these as leads only and never infer a region from "national".
+    known = {name.casefold() for _, name in result}
+    plain = match.get("broadcasts")
+    for item in plain if isinstance(plain, list) else []:
+        names = item.get("names") if isinstance(item, dict) else None
+        for name in names if isinstance(names, list) else []:
+            if (isinstance(name, str) and 0 < len(name.strip()) <= 90 and name.isprintable()
+                    and name.strip().casefold() not in known and "://" not in name):
+                result.add(("Unspecified",name.strip()))
     return [{"territory": r, "channel": c} for r, c in sorted(result)]
 
 
@@ -112,6 +122,8 @@ def collect_public(now, primary, get=fetch, pause=time.sleep):
                     if not item:
                         check["rejected"] += 1
                         continue
+                    if item.get("tv_listings"):
+                        check["events_with_listings"] = check.get("events_with_listings",0) + 1
                     delta = dt.datetime.fromisoformat(item["kickoff_utc"]) - now
                     if -dt.timedelta(days=1) <= delta <= dt.timedelta(days=3):
                         if item["id"] not in result:

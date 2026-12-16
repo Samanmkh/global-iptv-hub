@@ -38,7 +38,7 @@ jobs:
           pages=sorted(set(re.findall(r'/live-tv/(gem[-a-z0-9]+)\.html',homepage)) | {"gem-tv"})
           print("PAGE listings",pages)
           targets=[]
-          for slug in sorted(pages & {"gem-drama","gem-onyx","gem-onyx-tv","gem-river","gem-rubix","gem-series","gem-tv"}):
+          for slug in sorted(set(pages) & {"gem-drama","gem-onyx","gem-onyx-tv","gem-river","gem-rubix","gem-series","gem-tv"}):
               try:
                   live=homepage if slug=="gem-tv" else page(urljoin(index,slug+".html"))
                   seen=set()

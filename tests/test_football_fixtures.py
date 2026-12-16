@@ -14,6 +14,8 @@ class FixtureTests(unittest.TestCase):
         listings = tv_listings({"geoBroadcasts":[row,row,{},None,dict(row,region=None),
                                                    dict(row,type={"shortName":"Radio"})]})
         self.assertEqual(listings,[{"territory":"US","channel":"ABC"}])
+        self.assertEqual(tv_listings({"broadcasts":[{"names":["Example","Example"]}]}),
+                         [{"territory":"Unspecified","channel":"Example"}])
         game = dict(provider="ESPN",id="ESPN:12",competition="Cup",home="A",away="B",
                     kickoff_utc=now.isoformat(),status="TIMED",tv_listings=listings)
         for age, expected in [(0,1),(3,0)]:

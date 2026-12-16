@@ -107,7 +107,7 @@ def supplement(report, now, fixture, curated, payload=None):
                     home=game["home"], away=game["away"], competition=game["competition"],
                     kickoff_utc=game["kickoff_utc"], country_listings={region: label},
                     evidence_url="https://www.espn.com/soccer/match/_/gameId/" + ident.split(":")[1],
-                    status="espn_tv_lead", playback_verified=False, schedule_verified=False))
+                    status="espn_broadcast_lead" if region == "Unspecified" else "espn_tv_lead", playback_verified=False, schedule_verified=False))
     # Reuse previously reviewed listings only within the requested match window.
     for row in curated:
         if (row.get("schedule_verified") is True and row.get("coverage_type") == "scheduled_live_match"
