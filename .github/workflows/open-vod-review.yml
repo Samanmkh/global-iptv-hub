@@ -9,7 +9,7 @@ permissions:
 jobs:
   review:
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with:
@@ -21,7 +21,7 @@ jobs:
           import json,sys,time
           sys.path.insert(0,"scripts")
           from probe_vod import probe
-          for key,url in [["hero-2018-alt","https://archive.org/download/hero_20260106/hero.ia.mp4"],["hero-2018","https://archive.org/download/hero_20260106/hero.mp4"]]:
+          for key,url in [["wing-it-2023","https://archive.org/download/wing_it/wing_it.mp4"],["wing-backup","https://archive.org/download/wing_it/wing_it.ia.mp4"],["hero-2018-alt","https://archive.org/download/hero_20260106/hero.ia.mp4"],["agent-327-2017","https://archive.org/download/agent327operationbarbershop/agent327-1080.mp4"],["tears-of-steel-2012","https://archive.org/download/tearsofsteelblendervfxopenmovie800p/Tears%20of%20Steel%20-%20Blender%20VFX%20Open%20Movie%20800p.mp4"],["sintel-2010","https://archive.org/download/Sintel/sintel-2048-stereo.mp4"],["elephants-dream-2006","https://archive.org/download/ElephantsDream/ed_hd.mp4"],["sintel-720-alt","https://archive.org/download/sintel-open-movie-by-blender/Sintel%20-%20Open%20Movie%20by%20Blender~1.ia.mp4"]]:
               result=probe({"url":url})
               print("OPEN",key,json.dumps({k:v for k,v in result.items() if k!="checks" or not result.get("success")}),flush=True)
               time.sleep(3)
