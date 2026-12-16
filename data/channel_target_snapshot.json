@@ -2,7 +2,7 @@
   "version": 1,
   "source": "global-test.m3u",
   "method": "Exact normalized labels and explicit aliases; not playback or rights proof",
-  "entries": 4394,
+  "entries": 4436,
   "targets": [
     {
       "target": "OXIR",
@@ -106,17 +106,17 @@
         "untested": 0,
         "latest_passed": 1,
         "latest_failed": 1,
-        "attempts": 7,
+        "attempts": 8,
         "successes": 1,
         "failure_reasons": {
           "metadata_failed": 1
         },
         "stable_latest_passed": 1,
-        "last_checked_at": "2026-12-15T16:25:34.097823+00:00",
+        "last_checked_at": "2026-12-15T23:56:07.014227+00:00",
         "stable_latest_tested": 1,
         "latest_failure_diagnostics": {
           "error_classes": {
-            "corrupt_data": 1
+            "network": 1
           },
           "decoded_av": {
             "unknown": 1
@@ -126,7 +126,7 @@
           },
           "class_evidence_missing": 0,
           "error_details": {
-            "input_invalid": 1
+            "network_io": 1
           },
           "detail_evidence_missing": 0,
           "zero_exit_both_av_with_stderr": 0,
@@ -507,11 +507,11 @@
         "untested": 0,
         "latest_passed": 2,
         "latest_failed": 0,
-        "attempts": 13,
-        "successes": 12,
+        "attempts": 14,
+        "successes": 13,
         "failure_reasons": {},
         "stable_latest_passed": 1,
-        "last_checked_at": "2026-12-15T21:55:40.127794+00:00",
+        "last_checked_at": "2026-12-15T23:55:23.172859+00:00",
         "stable_latest_tested": 2,
         "latest_failure_diagnostics": {
           "error_classes": {},
@@ -621,11 +621,11 @@
         "untested": 0,
         "latest_passed": 2,
         "latest_failed": 0,
-        "attempts": 12,
-        "successes": 12,
+        "attempts": 13,
+        "successes": 13,
         "failure_reasons": {},
         "stable_latest_passed": 2,
-        "last_checked_at": "2026-12-15T09:55:17.180959+00:00",
+        "last_checked_at": "2026-12-15T23:55:16.400668+00:00",
         "stable_latest_tested": 2,
         "latest_failure_diagnostics": {
           "error_classes": {},
@@ -1059,10 +1059,2581 @@
           "zero_exit_both_av_stderr_unknown": 0
         }
       }
+    },
+    {
+      "target": "GEM 24B",
+      "priority": "P0",
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0,
+      "inventory_labels": [],
+      "inventory_stream_count": 0,
+      "eligible_stream_count": 0,
+      "eligible_history": {
+        "tested": 0,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 0,
+        "attempts": 0,
+        "successes": 0,
+        "failure_reasons": {},
+        "stable_latest_passed": 0,
+        "last_checked_at": null,
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
+          "class_evidence_missing": 0,
+          "error_details": {},
+          "detail_evidence_missing": 0,
+          "zero_exit_both_av_with_stderr": 0,
+          "zero_exit_both_av_stderr_unknown": 0
+        }
+      }
+    },
+    {
+      "target": "GEM Arabia",
+      "priority": "P0",
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0,
+      "inventory_labels": [],
+      "inventory_stream_count": 0,
+      "eligible_stream_count": 0,
+      "eligible_history": {
+        "tested": 0,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 0,
+        "attempts": 0,
+        "successes": 0,
+        "failure_reasons": {},
+        "stable_latest_passed": 0,
+        "last_checked_at": null,
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
+          "class_evidence_missing": 0,
+          "error_details": {},
+          "detail_evidence_missing": 0,
+          "zero_exit_both_av_with_stderr": 0,
+          "zero_exit_both_av_stderr_unknown": 0
+        }
+      }
+    },
+    {
+      "target": "GEM AZ",
+      "priority": "P0",
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0,
+      "inventory_labels": [],
+      "inventory_stream_count": 0,
+      "eligible_stream_count": 0,
+      "eligible_history": {
+        "tested": 0,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 0,
+        "attempts": 0,
+        "successes": 0,
+        "failure_reasons": {},
+        "stable_latest_passed": 0,
+        "last_checked_at": null,
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
+          "class_evidence_missing": 0,
+          "error_details": {},
+          "detail_evidence_missing": 0,
+          "zero_exit_both_av_with_stderr": 0,
+          "zero_exit_both_av_stderr_unknown": 0
+        }
+      }
+    },
+    {
+      "target": "GEM Bollywood",
+      "priority": "P0",
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0,
+      "inventory_labels": [],
+      "inventory_stream_count": 0,
+      "eligible_stream_count": 0,
+      "eligible_history": {
+        "tested": 0,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 0,
+        "attempts": 0,
+        "successes": 0,
+        "failure_reasons": {},
+        "stable_latest_passed": 0,
+        "last_checked_at": null,
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
+          "class_evidence_missing": 0,
+          "error_details": {},
+          "detail_evidence_missing": 0,
+          "zero_exit_both_av_with_stderr": 0,
+          "zero_exit_both_av_stderr_unknown": 0
+        }
+      }
+    },
+    {
+      "target": "GEM Classic",
+      "priority": "P0",
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0,
+      "inventory_labels": [],
+      "inventory_stream_count": 0,
+      "eligible_stream_count": 0,
+      "eligible_history": {
+        "tested": 0,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 0,
+        "attempts": 0,
+        "successes": 0,
+        "failure_reasons": {},
+        "stable_latest_passed": 0,
+        "last_checked_at": null,
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
+          "class_evidence_missing": 0,
+          "error_details": {},
+          "detail_evidence_missing": 0,
+          "zero_exit_both_av_with_stderr": 0,
+          "zero_exit_both_av_stderr_unknown": 0
+        }
+      }
+    },
+    {
+      "target": "GEM Comedy",
+      "priority": "P0",
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0,
+      "inventory_labels": [],
+      "inventory_stream_count": 0,
+      "eligible_stream_count": 0,
+      "eligible_history": {
+        "tested": 0,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 0,
+        "attempts": 0,
+        "successes": 0,
+        "failure_reasons": {},
+        "stable_latest_passed": 0,
+        "last_checked_at": null,
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
+          "class_evidence_missing": 0,
+          "error_details": {},
+          "detail_evidence_missing": 0,
+          "zero_exit_both_av_with_stderr": 0,
+          "zero_exit_both_av_stderr_unknown": 0
+        }
+      }
+    },
+    {
+      "target": "GEM Documentary",
+      "priority": "P0",
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0,
+      "inventory_labels": [],
+      "inventory_stream_count": 0,
+      "eligible_stream_count": 0,
+      "eligible_history": {
+        "tested": 0,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 0,
+        "attempts": 0,
+        "successes": 0,
+        "failure_reasons": {},
+        "stable_latest_passed": 0,
+        "last_checked_at": null,
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
+          "class_evidence_missing": 0,
+          "error_details": {},
+          "detail_evidence_missing": 0,
+          "zero_exit_both_av_with_stderr": 0,
+          "zero_exit_both_av_stderr_unknown": 0
+        }
+      }
+    },
+    {
+      "target": "GEM Drama",
+      "priority": "P0",
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0,
+      "inventory_labels": [],
+      "inventory_stream_count": 0,
+      "eligible_stream_count": 0,
+      "eligible_history": {
+        "tested": 0,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 0,
+        "attempts": 0,
+        "successes": 0,
+        "failure_reasons": {},
+        "stable_latest_passed": 0,
+        "last_checked_at": null,
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
+          "class_evidence_missing": 0,
+          "error_details": {},
+          "detail_evidence_missing": 0,
+          "zero_exit_both_av_with_stderr": 0,
+          "zero_exit_both_av_stderr_unknown": 0
+        }
+      }
+    },
+    {
+      "target": "GEM Drama +",
+      "priority": "P0",
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0,
+      "inventory_labels": [],
+      "inventory_stream_count": 0,
+      "eligible_stream_count": 0,
+      "eligible_history": {
+        "tested": 0,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 0,
+        "attempts": 0,
+        "successes": 0,
+        "failure_reasons": {},
+        "stable_latest_passed": 0,
+        "last_checked_at": null,
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
+          "class_evidence_missing": 0,
+          "error_details": {},
+          "detail_evidence_missing": 0,
+          "zero_exit_both_av_with_stderr": 0,
+          "zero_exit_both_av_stderr_unknown": 0
+        }
+      }
+    },
+    {
+      "target": "GEM Entertainment",
+      "priority": "P0",
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0,
+      "inventory_labels": [],
+      "inventory_stream_count": 0,
+      "eligible_stream_count": 0,
+      "eligible_history": {
+        "tested": 0,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 0,
+        "attempts": 0,
+        "successes": 0,
+        "failure_reasons": {},
+        "stable_latest_passed": 0,
+        "last_checked_at": null,
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
+          "class_evidence_missing": 0,
+          "error_details": {},
+          "detail_evidence_missing": 0,
+          "zero_exit_both_av_with_stderr": 0,
+          "zero_exit_both_av_stderr_unknown": 0
+        }
+      }
+    },
+    {
+      "target": "GEM Film",
+      "priority": "P0",
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0,
+      "inventory_labels": [],
+      "inventory_stream_count": 0,
+      "eligible_stream_count": 0,
+      "eligible_history": {
+        "tested": 0,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 0,
+        "attempts": 0,
+        "successes": 0,
+        "failure_reasons": {},
+        "stable_latest_passed": 0,
+        "last_checked_at": null,
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
+          "class_evidence_missing": 0,
+          "error_details": {},
+          "detail_evidence_missing": 0,
+          "zero_exit_both_av_with_stderr": 0,
+          "zero_exit_both_av_stderr_unknown": 0
+        }
+      }
+    },
+    {
+      "target": "GEM Fit",
+      "priority": "P0",
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0,
+      "inventory_labels": [],
+      "inventory_stream_count": 0,
+      "eligible_stream_count": 0,
+      "eligible_history": {
+        "tested": 0,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 0,
+        "attempts": 0,
+        "successes": 0,
+        "failure_reasons": {},
+        "stable_latest_passed": 0,
+        "last_checked_at": null,
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
+          "class_evidence_missing": 0,
+          "error_details": {},
+          "detail_evidence_missing": 0,
+          "zero_exit_both_av_with_stderr": 0,
+          "zero_exit_both_av_stderr_unknown": 0
+        }
+      }
+    },
+    {
+      "target": "GEM Food",
+      "priority": "P0",
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0,
+      "inventory_labels": [],
+      "inventory_stream_count": 0,
+      "eligible_stream_count": 0,
+      "eligible_history": {
+        "tested": 0,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 0,
+        "attempts": 0,
+        "successes": 0,
+        "failure_reasons": {},
+        "stable_latest_passed": 0,
+        "last_checked_at": null,
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
+          "class_evidence_missing": 0,
+          "error_details": {},
+          "detail_evidence_missing": 0,
+          "zero_exit_both_av_with_stderr": 0,
+          "zero_exit_both_av_stderr_unknown": 0
+        }
+      }
+    },
+    {
+      "target": "GEM Junior",
+      "priority": "P0",
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0,
+      "inventory_labels": [],
+      "inventory_stream_count": 0,
+      "eligible_stream_count": 0,
+      "eligible_history": {
+        "tested": 0,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 0,
+        "attempts": 0,
+        "successes": 0,
+        "failure_reasons": {},
+        "stable_latest_passed": 0,
+        "last_checked_at": null,
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
+          "class_evidence_missing": 0,
+          "error_details": {},
+          "detail_evidence_missing": 0,
+          "zero_exit_both_av_with_stderr": 0,
+          "zero_exit_both_av_stderr_unknown": 0
+        }
+      }
+    },
+    {
+      "target": "GEM Kids",
+      "priority": "P0",
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0,
+      "inventory_labels": [],
+      "inventory_stream_count": 0,
+      "eligible_stream_count": 0,
+      "eligible_history": {
+        "tested": 0,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 0,
+        "attempts": 0,
+        "successes": 0,
+        "failure_reasons": {},
+        "stable_latest_passed": 0,
+        "last_checked_at": null,
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
+          "class_evidence_missing": 0,
+          "error_details": {},
+          "detail_evidence_missing": 0,
+          "zero_exit_both_av_with_stderr": 0,
+          "zero_exit_both_av_stderr_unknown": 0
+        }
+      }
+    },
+    {
+      "target": "GEM Latino",
+      "priority": "P0",
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0,
+      "inventory_labels": [],
+      "inventory_stream_count": 0,
+      "eligible_stream_count": 0,
+      "eligible_history": {
+        "tested": 0,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 0,
+        "attempts": 0,
+        "successes": 0,
+        "failure_reasons": {},
+        "stable_latest_passed": 0,
+        "last_checked_at": null,
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
+          "class_evidence_missing": 0,
+          "error_details": {},
+          "detail_evidence_missing": 0,
+          "zero_exit_both_av_with_stderr": 0,
+          "zero_exit_both_av_stderr_unknown": 0
+        }
+      }
+    },
+    {
+      "target": "GEM Life",
+      "priority": "P0",
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0,
+      "inventory_labels": [],
+      "inventory_stream_count": 0,
+      "eligible_stream_count": 0,
+      "eligible_history": {
+        "tested": 0,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 0,
+        "attempts": 0,
+        "successes": 0,
+        "failure_reasons": {},
+        "stable_latest_passed": 0,
+        "last_checked_at": null,
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
+          "class_evidence_missing": 0,
+          "error_details": {},
+          "detail_evidence_missing": 0,
+          "zero_exit_both_av_with_stderr": 0,
+          "zero_exit_both_av_stderr_unknown": 0
+        }
+      }
+    },
+    {
+      "target": "GEM Mifa",
+      "priority": "P0",
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0,
+      "inventory_labels": [],
+      "inventory_stream_count": 0,
+      "eligible_stream_count": 0,
+      "eligible_history": {
+        "tested": 0,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 0,
+        "attempts": 0,
+        "successes": 0,
+        "failure_reasons": {},
+        "stable_latest_passed": 0,
+        "last_checked_at": null,
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
+          "class_evidence_missing": 0,
+          "error_details": {},
+          "detail_evidence_missing": 0,
+          "zero_exit_both_av_with_stderr": 0,
+          "zero_exit_both_av_stderr_unknown": 0
+        }
+      }
+    },
+    {
+      "target": "GEM Mifa +",
+      "priority": "P0",
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0,
+      "inventory_labels": [],
+      "inventory_stream_count": 0,
+      "eligible_stream_count": 0,
+      "eligible_history": {
+        "tested": 0,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 0,
+        "attempts": 0,
+        "successes": 0,
+        "failure_reasons": {},
+        "stable_latest_passed": 0,
+        "last_checked_at": null,
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
+          "class_evidence_missing": 0,
+          "error_details": {},
+          "detail_evidence_missing": 0,
+          "zero_exit_both_av_with_stderr": 0,
+          "zero_exit_both_av_stderr_unknown": 0
+        }
+      }
+    },
+    {
+      "target": "GEM Modern Economy",
+      "priority": "P0",
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0,
+      "inventory_labels": [],
+      "inventory_stream_count": 0,
+      "eligible_stream_count": 0,
+      "eligible_history": {
+        "tested": 0,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 0,
+        "attempts": 0,
+        "successes": 0,
+        "failure_reasons": {},
+        "stable_latest_passed": 0,
+        "last_checked_at": null,
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
+          "class_evidence_missing": 0,
+          "error_details": {},
+          "detail_evidence_missing": 0,
+          "zero_exit_both_av_with_stderr": 0,
+          "zero_exit_both_av_stderr_unknown": 0
+        }
+      }
+    },
+    {
+      "target": "GEM Nature",
+      "priority": "P0",
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0,
+      "inventory_labels": [],
+      "inventory_stream_count": 0,
+      "eligible_stream_count": 0,
+      "eligible_history": {
+        "tested": 0,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 0,
+        "attempts": 0,
+        "successes": 0,
+        "failure_reasons": {},
+        "stable_latest_passed": 0,
+        "last_checked_at": null,
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
+          "class_evidence_missing": 0,
+          "error_details": {},
+          "detail_evidence_missing": 0,
+          "zero_exit_both_av_with_stderr": 0,
+          "zero_exit_both_av_stderr_unknown": 0
+        }
+      }
+    },
+    {
+      "target": "GEM Onyx",
+      "priority": "P0",
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0,
+      "inventory_labels": [],
+      "inventory_stream_count": 0,
+      "eligible_stream_count": 0,
+      "eligible_history": {
+        "tested": 0,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 0,
+        "attempts": 0,
+        "successes": 0,
+        "failure_reasons": {},
+        "stable_latest_passed": 0,
+        "last_checked_at": null,
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
+          "class_evidence_missing": 0,
+          "error_details": {},
+          "detail_evidence_missing": 0,
+          "zero_exit_both_av_with_stderr": 0,
+          "zero_exit_both_av_stderr_unknown": 0
+        }
+      }
+    },
+    {
+      "target": "GEM Pixel",
+      "priority": "P0",
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0,
+      "inventory_labels": [
+        "GEM Pixel"
+      ],
+      "inventory_stream_count": 1,
+      "eligible_stream_count": 1,
+      "eligible_history": {
+        "tested": 1,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 1,
+        "attempts": 4,
+        "successes": 0,
+        "failure_reasons": {
+          "metadata_failed": 1
+        },
+        "stable_latest_passed": 0,
+        "last_checked_at": "2026-12-15T21:55:13.106356+00:00",
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {
+            "other": 1
+          },
+          "decoded_av": {
+            "unknown": 1
+          },
+          "exit_status": {
+            "nonzero": 1
+          },
+          "class_evidence_missing": 0,
+          "error_details": {
+            "unclassified_line": 1
+          },
+          "detail_evidence_missing": 0,
+          "zero_exit_both_av_with_stderr": 0,
+          "zero_exit_both_av_stderr_unknown": 0
+        }
+      }
+    },
+    {
+      "target": "GEM River",
+      "priority": "P0",
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0,
+      "inventory_labels": [],
+      "inventory_stream_count": 0,
+      "eligible_stream_count": 0,
+      "eligible_history": {
+        "tested": 0,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 0,
+        "attempts": 0,
+        "successes": 0,
+        "failure_reasons": {},
+        "stable_latest_passed": 0,
+        "last_checked_at": null,
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
+          "class_evidence_missing": 0,
+          "error_details": {},
+          "detail_evidence_missing": 0,
+          "zero_exit_both_av_with_stderr": 0,
+          "zero_exit_both_av_stderr_unknown": 0
+        }
+      }
+    },
+    {
+      "target": "GEM River +",
+      "priority": "P0",
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0,
+      "inventory_labels": [],
+      "inventory_stream_count": 0,
+      "eligible_stream_count": 0,
+      "eligible_history": {
+        "tested": 0,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 0,
+        "attempts": 0,
+        "successes": 0,
+        "failure_reasons": {},
+        "stable_latest_passed": 0,
+        "last_checked_at": null,
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
+          "class_evidence_missing": 0,
+          "error_details": {},
+          "detail_evidence_missing": 0,
+          "zero_exit_both_av_with_stderr": 0,
+          "zero_exit_both_av_stderr_unknown": 0
+        }
+      }
+    },
+    {
+      "target": "GEM Rubix",
+      "priority": "P0",
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0,
+      "inventory_labels": [],
+      "inventory_stream_count": 0,
+      "eligible_stream_count": 0,
+      "eligible_history": {
+        "tested": 0,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 0,
+        "attempts": 0,
+        "successes": 0,
+        "failure_reasons": {},
+        "stable_latest_passed": 0,
+        "last_checked_at": null,
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
+          "class_evidence_missing": 0,
+          "error_details": {},
+          "detail_evidence_missing": 0,
+          "zero_exit_both_av_with_stderr": 0,
+          "zero_exit_both_av_stderr_unknown": 0
+        }
+      }
+    },
+    {
+      "target": "GEM Rubix +",
+      "priority": "P0",
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0,
+      "inventory_labels": [],
+      "inventory_stream_count": 0,
+      "eligible_stream_count": 0,
+      "eligible_history": {
+        "tested": 0,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 0,
+        "attempts": 0,
+        "successes": 0,
+        "failure_reasons": {},
+        "stable_latest_passed": 0,
+        "last_checked_at": null,
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
+          "class_evidence_missing": 0,
+          "error_details": {},
+          "detail_evidence_missing": 0,
+          "zero_exit_both_av_with_stderr": 0,
+          "zero_exit_both_av_stderr_unknown": 0
+        }
+      }
+    },
+    {
+      "target": "GEM Series",
+      "priority": "P0",
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0,
+      "inventory_labels": [],
+      "inventory_stream_count": 0,
+      "eligible_stream_count": 0,
+      "eligible_history": {
+        "tested": 0,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 0,
+        "attempts": 0,
+        "successes": 0,
+        "failure_reasons": {},
+        "stable_latest_passed": 0,
+        "last_checked_at": null,
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
+          "class_evidence_missing": 0,
+          "error_details": {},
+          "detail_evidence_missing": 0,
+          "zero_exit_both_av_with_stderr": 0,
+          "zero_exit_both_av_stderr_unknown": 0
+        }
+      }
+    },
+    {
+      "target": "GEM Series +",
+      "priority": "P0",
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0,
+      "inventory_labels": [],
+      "inventory_stream_count": 0,
+      "eligible_stream_count": 0,
+      "eligible_history": {
+        "tested": 0,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 0,
+        "attempts": 0,
+        "successes": 0,
+        "failure_reasons": {},
+        "stable_latest_passed": 0,
+        "last_checked_at": null,
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
+          "class_evidence_missing": 0,
+          "error_details": {},
+          "detail_evidence_missing": 0,
+          "zero_exit_both_av_with_stderr": 0,
+          "zero_exit_both_av_stderr_unknown": 0
+        }
+      }
+    },
+    {
+      "target": "GEM Sport",
+      "priority": "P0",
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0,
+      "inventory_labels": [],
+      "inventory_stream_count": 0,
+      "eligible_stream_count": 0,
+      "eligible_history": {
+        "tested": 0,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 0,
+        "attempts": 0,
+        "successes": 0,
+        "failure_reasons": {},
+        "stable_latest_passed": 0,
+        "last_checked_at": null,
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
+          "class_evidence_missing": 0,
+          "error_details": {},
+          "detail_evidence_missing": 0,
+          "zero_exit_both_av_with_stderr": 0,
+          "zero_exit_both_av_stderr_unknown": 0
+        }
+      }
+    },
+    {
+      "target": "GEM TV",
+      "priority": "P0",
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0,
+      "inventory_labels": [
+        "Gem TV"
+      ],
+      "inventory_stream_count": 1,
+      "eligible_stream_count": 1,
+      "eligible_history": {
+        "tested": 0,
+        "untested": 1,
+        "latest_passed": 0,
+        "latest_failed": 0,
+        "attempts": 0,
+        "successes": 0,
+        "failure_reasons": {},
+        "stable_latest_passed": 0,
+        "last_checked_at": null,
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
+          "class_evidence_missing": 0,
+          "error_details": {},
+          "detail_evidence_missing": 0,
+          "zero_exit_both_av_with_stderr": 0,
+          "zero_exit_both_av_stderr_unknown": 0
+        }
+      }
+    },
+    {
+      "target": "GEM TV +",
+      "priority": "P0",
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0,
+      "inventory_labels": [],
+      "inventory_stream_count": 0,
+      "eligible_stream_count": 0,
+      "eligible_history": {
+        "tested": 0,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 0,
+        "attempts": 0,
+        "successes": 0,
+        "failure_reasons": {},
+        "stable_latest_passed": 0,
+        "last_checked_at": null,
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
+          "class_evidence_missing": 0,
+          "error_details": {},
+          "detail_evidence_missing": 0,
+          "zero_exit_both_av_with_stderr": 0,
+          "zero_exit_both_av_stderr_unknown": 0
+        }
+      }
+    },
+    {
+      "target": "HT Spor",
+      "priority": "P1",
+      "matches": [
+        "HT Spor"
+      ],
+      "entries": 1,
+      "recheck_entries": 1,
+      "inventory_labels": [
+        "HTSpor TV"
+      ],
+      "inventory_stream_count": 1,
+      "eligible_stream_count": 0,
+      "eligible_history": {
+        "tested": 0,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 0,
+        "attempts": 0,
+        "successes": 0,
+        "failure_reasons": {},
+        "stable_latest_passed": 0,
+        "last_checked_at": null,
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
+          "class_evidence_missing": 0,
+          "error_details": {},
+          "detail_evidence_missing": 0,
+          "zero_exit_both_av_with_stderr": 0,
+          "zero_exit_both_av_stderr_unknown": 0
+        }
+      }
+    },
+    {
+      "target": "Tivibu Spor",
+      "priority": "P1",
+      "matches": [
+        "Tivibu Spor"
+      ],
+      "entries": 2,
+      "recheck_entries": 0,
+      "inventory_labels": [
+        "Tivibu Spor"
+      ],
+      "inventory_stream_count": 1,
+      "eligible_stream_count": 1,
+      "eligible_history": {
+        "tested": 1,
+        "untested": 0,
+        "latest_passed": 1,
+        "latest_failed": 0,
+        "attempts": 2,
+        "successes": 2,
+        "failure_reasons": {},
+        "stable_latest_passed": 1,
+        "last_checked_at": "2026-12-15T21:55:13.104620+00:00",
+        "stable_latest_tested": 1,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
+          "class_evidence_missing": 0,
+          "error_details": {},
+          "detail_evidence_missing": 0,
+          "zero_exit_both_av_with_stderr": 0,
+          "zero_exit_both_av_stderr_unknown": 0
+        }
+      }
+    },
+    {
+      "target": "Real Madrid TV",
+      "priority": "P1",
+      "matches": [
+        "Real Madrid TV (Spanish)"
+      ],
+      "entries": 1,
+      "recheck_entries": 0,
+      "inventory_labels": [
+        "Real Madrid TV"
+      ],
+      "inventory_stream_count": 1,
+      "eligible_stream_count": 0,
+      "eligible_history": {
+        "tested": 0,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 0,
+        "attempts": 0,
+        "successes": 0,
+        "failure_reasons": {},
+        "stable_latest_passed": 0,
+        "last_checked_at": null,
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
+          "class_evidence_missing": 0,
+          "error_details": {},
+          "detail_evidence_missing": 0,
+          "zero_exit_both_av_with_stderr": 0,
+          "zero_exit_both_av_stderr_unknown": 0
+        }
+      }
+    },
+    {
+      "target": "Real Madrid TV English",
+      "priority": "P1",
+      "matches": [
+        "Real Madrid TV English (720p)",
+        "Real Madrid TV English (adaptive)"
+      ],
+      "entries": 2,
+      "recheck_entries": 0,
+      "inventory_labels": [
+        "Real Madrid TV English"
+      ],
+      "inventory_stream_count": 1,
+      "eligible_stream_count": 0,
+      "eligible_history": {
+        "tested": 0,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 0,
+        "attempts": 0,
+        "successes": 0,
+        "failure_reasons": {},
+        "stable_latest_passed": 0,
+        "last_checked_at": null,
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
+          "class_evidence_missing": 0,
+          "error_details": {},
+          "detail_evidence_missing": 0,
+          "zero_exit_both_av_with_stderr": 0,
+          "zero_exit_both_av_stderr_unknown": 0
+        }
+      }
+    },
+    {
+      "target": "TOP Barca",
+      "priority": "P1",
+      "matches": [
+        "TOP Barca"
+      ],
+      "entries": 2,
+      "recheck_entries": 0,
+      "inventory_labels": [
+        "TOP Barca"
+      ],
+      "inventory_stream_count": 10,
+      "eligible_stream_count": 7,
+      "eligible_history": {
+        "tested": 7,
+        "untested": 0,
+        "latest_passed": 1,
+        "latest_failed": 6,
+        "attempts": 21,
+        "successes": 2,
+        "failure_reasons": {
+          "timeout": 3,
+          "metadata_failed": 1,
+          "missing_av_stream": 2
+        },
+        "stable_latest_passed": 1,
+        "last_checked_at": "2026-12-15T21:56:00.151683+00:00",
+        "stable_latest_tested": 1,
+        "latest_failure_diagnostics": {
+          "error_classes": {
+            "other": 1
+          },
+          "decoded_av": {
+            "unknown": 6
+          },
+          "exit_status": {
+            "unknown": 5,
+            "nonzero": 1
+          },
+          "class_evidence_missing": 5,
+          "error_details": {
+            "unclassified_line": 1
+          },
+          "detail_evidence_missing": 5,
+          "zero_exit_both_av_with_stderr": 0,
+          "zero_exit_both_av_stderr_unknown": 0
+        }
+      }
+    },
+    {
+      "target": "Inter TV",
+      "priority": "P1",
+      "matches": [
+        "Inter TV"
+      ],
+      "entries": 1,
+      "recheck_entries": 1,
+      "inventory_labels": [
+        "Inter TV"
+      ],
+      "inventory_stream_count": 2,
+      "eligible_stream_count": 1,
+      "eligible_history": {
+        "tested": 1,
+        "untested": 0,
+        "latest_passed": 1,
+        "latest_failed": 0,
+        "attempts": 2,
+        "successes": 2,
+        "failure_reasons": {},
+        "stable_latest_passed": 0,
+        "last_checked_at": "2026-12-14T16:15:56.530758+00:00",
+        "stable_latest_tested": 1,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
+          "class_evidence_missing": 0,
+          "error_details": {},
+          "detail_evidence_missing": 0,
+          "zero_exit_both_av_with_stderr": 0,
+          "zero_exit_both_av_stderr_unknown": 0
+        }
+      }
+    },
+    {
+      "target": "MUTV",
+      "priority": "P1",
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0,
+      "inventory_labels": [
+        "MUTV"
+      ],
+      "inventory_stream_count": 2,
+      "eligible_stream_count": 1,
+      "eligible_history": {
+        "tested": 1,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 1,
+        "attempts": 3,
+        "successes": 0,
+        "failure_reasons": {
+          "decode_failed": 1
+        },
+        "stable_latest_passed": 0,
+        "last_checked_at": "2026-12-14T23:17:45.861075+00:00",
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {
+            "codec": 1
+          },
+          "decoded_av": {
+            "both": 1
+          },
+          "exit_status": {
+            "zero": 1
+          },
+          "class_evidence_missing": 0,
+          "error_details": {
+            "decode_damage": 1,
+            "unclassified_line": 1
+          },
+          "detail_evidence_missing": 0,
+          "zero_exit_both_av_with_stderr": 1,
+          "zero_exit_both_av_stderr_unknown": 0
+        }
+      }
+    },
+    {
+      "target": "Al Iraqia Sport",
+      "priority": "P1",
+      "matches": [
+        "Al Iraqia Sport"
+      ],
+      "entries": 2,
+      "recheck_entries": 0,
+      "inventory_labels": [
+        "Al Iraqia Sport"
+      ],
+      "inventory_stream_count": 1,
+      "eligible_stream_count": 1,
+      "eligible_history": {
+        "tested": 1,
+        "untested": 0,
+        "latest_passed": 1,
+        "latest_failed": 0,
+        "attempts": 2,
+        "successes": 2,
+        "failure_reasons": {},
+        "stable_latest_passed": 1,
+        "last_checked_at": "2026-12-15T16:25:03.059854+00:00",
+        "stable_latest_tested": 1,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
+          "class_evidence_missing": 0,
+          "error_details": {},
+          "detail_evidence_missing": 0,
+          "zero_exit_both_av_with_stderr": 0,
+          "zero_exit_both_av_stderr_unknown": 0
+        }
+      }
+    },
+    {
+      "target": "KTV Sport",
+      "priority": "P1",
+      "matches": [
+        "KTV Sport"
+      ],
+      "entries": 2,
+      "recheck_entries": 0,
+      "inventory_labels": [
+        "KTV Sport"
+      ],
+      "inventory_stream_count": 1,
+      "eligible_stream_count": 1,
+      "eligible_history": {
+        "tested": 1,
+        "untested": 0,
+        "latest_passed": 1,
+        "latest_failed": 0,
+        "attempts": 2,
+        "successes": 2,
+        "failure_reasons": {},
+        "stable_latest_passed": 1,
+        "last_checked_at": "2026-12-14T23:17:34.432974+00:00",
+        "stable_latest_tested": 1,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
+          "class_evidence_missing": 0,
+          "error_details": {},
+          "detail_evidence_missing": 0,
+          "zero_exit_both_av_with_stderr": 0,
+          "zero_exit_both_av_stderr_unknown": 0
+        }
+      }
+    },
+    {
+      "target": "Fubo Sports Network",
+      "priority": "P1",
+      "matches": [
+        "Fubo Sports Network"
+      ],
+      "entries": 4,
+      "recheck_entries": 0,
+      "inventory_labels": [
+        "Fubo Sports Network"
+      ],
+      "inventory_stream_count": 2,
+      "eligible_stream_count": 2,
+      "eligible_history": {
+        "tested": 2,
+        "untested": 0,
+        "latest_passed": 2,
+        "latest_failed": 0,
+        "attempts": 4,
+        "successes": 4,
+        "failure_reasons": {},
+        "stable_latest_passed": 2,
+        "last_checked_at": "2026-12-15T15:55:04.755515+00:00",
+        "stable_latest_tested": 2,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
+          "class_evidence_missing": 0,
+          "error_details": {},
+          "detail_evidence_missing": 0,
+          "zero_exit_both_av_with_stderr": 0,
+          "zero_exit_both_av_stderr_unknown": 0
+        }
+      }
+    },
+    {
+      "target": "Dubai Sports 1",
+      "priority": "P1",
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0,
+      "inventory_labels": [
+        "Dubai Sports 1"
+      ],
+      "inventory_stream_count": 1,
+      "eligible_stream_count": 1,
+      "eligible_history": {
+        "tested": 1,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 1,
+        "attempts": 3,
+        "successes": 0,
+        "failure_reasons": {
+          "metadata_failed": 1
+        },
+        "stable_latest_passed": 0,
+        "last_checked_at": "2026-12-14T13:55:27.423866+00:00",
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {
+            "other": 1
+          },
+          "decoded_av": {
+            "unknown": 1
+          },
+          "exit_status": {
+            "nonzero": 1
+          },
+          "class_evidence_missing": 0,
+          "error_details": {
+            "unclassified_line": 1
+          },
+          "detail_evidence_missing": 0,
+          "zero_exit_both_av_with_stderr": 0,
+          "zero_exit_both_av_stderr_unknown": 0
+        }
+      }
+    },
+    {
+      "target": "Dubai Sports 2",
+      "priority": "P1",
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0,
+      "inventory_labels": [
+        "Dubai Sports 2"
+      ],
+      "inventory_stream_count": 1,
+      "eligible_stream_count": 1,
+      "eligible_history": {
+        "tested": 1,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 1,
+        "attempts": 3,
+        "successes": 0,
+        "failure_reasons": {
+          "metadata_failed": 1
+        },
+        "stable_latest_passed": 0,
+        "last_checked_at": "2026-12-14T23:17:45.861250+00:00",
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {
+            "other": 1
+          },
+          "decoded_av": {
+            "unknown": 1
+          },
+          "exit_status": {
+            "nonzero": 1
+          },
+          "class_evidence_missing": 0,
+          "error_details": {
+            "unclassified_line": 1
+          },
+          "detail_evidence_missing": 0,
+          "zero_exit_both_av_with_stderr": 0,
+          "zero_exit_both_av_stderr_unknown": 0
+        }
+      }
+    },
+    {
+      "target": "Dubai Sports 3",
+      "priority": "P1",
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0,
+      "inventory_labels": [
+        "Dubai Sports 3"
+      ],
+      "inventory_stream_count": 1,
+      "eligible_stream_count": 1,
+      "eligible_history": {
+        "tested": 1,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 1,
+        "attempts": 3,
+        "successes": 0,
+        "failure_reasons": {
+          "metadata_failed": 1
+        },
+        "stable_latest_passed": 0,
+        "last_checked_at": "2026-12-14T23:17:45.861281+00:00",
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {
+            "other": 1
+          },
+          "decoded_av": {
+            "unknown": 1
+          },
+          "exit_status": {
+            "nonzero": 1
+          },
+          "class_evidence_missing": 0,
+          "error_details": {
+            "unclassified_line": 1
+          },
+          "detail_evidence_missing": 0,
+          "zero_exit_both_av_with_stderr": 0,
+          "zero_exit_both_av_stderr_unknown": 0
+        }
+      }
+    },
+    {
+      "target": "Alkass One",
+      "priority": "P1",
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0,
+      "inventory_labels": [
+        "Alkass One"
+      ],
+      "inventory_stream_count": 1,
+      "eligible_stream_count": 1,
+      "eligible_history": {
+        "tested": 1,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 1,
+        "attempts": 3,
+        "successes": 0,
+        "failure_reasons": {
+          "metadata_failed": 1
+        },
+        "stable_latest_passed": 0,
+        "last_checked_at": "2026-12-14T01:14:29.488938+00:00",
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {
+            "other": 1
+          },
+          "decoded_av": {
+            "unknown": 1
+          },
+          "exit_status": {
+            "nonzero": 1
+          },
+          "class_evidence_missing": 0,
+          "error_details": {
+            "unclassified_line": 1
+          },
+          "detail_evidence_missing": 0,
+          "zero_exit_both_av_with_stderr": 0,
+          "zero_exit_both_av_stderr_unknown": 0
+        }
+      }
+    },
+    {
+      "target": "Alkass Two",
+      "priority": "P1",
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0,
+      "inventory_labels": [
+        "Alkass Two"
+      ],
+      "inventory_stream_count": 1,
+      "eligible_stream_count": 1,
+      "eligible_history": {
+        "tested": 1,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 1,
+        "attempts": 3,
+        "successes": 0,
+        "failure_reasons": {
+          "metadata_failed": 1
+        },
+        "stable_latest_passed": 0,
+        "last_checked_at": "2026-12-14T01:14:29.488876+00:00",
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {
+            "other": 1
+          },
+          "decoded_av": {
+            "unknown": 1
+          },
+          "exit_status": {
+            "nonzero": 1
+          },
+          "class_evidence_missing": 0,
+          "error_details": {
+            "unclassified_line": 1
+          },
+          "detail_evidence_missing": 0,
+          "zero_exit_both_av_with_stderr": 0,
+          "zero_exit_both_av_stderr_unknown": 0
+        }
+      }
+    },
+    {
+      "target": "Alkass Three",
+      "priority": "P1",
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0,
+      "inventory_labels": [
+        "Alkass Three"
+      ],
+      "inventory_stream_count": 1,
+      "eligible_stream_count": 1,
+      "eligible_history": {
+        "tested": 1,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 1,
+        "attempts": 3,
+        "successes": 0,
+        "failure_reasons": {
+          "metadata_failed": 1
+        },
+        "stable_latest_passed": 0,
+        "last_checked_at": "2026-12-14T11:55:52.829419+00:00",
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {
+            "other": 1
+          },
+          "decoded_av": {
+            "unknown": 1
+          },
+          "exit_status": {
+            "nonzero": 1
+          },
+          "class_evidence_missing": 0,
+          "error_details": {
+            "unclassified_line": 1
+          },
+          "detail_evidence_missing": 0,
+          "zero_exit_both_av_with_stderr": 0,
+          "zero_exit_both_av_stderr_unknown": 0
+        }
+      }
+    },
+    {
+      "target": "Alkass Four",
+      "priority": "P1",
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0,
+      "inventory_labels": [
+        "Alkass Four"
+      ],
+      "inventory_stream_count": 1,
+      "eligible_stream_count": 1,
+      "eligible_history": {
+        "tested": 1,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 1,
+        "attempts": 3,
+        "successes": 0,
+        "failure_reasons": {
+          "metadata_failed": 1
+        },
+        "stable_latest_passed": 0,
+        "last_checked_at": "2026-12-14T01:14:29.488996+00:00",
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {
+            "other": 1
+          },
+          "decoded_av": {
+            "unknown": 1
+          },
+          "exit_status": {
+            "nonzero": 1
+          },
+          "class_evidence_missing": 0,
+          "error_details": {
+            "unclassified_line": 1
+          },
+          "detail_evidence_missing": 0,
+          "zero_exit_both_av_with_stderr": 0,
+          "zero_exit_both_av_stderr_unknown": 0
+        }
+      }
+    },
+    {
+      "target": "Abu Dhabi Sports 1",
+      "priority": "P1",
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0,
+      "inventory_labels": [],
+      "inventory_stream_count": 0,
+      "eligible_stream_count": 0,
+      "eligible_history": {
+        "tested": 0,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 0,
+        "attempts": 0,
+        "successes": 0,
+        "failure_reasons": {},
+        "stable_latest_passed": 0,
+        "last_checked_at": null,
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
+          "class_evidence_missing": 0,
+          "error_details": {},
+          "detail_evidence_missing": 0,
+          "zero_exit_both_av_with_stderr": 0,
+          "zero_exit_both_av_stderr_unknown": 0
+        }
+      }
+    },
+    {
+      "target": "Abu Dhabi Sports 2",
+      "priority": "P1",
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0,
+      "inventory_labels": [
+        "Abu Dhabi Sports 2"
+      ],
+      "inventory_stream_count": 2,
+      "eligible_stream_count": 2,
+      "eligible_history": {
+        "tested": 2,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 2,
+        "attempts": 7,
+        "successes": 0,
+        "failure_reasons": {
+          "metadata_failed": 2
+        },
+        "stable_latest_passed": 0,
+        "last_checked_at": "2026-12-15T21:56:00.151869+00:00",
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {
+            "other": 2
+          },
+          "decoded_av": {
+            "unknown": 2
+          },
+          "exit_status": {
+            "nonzero": 2
+          },
+          "class_evidence_missing": 0,
+          "error_details": {
+            "unclassified_line": 2
+          },
+          "detail_evidence_missing": 0,
+          "zero_exit_both_av_with_stderr": 0,
+          "zero_exit_both_av_stderr_unknown": 0
+        }
+      }
+    },
+    {
+      "target": "L'Equipe",
+      "priority": "P1",
+      "matches": [
+        "L'Equipe"
+      ],
+      "entries": 1,
+      "recheck_entries": 1,
+      "inventory_labels": [
+        "L'Equipe"
+      ],
+      "inventory_stream_count": 3,
+      "eligible_stream_count": 1,
+      "eligible_history": {
+        "tested": 1,
+        "untested": 0,
+        "latest_passed": 1,
+        "latest_failed": 0,
+        "attempts": 2,
+        "successes": 2,
+        "failure_reasons": {},
+        "stable_latest_passed": 0,
+        "last_checked_at": "2026-12-14T16:14:41.619405+00:00",
+        "stable_latest_tested": 1,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
+          "class_evidence_missing": 0,
+          "error_details": {},
+          "detail_evidence_missing": 0,
+          "zero_exit_both_av_with_stderr": 0,
+          "zero_exit_both_av_stderr_unknown": 0
+        }
+      }
+    },
+    {
+      "target": "Sky Sport Calcio",
+      "priority": "P1",
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0,
+      "inventory_labels": [],
+      "inventory_stream_count": 0,
+      "eligible_stream_count": 0,
+      "eligible_history": {
+        "tested": 0,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 0,
+        "attempts": 0,
+        "successes": 0,
+        "failure_reasons": {},
+        "stable_latest_passed": 0,
+        "last_checked_at": null,
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
+          "class_evidence_missing": 0,
+          "error_details": {},
+          "detail_evidence_missing": 0,
+          "zero_exit_both_av_with_stderr": 0,
+          "zero_exit_both_av_stderr_unknown": 0
+        }
+      }
+    },
+    {
+      "target": "ESPN Deportes",
+      "priority": "P1",
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0,
+      "inventory_labels": [
+        "ESPN Deportes"
+      ],
+      "inventory_stream_count": 1,
+      "eligible_stream_count": 0,
+      "eligible_history": {
+        "tested": 0,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 0,
+        "attempts": 0,
+        "successes": 0,
+        "failure_reasons": {},
+        "stable_latest_passed": 0,
+        "last_checked_at": null,
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
+          "class_evidence_missing": 0,
+          "error_details": {},
+          "detail_evidence_missing": 0,
+          "zero_exit_both_av_with_stderr": 0,
+          "zero_exit_both_av_stderr_unknown": 0
+        }
+      }
+    },
+    {
+      "target": "ESPN Argentina",
+      "priority": "P1",
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0,
+      "inventory_labels": [],
+      "inventory_stream_count": 0,
+      "eligible_stream_count": 0,
+      "eligible_history": {
+        "tested": 0,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 0,
+        "attempts": 0,
+        "successes": 0,
+        "failure_reasons": {},
+        "stable_latest_passed": 0,
+        "last_checked_at": null,
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
+          "class_evidence_missing": 0,
+          "error_details": {},
+          "detail_evidence_missing": 0,
+          "zero_exit_both_av_with_stderr": 0,
+          "zero_exit_both_av_stderr_unknown": 0
+        }
+      }
+    },
+    {
+      "target": "ESPN Premium",
+      "priority": "P1",
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0,
+      "inventory_labels": [
+        "ESPN Premium"
+      ],
+      "inventory_stream_count": 3,
+      "eligible_stream_count": 0,
+      "eligible_history": {
+        "tested": 0,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 0,
+        "attempts": 0,
+        "successes": 0,
+        "failure_reasons": {},
+        "stable_latest_passed": 0,
+        "last_checked_at": null,
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
+          "class_evidence_missing": 0,
+          "error_details": {},
+          "detail_evidence_missing": 0,
+          "zero_exit_both_av_with_stderr": 0,
+          "zero_exit_both_av_stderr_unknown": 0
+        }
+      }
+    },
+    {
+      "target": "SuperSport Albania",
+      "priority": "P1",
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0,
+      "inventory_labels": [],
+      "inventory_stream_count": 0,
+      "eligible_stream_count": 0,
+      "eligible_history": {
+        "tested": 0,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 0,
+        "attempts": 0,
+        "successes": 0,
+        "failure_reasons": {},
+        "stable_latest_passed": 0,
+        "last_checked_at": null,
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
+          "class_evidence_missing": 0,
+          "error_details": {},
+          "detail_evidence_missing": 0,
+          "zero_exit_both_av_with_stderr": 0,
+          "zero_exit_both_av_stderr_unknown": 0
+        }
+      }
+    },
+    {
+      "target": "SuperSport 4",
+      "priority": "P1",
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0,
+      "inventory_labels": [],
+      "inventory_stream_count": 0,
+      "eligible_stream_count": 0,
+      "eligible_history": {
+        "tested": 0,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 0,
+        "attempts": 0,
+        "successes": 0,
+        "failure_reasons": {},
+        "stable_latest_passed": 0,
+        "last_checked_at": null,
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
+          "class_evidence_missing": 0,
+          "error_details": {},
+          "detail_evidence_missing": 0,
+          "zero_exit_both_av_with_stderr": 0,
+          "zero_exit_both_av_stderr_unknown": 0
+        }
+      }
+    },
+    {
+      "target": "beIN SPORTS 1 EN",
+      "priority": "P1",
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0,
+      "inventory_labels": [],
+      "inventory_stream_count": 0,
+      "eligible_stream_count": 0,
+      "eligible_history": {
+        "tested": 0,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 0,
+        "attempts": 0,
+        "successes": 0,
+        "failure_reasons": {},
+        "stable_latest_passed": 0,
+        "last_checked_at": null,
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
+          "class_evidence_missing": 0,
+          "error_details": {},
+          "detail_evidence_missing": 0,
+          "zero_exit_both_av_with_stderr": 0,
+          "zero_exit_both_av_stderr_unknown": 0
+        }
+      }
+    },
+    {
+      "target": "beIN SPORTS 2 EN",
+      "priority": "P1",
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0,
+      "inventory_labels": [],
+      "inventory_stream_count": 0,
+      "eligible_stream_count": 0,
+      "eligible_history": {
+        "tested": 0,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 0,
+        "attempts": 0,
+        "successes": 0,
+        "failure_reasons": {},
+        "stable_latest_passed": 0,
+        "last_checked_at": null,
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
+          "class_evidence_missing": 0,
+          "error_details": {},
+          "detail_evidence_missing": 0,
+          "zero_exit_both_av_with_stderr": 0,
+          "zero_exit_both_av_stderr_unknown": 0
+        }
+      }
+    },
+    {
+      "target": "beIN SPORTS 3 EN",
+      "priority": "P1",
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0,
+      "inventory_labels": [],
+      "inventory_stream_count": 0,
+      "eligible_stream_count": 0,
+      "eligible_history": {
+        "tested": 0,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 0,
+        "attempts": 0,
+        "successes": 0,
+        "failure_reasons": {},
+        "stable_latest_passed": 0,
+        "last_checked_at": null,
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
+          "class_evidence_missing": 0,
+          "error_details": {},
+          "detail_evidence_missing": 0,
+          "zero_exit_both_av_with_stderr": 0,
+          "zero_exit_both_av_stderr_unknown": 0
+        }
+      }
+    },
+    {
+      "target": "Astro Sports 1",
+      "priority": "P1",
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0,
+      "inventory_labels": [],
+      "inventory_stream_count": 0,
+      "eligible_stream_count": 0,
+      "eligible_history": {
+        "tested": 0,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 0,
+        "attempts": 0,
+        "successes": 0,
+        "failure_reasons": {},
+        "stable_latest_passed": 0,
+        "last_checked_at": null,
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
+          "class_evidence_missing": 0,
+          "error_details": {},
+          "detail_evidence_missing": 0,
+          "zero_exit_both_av_with_stderr": 0,
+          "zero_exit_both_av_stderr_unknown": 0
+        }
+      }
+    },
+    {
+      "target": "Astro Sports 2",
+      "priority": "P1",
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0,
+      "inventory_labels": [],
+      "inventory_stream_count": 0,
+      "eligible_stream_count": 0,
+      "eligible_history": {
+        "tested": 0,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 0,
+        "attempts": 0,
+        "successes": 0,
+        "failure_reasons": {},
+        "stable_latest_passed": 0,
+        "last_checked_at": null,
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
+          "class_evidence_missing": 0,
+          "error_details": {},
+          "detail_evidence_missing": 0,
+          "zero_exit_both_av_with_stderr": 0,
+          "zero_exit_both_av_stderr_unknown": 0
+        }
+      }
+    },
+    {
+      "target": "Astro Sports 3",
+      "priority": "P1",
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0,
+      "inventory_labels": [],
+      "inventory_stream_count": 0,
+      "eligible_stream_count": 0,
+      "eligible_history": {
+        "tested": 0,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 0,
+        "attempts": 0,
+        "successes": 0,
+        "failure_reasons": {},
+        "stable_latest_passed": 0,
+        "last_checked_at": null,
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
+          "class_evidence_missing": 0,
+          "error_details": {},
+          "detail_evidence_missing": 0,
+          "zero_exit_both_av_with_stderr": 0,
+          "zero_exit_both_av_stderr_unknown": 0
+        }
+      }
+    },
+    {
+      "target": "DAZN",
+      "priority": "P1",
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0,
+      "inventory_labels": [],
+      "inventory_stream_count": 0,
+      "eligible_stream_count": 0,
+      "eligible_history": {
+        "tested": 0,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 0,
+        "attempts": 0,
+        "successes": 0,
+        "failure_reasons": {},
+        "stable_latest_passed": 0,
+        "last_checked_at": null,
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
+          "class_evidence_missing": 0,
+          "error_details": {},
+          "detail_evidence_missing": 0,
+          "zero_exit_both_av_with_stderr": 0,
+          "zero_exit_both_av_stderr_unknown": 0
+        }
+      }
+    },
+    {
+      "target": "Movistar Plus+",
+      "priority": "P1",
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0,
+      "inventory_labels": [],
+      "inventory_stream_count": 0,
+      "eligible_stream_count": 0,
+      "eligible_history": {
+        "tested": 0,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 0,
+        "attempts": 0,
+        "successes": 0,
+        "failure_reasons": {},
+        "stable_latest_passed": 0,
+        "last_checked_at": null,
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
+          "class_evidence_missing": 0,
+          "error_details": {},
+          "detail_evidence_missing": 0,
+          "zero_exit_both_av_with_stderr": 0,
+          "zero_exit_both_av_stderr_unknown": 0
+        }
+      }
+    },
+    {
+      "target": "TNT Sports",
+      "priority": "P1",
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0,
+      "inventory_labels": [
+        "TNT Sports"
+      ],
+      "inventory_stream_count": 4,
+      "eligible_stream_count": 0,
+      "eligible_history": {
+        "tested": 0,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 0,
+        "attempts": 0,
+        "successes": 0,
+        "failure_reasons": {},
+        "stable_latest_passed": 0,
+        "last_checked_at": null,
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
+          "class_evidence_missing": 0,
+          "error_details": {},
+          "detail_evidence_missing": 0,
+          "zero_exit_both_av_with_stderr": 0,
+          "zero_exit_both_av_stderr_unknown": 0
+        }
+      }
+    },
+    {
+      "target": "ITV1",
+      "priority": "P1",
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0,
+      "inventory_labels": [
+        "ITV1"
+      ],
+      "inventory_stream_count": 1,
+      "eligible_stream_count": 0,
+      "eligible_history": {
+        "tested": 0,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 0,
+        "attempts": 0,
+        "successes": 0,
+        "failure_reasons": {},
+        "stable_latest_passed": 0,
+        "last_checked_at": null,
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
+          "class_evidence_missing": 0,
+          "error_details": {},
+          "detail_evidence_missing": 0,
+          "zero_exit_both_av_with_stderr": 0,
+          "zero_exit_both_av_stderr_unknown": 0
+        }
+      }
+    },
+    {
+      "target": "Sky Sports Football",
+      "priority": "P1",
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0,
+      "inventory_labels": [
+        "Sky Sports Football"
+      ],
+      "inventory_stream_count": 1,
+      "eligible_stream_count": 0,
+      "eligible_history": {
+        "tested": 0,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 0,
+        "attempts": 0,
+        "successes": 0,
+        "failure_reasons": {},
+        "stable_latest_passed": 0,
+        "last_checked_at": null,
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
+          "class_evidence_missing": 0,
+          "error_details": {},
+          "detail_evidence_missing": 0,
+          "zero_exit_both_av_with_stderr": 0,
+          "zero_exit_both_av_stderr_unknown": 0
+        }
+      }
+    },
+    {
+      "target": "Sky Sports Main Event",
+      "priority": "P1",
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0,
+      "inventory_labels": [],
+      "inventory_stream_count": 0,
+      "eligible_stream_count": 0,
+      "eligible_history": {
+        "tested": 0,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 0,
+        "attempts": 0,
+        "successes": 0,
+        "failure_reasons": {},
+        "stable_latest_passed": 0,
+        "last_checked_at": null,
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
+          "class_evidence_missing": 0,
+          "error_details": {},
+          "detail_evidence_missing": 0,
+          "zero_exit_both_av_with_stderr": 0,
+          "zero_exit_both_av_stderr_unknown": 0
+        }
+      }
+    },
+    {
+      "target": "Premier Sports",
+      "priority": "P1",
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0,
+      "inventory_labels": [
+        "Premier Sports"
+      ],
+      "inventory_stream_count": 1,
+      "eligible_stream_count": 1,
+      "eligible_history": {
+        "tested": 1,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 1,
+        "attempts": 3,
+        "successes": 0,
+        "failure_reasons": {
+          "missing_av_stream": 1
+        },
+        "stable_latest_passed": 0,
+        "last_checked_at": "2026-12-14T05:55:42.429304+00:00",
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {
+            "unknown": 1
+          },
+          "exit_status": {
+            "unknown": 1
+          },
+          "class_evidence_missing": 1,
+          "error_details": {},
+          "detail_evidence_missing": 1,
+          "zero_exit_both_av_with_stderr": 0,
+          "zero_exit_both_av_stderr_unknown": 0
+        }
+      }
+    },
+    {
+      "target": "Premier Sports 2",
+      "priority": "P1",
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0,
+      "inventory_labels": [
+        "Premier Sports 2"
+      ],
+      "inventory_stream_count": 1,
+      "eligible_stream_count": 1,
+      "eligible_history": {
+        "tested": 1,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 1,
+        "attempts": 3,
+        "successes": 0,
+        "failure_reasons": {
+          "missing_av_stream": 1
+        },
+        "stable_latest_passed": 0,
+        "last_checked_at": "2026-12-14T11:55:52.829434+00:00",
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {
+            "unknown": 1
+          },
+          "exit_status": {
+            "unknown": 1
+          },
+          "class_evidence_missing": 1,
+          "error_details": {},
+          "detail_evidence_missing": 1,
+          "zero_exit_both_av_with_stderr": 0,
+          "zero_exit_both_av_stderr_unknown": 0
+        }
+      }
+    },
+    {
+      "target": "GOL PLAY",
+      "priority": "P1",
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0,
+      "inventory_labels": [],
+      "inventory_stream_count": 0,
+      "eligible_stream_count": 0,
+      "eligible_history": {
+        "tested": 0,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 0,
+        "attempts": 0,
+        "successes": 0,
+        "failure_reasons": {},
+        "stable_latest_passed": 0,
+        "last_checked_at": null,
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
+          "class_evidence_missing": 0,
+          "error_details": {},
+          "detail_evidence_missing": 0,
+          "zero_exit_both_av_with_stderr": 0,
+          "zero_exit_both_av_stderr_unknown": 0
+        }
+      }
+    },
+    {
+      "target": "Canal GOAT",
+      "priority": "P1",
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0,
+      "inventory_labels": [],
+      "inventory_stream_count": 0,
+      "eligible_stream_count": 0,
+      "eligible_history": {
+        "tested": 0,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 0,
+        "attempts": 0,
+        "successes": 0,
+        "failure_reasons": {},
+        "stable_latest_passed": 0,
+        "last_checked_at": null,
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
+          "class_evidence_missing": 0,
+          "error_details": {},
+          "detail_evidence_missing": 0,
+          "zero_exit_both_av_with_stderr": 0,
+          "zero_exit_both_av_stderr_unknown": 0
+        }
+      }
     }
   ],
-  "matched_targets": 19,
+  "matched_targets": 29,
   "history_note": "Historical exact-hash checks for currently eligible sources only; latest outcomes are not live playback or retry schedule proof. Diagnostic classes can overlap; missing evidence is not a clean decode.",
   "inventory_note": "Exact display label matches among resolved identities; eligibility is technical screening, not approval or playback.",
-  "checked_at": "2026-12-15T22:14:31.870619+00:00"
+  "checked_at": "2026-12-16T00:15:09.755377+00:00"
 }
