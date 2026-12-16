@@ -1,5 +1,13 @@
 # Global IPTV Hub — Project status
 
+## GEM on LG · 16 December 2026, 10:01 Istanbul
+
+Refresh the existing SS IPTV external playlist and open **Iran - All**. The experimental list now includes 13 public GEM entries from [FATV](https://fatv.live/fa/watch/gem-film-1ka06e2). No separate subscription or local import was used. Earlier availability notes and the offline snapshot predate this change.
+
+[First test](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49677323525) and [recheck](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49739610748) decoded 720-line H.264 and AAC. The 3-second recheck produced 13 distinct video samples with SPS warnings. All entries carry the recheck flag in global-test.m3u. LG playback, channel identity and sustained stability remain unverified. No stable promotion.
+
+GEM Bollywood, GEM Classic, GEM Comedy, GEM Entertainment, GEM Film, GEM FIT, GEM Food, GEM Food 2, GEM Junior, GEM Kids, GEM Life, GEM Nature, GEM Pixel. Food 2 is a separate source label. GEM TV, Series, Drama and Sports remain open.
+
 **New chat entry point:** read [CURRENT_STATE.md](CURRENT_STATE.md) first; this file is the full historical log.
 
 Updated 16 December 2026. The log below runs from older to newer entries. [Jump to the latest handoff](#private-gem-playlist--16-december-2026).

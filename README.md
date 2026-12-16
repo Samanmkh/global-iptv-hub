@@ -1,5 +1,11 @@
 # Global IPTV Hub
 
+## GEM on LG · 16 December 2026, 10:01 Istanbul
+
+Refresh the existing SS IPTV external playlist and open **Iran - All**. The experimental list now includes 13 public GEM entries from [FATV](https://fatv.live/fa/watch/gem-film-1ka06e2). No separate subscription or local import was used. Earlier availability notes and the offline snapshot predate this change.
+
+See [GEM test evidence](FOOTBALL_GEM.md) for playback warnings and remaining gaps.
+
 Experimental Live TV and VOD playlists for LG webOS and other IPTV clients. GitHub Actions checks streams and refreshes the catalog. Playback depends on the player, device and region.
 
 ## Project guide
