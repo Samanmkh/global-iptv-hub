@@ -15,14 +15,26 @@ jobs:
         with:
           persist-credentials: false
       - run: bash scripts/ensure_ffmpeg.sh
-      - name: Test reviewed open-film files at start and midpoint
+      - name: Recheck retained titles from the last scheduled catalog report
         run: |
           python3 - <<'PY'
           import json,sys,time
+          from pathlib import Path
           sys.path.insert(0,"scripts")
-          from probe_vod import probe
-          for key,url in [["wing-it-2023","https://archive.org/download/wing_it/wing_it.mp4"],["wing-backup","https://archive.org/download/wing_it/wing_it.ia.mp4"],["hero-2018-alt","https://archive.org/download/hero_20260106/hero.ia.mp4"],["agent-327-2017","https://archive.org/download/agent327operationbarbershop/agent327-1080.mp4"],["tears-of-steel-2012","https://archive.org/download/tearsofsteelblendervfxopenmovie800p/Tears%20of%20Steel%20-%20Blender%20VFX%20Open%20Movie%20800p.mp4"],["sintel-2010","https://archive.org/download/Sintel/sintel-2048-stereo.mp4"],["elephants-dream-2006","https://archive.org/download/ElephantsDream/ed_hd.mp4"],["sintel-720-alt","https://archive.org/download/sintel-open-movie-by-blender/Sintel%20-%20Open%20Movie%20by%20Blender~1.ia.mp4"]]:
-              result=probe({"url":url})
-              print("OPEN",key,json.dumps({k:v for k,v in result.items() if k!="checks" or not result.get("success")}),flush=True)
+          from probe_vod import checked_pilot
+          def read(name):
+              return json.loads(Path("data",name+".json").read_text())
+          previous=read("vod_pilot_health")["results"]
+          good=read("vod_last_good")
+          rows=[row for row in read("vod_catalog")["entries"] if row.get("approved") is True
+                and row.get("url")==good.get(row["id"]) and not previous.get(row["id"],{}).get("success",True)]
+          print("OPEN retained",len(rows))
+          retry=True
+          for row in rows[:3]:
+              result=checked_pilot(row,retry)
+              if "first_attempt" in result:
+                  retry=False
+              print("OPEN",row["id"],result["success"],"retried","first_attempt" in result,
+                    "start",result.get("start_ok"),"midpoint",result.get("midpoint_ok"),flush=True)
               time.sleep(3)
           PY

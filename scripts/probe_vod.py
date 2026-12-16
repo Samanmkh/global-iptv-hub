@@ -47,14 +47,38 @@ def probe(row):
     except (OSError,ValueError,KeyError,StopIteration,subprocess.TimeoutExpired) as e:
         return {"success":False,"reason":"probe_exception","error_type":type(e).__name__}
 
+def retryable(result):
+    """Retry interrupted transfers only. Keep the same URL and all original checks."""
+    if result.get("success"):
+        return False
+    details = [result.get("diagnostics") or {}, *(result.get("checks") or [])]
+    signs = {s for d in details for s in d.get("signatures", [])}
+    if signs & {"http_403","http_404","http_429","permission","protocol"}:
+        return False
+    return (result.get("error_type")=="TimeoutExpired" or
+            bool(signs & {"range","http_5xx","dns"}))
+
+
+def checked_pilot(row, retry_available):
+    first = probe(row)
+    if (not retry_available or row.get("approved") is not True
+            or row.get("test_clip") or not retryable(first)):
+        return first
+    time.sleep(5)
+    return dict(probe(row), first_attempt=first)
+
+
 def main():
     rows=json.loads((ROOT/"data/vod_catalog.json").read_text())["entries"]
     results={}
     passed=[]
+    retry_available=True
     for row in rows:
         if row.get("approved") is not True:
             continue
-        result=probe(row)
+        result=checked_pilot(row,retry_available)
+        if "first_attempt" in result:
+            retry_available=False
         time.sleep(3)
         results[row["id"]]=result
         if result["success"]:

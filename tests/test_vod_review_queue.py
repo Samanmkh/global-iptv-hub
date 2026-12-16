@@ -60,3 +60,19 @@ class ReviewQueueTests(unittest.TestCase):
         self.assertEqual(duration_hint("2401.5"),2401.5)
         for x in ("nan","inf",None,0,-1,"02:59",90000):
             self.assertIsNone(duration_hint(x))
+
+    def test_bounded_retry_keeps_both_checks(self):
+        from unittest.mock import patch
+        from probe_vod import checked_pilot, retryable
+        failure={"success":False,"checks":[{"signatures":["tls","range"]}]}
+        self.assertFalse(retryable({"success":False,"diagnostics":{"signatures":["http_429","range"]}}))
+        self.assertFalse(retryable({"success":False,"diagnostics":{"signatures":["tls"]}}))
+        row={"approved":True,"url":"https://archive.org/download/example/file.mp4"}
+        with patch("probe_vod.time.sleep"), patch("probe_vod.probe",side_effect=[failure,{"success":True}]) as probe:
+            result=checked_pilot(row,True)
+            self.assertTrue(result["success"])
+            self.assertEqual(result["first_attempt"],failure)
+            self.assertEqual([c.args[0] for c in probe.call_args_list],[row,row])
+        with patch("probe_vod.probe",return_value=failure) as probe:
+            self.assertEqual(checked_pilot(row,False),failure)
+            self.assertEqual(probe.call_count,1)
