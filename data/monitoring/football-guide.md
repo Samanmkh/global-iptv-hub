@@ -1,6 +1,6 @@
 # Football on TV
 
-Fixture snapshot 2026-12-16 20:42 Istanbul
+Fixture snapshot 2026-12-16 20:57 Istanbul
 
 Click a listing for evidence. Times follow the fixture feed. Leads and provider listings are provisional. Folder labels identify candidates only. Access, commentary and actual match playback are unverified. A dash means no reviewed mapping.
 
@@ -10,7 +10,6 @@ Timezone Football status: stale. Fresh ESPN broadcast leads: 10. Unspecified mea
 
 | Istanbul | Competition | Fixture | Territory and broadcaster | Playlist candidates |
 |---|---|---|---|---|
-| 16 Dec 19:00 | Saudi Pro League | Al Fayha – Al Nassr | [TR · HT Spor (guide, verify time)](https://whichchannel.tv/football/saudi-professional-league/al-fayha-vs-al-nassr-2026-12-16/)<br>[TR · S Sport Plus (guide, verify time)](https://whichchannel.tv/football/saudi-professional-league/al-fayha-vs-al-nassr-2026-12-16/)<br>[SA · Thmanyah (guide, verify time)](https://whichchannel.tv/football/saudi-professional-league/al-fayha-vs-al-nassr-2026-12-16/) | Football / HT Spor [7e516907] (recheck) |
 | 16 Dec 21:00 | Copa del Rey | Reus FC Reddis – Real Sociedad | [ES · Movistar (reviewed)](https://rfef.es/es/noticias/fechas-horarios-y-televisiones-de-los-dieciseisavos-de-copa)<br>[GB · Premier Player (lead)](https://goalsignal.com/int/tv-guide?date=2026-12-16)<br>[Unspecified · ESPN+ (provider)](https://www.espn.com/soccer/match/_/gameId/401938082) | — |
 | 16 Dec 21:00 | Copa del Rey | Girona – Alavés | [ES · Movistar (reviewed)](https://rfef.es/es/noticias/fechas-horarios-y-televisiones-de-los-dieciseisavos-de-copa)<br>[GB · Premier Player (lead)](https://goalsignal.com/int/tv-guide?date=2026-12-16)<br>[Unspecified · ESPN+ (provider)](https://www.espn.com/soccer/match/_/gameId/401938085) | — |
 | 16 Dec 21:00 | Copa del Rey | Castellón – Albacete | [ES · Movistar (reviewed)](https://rfef.es/es/noticias/fechas-horarios-y-televisiones-de-los-dieciseisavos-de-copa)<br>[Unspecified · ESPN+ (provider)](https://www.espn.com/soccer/match/_/gameId/401938088) | — |
@@ -59,3 +58,4 @@ Timezone Football status: stale. Fresh ESPN broadcast leads: 10. Unspecified mea
 |---|---|---|---|---|
 | 16 Dec 17:30 | Saudi Pro League | Al Fateh – Al Kholood | [MENA · SSC Sports (lead)](https://m.dongqiudi.com/en/tv-guide/mena)<br>[MENA · Shahid VIP (lead)](https://m.dongqiudi.com/en/tv-guide/mena) | — |
 | 16 Dec 17:45 | Saudi Pro League | Al Shabab – Neom SC | [MENA · SSC Sports (lead)](https://m.dongqiudi.com/en/tv-guide/mena)<br>[MENA · Shahid VIP (lead)](https://m.dongqiudi.com/en/tv-guide/mena) | — |
+| 16 Dec 19:00 | Saudi Pro League | Al Fayha – Al Nassr | [TR · HT Spor (guide, verify time)](https://whichchannel.tv/football/saudi-professional-league/al-fayha-vs-al-nassr-2026-12-16/)<br>[TR · S Sport Plus (guide, verify time)](https://whichchannel.tv/football/saudi-professional-league/al-fayha-vs-al-nassr-2026-12-16/)<br>[SA · Thmanyah (guide, verify time)](https://whichchannel.tv/football/saudi-professional-league/al-fayha-vs-al-nassr-2026-12-16/) | Football / HT Spor [7e516907] (recheck) |
