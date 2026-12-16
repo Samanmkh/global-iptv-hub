@@ -68,6 +68,19 @@ jobs:
                           print("CHECK persisted probe", progress.get("run_id"), "tested", progress.get("tested_this_run"), "passed", progress.get("successful_this_run"))
                           types = Counter(t for line in live if line.startswith("#EXTINF") for t in ("live","movie","serie") if 'tvg-type="'+t+'"' in line)
                           print("CHECK delivered types",dict(types))
+                          # Match both ID and URL, without writing any media URLs to logs.
+                          catalog = json.loads(Path("data/vod_catalog.json").read_text())["entries"]
+                          by_id = {row["id"]:row for row in catalog if row.get("approved") and not row.get("test_clip")}
+                          delivered = set()
+                          for index,line in enumerate(live[:-1]):
+                              if not line.startswith("#EXTINF") or 'tvg-id="' not in line:
+                                  continue
+                              key = line.split('tvg-id="',1)[1].split('"',1)[0]
+                              if key in by_id and live[index+1] == by_id[key]["url"]:
+                                  delivered.add(key)
+                          print("CHECK VOD reviewed",len(by_id),"exact matches",len(delivered))
+                          if len(delivered) != len(by_id):
+                              print("::warning::Some reviewed VOD entries are absent or have different URLs. Inspect the latest pilot results.")
                           print("CHECK VOD", sum(vod.values()), "missing at origin", sum((vod-expected).values()), "missing in player", sum((vod-actual).values()))
                           if expected != actual or live != origin or vod - expected:
                               print("::warning::Delivery or VOD parity mismatch. Check cache and commit timestamps.")

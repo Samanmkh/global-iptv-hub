@@ -27,6 +27,15 @@ def series_rank(row):
     text=row.get("title","")+" "+row.get("archive_id","")
     return 0 if EPISODE_HINT.search(text) else 1
 
+def duration_hint(value):
+    """Use archive seconds only for scheduling. Playback checks measure duration."""
+    try:
+        seconds=float(value)
+    except (ValueError,TypeError,OverflowError):
+        return None
+    return seconds if 0 < seconds <= 86400 else None
+
+
 def choose(candidates,items,history,now,limit=LIMIT):
     out=[]
     for key,item in items.items():
@@ -42,7 +51,7 @@ def choose(candidates,items,history,now,limit=LIMIT):
         title=item.get("title") or candidate.get("title")
         if not isinstance(title,str) or not title.strip():
             continue
-        if is_series and SERIES_EXCLUDE.search(title+" "+key):
+        if SERIES_EXCLUDE.search((title+" "+key).replace("_"," ")):
             continue
         files=[]
         for f in item.get("files",[]):
@@ -56,10 +65,14 @@ def choose(candidates,items,history,now,limit=LIMIT):
                 continue
             if size<1000000 or size>4000000000:
                 continue
-            files.append((height,size,name))
+            if SERIES_EXCLUDE.search(name.replace("_"," ")):
+                continue
+            seconds=duration_hint(f.get("length"))
+            feature=not is_series and seconds is not None and 2400<=seconds<=18000
+            files.append((feature,height,size,name,seconds or 0))
         if not files:
             continue
-        _,_,name=max(files)
+        feature,_,_,name,seconds=max(files)
         url="https://archive.org/download/"+quote(key[3:],safe="")+"/"+quote(name,safe="/")
         ident=hashlib.sha256(url.encode()).hexdigest()
         old=history.get(ident,{})
@@ -71,13 +84,16 @@ def choose(candidates,items,history,now,limit=LIMIT):
             except (KeyError,ValueError,TypeError):
                 pass
         out.append(dict(id=ident,archive_id=key,title=title[:300],kind="series_review" if is_series else "movie",url=url,
-                        year=year,source=candidate.get("source"),license_claim=item["license_claim"],approved=False,
+                        year=year,feature_hint=feature,duration_hint=seconds or None,
+                        source=candidate.get("source"),license_claim=item["license_claim"],approved=False,
                         episode_hint=episode_hint(title,key,name) if is_series else None))
     out.sort(key=lambda r:(-r["year"],r["id"] in history,history.get(r["id"],{}).get("checked_at",""),r["id"]))
     cap=max(0,min(limit,LIMIT))
     series=sorted((r for r in out if r["kind"]=="series_review"),key=lambda r:(-r["year"],series_rank(r)))[:cap//3]
-    used={r["id"] for r in series}
-    return series+[r for r in out if r["id"] not in used][:cap-len(series)]
+    features=[r for r in out if r["feature_hint"]][:cap//3]
+    reserved=series+features
+    used={r["id"] for r in reserved}
+    return reserved+[r for r in out if r["id"] not in used][:cap-len(reserved)]
 
 def approved_due(history, approvals, now, limit=RECHECK_LIMIT):
     rows=[]
@@ -114,6 +130,10 @@ def main():
         history[row["id"]]=dict(candidate=row,checked_at=datetime.now(timezone.utc).isoformat(),**result)
         time.sleep(3)
     state["last_report"]=dict(tested=len(queue),passed=passed,total=len(history),approved_rechecks=len(renew),series_review=sum(r.get("kind")=="series_review" for r in queue),published=0)
+    state["last_report"]["feature_hints"]=sum(bool(r.get("feature_hint")) for r in queue)
+    state["last_report"]["feature_passes"]=sum(
+        r["kind"]=="movie" and bool(history[r["id"]].get("success"))
+        and 2400<=(duration_hint(history[r["id"]].get("duration")) or 0)<=18000 for r in queue)
     atomic_write(path,json.dumps(state,ensure_ascii=False,indent=2)+"\n")
     print(json.dumps({"vod_review":state["last_report"]}))
 
