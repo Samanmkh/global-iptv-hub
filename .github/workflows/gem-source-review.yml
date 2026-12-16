@@ -29,42 +29,35 @@ jobs:
               with http.build_opener(NoRedirect).open(http.Request(url,headers={"User-Agent":"Global-IPTV-Hub-Channel-Review/1.0"}),timeout=9) as r:
                   return r.read(limit)
           import re,html
+          # Audit public player metadata without retaining query values or media.
+          index="https://www.livefarsi.com/live-tv/gem-tv.html"
+          def page(url):
+              return html.unescape(get(url,650000).decode(errors="replace").replace("\\/","/"))
+          homepage=page(index)
+          pages=sorted(set(re.findall(r'/live-tv/(gem[-a-z0-9]+)\.html',homepage)) | {"gem-tv"})
+          print("PAGE listings",pages)
           targets=[]
-          source="https://fatv.live/fa/watch/gem-film-1ka06e2"
-          body=html.unescape(get(source,1400000).decode(errors="replace").replace("\\/","/").replace('\\"','"'))
-          for m in re.finditer(r'"url":"(https://ib\.abntv\.live/hls/gem[a-z0-9]+\.m3u8)"',body):
-              part=body[:m.start()].rsplit('{"id":',1)[-1][-1600:]
-              names=re.findall(r'"name":"(GEM [^"]{1,30})"',part)
-              if names:
-                  pair=(names[-1],m[1])
-                  if pair not in targets: targets.append(pair)
-          print("CHECK metadata",[(n,u.split('/')[-1]) for n,u in targets])
-          if not targets:
-              targets=[(x,x) for x in sorted(set(re.findall(r'https://ib\.abntv\.live/hls/gem[a-z0-9]+\.m3u8',body)))]
-          from urllib.parse import parse_qs
-          for m in re.finditer(r'"name":"GEM Sports 2"',body):
-              part=body[m.start():m.start()+900].split('{"id":',1)[0]
-              for u in re.findall(r'"url":"(https://[^"]+)"',part):
-                  info=urlsplit(u)
-                  if info.netloc=="mxstr.abntv.live" and not info.query and not info.fragment and re.fullmatch(r"/[a-zA-Z0-9_./-]{1,90}", info.path) and "GEM Sports 2" not in dict(targets):
-                      targets.insert(0,("GEM Sports 2",u))
-                  print("PAGE sport",info.hostname,info.path if re.fullmatch(r'/hls/[a-z0-9_-]+\.m3u8',info.path) else "other",bool(info.query))
-          for page in ["gem-tv","gem-series","gem-tv-sport","gem-drama","gem-onyx","gem-river","gem-rubix","gem-film"]:
+          for slug in pages[:28]:
               try:
-                  live=html.unescape(get("https://www.livefarsi.com/live-tv/"+page+".html",250000).decode(errors="replace").replace("\\/","/"))
-                  for item in re.findall(r'https://aparatchi-hls-proxy\.mushtaba\.workers\.dev/[^"<> \x27]+',live)[:2]:
-                      p=urlsplit(item)
-                      for vals in parse_qs(p.query).values():
-                          for val in vals[:1]:
-                              link=urlsplit(val)
-                              if link.scheme=="https" and link.hostname:
-                                  print("PAGE",page,link.hostname,"has parameters",bool(link.query),"plain manifest",bool(re.fullmatch(r'/[a-zA-Z0-9_./-]{1,85}\.m3u8',link.path)))
-              except Exception as e: print("PAGE",page,type(e).__name__)
+                  live=homepage if slug=="gem-tv" else page(urljoin(index,slug+".html"))
+                  seen=set()
+                  for u in re.findall(r'https://[^"<> \x27]+',live):
+                      link=urlsplit(u)
+                      if not (link.hostname and ('m3u8' in u or 'hls' in link.hostname)): continue
+                      key=(link.hostname, bool(link.query),bool(link.fragment),len(link.path),link.path.endswith('.m3u8'))
+                      if key in seen: continue
+                      seen.add(key)
+                      print("PAGE",slug,key)
+                      if link.netloc in ("ib.abntv.live","gg.hls2.xyz") and not link.query and not link.fragment and re.fullmatch(r'/[a-zA-Z0-9_./-]{1,70}\.m3u8',link.path):
+                          targets.append((slug,u))
+                  if not seen: print("PAGE",slug,"no direct playlist")
+              except Exception as e: print("PAGE",slug,type(e).__name__)
+              time.sleep(1)
           video_sets={}
           def check(i):
               name, url = targets[i]
               origin = urlsplit(url).netloc
-              if origin not in ("mxstr.abntv.live","ib.abntv.live"):return "outside_review"
+              if origin not in ("gg.hls2.xyz","ib.abntv.live"):return "outside_review"
               try:
                   for depth in range(3):
                       body=get(url,300000).decode(errors="replace")
