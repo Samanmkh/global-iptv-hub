@@ -1,8 +1,8 @@
 {
-  "tested": 5,
-  "passed": 5,
+  "tested": 10,
+  "passed": 10,
   "retained_unverified": 0,
-  "delivered": 3,
+  "delivered": 8,
   "results": {
     "bbb-clip-480": {
       "success": true,
@@ -147,6 +147,156 @@
           "position": 73,
           "video_frames": 120,
           "audio_frames": 236,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        }
+      ]
+    },
+    "caminandes-archive-3": {
+      "success": true,
+      "start_ok": true,
+      "midpoint_ok": true,
+      "duration": 150.100998,
+      "width": 1920,
+      "height": 1080,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "checks": [
+        {
+          "position": 0,
+          "video_frames": 120,
+          "audio_frames": 216,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        },
+        {
+          "position": 75,
+          "video_frames": 120,
+          "audio_frames": 217,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        }
+      ]
+    },
+    "wing-it-2023": {
+      "success": true,
+      "start_ok": true,
+      "midpoint_ok": true,
+      "duration": 237.937,
+      "width": 1920,
+      "height": 1080,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "checks": [
+        {
+          "position": 0,
+          "video_frames": 120,
+          "audio_frames": 236,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        },
+        {
+          "position": 118,
+          "video_frames": 120,
+          "audio_frames": 236,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        }
+      ]
+    },
+    "cosmos-laundromat-2015": {
+      "success": true,
+      "start_ok": true,
+      "midpoint_ok": true,
+      "duration": 730.615873,
+      "width": 1920,
+      "height": 804,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "checks": [
+        {
+          "position": 0,
+          "video_frames": 120,
+          "audio_frames": 216,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        },
+        {
+          "position": 365,
+          "video_frames": 120,
+          "audio_frames": 216,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        }
+      ]
+    },
+    "spring-2019": {
+      "success": true,
+      "start_ok": true,
+      "midpoint_ok": true,
+      "duration": 464.127007,
+      "width": 1146,
+      "height": 480,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "checks": [
+        {
+          "position": 0,
+          "video_frames": 120,
+          "audio_frames": 216,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        },
+        {
+          "position": 232,
+          "video_frames": 120,
+          "audio_frames": 216,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        }
+      ]
+    },
+    "sprite-fright-2021": {
+      "success": true,
+      "start_ok": true,
+      "midpoint_ok": true,
+      "duration": 629.841,
+      "width": 1146,
+      "height": 480,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "checks": [
+        {
+          "position": 0,
+          "video_frames": 120,
+          "audio_frames": 236,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        },
+        {
+          "position": 314,
+          "video_frames": 120,
+          "audio_frames": 235,
           "exit_code": 0,
           "error_lines": 0,
           "signatures": [],
