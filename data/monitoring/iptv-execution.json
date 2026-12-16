@@ -1013,6 +1013,33 @@
       "evidence": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/49656782217",
       "reason": "Repository run history and job steps confirm active probing; Persist health history pending. Dispatch origin not established.",
       "progress_json_status": "not yet reflected in latest snapshot"
+    },
+    {
+      "key": "probe:2026-12-15T21:23:00Z:scheduled_overdue",
+      "workflow": "Probe streams",
+      "run_id": null,
+      "trigger": "schedule",
+      "status": "overdue_not_observed",
+      "expected_at": "2026-12-15T21:23:00Z",
+      "observed_at": "2026-12-16T00:10:30Z",
+      "evidence": "https://github.com/Samanmkh/global-iptv-hub/actions?query=event%3Aschedule",
+      "reason": "Main cron unchanged; repository runs filtered by schedule show no newer scheduled Probe streams run since 2026-12-15T13:23:34Z. Permanent omission not established.",
+      "progress_json_status": "latest snapshot run 49656782217"
+    },
+    {
+      "key": "probe:49656782217:success",
+      "workflow": "Probe streams",
+      "run_id": 49656782217,
+      "trigger": "workflow_dispatch",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-15T21:53:45Z",
+      "completed_at": "2026-12-15T22:14:46Z",
+      "evidence": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/49656782217",
+      "reason": "Run and jobs confirm success including Persist health history; dispatch origin not established.",
+      "progress_json_status": "confirmed",
+      "tested": 100,
+      "passed": 60
     }
   ],
   "persisted": {
