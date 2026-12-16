@@ -5,7 +5,9 @@
 
 Added TRT 1 for Red Star Belgrade vs Trabzonspor and Movistar for four Copa del Rey fixtures in config/fixture_listings.json. Local rendering with the five fixture records and current Football labels matched TRT 1 [2dfdb9c7] only. Postponement suppressed the mapping. The official schedules linked in the configuration do not verify stream access during a match.
 
-Technical review now defers explicit bracketed title years conflicting with the catalog year. Discovery data and past tests remain intact. Two new unit tests passed locally. At the 03:37 Istanbul scheduling time, a dry run on the saved metadata before new discovery gave ten selections, including two series candidates and zero feature hints. Both previous long candidates had conflicting years (1953 and 1932 vs 2021). Check the next actual VOD refresh and guide archive. No playlist edits.
+Technical review now defers explicit bracketed title years conflicting with the catalog year. Discovery data and past tests remain intact. Two new unit tests passed locally. At the 03:37 Istanbul scheduling time, a dry run on the saved metadata before new discovery gave ten selections, including two series candidates and zero feature hints. Both previous long candidates had conflicting years (1953 and 1932 vs 2021). No playlist edits.
+
+[Project checks](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49933735077) passed all 296 tests for 45e10944. [Monitor and archive](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49933734923) succeeded. Readback of 3bc01be2 confirmed the 01:42 Istanbul fixture snapshot lists Football / TRT 1 [2dfdb9c7] and all four Spanish listings. Actual VOD refresh still pending.
 
 ## Open films and review scheduling · 17 December 2026 · Istanbul
 
