@@ -347,11 +347,25 @@ FOOTBALL_LINKS = {
 }
 
 
-def football_memberships(rows):
+# Preserve the original placement, including adverse history in Test - Recheck.
+# Match the reviewed URL hash AND channel label wherever the source moves.
+REVIEWED_FOOTBALL = {
+    "21a7974f76800aa9294b5f14002d263c4812fd873c76601a13861fbea3de9042": "Bahrain Sports 1",
+    "2c634ea2e6e0c1b92e53ac880b55234b3e2fac77ad204535f71a113078b37663": "Bahrain Sports 2",
+    "a473fc40570f020281b0ebf7e7f7fde5a2ed72e1634655e72a1a023b17a6f030": "Oman Sports TV",
+    "2dfdb9c79c960858501e382884a0739527d38484c3f44b7d1086f4711dd22863": "TRT 1"
+}
+
+
+def football_memberships(rows, recheck_hashes=None):
     seen = {row[3] for row in rows if row[0] == "Football"}
     result = list(rows)
     for group, name, url, key, ok in rows:
-        if (group, name.rsplit(" [", 1)[0]) in FOOTBALL_LINKS and key not in seen:
+        label = name.rsplit(" [", 1)[0]
+        reviewed = REVIEWED_FOOTBALL.get(key) == label
+        if ((group,label) in FOOTBALL_LINKS or reviewed) and key not in seen:
+            if group == "Test - Recheck" and recheck_hashes is not None:
+                recheck_hashes.add(key)
             result.append(("Football", name, url, key, ok))
             seen.add(key)
     return result
@@ -414,7 +428,7 @@ def publish_test(rows,db):
                           for entry in entries if entry.get("short_check") == "decoded_with_warning")
     report["manual_tv_test_count"] = len(manual)
     output = [row for row in output if row[3] not in manual]
-    atomic_write(ROOT/"global-test.m3u",render(football_memberships(output + list(manual.values())), recheck_hashes))
+    atomic_write(ROOT/"global-test.m3u",render(football_memberships(output + list(manual.values()), recheck_hashes), recheck_hashes))
     report["rights_basis"]="Project owner attestation; not independently verified"
     report["path"]="global-test.m3u"
     (ROOT/"reports/test_playlist_summary.json").write_text(json.dumps(report,indent=2)+"\n")

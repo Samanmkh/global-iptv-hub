@@ -66,6 +66,8 @@ jobs:
                           progress = json.loads(Path("data/progress.json").read_text())
                           vod = links(rows(Path("vod-test.m3u").read_bytes()))
                           print("CHECK persisted probe", progress.get("run_id"), "tested", progress.get("tested_this_run"), "passed", progress.get("successful_this_run"))
+                          types = Counter(t for line in live if line.startswith("#EXTINF") for t in ("live","movie","serie") if 'tvg-type="'+t+'"' in line)
+                          print("CHECK delivered types",dict(types))
                           print("CHECK VOD", sum(vod.values()), "missing at origin", sum((vod-expected).values()), "missing in player", sum((vod-actual).values()))
                           if expected != actual or live != origin or vod - expected:
                               print("::warning::Delivery or VOD parity mismatch. Check cache and commit timestamps.")

@@ -8,8 +8,29 @@ from playlist_guard import atomic_write
 ROOT=Path(__file__).resolve().parents[1]
 LIMIT=40
 
-def extract(payload):
+def item_year(meta, indexed_year):
+    """Use the item's date only when it agrees with the catalog year. Never use upload dates."""
+    from vod_year_policy import release_year
+    year=meta.get("year")
+    raw=meta.get("date")
+    if not isinstance(raw,str) or not re.fullmatch(r"[0-9]{4}(?:-[0-9]{2}(?:-[0-9]{2})?)?",raw):
+        return year,"year" if year is not None else "missing"
+    try:
+        parsed=datetime.strptime(raw, {4:"%Y",7:"%Y-%m",10:"%Y-%m-%d"}[len(raw)]).year
+    except ValueError:
+        return year,"year" if year is not None else "missing"
+    if year is not None:
+        if release_year(year)!=parsed:
+            return None,"conflict"
+        return year,"year"
+    if release_year(indexed_year)==parsed:
+        return parsed,"date_and_index"
+    return None,"unconfirmed"
+
+
+def extract(payload,indexed_year=None):
     meta=payload.get("metadata",{})
+    year,basis=item_year(meta,indexed_year)
     files=[]
     for f in payload.get("files",[]):
         name=f.get("name","")
@@ -18,7 +39,7 @@ def extract(payload):
         files.append({k:f.get(k) for k in ("name","format","size","length","width","height","source")})
     return dict(title=meta.get("title"),description=str(meta.get("description",""))[:1500],
                 license_claim=meta.get("licenseurl"),language=meta.get("language"),
-                year=meta.get("year"),files=files[:50],file_count=len(files),approved=False)
+                year=year,year_basis=basis,files=files[:50],file_count=len(files),approved=False)
 
 def fetch(ident):
     if not re.fullmatch(r"[A-Za-z0-9_.-]{1,160}",ident):
@@ -43,14 +64,14 @@ def refresh(candidates,prior,fetcher=fetch,limit=LIMIT):
     def rank(k):
         return (-release_year(candidates[k]["year"],now.year),not license_hint(candidates[k].get("source_license")),k in items,items.get(k,{}).get("checked_at",""),k)
     # Reserve a quarter for general discovery so missing license metadata is not ignored.
-    preferred=sorted(eligible,key=rank)[:max(0,limit*3//4)]
+    preferred=sorted((k for k in eligible if license_hint(candidates[k].get("source_license"))),key=rank)[:max(0,limit*3//4)]
     chosen=set(preferred)
     general=sorted((k for k in eligible if k not in chosen),key=lambda k:(rank(k)[0],not rank(k)[1],*rank(k)[2:]))
     keys=preferred+general[:max(0,limit-len(preferred))]
     ok=0
     for key in keys:
         try:
-            result=extract(fetcher(key[3:]))
+            result=extract(fetcher(key[3:]),candidates[key].get("year"))
             result.update(checked_at=now.isoformat(),status="metadata_ok")
             items[key]=result
             ok+=1
@@ -58,6 +79,7 @@ def refresh(candidates,prior,fetcher=fetch,limit=LIMIT):
             old=items.get(key,{})
             items[key]=dict(old,checked_at=now.isoformat(),status="metadata_error",error=type(e).__name__)
     prior["last_report"]=dict(attempted=len(keys),successful=ok,total=len(items),
+        date_and_index=sum(items[k].get("year_basis")=="date_and_index" for k in keys),
         with_video_files=sum(bool(r.get("file_count")) for r in items.values()))
     return prior
 

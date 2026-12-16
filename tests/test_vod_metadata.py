@@ -35,3 +35,20 @@ class VODMetadataTests(unittest.TestCase):
         candidates={"ia:old":{"year":1999},"ia:earlier":{"year":2000},"ia:new":{"year":2026},"ia:unknown":{}}
         result=refresh(candidates,{},lambda key:{"files":[]},limit=1)
         self.assertEqual(list(result["items"]),["ia:new"])
+
+    def test_original_date_must_agree_with_index(self):
+        for value in ("2021","2021-03","2021-03-11"):
+            r=extract({"metadata":{"date":value}},2021)
+            self.assertEqual((r["year"],r["year_basis"]),(2021,"date_and_index"))
+            self.assertFalse(r["approved"])
+        for row in [{"date":"2020"},{"date":"2021-02-30"},{"addeddate":"2021-01-01"},
+                    {"date":"2021","year":2020},{"date":["2021"]},{"publicdate":"2021"}]:
+            self.assertIsNone(extract({"metadata":row},2021)["year"])
+        self.assertIsNone(extract({"metadata":{"date":"1999"}},1999)["year"])
+
+    def test_open_claims_are_not_starved_by_newer_unlicensed_items(self):
+        candidates={f"ia:a{i}":{"year":2026} for i in range(8)}
+        candidates["ia:open"]={"year":2023,"source_license":"https://creativecommons.org/licenses/by/4.0/"}
+        out=refresh(candidates,{},lambda key:{"metadata":{"date":"2023-06-03"}},limit=4)
+        self.assertEqual(out["items"]["ia:open"]["year"],2023)
+        self.assertEqual(out["last_report"]["attempted"],4)

@@ -1081,6 +1081,10 @@ https://live-fi.tvkaista.net/yle-tv2/live.m3u8
 https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/aspor/aspor.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="e696acb5eed894c4e274e1dcd549af48b1d2123d3ca9cc5aab00a3914eb30001" group-title="Football",Al Iraqia Sport [e696acb5]
 https://imn-live.esite-lab.com/hls/iraqia-sports-1.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="21a7974f76800aa9294b5f14002d263c4812fd873c76601a13861fbea3de9042" group-title="Football" x-iptv-recheck="true",Bahrain Sports 1 [21a7974f]
+https://5c7b683162943.streamlock.net/live/ngrp:sportsone_all/playlist.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="2c634ea2e6e0c1b92e53ac880b55234b3e2fac77ad204535f71a113078b37663" group-title="Football" x-iptv-recheck="true",Bahrain Sports 2 [2c634ea2]
+https://5c7b683162943.streamlock.net/live/ngrp:bahrainsportstwo_all/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="d317a538921c256c60db6075fffc03786d9eaf80e5d026d66306accc2ca5994d" group-title="Football",beIN SPORTS XTRA (CDN alternate) [d317a538]
 https://d9ssxzmclhfo4.cloudfront.net/bein_sports.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="6cbb62ac3ee0eae38e0c7635d3b39cdd28c34dac8a158e61175a7bb9b1730dee" group-title="Football",beIN SPORTS XTRA (English) [6cbb62ac]
@@ -1127,6 +1131,8 @@ https://wurlfubo.global.transmit.live/hls/67eb094ee3ed1615e41629ae/v1/fubotv_fub
 https://ciner-live.ercdn.net/htspor/htspor.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="a234138a13720881507c47291b96fa81abbaae16d20c07298600175984d35ec8" group-title="Football",KTV Sport [a234138a]
 https://kwtspta.cdn.mangomolo.com/sp/smil:sp.stream.smil/chunklist.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="a473fc40570f020281b0ebf7e7f7fde5a2ed72e1634655e72a1a023b17a6f030" group-title="Football" x-iptv-recheck="true",Oman Sports TV [a473fc40]
+https://partneta.cdn.mgmlcdn.com/omsport/smil:omsport.stream.smil/chunklist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="cbb72772c9a41dd6ef6d54ba2be75bb92aafc400c38ea925d24eff7b798091b2" group-title="Football",Persiana Sports [cbb72772]
 https://stream.live12.ir/hls2/persiana.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="fb98b6bfbf1ce918044b8d0750b4a5c4ee0e72e593cae7b98698838a5761ef5e" group-title="Football",Real Madrid TV (Spanish) [fb98b6bf]
@@ -1143,6 +1149,10 @@ https://italiansport-solocalcio-samsung.amagi.tv/playlist.m3u8
 https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/tivibusporhd.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="7723b3021264c7cc24ad18bf578657dbaee283902492c2b83ad48a174aca838c" group-title="Football",TOP Barca [7723b302]
 https://amg17560-fcb-amg17560c1-samsung-gb-9839.playouts.now.amagi.tv/playlist.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="17dc0c11e481f1c0eef55662cc34371b3d2df4003807153653a1df76c3203ae0" group-title="Football",TR Sport [17dc0c11]
+https://livetr.teleromagna.it/mia/live/playlist.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="2dfdb9c79c960858501e382884a0739527d38484c3f44b7d1086f4711dd22863" group-title="Football",TRT 1 [2dfdb9c7]
+https://tv-trt1.medya.trt.com.tr/master.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="4f46a19d9129a5277677a4b2f13e6f74d79934d0e92f6f22729a7d7ff4379b5c" group-title="Football",TRT Spor [4f46a19d]
 https://tv-trtspor1.medya.trt.com.tr/master.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="e28ce300f4ea1117b09704cd4e4dd9fb49dc6b587afb9321d935cb96c6fc9eb3" group-title="Football",TRT Spor (fixed variant) [e28ce300]
@@ -9269,8 +9279,18 @@ https://cloud.streamingconnect.tv/hls/rasdtv2/rasdtv.m3u8
 https://cloud.streamingconnect.tv/hls/rasdtv/rasdtv.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="40a07d9c063278e2b4a079d9fa4394a053455e23a9649c8b27702fa9874e10af" group-title="Yemen - General",Al-Sahat TV [40a07d9c]
 https://assahat.b-cdn.net/Assahat/assahatobs/index.m3u8
+#EXTINF:-1 tvg-id="wing-it-2023" tvg-year="2023" tvg-type="movie" group-title="Open Movies",Wing It! (2023)
+https://archive.org/download/wing_it/wing_it.mp4
+#EXTINF:-1 tvg-id="sprite-fright-2021" tvg-year="2021" tvg-type="movie" group-title="Open Movies",Sprite Fright (2021)
+https://archive.org/download/sprite-fright-2021/Sprite%20Fright%20%282021%29.mp4
+#EXTINF:-1 tvg-id="spring-2019" tvg-year="2019" tvg-type="movie" group-title="Open Movies",Spring (2019)
+https://archive.org/download/spring_blenderopenmovie/Spring%20-%20Blender%20Open%20Movie%20-%20YouTube.mp4
 #EXTINF:-1 tvg-id="bbb-archive-full" tvg-year="2008" tvg-type="movie" group-title="Open Movies",Big Buck Bunny (2008)
 https://archive.org/download/BigBuckBunny_124/Content/big_buck_bunny_720p_surround.mp4
+#EXTINF:-1 tvg-id="caminandes-archive-3" tvg-year="2016" tvg-type="serie" group-title="Open Series" tvg-serie="caminandes" tvg-season="1" tvg-episode="3" serie-title="Llamigos",Caminandes S01E03
+https://archive.org/download/CaminandesLlamigos/Caminandes_%20Llamigos-1080p.mp4
+#EXTINF:-1 tvg-id="cosmos-laundromat-2015" tvg-year="2015" tvg-type="serie" group-title="Open Series" tvg-serie="cosmos-laundromat" tvg-season="1" tvg-episode="1" serie-title="First Cycle",Cosmos Laundromat S01E01
+https://archive.org/download/CosmosLaundromatFirstCycle/Cosmos%20Laundromat%20-%20First%20Cycle%20%281080p%29.mp4
 #EXTINF:-1 tvg-id="caminandes-archive-1" tvg-year="2013" tvg-type="serie" group-title="Open Series" tvg-serie="caminandes" tvg-season="1" tvg-episode="1" serie-title="Llama Drama",Caminandes S01E01
 https://archive.org/download/Caminandes1LlamaDrama/01_llama_drama_1080p.mp4
 #EXTINF:-1 tvg-id="caminandes-archive-2" tvg-year="2013" tvg-type="serie" group-title="Open Series" tvg-serie="caminandes" tvg-season="1" tvg-episode="2" serie-title="Gran Dillama",Caminandes S01E02

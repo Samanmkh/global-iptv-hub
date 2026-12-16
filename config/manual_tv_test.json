@@ -632,6 +632,15 @@
       "manifest_check": "public_media_playlist",
       "short_check": "decoded",
       "check_run": 49743276249
+    },
+    {
+      "name": "TR Sport",
+      "url": "https://livetr.teleromagna.it/mia/live/playlist.m3u8",
+      "source": "https://github.com/iptv-org/iptv/blob/master/streams/it.m3u",
+      "manifest_check": "public_media_playlist",
+      "football": true,
+      "short_check": "decoded",
+      "check_run": 49798979036
     }
   ]
 }
