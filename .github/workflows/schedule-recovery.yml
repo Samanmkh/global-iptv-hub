@@ -30,19 +30,3 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/schedule_recovery.py
-      - name: Validate new production persistence once
-        if: github.event_name == 'push' && github.run_attempt == 1 && github.event.before == 'e3b4772584dc5ee0dd22a533c0abf8cc02c8d3f8'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          for job in probe_streams vod_refresh; do
-            active=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$job.yml/runs?branch=main&per_page=10" --jq '[.workflow_runs[] | select(.status != "completed")] | length')
-            if [ "$active" -gt 0 ]; then echo "$job already active"; continue; fi
-            if [ "$job" = probe_streams ]; then
-              gh workflow run "$job.yml" --ref main -f limit=20
-            else
-              gh workflow run "$job.yml" --ref main
-            fi
-            echo "Requested $job"
-          done
