@@ -6,6 +6,23 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
 from football_fixtures import normalize_matches,due_windows
 
 class FixtureTests(unittest.TestCase):
+    def test_tv_leads_without_curated_data(self):
+        from public_fixtures import tv_listings
+        from monitor_football import supplement
+        now = dt.datetime.now(dt.timezone.utc)
+        row = dict(type={"shortName":"TV"}, media={"shortName":"ABC"}, region="us")
+        listings = tv_listings({"geoBroadcasts":[row,row,{},None,dict(row,region=None),
+                                                   dict(row,type={"shortName":"Radio"})]})
+        self.assertEqual(listings,[{"territory":"US","channel":"ABC"}])
+        game = dict(provider="ESPN",id="ESPN:12",competition="Cup",home="A",away="B",
+                    kickoff_utc=now.isoformat(),status="TIMED",tv_listings=listings)
+        for age, expected in [(0,1),(3,0)]:
+            snapshot = dict(checked_at=(now-dt.timedelta(hours=age)).isoformat(),matches=[game])
+            result = supplement(dict(status="empty",findings=[]),now,snapshot,[],payload={})
+            self.assertEqual(len(result["findings"]),expected)
+            if expected:
+                self.assertFalse(result["findings"][0]["playback_verified"])
+
     def fixture(self,status="TIMED"):
         return dict(id=42,competition={"code":"PL"},utcDate="2026-12-11T20:00:00Z",
                     homeTeam={"name":"Home"},awayTeam={"name":"Away"},status=status)

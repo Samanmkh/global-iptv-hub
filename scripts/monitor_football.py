@@ -91,6 +91,23 @@ def supplement(report, now, fixture, curated, payload=None):
             report["findings"].extend(row for row in rows if row["evidence_url"] not in seen)
         except (ValueError, KeyError, TypeError, AttributeError, OSError) as exc:
             report["fallback_status"] = type(exc).__name__
+    # Keep fixture-specific TV metadata independent of the curated file and provider age.
+    checked = timestamp(fixture.get("checked_at"))
+    if checked and timedelta(0) <= now - checked <= timedelta(hours=2):
+        for game in matches:
+            ident = game.get("id")
+            if (game.get("provider") != "ESPN" or not re.fullmatch(r"ESPN:[0-9]+", str(ident))
+                    or game.get("status") not in {"TIMED", "IN_PLAY", "PAUSED", "FINISHED"}
+                    or not in_window(game.get("kickoff_utc"), now)):
+                continue
+            for entry in game.get("tv_listings") or []:
+                region, label = entry["territory"], entry["channel"]
+                report["findings"].append(dict(
+                    key=f"espn-tv:{ident}:{region}:{label}", fixture_id=ident,
+                    home=game["home"], away=game["away"], competition=game["competition"],
+                    kickoff_utc=game["kickoff_utc"], country_listings={region: label},
+                    evidence_url="https://www.espn.com/soccer/match/_/gameId/" + ident.split(":")[1],
+                    status="espn_tv_lead", playback_verified=False, schedule_verified=False))
     # Reuse previously reviewed listings only within the requested match window.
     for row in curated:
         if (row.get("schedule_verified") is True and row.get("coverage_type") == "scheduled_live_match"

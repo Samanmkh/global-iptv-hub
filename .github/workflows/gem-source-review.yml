@@ -37,7 +37,7 @@ jobs:
           pages=sorted(set(re.findall(r'/live-tv/(gem[-a-z0-9]+)\.html',homepage)) | {"gem-tv"})
           print("PAGE listings",pages)
           targets=[]
-          for slug in pages[:28]:
+          for slug in sorted(pages,key=lambda x:x not in ("gem-tv-sport","gem-usa"))[:28]:
               try:
                   live=homepage if slug=="gem-tv" else page(urljoin(index,slug+".html"))
                   seen=set()
@@ -48,8 +48,8 @@ jobs:
                       if key in seen: continue
                       seen.add(key)
                       print("PAGE",slug,key)
-                      if link.netloc in ("ib.abntv.live","gg.hls2.xyz") and not link.query and not link.fragment and re.fullmatch(r'/[a-zA-Z0-9_./-]{1,70}\.m3u8',link.path):
-                          targets.append((slug,u))
+                      if link.netloc in ("ib.abntv.live","gg.hls2.xyz","cp11.adabmedia.com","ca-rt.onetv.app") and not link.query and not link.fragment and re.fullmatch(r'/[a-zA-Z0-9_./-]{1,70}\.m3u8',link.path):
+                          if (slug,u) not in targets: targets.append((slug,u))
                   if not seen: print("PAGE",slug,"no direct playlist")
               except Exception as e: print("PAGE",slug,type(e).__name__)
               time.sleep(1)
@@ -57,14 +57,14 @@ jobs:
           def check(i):
               name, url = targets[i]
               origin = urlsplit(url).netloc
-              if origin not in ("gg.hls2.xyz","ib.abntv.live"):return "outside_review"
+              if origin not in ("gg.hls2.xyz","ib.abntv.live","cp11.adabmedia.com","ca-rt.onetv.app"):return "outside_review"
               try:
                   for depth in range(3):
                       body=get(url,300000).decode(errors="replace")
                       if not body.lstrip().startswith("#EXTM3U") or "#EXT-X-KEY:" in body or "#EXT-X-SESSION-KEY" in body or "#EXT-X-ENDLIST" in body:
                           return "not_clear_live"
-                      if name=="GEM Sports 2" and depth==0:
-                          print("PAGE sport public HLS",urlsplit(url).path if "gem" in urlsplit(url).path.lower() else "unconfirmed label")
+                      if depth==0:
+                          print("PAGE public HLS",name,urlsplit(url).path if "gem" in urlsplit(url).path.lower() else "unconfirmed label")
                       rows=[x.strip() for x in body.splitlines() if x and not x.startswith("#")]
                       if not rows: return "empty"
                       master="#EXT-X-STREAM-INF" in body

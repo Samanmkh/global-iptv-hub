@@ -64,8 +64,28 @@ def parse(code, row):
     if info["name"] in ("STATUS_FINAL_AET", "STATUS_FINAL_PEN", "STATUS_FULL_PEN", "STATUS_FULL_AET") and info.get("completed") is True:
         status = "FINISHED"
     teams = {x["homeAway"]: x["team"]["displayName"] for x in match["competitors"]}
-    return fixture("ESPN", code, row["id"], dt.datetime.fromisoformat(row["date"]),
+    game = fixture("ESPN", code, row["id"], dt.datetime.fromisoformat(row["date"]),
                    teams["home"], teams["away"], status)
+    game["tv_listings"] = tv_listings(match)
+    return game
+
+
+def tv_listings(match):
+    """Keep only explicit TV listings with a territory from the same competition."""
+    rows = match.get("geoBroadcasts")
+    result = set()
+    for item in rows if isinstance(rows, list) else []:
+        if not isinstance(item, dict):
+            continue
+        medium, channel = item.get("type"), item.get("media")
+        if not isinstance(medium, dict) or medium.get("shortName") != "TV":
+            continue
+        label = channel.get("shortName") if isinstance(channel, dict) else None
+        region = item.get("region")
+        if (isinstance(label, str) and 0 < len(label.strip()) <= 90 and label.isprintable()
+                and isinstance(region, str) and len(region) == 2 and region.isascii() and region.isalpha()):
+            result.add((region.upper(), label.strip()))
+    return [{"territory": r, "channel": c} for r, c in sorted(result)]
 
 
 def collect_public(now, primary, get=fetch, pause=time.sleep):
