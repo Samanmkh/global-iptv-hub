@@ -1,5 +1,15 @@
 # Changelog
 
+## Open films and review scheduling · 17 December 2026 · Istanbul
+
+[Publication 7b65651b](https://github.com/Samanmkh/global-iptv-hub/commit/7b65651bb0c0683c8327736e4d5d53c33c2b7615) added Hero, Agent 327: Operation Barbershop, Tears of Steel, Sintel and Elephants Dream. [Credits and source licenses](OPEN_FILMS.md) cover the five individually reviewed shorts. [Sample checks](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49918979550) decoded audio and video at the start and midpoint. LG verification remains pending for these five. [Delivery audit](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49919748752) matched every one of 4,885 rows including 4,872 live memberships, nine movies and four episodes. All 13 reviewed VOD IDs and URLs matched. The SS IPTV address is unchanged.
+
+The [16 December VOD refresh](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49880470975) completed at 22:15 Istanbul. It read 39 of 40 metadata records, with 27 dates matching indexed years. Ten additional files were tested and three passed the technical screen. These results alone did not approve any new title. Wing It was retained after a TLS error.
+
+The ten-slot review queue reserves up to three places for film candidates with reported durations of 40–300 minutes and up to three for episodes. Unused capacity flows back to general review. Labeled clips and trailers are filtered before file selection. Duration hints never replace measured playback or release-year, license and identity review. Check feature_hints and feature_passes after the next refresh.
+
+Commit d13c9af4 permits one extra attempt per pilot refresh for interrupted transfers, with the same URL, validation and retained first-attempt diagnostics. The [read-only recheck](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49919951644) uses the previous report and matching approved catalog links. Wing It passed both positions on its original link without a retry. [Project checks](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49919951648) passed all 294 tests. Older counts are historical.
+
 ## LG SS IPTV confirmation · 16 December 2026
 
 The owner confirmed playback of TR Sport, TRT 1, Bahrain Sports 1 and 2, and Oman Sports TV. The five videos added in 68ab7f9f displayed and played correctly with forward and backward seeking. [Observations by URL hash](data/tv_observations.json) preserve earlier evidence. No playback duration was measured.
