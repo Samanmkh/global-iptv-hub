@@ -29,38 +29,30 @@ jobs:
               with http.build_opener(NoRedirect).open(http.Request(url,headers={"User-Agent":"Global-IPTV-Hub-Channel-Review/1.0"}),timeout=9) as r:
                   return r.read(limit)
           import re,html
-          # Sources from public listings. Review only, no automatic import.
-          # https://github.com/nini954/N954/blob/7834f72c0fbb6e85b9525555d22de3fae6732fc9/gem
-          # https://github.com/Siamakeo/IPTV/blob/387bc0e2e2bc9c54d6bb7fee3d0a2da817b42001/Playlist2.m3u
-          # https://github.com/chipsterz/IPTV/blob/2501cac12b3f52c52a0b56f134a87ba62e1956c4/streams/ir.m3u
-          # https://github.com/Behnood1368/Iptv/blob/5ee9ecccad410bd8483af8b373697fab1f1ff531/Tv.m3u
+          # Sources for independent checks. No automatic import.
+          # https://github.com/alireza-spec/family-night-site/blob/49742ad21557f0f520789b751b22aa4118861f83/download-data/tv-extra-channels.json
+          # https://github.com/mahvareh-online/mahvareh-online/blob/ba9cfd8b6458c1eb7aa55260f7120d464a73ee17/web/darknama-alt.m3u
+          # https://github.com/IranFilmPlus/tv/blob/5eedff97c83a3009ed79a4cd251e6e69162bf5d8/Iran.m3u
           targets=[
-              ("gemdrama","https://stream-cdn.gemonline.tv/live/gemdrama/index.m3u8"),
-              ("gem","https://stream-cdn.gemonline.tv/live/gem/index.m3u8"),
-              ("gemseries","https://stream-cdn.gemonline.tv/live/gemseries/index.m3u8"),
-              ("gemmaxx","https://stream-cdn.gemonline.tv/live/gemmaxx/index.m3u8"),
-              ("gemtravel","https://stream-cdn.gemonline.tv/live/gemtravel/index.m3u8"),
-              ("river","https://stream-cdn.gemonline.tv/live/river/index.m3u8"),
-              ("rubix","https://stream-cdn.gemonline.tv/live/rubix/index.m3u8"),
-              ("gemcrypto","https://stream-cdn.gemonline.tv/live/gemcrypto/index.m3u8"),
-              ("gem","https://stream-live.gemonline.tv/live/gem/index.m3u8"),
-              ("gemseries","https://stream-live.gemonline.tv/live/gemseries/index.m3u8"),
-              ("gemmaxx","https://stream-live.gemonline.tv/live/gemmaxx/index.m3u8"),
-              ("gemdrama","https://stream-live.gemonline.tv/live/gemdrama/index.m3u8"),
-              ("river","https://stream-live.gemonline.tv/live/river/index.m3u8"),
-              ("rubix","https://stream-live.gemonline.tv/live/rubix/index.m3u8"),
-              ("gemtravel","https://stream-live.gemonline.tv/live/gemtravel/index.m3u8"),
-              ("gemacademy","https://hd.90minlive.online/live/gemacademy/playlist.m3u8"),
-              ("gemdrama","https://hd.90minlive.online/live/gemdrama/playlist.m3u8"),
-              ("gemtravel","https://hd.90minlive.online/live/gemtravel/playlist.m3u8"),
-              ("gemtv","https://hd.90minlive.online/live/gemtv/playlist.m3u8"),
-              ("sport.m3u8","https://cdn-live.gemgroup.tv/live/sport.m3u8"),
+              ["GEM Series","https://cp12.adabmedia.com/hls/live1/stream.m3u8"],
+              ["GEM TV","https://cp12.adabmedia.com/hls/live4/stream.m3u8"],
+              ["GEM Rubix","https://cp12.adabmedia.com/hls/RUB/stream.m3u8"],
+              ["GEM River","https://cp12.adabmedia.com/hls/RIV/stream.m3u8"],
+              ["GEM Drama","https://cp12.adabmedia.com/hls/drama/stream.m3u8"],
+              ["GEM Series alternate","https://cp12.adabmedia.com/hls/live3/stream.m3u8"],
+              ["GEM Drama alternate","https://cp12.adabmedia.com/hls/dramap/stream.m3u8"],
+              ["GEM Series","https://cp12.adabmedia.com/hls/live1/stream.m3u8"],
+              ["GEM TV","https://cp12.adabmedia.com/hls/live4/stream.m3u8"],
+              ["GEM Rubix","https://cp12.adabmedia.com/hls/RUB/stream.m3u8"],
+              ["GEM River","https://cp12.adabmedia.com/hls/RIV/stream.m3u8"],
+              ["GEM Drama","https://cp12.adabmedia.com/hls/drama/stream.m3u8"],
+              ["GEM Drama","https://soltaan.com/iptv/gemdrama.m3u8"],
           ]
           video_sets={}
           def check(i):
               name, url = targets[i]
               origin = urlsplit(url).netloc
-              if origin not in ("stream-cdn.gemonline.tv","stream-live.gemonline.tv","cdn-live.gemgroup.tv","hd.90minlive.online"):return "outside_review"
+              if origin not in ["cp12.adabmedia.com","soltaan.com"]:return "outside_review"
               try:
                   for depth in range(3):
                       body=get(url,300000).decode(errors="replace")
@@ -88,11 +80,11 @@ jobs:
                           frames={line.split(b",")[-1].strip() for line in run.stdout.splitlines() if line.startswith(b"0,")}
                           warnings=sorted(set(w for w in ("SPS","PPS","non-existing","corrupt","Invalid","error","missing") if w.encode() in run.stderr))
                           if ok:
-                              video_sets[name]=frames
+                              video_sets[origin+" "+name]=frames
                           return str((len(frames),warnings))+" "+("decoded" if ok else "metadata_only")+(" warning" if run.stderr else "")+" "+str([(x.get("codec_name"),x.get("height")) for x in items[:4]])
                   return "depth"
               except Exception as exc:
-                  return str(getattr(exc,"code",type(exc).__name__))
+                  return str(getattr(exc,"code",type(exc).__name__)) + (" "+type(exc.reason).__name__ if hasattr(exc,"reason") else "")
           
           stopped=set()
           for i,t in enumerate(targets):
@@ -100,7 +92,7 @@ jobs:
               if host in stopped: continue
               result=check(i)
               print("CHECK",host,t[0],result)
-              if result in ("401","403","429","URLError","TimeoutError"): stopped.add(host)
+              if result.split()[0] in ("401","403","429","URLError","TimeoutError"): stopped.add(host)
               time.sleep(.8)
           print("CHECK unique short samples",len(set(frozenset(v) for v in video_sets.values())),"out of",len(video_sets))
           for a,v in video_sets.items():
