@@ -37,7 +37,7 @@ jobs:
           mkdir -p monitoring
           gh api "repos/$GITHUB_REPOSITORY/actions/runs?branch=main&per_page=100" \
             --jq '[.workflow_runs[] | {id,name,path,event,status,conclusion,created_at,updated_at,html_url}]' > monitoring/recent.json
-          for workflow in probe_streams.yml vod_refresh.yml football-fixtures.yml football-event-review.yml broadcast-provider-trial.yml independent-iptv-monitoring.yml; do
+          for workflow in probe_streams.yml vod_refresh.yml football-fixtures.yml football-event-review.yml broadcast-provider-trial.yml independent-iptv-monitoring.yml schedule-recovery.yml; do
             gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$workflow/runs?branch=main&per_page=15" \
               --jq '[.workflow_runs[] | {id,name,event,status,conclusion,created_at,updated_at,html_url}]' \
               > "monitoring/${workflow%.yml}.json"
@@ -80,6 +80,10 @@ jobs:
             jq --arg id "$SOURCE_RUN" '.fixture_run_id=$id' monitoring/football-status.json > monitoring/context.tmp
             mv monitoring/context.tmp monitoring/football-status.json
           fi
+      - name: Find last archived observation
+        run: |
+          jq '{as_of: ([.runs[]["iptv-execution"].as_of | select(. != null)] | max)} | select(.as_of)' monitor-code/data/monitoring/independent-history.json > monitoring/previous.tmp
+          if [ -s monitoring/previous.tmp ]; then mv monitoring/previous.tmp monitoring/previous-observation.json; fi
       - name: Build independent reports
         env:
           GH_TOKEN: ""

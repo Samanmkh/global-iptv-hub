@@ -15,8 +15,13 @@ def summarize(read, now):
     def warn(code, name, message, run):
         alerts[code] = dict(key=code, workflow=name, message=message, url=run["html_url"])
 
-    for key, (minutes, _, grace, _) in SLOTS.items():
-        runs = read(key + ".json") or []
+    # The recovery job is watched but must never dispatch itself.
+    intervals = dict(SLOTS, **{"schedule-recovery": (15, 9, 75, 0)})
+    for key, (minutes, _, grace, _) in intervals.items():
+        runs = read(key + ".json")
+        if runs == []:
+            warn(key+"-empty", key, "No execution history returned for main.",
+                 {"html_url":"https://github.com/Samanmkh/global-iptv-hub/actions/workflows/"+key+".yml"})
         if not runs:
             continue
         name = runs[0].get("name", key)
@@ -40,16 +45,27 @@ def summarize(read, now):
                 warn(f"{key}-stuck-{run['id']}", name, "Pending for over 65 minutes.", run)
         native = next((r for r in runs if r["event"] == "schedule"), None)
         remember(key, name, runs[0])
+        if not native:
+            records[f"{key}:{runs[0]['id']}"]["no_native_in_window"] = True
         if native and now - datetime.fromisoformat(native["created_at"]) > timedelta(minutes=minutes+90):
             records[f"{key}:{native['id']}"]["native_late"] = True
-    # Include checks, manual diagnostics and the recovery workflow. Skip superseded cancellations.
-    for run in read("recent.json") or []:
-        if run["conclusion"] not in BAD or now - datetime.fromisoformat(run["updated_at"]) > timedelta(hours=2):
+    # Cover gaps between archived observations, bounded by the latest 100 runs.
+    # Keep a two-hour overlap for late-arriving results. Issue titles deduplicate alerts.
+    cutoff = now - timedelta(hours=2)
+    previous = read("previous-observation.json")
+    if previous:
+        cutoff = min(cutoff, datetime.fromisoformat(previous["as_of"]))
+    recent = read("recent.json") or []
+    for run in recent:
+        if run["conclusion"] not in BAD or datetime.fromisoformat(run["updated_at"]) < cutoff:
             continue
         key = run["path"].split("/")[-1].split(".")[0]
         name = run["name"]
         remember(key,name,run)
-        if run["conclusion"] != "cancelled":
+        superseded = run["conclusion"] == "cancelled" and any(
+            x["path"] == run["path"] and x["created_at"] > run["created_at"]
+            and x["conclusion"] in (None,"success") for x in recent)
+        if not superseded:
             warn(f"{key}-failure-{run['id']}",name,
                  f"{run['event']} ended with {run['conclusion']}.",run)
     return list(records.values()), list(alerts.values())

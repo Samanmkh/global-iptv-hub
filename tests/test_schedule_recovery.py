@@ -36,7 +36,7 @@ class Recovery(unittest.TestCase):
             if "/runs?" in path:
                 return json.dumps({"workflow_runs":[dict(id=12,status="completed",created_at="2000-01-01T00:00:00Z")]})
             return '{"state":"active"}'
-        with patch.object(recovery,"api",side_effect=fake):
+        with patch.object(recovery,"api",side_effect=fake), patch("builtins.print"):
             recovery.main()
         self.assertEqual([c[0] for c in calls],["football-fixtures.yml/dispatches",
             "broadcast-provider-trial.yml/dispatches","probe_streams.yml/dispatches"])
