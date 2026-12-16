@@ -1,5 +1,11 @@
 # Changelog
 
+## Independent monitoring and LG results · 16 December 2026
+
+The owner confirmed playback of all 13 original GEM entries in Iran - All on LG SS IPTV. URL-level observations are in data/tv_observations.json. No additional feed passed the latest checks. The experimental lineup remains unchanged.
+
+Both ChatGPT monitoring tasks were disabled after verification. Follow the [football guide](data/monitoring/football-guide.md), [monitor history](data/monitoring/independent-history.json) and [execution alerts](https://github.com/Samanmkh/global-iptv-hub/issues?q=is%3Aissue+IPTV+monitor). Earlier validation and subscription notes are historical.
+
 ## GEM on LG · 16 December 2026, 10:01 Istanbul
 
 Refresh the existing SS IPTV external playlist and open **Iran - All**. The experimental list now includes 13 public GEM entries from [FATV](https://fatv.live/fa/watch/gem-film-1ka06e2). No separate subscription or local import was used. Earlier availability notes and the offline snapshot predate this change.

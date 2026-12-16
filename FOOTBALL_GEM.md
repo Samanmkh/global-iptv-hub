@@ -1,10 +1,20 @@
 # Football and GEM · 16 December 2026
 
+## Independent monitoring and LG results · 16 December 2026
+
+The owner confirmed playback of all 13 original GEM entries in Iran - All on LG SS IPTV. URL-level observations are in data/tv_observations.json. No additional feed passed the latest checks. The experimental lineup remains unchanged.
+
+Both ChatGPT monitoring tasks were disabled after verification. Follow the [football guide](data/monitoring/football-guide.md), [monitor history](data/monitoring/independent-history.json) and [execution alerts](https://github.com/Samanmkh/global-iptv-hub/issues?q=is%3Aissue+IPTV+monitor). Earlier validation and subscription notes are historical.
+
+[Automatic history](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49739990182) showed seven consecutive fixture-completion monitor runs. The :53 cron is a fallback. The [post-change archive](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49741666064) recorded 44 fixtures, 15 with listings and 3 with playlist candidates. Ten ESPN broadcast leads were captured independently of curated inputs. Unspecified means the provider gave no territory. Timezone Football was stale. Coverage is partial. The automated guide does not perform open-ended research or send Persian chat notifications. Probe schedule lag was flagged even though dispatch runs succeeded. Keep the scheduler token reminder.
+
+GEM evidence: [Sport and USA](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49741190998), [Drama and Onyx](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49741562260), [River, Rubix, Series and TV](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49741748998), [CloudFront](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49741934509), [additional hosts](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49742180248). Host-level errors stop further checks on the affected origin. A successful workflow only means the diagnostic completed.
+
 ## GEM on LG · 16 December 2026, 10:01 Istanbul
 
 Refresh the existing SS IPTV external playlist and open **Iran - All**. The experimental list now includes 13 public GEM entries from [FATV](https://fatv.live/fa/watch/gem-film-1ka06e2). No separate subscription or local import was used. Earlier availability notes and the offline snapshot predate this change.
 
-[First test](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49677323525) and [recheck](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49739610748) decoded 720-line H.264 and AAC. The 3-second recheck produced 13 distinct video samples with SPS warnings. All entries carry the recheck flag in global-test.m3u. LG playback, channel identity and sustained stability remain unverified. No stable promotion.
+[First test](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49677323525) and [recheck](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49739610748) decoded 720-line H.264 and AAC. The 3-second recheck produced 13 distinct video samples with SPS warnings. All entries carry the recheck flag in global-test.m3u. The owner confirmed LG playback for these 13 entries. Duration and channel identity were not independently measured. No stable promotion.
 
 GEM Bollywood, GEM Classic, GEM Comedy, GEM Entertainment, GEM Film, GEM FIT, GEM Food, GEM Food 2, GEM Junior, GEM Kids, GEM Life, GEM Nature, GEM Pixel. Food 2 is a separate source label. GEM TV, Series, Drama and Sports remain open.
 
