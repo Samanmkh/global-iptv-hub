@@ -2,7 +2,7 @@
   "version": 1,
   "source": "global-test.m3u",
   "method": "Exact normalized labels and explicit aliases; not playback or rights proof",
-  "entries": 4638,
+  "entries": 4696,
   "targets": [
     {
       "target": "OXIR",
@@ -587,11 +587,11 @@
         "untested": 0,
         "latest_passed": 2,
         "latest_failed": 0,
-        "attempts": 13,
-        "successes": 13,
+        "attempts": 14,
+        "successes": 14,
         "failure_reasons": {},
         "stable_latest_passed": 2,
-        "last_checked_at": "2026-12-15T23:55:16.400668+00:00",
+        "last_checked_at": "2026-12-16T13:55:08.074014+00:00",
         "stable_latest_tested": 2,
         "latest_failure_diagnostics": {
           "error_classes": {},
@@ -946,7 +946,7 @@
         "TRT Spor",
         "TRT World"
       ],
-      "entries": 12,
+      "entries": 13,
       "recheck_entries": 1,
       "inventory_labels": [
         "TRT",
@@ -966,14 +966,14 @@
         "untested": 4,
         "latest_passed": 8,
         "latest_failed": 4,
-        "attempts": 23,
+        "attempts": 24,
         "successes": 13,
         "failure_reasons": {
           "metadata_failed": 3,
           "decode_failed": 1
         },
         "stable_latest_passed": 0,
-        "last_checked_at": "2026-12-16T01:56:57.694546+00:00",
+        "last_checked_at": "2026-12-16T13:55:57.922087+00:00",
         "stable_latest_tested": 1,
         "latest_failure_diagnostics": {
           "error_classes": {
@@ -2256,7 +2256,7 @@
       "inventory_labels": [
         "TOP Barca"
       ],
-      "inventory_stream_count": 10,
+      "inventory_stream_count": 13,
       "eligible_stream_count": 7,
       "eligible_history": {
         "tested": 7,
@@ -2719,13 +2719,13 @@
         "untested": 0,
         "latest_passed": 0,
         "latest_failed": 1,
-        "attempts": 3,
+        "attempts": 4,
         "successes": 0,
         "failure_reasons": {
           "metadata_failed": 1
         },
         "stable_latest_passed": 0,
-        "last_checked_at": "2026-12-14T11:55:52.829419+00:00",
+        "last_checked_at": "2026-12-16T13:55:52.322070+00:00",
         "stable_latest_tested": 0,
         "latest_failure_diagnostics": {
           "error_classes": {
@@ -2839,13 +2839,13 @@
         "untested": 0,
         "latest_passed": 0,
         "latest_failed": 2,
-        "attempts": 7,
+        "attempts": 8,
         "successes": 0,
         "failure_reasons": {
           "metadata_failed": 2
         },
         "stable_latest_passed": 0,
-        "last_checked_at": "2026-12-15T21:56:00.151869+00:00",
+        "last_checked_at": "2026-12-16T13:55:52.322018+00:00",
         "stable_latest_tested": 0,
         "latest_failure_diagnostics": {
           "error_classes": {
@@ -3545,13 +3545,13 @@
         "untested": 0,
         "latest_passed": 0,
         "latest_failed": 1,
-        "attempts": 3,
+        "attempts": 4,
         "successes": 0,
         "failure_reasons": {
           "missing_av_stream": 1
         },
         "stable_latest_passed": 0,
-        "last_checked_at": "2026-12-14T11:55:52.829434+00:00",
+        "last_checked_at": "2026-12-16T13:55:52.322109+00:00",
         "stable_latest_tested": 0,
         "latest_failure_diagnostics": {
           "error_classes": {},
@@ -3637,5 +3637,5 @@
   "matched_targets": 46,
   "history_note": "Historical exact-hash checks for currently eligible sources only; latest outcomes are not live playback or retry schedule proof. Diagnostic classes can overlap; missing evidence is not a clean decode.",
   "inventory_note": "Exact display label matches among resolved identities; eligibility is technical screening, not approval or playback.",
-  "checked_at": "2026-12-16T12:01:44.358923+00:00"
+  "checked_at": "2026-12-16T14:16:17.915633+00:00"
 }
