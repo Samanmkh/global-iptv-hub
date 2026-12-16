@@ -41,13 +41,24 @@ jobs:
           print("CHECK metadata",[(n,u.split('/')[-1]) for n,u in targets])
           if not targets:
               targets=[(x,x) for x in sorted(set(re.findall(r'https://ib\.abntv\.live/hls/gem[a-z0-9]+\.m3u8',body)))]
-          for page in ["gem-tv","gem-series","gem-tv-sport"]:
+          from urllib.parse import parse_qs
+          for m in re.finditer(r'"name":"GEM Sports 2"',body):
+              part=body[m.start():m.start()+900]
+              for u in re.findall(r'"url":"(https://[^"]+)"',part):
+                  info=urlsplit(u)
+                  print("PAGE sport",info.hostname,info.path if re.fullmatch(r'/hls/[a-z0-9_-]+\.m3u8',info.path) else "other",bool(info.query))
+          for page in ["gem-tv","gem-series","gem-tv-sport","gem-drama","gem-onyx","gem-river","gem-rubix","gem-film"]:
               try:
                   live=html.unescape(get("https://www.livefarsi.com/live-tv/"+page+".html",250000).decode(errors="replace").replace("\\/","/"))
                   for item in re.findall(r'https://aparatchi-hls-proxy\.mushtaba\.workers\.dev/[^"<> \x27]+',live)[:2]:
                       p=urlsplit(item)
-                      print("PAGE",page,"path length",len(p.path),"static HLS",p.path.endswith(".m3u8"),"has query",bool(p.query))
+                      for vals in parse_qs(p.query).values():
+                          for val in vals[:1]:
+                              link=urlsplit(val)
+                              if link.scheme=="https" and link.hostname:
+                                  print("PAGE",page,link.hostname,"has parameters",bool(link.query),"plain manifest",bool(re.fullmatch(r'/[a-zA-Z0-9_./-]{1,85}\.m3u8',link.path)))
               except Exception as e: print("PAGE",page,type(e).__name__)
+          video_sets={}
           def check(i):
               name, url = targets[i]
               origin = urlsplit(url).netloc
@@ -70,10 +81,14 @@ jobs:
                           items=json.loads(proc.stdout).get("streams",[])
                           kinds={x.get("codec_type") for x in items}
                           if not {"audio","video"} <= kinds: return "media_unverified"
-                          run=subprocess.run(["ffmpeg","-nostdin","-v","error","-protocol_whitelist","pipe","-f","mpegts","-i","pipe:0","-map","0:v:0","-map","0:a:0","-t","1","-f","framehash","-"],input=data,capture_output=True,timeout=9)
+                          run=subprocess.run(["ffmpeg","-nostdin","-v","error","-protocol_whitelist","pipe","-f","mpegts","-i","pipe:0","-map","0:v:0","-map","0:a:0","-t","3","-f","framehash","-"],input=data,capture_output=True,timeout=9)
                           decoded={line.split(b",",1)[0] for line in run.stdout.splitlines() if not line.startswith(b"#")}
                           ok=run.returncode==0 and {b"0",b"1"}<=decoded
-                          return ("decoded" if ok else "metadata_only")+(" warning" if run.stderr else "")+" "+str([(x.get("codec_name"),x.get("height")) for x in items[:4]])
+                          frames={line.split(b",")[-1].strip() for line in run.stdout.splitlines() if line.startswith(b"0,")}
+                          warnings=sorted(set(w for w in ("SPS","PPS","non-existing","corrupt","Invalid","error","missing") if w.encode() in run.stderr))
+                          if ok:
+                              video_sets[name]=frames
+                          return str((len(frames),warnings))+" "+("decoded" if ok else "metadata_only")+(" warning" if run.stderr else "")+" "+str([(x.get("codec_name"),x.get("height")) for x in items[:4]])
                   return "depth"
               except Exception as exc:
                   return str(getattr(exc,"code",type(exc).__name__))
@@ -83,4 +98,8 @@ jobs:
               print("CHECK",t[0],result)
               if result in ("401","403","429"):break
               time.sleep(.8)
+          print("CHECK unique short samples",len(set(frozenset(v) for v in video_sets.values())),"out of",len(video_sets))
+          for a,v in video_sets.items():
+              for b,w in video_sets.items():
+                  if a<b and len(v&w)>2: print("CHECK shared frames",a,b,len(v&w))
           PY
