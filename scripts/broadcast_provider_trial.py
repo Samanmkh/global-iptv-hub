@@ -221,7 +221,7 @@ def fixture_comparison(data, cached, now, include_listings=False):
 
 def inspect(url, targets=None, cached=None):
     try:
-        req=urllib.request.Request(url,headers={"Accept":"application/json","User-Agent":"Global-IPTV-Hub-schedule-metadata-trial/1.0"})
+        req=urllib.request.Request(url,headers={"Cache-Control":"no-cache","Accept":"application/json","User-Agent":"Global-IPTV-Hub-schedule-metadata-trial/1.0"})
         with urllib.request.urlopen(req,timeout=20) as response:
             body=response.read(MAX_BYTES+1)
             status=response.status
@@ -246,6 +246,10 @@ def main():
     except (OSError,ValueError):
         cached={}
     report={"Timezone Football":inspect(PROVIDERS["Timezone Football"],targets,cached)}
+    state = report["Timezone Football"].get("fixture_comparison",{}).get("status","unavailable")
+    print("Broadcast comparison:",state)
+    if state != "ok":
+        print("::warning::Timezone Football comparison unavailable. Check the fresh fixture guide.")
     path=Path("reports/broadcast_provider_trial.json")
     path.parent.mkdir(exist_ok=True)
     path.write_text(json.dumps(report,indent=2)+"\n")

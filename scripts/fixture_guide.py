@@ -122,5 +122,9 @@ def write_guide(root, output, fixtures, curated, report, now):
     result = build(fixtures, curated, report["findings"], extra, items, now)
     if result:
         report["guide_summary"], guide = result
+        status = report.get("fallback_status","unknown")
+        espn = sum(n for k,n in report.get("by_source",{}).items() if k.startswith("espn_"))
+        note = f"Timezone Football status: {status}. Fresh ESPN broadcast leads: {espn}. Unspecified means no territory was supplied."
+        guide = guide.replace("## Upcoming and ongoing", note+"\n\n## Upcoming and ongoing",1)
         (output/"football-guide.md").write_text(guide, encoding="utf-8")
         print("Fixture guide:", report["guide_summary"])

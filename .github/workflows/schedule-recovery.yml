@@ -1,0 +1,32 @@
+name: Recover overdue IPTV jobs
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['scripts/schedule_recovery.py', '.github/workflows/schedule-recovery.yml']
+  schedule:
+    - cron: '9,24,39,54 * * * *'
+  workflow_run:
+    workflows: ['Refresh football fixtures', 'Probe streams', 'Refresh VOD catalog']
+    types: [completed]
+    branches: [main]
+permissions:
+  actions: write
+  contents: read
+concurrency:
+  group: iptv-recovery
+  cancel-in-progress: false
+jobs:
+  recover:
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s tests -p test_schedule_recovery.py -v
+      - name: Check due slots and dispatch missing work
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/schedule_recovery.py

@@ -124,6 +124,9 @@ def main():
     reference=read_json(ROOT/"data/football_owner_observations_2026-12-12.json")
     cached=read_json(ROOT/"reports/football_fixtures.json")
     now=dt.datetime.now(dt.timezone.utc)
+    from monitor_football import espn_leads
+    report["espn_leads"] = espn_leads(cached, now)
+    print("Fresh ESPN broadcast leads:", len(report["espn_leads"]))
     if report["status"]=="ok":
         report["licensed_viewing_guide"]=licensed_viewing_guide(cached.get("matches",[]),
             read_json(ROOT/"reports/broadcast_provider_trial.json"),now)

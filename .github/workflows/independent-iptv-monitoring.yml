@@ -7,6 +7,7 @@ on:
       - 'scripts/independent_monitor_report.py'
       - 'scripts/archive_monitoring.py'
       - 'scripts/monitor_football.py'
+      - 'scripts/workflow_health.py'
       - 'scripts/fixture_guide.py'
       - 'config/fixture_listings.json'
   workflow_dispatch:
@@ -34,9 +35,11 @@ jobs:
       - name: Collect IPTV execution evidence
         run: |
           mkdir -p monitoring
-          for workflow in probe_streams.yml vod_refresh.yml; do
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs?branch=main&per_page=100" \
+            --jq '[.workflow_runs[] | {id,name,path,event,status,conclusion,created_at,updated_at,html_url}]' > monitoring/recent.json
+          for workflow in probe_streams.yml vod_refresh.yml football-fixtures.yml football-event-review.yml broadcast-provider-trial.yml independent-iptv-monitoring.yml; do
             gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$workflow/runs?branch=main&per_page=15" \
-              --jq '[.workflow_runs[] | {id,event,status,conclusion,created_at,updated_at,html_url}]' \
+              --jq '[.workflow_runs[] | {id,name,event,status,conclusion,created_at,updated_at,html_url}]' \
               > "monitoring/${workflow%.yml}.json"
           done
           {
@@ -89,7 +92,7 @@ jobs:
             monitoring/football-guide.md
           retention-days: 7
           if-no-files-found: error
-      - name: File new scheduled execution alerts
+      - name: File new workflow alerts
         run: |
           jq -c '.alerts[]' monitoring/iptv-execution.json | while IFS= read -r alert; do
             key=$(jq -r '.key' <<< "$alert")

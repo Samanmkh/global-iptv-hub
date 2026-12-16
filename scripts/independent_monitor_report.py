@@ -4,8 +4,6 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 OUTPUT = Path("monitoring")
-SCHEDULES = {"probe_streams": ("Probe streams", 2), "vod_refresh": ("Refresh VOD catalog", 6)}
-FAILURES = {"failure", "timed_out", "cancelled", "action_required", "startup_failure"}
 
 
 def read(name):
@@ -18,28 +16,8 @@ def write(name, payload):
 
 
 def execution_report(now):
-    findings = []
-    alerts = []
-    for key, (name, hours) in SCHEDULES.items():
-        runs = read(f"{key}.json") or []
-        scheduled = next((run for run in runs if run["event"] == "schedule"), None)
-        dispatch = next((run for run in runs if run["event"] == "workflow_dispatch"), None)
-        for run in (scheduled, dispatch):
-            if run:
-                findings.append(dict(run, key=f"{key}:{run['id']}", workflow=name))
-        if scheduled is None:
-            continue
-        run_id = scheduled["id"]
-        if scheduled.get("conclusion") in FAILURES:
-            alerts.append({"key": f"{key}-failure-{run_id}", "workflow": name,
-                           "message": f"Scheduled run ended with {scheduled['conclusion']}.",
-                           "url": scheduled["html_url"]})
-        started = datetime.fromisoformat(scheduled["created_at"])
-        if now - started > timedelta(hours=hours, minutes=90):
-            alerts.append({"key": f"{key}-late-after-{run_id}", "workflow": name,
-                           "message": "Latest visible scheduled run is past the configured interval plus 90 minutes.",
-                           "url": scheduled["html_url"]})
-    return findings, alerts
+    from workflow_health import summarize
+    return summarize(read, now)
 
 
 from monitor_football import supplement, timestamp, fetch_provider
@@ -83,7 +61,7 @@ def main():
     except (OSError, TypeError, ValueError, KeyError, AttributeError) as exc:
         context["refresh_error"] = type(exc).__name__
     context.setdefault("selected", "cached_or_unavailable")
-    write("football-status.json", context)
+
     guide = review.get("licensed_viewing_guide") or {}
     generated = guide.get("generated")
     fresh = False
@@ -106,6 +84,12 @@ def main():
     path = Path(__file__).resolve().parents[1] / "data/monitoring/football.json"
     curated = json.loads(path.read_text())["findings"] if path.exists() else []
     supplement(report, now, fixture, curated, payload=payload)
+    context["live_provider"] = report.get("fallback_status","unknown")
+    context["provider_time"] = report.get("fallback_generated")
+    context["usable_sources"] = report["by_source"]
+    if not fresh and context["selected"] != "inline":
+        context["selected"] = "fixture_and_curated" if report["findings"] else "unavailable"
+    write("football-status.json", context)
     from fixture_guide import write_guide
     write_guide(path.parents[2], OUTPUT, fixture, curated, report, now)
     print("Football evidence:", report["by_source"], "fallback:", report.get("fallback_status"))
