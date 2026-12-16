@@ -14,15 +14,27 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: bash scripts/ensure_ffmpeg.sh
-      - name: Inspect original film records
+      - name: Inspect named open film records and public MP4 metadata
         run: |
           python3 - <<'PY'
-          import json, sys, time, re
+          import json, sys, re, time
           sys.path.insert(0,"scripts")
-          from probe_vod import probe
-          for key,url in [["CaminandesLlamigos","https://archive.org/download/CaminandesLlamigos/Caminandes_%20Llamigos-1080p.mp4"],["wing_it","https://archive.org/download/wing_it/wing_it.mp4"],["CosmosLaundromatFirstCycle","https://archive.org/download/CosmosLaundromatFirstCycle/Cosmos%20Laundromat%20-%20First%20Cycle%20%281080p%29.mp4"],["spring_blenderopenmovie","https://archive.org/download/spring_blenderopenmovie/Spring%20-%20Blender%20Open%20Movie%20-%20YouTube.mp4"],["sprite-fright-2021","https://archive.org/download/sprite-fright-2021/Sprite%20Fright%20%282021%29.mp4"]]:
-              result=probe({"url":url})
-              print("OPEN",key,json.dumps({k:v for k,v in result.items() if k!="checks"}))
-              time.sleep(3)
+          from discover_vod import fetch_page
+          from vod_metadata import fetch,extract
+          for title in ["Tears of Steel","Sintel","Elephants Dream","Charge Blender","Agent 327","Coffee Run Blender","Hero Blender","The Daily Dweebs","The Last Night Blender"]:
+              try:
+                  query="mediatype:movies AND "+" AND ".join("title:"+x for x in title.split() if x not in ["of","The"])
+                  docs,_=fetch_page(query,1,"downloads desc")
+                  ids=[d["identifier"] for d in docs if re.fullmatch(r"[A-Za-z0-9_.-]{1,72}",d.get("identifier","")) and not re.search("trailer|teaser|music|review|soundtrack|tutorial|radio|behind|making|preview|promo|subtitles|podcast",d.get("title",""),re.I)]
+                  print("FOUND",title,ids[:9])
+                  for key in ids[:3]:
+                      try:
+                          time.sleep(.6)
+                          data=fetch(key)
+                          meta=data["metadata"]
+                          files=[(f["name"],f.get("height"),f.get("length"),f.get("source")) for f in extract(data)["files"] if f["name"].lower().endswith(".mp4")]
+                          if files: print("OPEN",key,json.dumps([str(meta.get(n))[:65] for n in ("title","creator","date","licenseurl")]+[files[:3]]))
+                      except (ValueError,TypeError,KeyError,OSError) as e: print("SKIP",key,type(e).__name__)
+              except Exception as e: print("FOUND",title,type(e).__name__)
+              time.sleep(1)
           PY
