@@ -15,6 +15,8 @@ https://886bd3fbc782459f8de7555d32d7e9ce.mediatailor.us-west-2.amazonaws.com/v1/
 https://e7c8f7d5.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWdiX1JlZEJ1bGxUVi0xX0hMUw/playlist.m3u8
 #EXTINF:-1 tvg-id="566e28ac643b3f10e3cc26dc2cd674cf5d269eaf6c2373168a92e6780a39ccb5" group-title="Brazil - Sports",ge TV [566e28ac]
 https://amg00716-globo-amg00716c1-tcl-br-9495.playouts.now.amagi.tv/playlist.m3u8
+#EXTINF:-1 tvg-id="7b5b3615f7ef1939cb76acc355e7fe4e7f05bc37cc2109400cc92243812729ff" group-title="Canada - General",Doyel TV [7b5b3615]
+https://3d46w.doyeltv.com/memfs/aa3aa6f7-ec12-41a2-8183-a891e157bbf8.m3u8
 #EXTINF:-1 tvg-id="1d5fa285472aeb387a1edfe5a856448b072714deb59b3ea189ed5c4154d24cb1" group-title="Canada - General",Gusto TV [1d5fa285]
 https://563f72af.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWV1X0d1c3RvVFZfSExT/playlist.m3u8
 #EXTINF:-1 tvg-id="223b5048fc077037002a79f1f764862287b354461bcf4c0c272e66b77535d130" group-title="Canada - Music",Stingray Everything '80s [223b5048]
@@ -113,8 +115,6 @@ https://ncdn.telewebion.ir/aftab/live/playlist.m3u8
 https://live2.alalam.ir/live/Alalam/index.m3u8
 #EXTINF:-1 tvg-id="cce92f3f1c234a2761a29daad2c3f91f558af37bd715698771770a2b1f3adeff" group-title="Iran - IRIB",Al Alam [cce92f3f]
 https://live2.alalam.ir/alalam.m3u8
-#EXTINF:-1 tvg-id="3ebdb7b62a40ca5dcb0ae2e7f6db803913090129d16e3285b7726ada32fbe7f4" group-title="Iran - IRIB",Al-Kawthar TV [3ebdb7b6]
-https://live-aburayhan1111.telewebion.ir/na/kawthar/live/576p/index.m3u8
 #EXTINF:-1 tvg-id="371363f545fc277a42316cf0cc2dc31a372e70459d317e8f55a1a453b3fa3a3a" group-title="Iran - IRIB",Alborz TV [371363f5]
 https://ncdn.telewebion.ir/alborz/live/playlist.m3u8
 #EXTINF:-1 tvg-id="90438bebee8c49d034d3070b53bb030d2176fe0aa4b2bfedfa8b5be45fcbad3a" group-title="Iran - IRIB",Alborz TV [90438beb]
@@ -295,8 +295,6 @@ https://live-aburayhan1105.telewebion.ir/ek/tabarestan/live/576p/index.m3u8
 https://live-aburayhan1105.telewebion.ir/ek/hdtest/live/1080p/index.m3u8
 #EXTINF:-1 tvg-id="34f566b3fdf0db5080897627076873afc476120dd79345a604b222ecf24995fa" group-title="Iran - IRIB",Tamasha [34f566b3]
 https://ncdn.telewebion.ir/hdtest/live/playlist.m3u8
-#EXTINF:-1 tvg-id="782e8049a0b24700dc0f768d290c6b1160775ec220772cd662a3a422b7a678ba" group-title="Iran - IRIB",Tehran TV [782e8049]
-https://ncdn.telewebion.ir/tehran/live/playlist.m3u8
 #EXTINF:-1 tvg-id="7cc6d42089a3df8991d86488e085f9afdd07e7bcf1103d4578d64a4dcfc78078" group-title="Iran - IRIB",Tehran TV [7cc6d420]
 https://live-aburayhan1108.telewebion.ir/ek/tehran/live/1080p/index.m3u8
 #EXTINF:-1 tvg-id="029fc75ab8d63e3f10788555851be5d4b46b46679065aca01e89b672c67fad5b" group-title="Iran - IRIB",Telewebion Sport 2 [029fc75a]
@@ -615,6 +613,10 @@ https://arenasportslovakia.ddns.net/hls/cetv2.m3u8
 https://gstv-gsshop.gsshop.com/gsshop_hd/gsshop_hd.stream/playlist.m3u8
 #EXTINF:-1 tvg-id="58f6b2417ea9c22d041266ce111989dd8c62c70d8732a052a6e297a99152c7db" group-title="Spain - General",7TV [58f6b241]
 https://streaming004.gestec-video.com/hls/7TVCADIZ.m3u8
+#EXTINF:-1 tvg-id="7a2d8863aba7e927f718fd279ea9c527616b69415f071105fcceec9e10e0d196" group-title="Spain - General",7TV [7a2d8863]
+https://streaming004.gestec-video.com/hls/7TVCORDOBA.m3u8
+#EXTINF:-1 tvg-id="7c1f958661ac66c5c8d3d575268ad1d5b20ab3b081af9872f43394b212fe794d" group-title="Spain - General",7TV [7c1f9586]
+https://streaming004.gestec-video.com/hls/7TVMALAGA.m3u8
 #EXTINF:-1 tvg-id="47aebe02d284e58b644e0cd8a6737c59d8fa4f6d043b049856a551628d2fba7a" group-title="Spain - General",Ahora TV Tenerife [47aebe02]
 https://tv.mediacp.eu/hls/ahoratv/ahoratv.m3u8
 #EXTINF:-1 tvg-id="6aa8febe731095a880d1836c22f52dc693350ad8b235f2e41009001a68da3a7b" group-title="Spain - General",Alacanti TV [6aa8febe]
@@ -623,6 +625,8 @@ https://streaming01.gestec-video.com/hls/artequatreAlacanti.m3u8
 https://a-cdn.klowdtv.com/live3/amor_720p/playlist.m3u8
 #EXTINF:-1 tvg-id="47127c782ba1cb47b50aa5a4e6f533202cbf4960f2b01315a834609501358bc3" group-title="Syria - Sports",Prime [47127c78]
 https://cdn.bestream.io/prime/prime.m3u8
+#EXTINF:-1 tvg-id="108f9c9b7acb3ea17f06f62752431ac631f7670666be5e2abf02375e1f920d13" group-title="Test - Unidentified",Unknown 108f9c9b7a [108f9c9b]
+https://i.mjh.nz/.r/mood-1286.m3u8
 #EXTINF:-1 tvg-id="115fc04ea8fbf033fd6c0e3e40a3197d054f28db3f900dbd7391b98b43e5c32d" group-title="Test - Unidentified",Unknown 115fc04ea8 [115fc04e]
 https://mediamtx.elitelatrade.com/live/stream/main_stream.m3u8
 #EXTINF:-1 tvg-id="196818834949e104fe5e87aa2e475fe0a2affef2195a0065cddca5d454020030" group-title="Test - Unidentified",Unknown 1968188349 [19681883]
@@ -653,8 +657,6 @@ https://lotus.stingray.com/manifest/ose-347ads-montreal/samsungtvplus/master.m3u
 https://pulsehls.wns.live/hls/stream.m3u8
 #EXTINF:-1 tvg-id="9b4db1bcdde360c0782f1b06feec3a4ec3ebb79543b3a43a5ae8610d22d3d268" group-title="Test - Unidentified",Unknown 9b4db1bcdd [9b4db1bc]
 https://gatvhls.wns.live/hls/stream.m3u8
-#EXTINF:-1 tvg-id="b9e742b8fe50f65d19b5a671ccf14f4d72823e69d180b95934f2e7a938ad1b00" group-title="Test - Unidentified",Unknown b9e742b8fe [b9e742b8]
-https://live-aburayhan1107.telewebion.ir/ek/makran/live/1080p/index.m3u8
 #EXTINF:-1 tvg-id="c3ed93a64d28790f1f66e51f6606248128e173c18297c9c2340adb7feda864a9" group-title="Test - Unidentified",Unknown c3ed93a64d [c3ed93a6]
 https://podhls.persiana.live/hls/stream.m3u8
 #EXTINF:-1 tvg-id="d2d930ae8f0e483a9ac4bcdaa3334ed3eacb195b939868dfcc981f884ad2b470" group-title="Test - Unidentified",Unknown d2d930ae8f [d2d930ae]
@@ -697,6 +699,8 @@ https://wonder-samsung-uk.amagi.tv/playlist.m3u8
 https://mumbai-edge.smartplaytv.in/Moonbug/index.m3u8
 #EXTINF:-1 tvg-id="1c69301519fb03e68a5d3c04f1a072274ca1dc82ecda6a695d8fe15d26158678" group-title="United Kingdom - Music",iHypnosis TV [1c693015]
 https://tv.ihypnosis.org.uk/live/index.m3u8
+#EXTINF:-1 tvg-id="87f19b843f5c27a5a679018036a970fa4c5931c6bcb74606fcbccda631f4b3ba" group-title="United Kingdom - News",Afghanistan International [87f19b84]
+https://hls.afintl.com/hls/stream.m3u8
 #EXTINF:-1 tvg-id="28638e1978fa81226182f8c4038d690638270da1cd654b2011bfcde53b04cf1a" group-title="United Kingdom - Series",Don't Tell The Bride [28638e19]
 https://lds-donttellbride-samsunguk.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="28f49983ce6fce532f1f54becdb02c77a22c02205d29d29b28746797f672e320" group-title="United Kingdom - Series",Don't Tell The Bride [28f49983]
