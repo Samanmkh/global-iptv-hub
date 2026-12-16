@@ -30,6 +30,7 @@ jobs:
                   return r.read(limit)
           import re,html
           # Audit public player metadata without retaining query values or media.
+          from urllib.parse import parse_qs, quote
           index="https://www.livefarsi.com/live-tv/gem-tv.html"
           def page(url):
               return html.unescape(get(url,650000).decode(errors="replace").replace("\\/","/"))
@@ -37,13 +38,23 @@ jobs:
           pages=sorted(set(re.findall(r'/live-tv/(gem[-a-z0-9]+)\.html',homepage)) | {"gem-tv"})
           print("PAGE listings",pages)
           targets=[]
-          for slug in sorted(pages,key=lambda x:x not in ("gem-tv-sport","gem-usa"))[:28]:
+          for slug in sorted(pages & {"gem-drama","gem-onyx","gem-onyx-tv","gem-river","gem-rubix","gem-series","gem-tv"}):
               try:
                   live=homepage if slug=="gem-tv" else page(urljoin(index,slug+".html"))
                   seen=set()
                   for u in re.findall(r'https://[^"<> \x27]+',live):
                       link=urlsplit(u)
                       if not (link.hostname and ('m3u8' in u or 'hls' in link.hostname)): continue
+                      if link.netloc=="aparatchi-hls-proxy.mushtaba.workers.dev":
+                          # Only static public HLS names. Reject dynamic, unidentified or signed addresses.
+                          params=parse_qs(link.query)
+                          if set(params)=={"url"} and len(params["url"])==1:
+                              direct=params["url"][0]
+                              if re.fullmatch(r"https://gg\.hls2\.xyz/live/IR - GEM [a-zA-Z0-9 +_-]{1,26}/chunks\.m3u8",direct,re.I):
+                                  src=quote(direct,safe=":/")
+                                  if src not in dict(targets).values():
+                                      print("PAGE public",slug,src)
+                                      targets.append((slug,src))
                       key=(link.hostname, bool(link.query),bool(link.fragment),len(link.path),link.path.endswith('.m3u8'))
                       if key in seen: continue
                       seen.add(key)
