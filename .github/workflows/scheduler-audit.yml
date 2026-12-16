@@ -88,6 +88,18 @@ jobs:
                           gem = [x.rsplit(",",1)[-1].rsplit(" [",1)[0] for x in live if 'group-title="Iran - All"' in x and ",GEM " in x]
                           print("CHECK Iran-All GEM", len(gem), "distinct", len(set(gem)), "ordered", gem == sorted(gem,key=str.casefold))
                           print("CHECK GEM names", gem)
+                          targets=json.loads(Path("config/channel_expansion_targets.json").read_text())["groups"]
+                          wanted={n.casefold() for g in targets if g["priority"]=="P1" for n in g["names"]}
+                          labels=[x.rsplit(",",1)[-1].rsplit(" [",1)[0] for x in sports]
+                          hits=sorted({n for n in labels if n.casefold() in wanted})
+                          print("Football exact shortlist labels",hits)
+                          print("Football rechecks",sum('x-iptv-recheck="true"' in x for x in sports))
+                          for kind in ("movie","serie"):
+                              years=[int(x.split('tvg-year="',1)[1].split('"',1)[0]) for x in live
+                                     if x.startswith("#EXTINF") and 'tvg-type="'+kind+'"' in x]
+                              print("Release years",kind,len(years),"descending",years==sorted(years,reverse=True))
+                              if years!=sorted(years,reverse=True) or any(y>2026 for y in years):
+                                  bad.append(path)
                           print("SPORTS", len(sports), "HT Spor", sum(',HT Spor [' in x for x in sports),
                                 "Real Madrid", sum(',Real Madrid TV ' in x for x in sports),
                                 "GEM", sum(',GEM ' in x for x in live if x.startswith("#EXTINF")))
