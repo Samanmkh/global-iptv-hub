@@ -63,7 +63,9 @@ jobs:
                           expected, actual = links(origin), links(live)
                           print("PARITY", len(list(actual.elements())), sum(expected.values()), "missing", sum((expected-actual).values()), "extra", sum((actual-expected).values()), "same_lines", live == origin)
                           sports = [x for x in live if x.startswith("#EXTINF") and 'group-title="Football"' in x]
-                          print("CHECK Iran-All GEM", sum('group-title="Iran - All"' in x and ",GEM " in x for x in live))
+                          gem = [x.rsplit(",",1)[-1].rsplit(" [",1)[0] for x in live if 'group-title="Iran - All"' in x and ",GEM " in x]
+                          print("CHECK Iran-All GEM", len(gem), "distinct", len(set(gem)), "ordered", gem == sorted(gem,key=str.casefold))
+                          print("CHECK GEM names", gem)
                           print("SPORTS", len(sports), "HT Spor", sum(',HT Spor [' in x for x in sports),
                                 "Real Madrid", sum(',Real Madrid TV ' in x for x in sports),
                                 "GEM", sum(',GEM ' in x for x in live if x.startswith("#EXTINF")))

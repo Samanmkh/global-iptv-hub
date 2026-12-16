@@ -592,6 +592,46 @@
       "manifest_check": "public_media_playlist",
       "short_check": "decoded_with_warning",
       "check_run": 49739610748
+    },
+    {
+      "name": "GEM Series",
+      "url": "https://cp13.adabmedia.com/hls/live1/stream.m3u8",
+      "source": "https://github.com/mahvareh-online/mahvareh-online/blob/ba9cfd8b6458c1eb7aa55260f7120d464a73ee17/web/darknama-alt.m3u",
+      "manifest_check": "public_media_playlist",
+      "short_check": "decoded",
+      "check_run": 49743276249
+    },
+    {
+      "name": "GEM TV",
+      "url": "https://cp13.adabmedia.com/hls/live4/stream.m3u8",
+      "source": "https://github.com/mahvareh-online/mahvareh-online/blob/ba9cfd8b6458c1eb7aa55260f7120d464a73ee17/web/darknama-alt.m3u",
+      "manifest_check": "public_media_playlist",
+      "short_check": "decoded",
+      "check_run": 49743276249
+    },
+    {
+      "name": "GEM Rubix",
+      "url": "https://cp13.adabmedia.com/hls/RUB/stream.m3u8",
+      "source": "https://github.com/mahvareh-online/mahvareh-online/blob/ba9cfd8b6458c1eb7aa55260f7120d464a73ee17/web/darknama-alt.m3u",
+      "manifest_check": "public_media_playlist",
+      "short_check": "decoded",
+      "check_run": 49743276249
+    },
+    {
+      "name": "GEM River",
+      "url": "https://cp13.adabmedia.com/hls/RIV/stream.m3u8",
+      "source": "https://github.com/mahvareh-online/mahvareh-online/blob/ba9cfd8b6458c1eb7aa55260f7120d464a73ee17/web/darknama-alt.m3u",
+      "manifest_check": "public_media_playlist",
+      "short_check": "decoded",
+      "check_run": 49743276249
+    },
+    {
+      "name": "GEM Drama",
+      "url": "https://cp13.adabmedia.com/hls/drama/stream.m3u8",
+      "source": "https://github.com/mahvareh-online/mahvareh-online/blob/ba9cfd8b6458c1eb7aa55260f7120d464a73ee17/web/darknama-alt.m3u",
+      "manifest_check": "public_media_playlist",
+      "short_check": "decoded",
+      "check_run": 49743276249
     }
   ]
 }
