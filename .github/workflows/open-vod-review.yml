@@ -20,13 +20,9 @@ jobs:
           python3 - <<'PY'
           import json, sys, time, re
           sys.path.insert(0,"scripts")
-          from vod_metadata import fetch, extract
-          for key in ["CaminandesLlamigos","caminandes-3-llamigos","spring_blenderopenmovie","wing_it","CosmosLaundromatFirstCycle","cosmos-laundromat-first-cycle","sprite-fright-2021","sprite-fright-blender-open-movie"]:
-              try:
-                  data=fetch(key)
-                  meta=data["metadata"]
-                  files=[(f["name"],f.get("height"),f.get("length"),f.get("source")) for f in extract(data)["files"] if f["name"].lower().endswith(".mp4")]
-                  print("OPEN",key,json.dumps([str(meta.get(n))[:78] for n in ("title","creator","date","year","licenseurl")]+[files[:4]]))
-              except Exception as e: print("OPEN",key,type(e).__name__)
-              time.sleep(1)
+          from probe_vod import probe
+          for key,url in [["CaminandesLlamigos","https://archive.org/download/CaminandesLlamigos/Caminandes_%20Llamigos-1080p.mp4"],["wing_it","https://archive.org/download/wing_it/wing_it.mp4"],["CosmosLaundromatFirstCycle","https://archive.org/download/CosmosLaundromatFirstCycle/Cosmos%20Laundromat%20-%20First%20Cycle%20%281080p%29.mp4"],["spring_blenderopenmovie","https://archive.org/download/spring_blenderopenmovie/Spring%20-%20Blender%20Open%20Movie%20-%20YouTube.mp4"],["sprite-fright-2021","https://archive.org/download/sprite-fright-2021/Sprite%20Fright%20%282021%29.mp4"]]:
+              result=probe({"url":url})
+              print("OPEN",key,json.dumps({k:v for k,v in result.items() if k!="checks"}))
+              time.sleep(3)
           PY
