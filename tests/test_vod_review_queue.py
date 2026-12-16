@@ -37,7 +37,7 @@ class ReviewQueueTests(unittest.TestCase):
         a[key]["approved"]=False
         self.assertEqual(approved_due(h,a,now),[])
 
-    def test_feature_and_episode_reservations(self):
+    def test_only_long_films_and_episodes(self):
         now=datetime(2026,12,16,tzinfo=timezone.utc)
         items={}
         candidates={}
@@ -46,10 +46,10 @@ class ReviewQueueTests(unittest.TestCase):
             candidates[key]={"kind":"series_candidate" if i==14 else "movie_candidate"}
             items[key]={"status":"metadata_ok","title":"Example","year":2025 if i<14 else 2022,
                 "license_claim":"https://creativecommons.org/licenses/by/4.0/",
-                "files":[{"name":"film.mp4","size":9000000,"height":720,"length":3300 if i==15 else 180}]}
+                "files":[{"name":"film.mp4","size":9000000,"height":720,"length":3300 if i==15 else 1200 if i==14 else 180}]}
         items["ia:movie15"]["files"].append({"name":"film_trailer.mp4","size":5000000,"height":1080,"length":50})
         selected=choose(candidates,items,{},now,limit=6)
-        self.assertEqual(len(selected),6)
+        self.assertEqual(len(selected),2)
         self.assertEqual(sum(x["kind"]=="series_review" for x in selected),1)
         self.assertEqual([x["archive_id"] for x in selected if x["feature_hint"]],["ia:movie15"])
         self.assertTrue(all(x["url"].endswith("film.mp4") and not x["approved"] for x in selected))

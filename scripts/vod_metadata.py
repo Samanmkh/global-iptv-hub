@@ -60,14 +60,20 @@ def refresh(candidates,prior,fetcher=fetch,limit=LIMIT):
         return (now-datetime.fromisoformat(old["checked_at"])).total_seconds()>=7*86400
     from vod_review_queue import license_hint
     from vod_year_policy import release_year
-    eligible=[k for k in candidates if k.startswith("ia:") and due(k) and release_year(candidates[k].get("year"),now.year) is not None]
+    eligible=[k for k in candidates if k.startswith("ia:") and due(k) and release_year(candidates[k].get("year"),min(now.year,2026)) is not None]
     def rank(k):
-        return (-release_year(candidates[k]["year"],now.year),not license_hint(candidates[k].get("source_license")),k in items,items.get(k,{}).get("checked_at",""),k)
-    # Reserve a quarter for general discovery so missing license metadata is not ignored.
-    preferred=sorted((k for k in eligible if license_hint(candidates[k].get("source_license"))),key=rank)[:max(0,limit*3//4)]
-    chosen=set(preferred)
-    general=sorted((k for k in eligible if k not in chosen),key=lambda k:(rank(k)[0],not rank(k)[1],*rank(k)[2:]))
-    keys=preferred+general[:max(0,limit-len(preferred))]
+        return (-release_year(candidates[k]["year"],now.year),not license_hint(candidates[k].get("source_license")),not bool({"long_movie_candidate","long_series_candidate"} & set(candidates[k].get("discovered_categories",[]))),k in items,items.get(k,{}).get("checked_at",""),k)
+    # Reserve general discovery slots only among candidates from the same year.
+    keys=[]
+    for year in sorted({rank(k)[0] for k in eligible}):
+        room=limit-len(keys)
+        if room<=0:
+            break
+        pool=sorted((k for k in eligible if rank(k)[0]==year),key=rank)
+        preferred=[k for k in pool if not rank(k)[1]][:room-room//4]
+        picked=set(preferred)
+        rest=sorted((k for k in pool if k not in picked),key=lambda k:not rank(k)[1])
+        keys.extend(preferred+rest[:room-len(preferred)])
     ok=0
     for key in keys:
         try:

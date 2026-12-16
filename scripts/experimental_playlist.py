@@ -350,6 +350,18 @@ FOOTBALL_LINKS = {
 # Preserve the original placement, including adverse history in Test - Recheck.
 # Match the reviewed URL hash AND channel label wherever the source moves.
 REVIEWED_FOOTBALL = {
+    "566e28ac643b3f10e3cc26dc2cd674cf5d269eaf6c2373168a92e6780a39ccb5": "ge TV",
+    "1f20bde3c6c30abc6157969bede82f71321a8d1840c842b51263c103b67f3f0a": "KTV Sport Plus",
+    "2a1cdba3b9bdaba19ac2552465bb17241153a23a08950f7e80abb64136563d48": "TVR Sport",
+    "3b163a60f83c9eedf91c0b2ebf784233fca326a1b366c29a0ce4c5073b66ef05": "TVR Sport",
+    "c6cd888ceed6be566297408813d5fbe7b78486ad75c0bbc7ba4f7e2ff5b8a3ba": "ESPN",
+    "8880022041ee03a5f6f7d17543c5e88c2dd9ca6424534c5389851ac1db5f5a9f": "ESPN 3",
+    "4dd3439134154204356f938df8990228bd35f6dbb2e6753686e9009e68128c72": "ESPN 4",
+    "43aa0398bbb7ac92fa0faaa1a9dba67a76268086ac93a3de87953628d925c05d": "ge TV",
+    "6839b39a79da9c36794a83ce31f39c1dd09f2d9ecacfbf8ca3a29a6308f1e543": "Inter TV",
+    "4b437a3f9873095ce6e20a20e8b70aa9d0aec227e05969ce8b111784c1d95e08": "Jordan Sport",
+    "2757b44360a35916a6509ba9bd1d24c28d76d385e61598520cdb59157812fc13": "L'Equipe",
+    "af3f76d347fea794ec2490c55767135c3e733a7036dc7ce98de34d0af1267851": "Sharjah Sports",
     "21a7974f76800aa9294b5f14002d263c4812fd873c76601a13861fbea3de9042": "Bahrain Sports 1",
     "2c634ea2e6e0c1b92e53ac880b55234b3e2fac77ad204535f71a113078b37663": "Bahrain Sports 2",
     "a473fc40570f020281b0ebf7e7f7fde5a2ed72e1634655e72a1a023b17a6f030": "Oman Sports TV",

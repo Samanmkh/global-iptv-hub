@@ -15,8 +15,12 @@ def render(rows,kind):
     for r in rows:
         if r.get("kind")!=kind or r.get("approved") is not True:
             continue
-        if release_year(r.get("year")) is None or r.get("test_clip") or not r.get("year_reference"):
+        if (release_year(r.get("year")) or 9999)>2026 or r.get("test_clip") or not r.get("year_reference"):
             continue
+        if "duration" in r:
+            low,high=(1200,10800) if kind=="serie" else (2400,18000)
+            if not isinstance(r["duration"],(float,int)) or not low<=r["duration"]<=high:
+                continue
         if not all(r.get(k) for k in ("id","title","rights_basis","source","url")):
             raise ValueError("Incomplete reviewed entry")
         u=urlsplit(r["url"])

@@ -25,6 +25,8 @@ def parse_items(docs, category='movie_candidate'):
             year=d.get("year"),language=d.get("language"))
     return result
 QUERIES={
+    "long_movie_candidate":'mediatype:movies AND licenseurl:[* TO *] AND (subject:"feature film" OR subject:"full movie" OR subject:"feature length") AND NOT title:(trailer OR teaser OR clip OR short)',
+    "long_series_candidate":'mediatype:movies AND licenseurl:[* TO *] AND (title:episode OR title:season OR subject:"television series") AND NOT title:(trailer OR teaser OR clip OR short)',
     "movie_candidate":"mediatype:movies AND collection:feature_films",
     "series_candidate":"mediatype:movies AND collection:classic_tv",
     "documentary_candidate":"mediatype:movies AND collection:documentary_films",
@@ -56,7 +58,7 @@ def refresh(prior,fetch=fetch_page):
     cursors=prior.setdefault("pages",{})
     report={}
     from vod_year_policy import release_year
-    current=datetime.now(timezone.utc).year
+    current=min(2026,datetime.now(timezone.utc).year)
     initial=len(old)
     successes=0
     for category,query in QUERIES.items():

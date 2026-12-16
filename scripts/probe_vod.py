@@ -82,12 +82,14 @@ def main():
         time.sleep(3)
         results[row["id"]]=result
         if result["success"]:
-            passed.append(row)
+            low,high=(1200,10800) if row["kind"]=="serie" else (2400,18000)
+            if low<=result.get("duration",0)<=high:
+                passed.append(row)
     # Retain previous successes only when the exact reviewed ID and URL remain approved.
     state_path=ROOT/"data/vod_last_good.json"
     previous=json.loads(state_path.read_text()) if state_path.exists() else {}
     current={r["id"]:r for r in rows if r.get("approved") is True}
-    retained=[current[k] for k,v in previous.items() if k in current and current[k]["url"]==v and k not in {r["id"] for r in passed}]
+    retained=[current[k] for k,v in previous.items() if k in current and not results[k].get("success") and current[k]["url"]==v and k not in {r["id"] for r in passed}]
     from vod_year_policy import release_year
     delivery=sorted((r for r in passed+retained if release_year(r.get("year")) is not None and not r.get("test_clip")),key=lambda r:(-release_year(r["year"]),r.get("series_id",""),r.get("season",0),r.get("episode",0),r["id"]))
     atomic_write(state_path,json.dumps({r["id"]:r["url"] for r in delivery},indent=2)+"\n")

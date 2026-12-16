@@ -58,7 +58,7 @@ def select(history, approvals, now):
                 fresh=timedelta(0)<=age<=timedelta(days=7)
             except (TypeError,ValueError,KeyError):
                 fresh=False
-            year=release_year(approval.get("year"),now.year)
+            year=release_year(approval.get("year"),min(2026,now.year))
             if year is None or not approval.get("year_reference"):
                 status="release_year_review_required"
             elif c.get("year") is not None and release_year(c["year"],now.year)!=year:
@@ -69,7 +69,7 @@ def select(history, approvals, now):
                 approval.get("kind")=="serie" and approval.get("series_id") and approval.get("series_title")
                 and type(approval.get("season")) is int and type(approval.get("episode")) is int
                 and 1<=approval["season"]<=99 and 1<=approval["episode"]<=999
-                and 20<=record["duration"]<=10800 and record.get("codec")=="h264" and record.get("audio_codec")=="aac"
+                and 1200<=record["duration"]<=10800 and record.get("codec")=="h264" and record.get("audio_codec")=="aac"
                 and (not c.get("episode_hint") or c["episode_hint"]=={"season":approval["season"],"episode":approval["episode"]})
             ):
                 status="episode_mapping_mismatch"
@@ -80,7 +80,7 @@ def select(history, approvals, now):
             else:
                 identity=("serie",approval["series_id"],approval["season"],approval["episode"]) if episode_mode else ("movie",approval["work_id"])
                 seen.add(identity)
-                row=dict(id=key,kind="serie" if episode_mode else "movie",title=approval["title"],url=url,source=c["source"],rights_basis=approval["rights_basis"],year=year,year_reference=approval["year_reference"],group="Series" if episode_mode else "Movies",approved=True)
+                row=dict(id=key,kind="serie" if episode_mode else "movie",title=approval["title"],url=url,source=c["source"],rights_basis=approval["rights_basis"],year=year,year_reference=approval["year_reference"],group="Series" if episode_mode else "Movies",approved=True,duration=record["duration"])
                 if episode_mode:
                     row.update({k:approval[k] for k in ("series_id","series_title","season","episode")})
                 selected.append(row)

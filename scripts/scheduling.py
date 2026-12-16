@@ -20,6 +20,22 @@ def persian_rank(row):
         return 0
     return 1
 
+def mark_international_targets(rows, inventory, groups):
+    """Prioritize resolved, exact display names for testing only."""
+    targets = {name.casefold() for group in groups if group["priority"] == "P1"
+               for name in group["names"] if name not in {"HT Spor", "Tivibu Spor"}}
+    targets.update({"espn", "espn 3", "espn 4", "l’équipe", "l'équipe",
+                    "bein sports 1 english", "bein sports 2 english", "bein sports 3 english"})
+    wanted = {(item["channel_id"], digest) for item in inventory
+              if item.get("channel_id") and item.get("country") != "TR"
+              and (item.get("name") or "").strip().casefold() in targets
+              for digest in item["streams"]}
+    import hashlib
+    for row in rows:
+        if row.get("priority") != "P0" and (row.get("channel_id"), hashlib.sha256(row["url"].encode()).hexdigest()) in wanted:
+            row.update(priority="P1", international_target=True)
+
+
 def plan(rows, history, limit, now=None, recent_media=None):
     now=now or datetime.now(timezone.utc)
     recent_media=recent_media or set()
@@ -73,7 +89,9 @@ def plan(rows, history, limit, now=None, recent_media=None):
     # Reuse unused Persian discovery capacity for due Persian retries.
     take(sorted((r for r in bad if r.get("priority")=="P0"),key=persian_rank),min(limit//10,max(0,limit//4-(len(selected)-before))) if fresh else max(0,limit//4-(len(selected)-before)))
     before=len(selected)
-    take([r for r in fresh if r.get("priority")=="P1"],limit//4)
+    # Use part of the existing sports budget, retaining cooldowns and host caps.
+    take([r for r in fresh + bad if r.get("priority")=="P1" and r.get("international_target")],limit//8)
+    take([r for r in fresh if r.get("priority")=="P1"],limit//4-(len(selected)-before))
     sports_retries = sorted(
         (r for r in bad if r.get("priority") == "P1"),
         key=lambda r: (not bool(history[r["id"]].get("successes")), history[r["id"]]["checked_at"]),

@@ -52,10 +52,10 @@ def choose(candidates,items,history,now,limit=LIMIT):
         if not license_hint(item.get("license_claim")):
             continue
         candidate=candidates.get(key,{})
-        year=release_year(item.get("year"),now.year)
+        year=release_year(item.get("year"),min(now.year,2026))
         if year is None or (candidate.get("year") is not None and release_year(candidate.get("year"),now.year)!=year):
             continue
-        is_series=bool({"series_candidate","open_series_candidate"} & set(candidate.get("discovered_categories",[]) + [candidate.get("kind")]))
+        is_series=bool({"series_candidate","open_series_candidate","long_series_candidate"} & set(candidate.get("discovered_categories",[]) + [candidate.get("kind")]))
         title=item.get("title") or candidate.get("title")
         if not isinstance(title,str) or not title.strip():
             continue
@@ -78,11 +78,14 @@ def choose(candidates,items,history,now,limit=LIMIT):
             if SERIES_EXCLUDE.search(name.replace("_"," ")):
                 continue
             seconds=duration_hint(f.get("length"))
+            low,high=(1200,10800) if is_series else (2400,18000)
+            if seconds is not None and not low<=seconds<=high:
+                continue
             feature=not is_series and seconds is not None and 2400<=seconds<=18000
-            files.append((feature,height,size,name,seconds or 0))
+            files.append((seconds is not None,feature,height,size,name,seconds or 0))
         if not files:
             continue
-        feature,_,_,name,seconds=max(files)
+        _,feature,_,_,name,seconds=max(files)
         url="https://archive.org/download/"+quote(key[3:],safe="")+"/"+quote(name,safe="/")
         ident=hashlib.sha256(url.encode()).hexdigest()
         old=history.get(ident,{})
@@ -99,11 +102,18 @@ def choose(candidates,items,history,now,limit=LIMIT):
                         episode_hint=episode_hint(title,key,name) if is_series else None))
     out.sort(key=lambda r:(-r["year"],r["id"] in history,history.get(r["id"],{}).get("checked_at",""),r["id"]))
     cap=max(0,min(limit,LIMIT))
-    series=sorted((r for r in out if r["kind"]=="series_review"),key=lambda r:(-r["year"],series_rank(r)))[:cap//3]
-    features=[r for r in out if r["feature_hint"]][:cap//3]
-    reserved=series+features
-    used={r["id"] for r in reserved}
-    return reserved+[r for r in out if r["id"] not in used][:cap-len(reserved)]
+    # Prefer known lengths within each year. Interleave both formats on ties.
+    selected=[]
+    for year in sorted({r["year"] for r in out},reverse=True):
+        for known in (True,False):
+            pool=[r for r in out if r["year"]==year and (r["duration_hint"] is not None)==known]
+            films=[r for r in pool if r["kind"]=="movie"]
+            shows=sorted((r for r in pool if r["kind"]=="series_review"),key=series_rank)
+            for i in range(max(len(films),len(shows))):
+                selected.extend(films[i:i+1]+shows[i:i+1])
+                if len(selected)>=cap:
+                    return selected[:cap]
+    return selected[:cap]
 
 def approved_due(history, approvals, now, limit=RECHECK_LIMIT):
     rows=[]
@@ -133,6 +143,7 @@ def main():
     renew=approved_due(history,approvals,now)
     renewal_ids={r["id"] for r in renew}
     queue=renew+[r for r in choose(candidates,items,history,now) if r["id"] not in renewal_ids][:LIMIT-len(renew)]
+    queue.sort(key=lambda r:-int(r.get("year") or approvals.get(r["id"],{}).get("year") or 0))
     passed=0
     for row in queue:
         result=probe(row)

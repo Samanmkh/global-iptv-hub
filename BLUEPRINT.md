@@ -1,6 +1,14 @@
 # Global IPTV Hub — Project Blueprint
 **Design checkpoint · 16 December 2026 · Experimental**
 
+## International football and long-form viewing · 17 December 2026 · Istanbul
+
+Owner preference: prioritize the international football shortlist over further Turkish additions. Football now has 53 distinct URLs (41 plus 12 exact existing cross-listings). Inter TV, L'Equipe, ESPN, ESPN 3, ESPN 4, Jordan Sport, Sharjah Sports and one ge TV retain recheck flags. The other ge TV, KTV Sport Plus and both TVR Sport rows retain existing status. This changes navigation only. ESPN variants are not evidence for Premium or Deportes. Expanded the P1 target list with six Albanian labels. Resolved name and stream matches get first consideration for up to half the sports discovery allocation, preserving cooldowns and host limits.
+
+VOD discovery now also searches licensed metadata for feature and episodic titles. Check the latest eligible release year first from 2026 down to the existing 2000 floor. Within a year prefer known long durations and interleave formats. Operational minimums are 40 minutes per film and 20 per episode. Missing lengths can enter technical measurement only. Publication still requires measured runtime, release evidence, rights and identity. All 13 short pilots are inactive with metadata retained, leaving header-only VOD exports until qualifying entries pass. The two test clips remain internal. The SS IPTV address is unchanged.
+
+Local checks: 59 tests passed. Parsed 4,884 live rows and 53 unique Football URLs. Re-merging the empty VOD list changes nothing. Existing metadata alone yielded two 2022 episode leads before new discovery. Check CI, delivery, the next Probe and VOD refresh before claiming playback.
+
 ## Fixture listings and VOD date checks · 17 December 2026 · Istanbul
 
 Added TRT 1 for Red Star Belgrade vs Trabzonspor and Movistar for four Copa del Rey fixtures in config/fixture_listings.json. Local rendering with the five fixture records and current Football labels matched TRT 1 [2dfdb9c7] only. Postponement suppressed the mapping. The official schedules linked in the configuration do not verify stream access during a match.

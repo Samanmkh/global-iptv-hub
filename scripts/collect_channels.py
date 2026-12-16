@@ -207,6 +207,9 @@ def main():
             meta["priority"]=inventory[meta["inventory_key"]]["priority"]
         probe_records.sort(key=lambda pair:pair[1]["priority"])
         candidates=select_probe_candidates(probe_records,rules,existing,limit=None,automatic=True)
+        from scheduling import mark_international_targets
+        groups=json.loads((ROOT/"config/channel_expansion_targets.json").read_text())["groups"]
+        mark_international_targets(candidates, inventory.values(), groups)
         monitor_candidates, matched_findings = load_football_monitor()
         known_urls = {row["url"] for row in candidates + existing}
         new_monitor_candidates = [row for row in monitor_candidates if row["url"] not in known_urls]

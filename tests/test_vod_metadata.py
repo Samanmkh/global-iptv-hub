@@ -46,9 +46,9 @@ class VODMetadataTests(unittest.TestCase):
             self.assertIsNone(extract({"metadata":row},2021)["year"])
         self.assertIsNone(extract({"metadata":{"date":"1999"}},1999)["year"])
 
-    def test_open_claims_are_not_starved_by_newer_unlicensed_items(self):
+    def test_newer_year_precedes_older_license_hint(self):
         candidates={f"ia:a{i}":{"year":2026} for i in range(8)}
         candidates["ia:open"]={"year":2023,"source_license":"https://creativecommons.org/licenses/by/4.0/"}
         out=refresh(candidates,{},lambda key:{"metadata":{"date":"2023-06-03"}},limit=4)
-        self.assertEqual(out["items"]["ia:open"]["year"],2023)
+        self.assertNotIn("ia:open",out["items"])
         self.assertEqual(out["last_report"]["attempted"],4)
