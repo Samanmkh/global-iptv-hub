@@ -20,7 +20,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          for name in probe_streams vod_refresh football-fixtures football-event-review broadcast-provider-trial independent-iptv-monitoring; do
+          for name in probe_streams vod_refresh football-fixtures football-event-review broadcast-provider-trial independent-iptv-monitoring schedule-recovery; do
             echo "HISTORY $name"
             gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$name.yml" --jq '.state'
             gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$name.yml/runs?branch=main&per_page=100" --jq '.workflow_runs[] | [.id,.event,.created_at,.updated_at,(.conclusion // .status)] | @tsv'
@@ -62,6 +62,13 @@ jobs:
                           live = rows(data)
                           expected, actual = links(origin), links(live)
                           print("PARITY", len(list(actual.elements())), sum(expected.values()), "missing", sum((expected-actual).values()), "extra", sum((actual-expected).values()), "same_lines", live == origin)
+                          import json
+                          progress = json.loads(Path("data/progress.json").read_text())
+                          vod = links(rows(Path("vod-test.m3u").read_bytes()))
+                          print("CHECK persisted probe", progress.get("run_id"), "tested", progress.get("tested_this_run"), "passed", progress.get("successful_this_run"))
+                          print("CHECK VOD", sum(vod.values()), "missing at origin", sum((vod-expected).values()), "missing in player", sum((vod-actual).values()))
+                          if expected != actual or live != origin or vod - expected:
+                              print("::warning::Delivery or VOD parity mismatch. Check cache and commit timestamps.")
                           sports = [x for x in live if x.startswith("#EXTINF") and 'group-title="Football"' in x]
                           gem = [x.rsplit(",",1)[-1].rsplit(" [",1)[0] for x in live if 'group-title="Iran - All"' in x and ",GEM " in x]
                           print("CHECK Iran-All GEM", len(gem), "distinct", len(set(gem)), "ordered", gem == sorted(gem,key=str.casefold))
