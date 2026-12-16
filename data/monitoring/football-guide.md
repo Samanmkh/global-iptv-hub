@@ -4,7 +4,7 @@ Fixture snapshot 2026-12-16 20:57 Istanbul
 
 Click a listing for evidence. Times follow the fixture feed. Leads and provider listings are provisional. Folder labels identify candidates only. Access, commentary and actual match playback are unverified. A dash means no reviewed mapping.
 
-Timezone Football status: stale. Fresh ESPN broadcast leads: 10. Unspecified means no territory was supplied.
+Timezone Football status: stale. Fresh ESPN broadcast leads: 12. Unspecified means no territory was supplied.
 
 ## Upcoming and ongoing
 
@@ -23,8 +23,8 @@ Timezone Football status: stale. Fresh ESPN broadcast leads: 10. Unspecified mea
 | 17 Dec 14:30 | Iran Persian Gulf Pro League | Tractor – Nassaji Mazandaran | [IR · IRIB Varzesh (fan report, time conflict)](https://t.me/s/tractorfc_official/129401)<br>[IR · Sahand TV (fan report, time conflict)](https://t.me/s/tractorfc_official/129401) | Iran - IRIB / Sahand TV [cef0f55e]<br>Iran - IRIB / Sahand TV [d7764873]<br>Iran - IRIB / Varzesh TV [67c35ec6] (recheck)<br>Iran - IRIB / Varzesh TV [863c952a] |
 | 17 Dec 17:45 | Saudi Pro League | Al Riyadh – Al Ittihad | — | — |
 | 17 Dec 19:00 | Saudi Pro League | Al Hilal – Abha | — | — |
-| 17 Dec 21:00 | Copa del Rey | Cádiz – Sporting Gijón | — | — |
-| 17 Dec 21:00 | Copa del Rey | FC Andorra – Tenerife | — | — |
+| 17 Dec 21:00 | Copa del Rey | Cádiz – Sporting Gijón | [Unspecified · ESPN+ (provider)](https://www.espn.com/soccer/match/_/gameId/401938068) | — |
+| 17 Dec 21:00 | Copa del Rey | FC Andorra – Tenerife | [Unspecified · ESPN+ (provider)](https://www.espn.com/soccer/match/_/gameId/401938073) | — |
 | 17 Dec 23:00 | UEFA Conference League | Universitatea Craiova – F.C. København | — | — |
 | 17 Dec 23:00 | UEFA Conference League | Braga – Egnatia | — | — |
 | 17 Dec 23:00 | UEFA Conference League | CSKA Sofia – FC Thun | — | — |
