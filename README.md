@@ -1,5 +1,7 @@
 # Global IPTV Hub
 
+Refresh the current SS IPTV list to see TR Sport, four Football shortcuts and [five additional open films and episodes with credits](OPEN_FILMS.md). See [current playback and test status](CURRENT_STATE.md).
+
 The [automation status](CURRENT_STATE.md) includes recovery schedules, conflict handling and [football source freshness](data/monitoring/football-guide.md).
 
 ## GEM expansion · 16 December 2026 · LG playback confirmed

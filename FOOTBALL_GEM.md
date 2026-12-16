@@ -1,5 +1,15 @@
 # Football and GEM · 16 December 2026
 
+## Football and open films · 16 December 2026, 15:44 Istanbul
+
+Commit 68ab7f9f added TR Sport (Italy) to Football and linked four existing streams there by exact name and URL hash. TRT 1 keeps its Turkish placement. Bahrain Sports 1, Bahrain Sports 2 and Oman Sports TV retain their recheck indicators. All five passed [three-segment sampling](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49798979036). Match coverage and sustained LG playback remain unconfirmed. The [GEM Series +](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49798057467) and [Drama +](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49798735113) attempts timed out. The original 18 GEM entries remain in Iran - All.
+
+[Open films and attribution](OPEN_FILMS.md) covers three short films, Caminandes episode 3 and the Cosmos Laundromat pilot. All five passed [start and midpoint checks](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49798515316). They came from individual catalog review. None of the 90 newly discovered IDs in VOD #51 were among the 40 metadata checks. All 40 lacked an explicit year in the details response. The next refresh prioritizes recognized open license claims for up to 30 of 40 slots, reserving general discovery capacity. Only a valid item date agreeing with the index may fill a missing year for technical review. Publication still needs separate evidence.
+
+[SS IPTV delivery](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49799436828) matched all 4,648 entries, including 41 Football memberships, four Open Movies and four Open Series entries. Verify on LG and check the next VOD refresh for year and license coverage.
+
+[Project checks](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49799436856) passed 291 tests. [Monitor #32](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49799436865) archived zero new execution alerts. Older counts below are historical.
+
 ## GEM expansion · 16 December 2026 · LG playback confirmed
 
 Refresh the current SS IPTV list and open **Iran - All**. Added GEM Drama, GEM River, GEM Rubix, GEM Series and GEM TV from the [public catalog](https://github.com/mahvareh-online/mahvareh-online/blob/ba9cfd8b6458c1eb7aa55260f7120d464a73ee17/web/darknama-alt.m3u). The group now has 67 rows including 18 GEM labels. The owner confirmed these five after the first 13. All 18 [delivered GEM entries](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49743775757) have [LG webOS / SS IPTV playback observations](data/tv_observations.json). Duration was not measured. No changes to the stable list or subscription settings.
