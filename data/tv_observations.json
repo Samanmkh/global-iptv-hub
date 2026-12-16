@@ -449,9 +449,16 @@
     },
     "2dfdb9c79c960858501e382884a0739527d38484c3f44b7d1086f4711dd22863": {
       "name": "TRT 1",
-      "date": "2026-12-13",
+      "date": "2026-12-16",
       "status": "played",
-      "confirmation": "inferred_from_owner_list_of_all_failures"
+      "confirmation": "owner_confirmed_latest_batch",
+      "device": "LG webOS / SS IPTV",
+      "previous_observation": {
+        "name": "TRT 1",
+        "date": "2026-12-13",
+        "status": "played",
+        "confirmation": "inferred_from_owner_list_of_all_failures"
+      }
     },
     "9f820afbfde94f4a89a50521ea52dbea4b28ad8f69c72be95faa920906748b3c": {
       "name": "TRT 2",
@@ -794,6 +801,91 @@
       "status": "played",
       "confirmation": "owner_confirmed_latest_batch",
       "device": "LG webOS / SS IPTV"
+    },
+    "21a7974f76800aa9294b5f14002d263c4812fd873c76601a13861fbea3de9042": {
+      "name": "Bahrain Sports 1",
+      "date": "2026-12-16",
+      "status": "played",
+      "confirmation": "owner_confirmed_latest_batch",
+      "device": "LG webOS / SS IPTV"
+    },
+    "2c634ea2e6e0c1b92e53ac880b55234b3e2fac77ad204535f71a113078b37663": {
+      "name": "Bahrain Sports 2",
+      "date": "2026-12-16",
+      "status": "played",
+      "confirmation": "owner_confirmed_latest_batch",
+      "device": "LG webOS / SS IPTV"
+    },
+    "a473fc40570f020281b0ebf7e7f7fde5a2ed72e1634655e72a1a023b17a6f030": {
+      "name": "Oman Sports TV",
+      "date": "2026-12-16",
+      "status": "played",
+      "confirmation": "owner_confirmed_latest_batch",
+      "device": "LG webOS / SS IPTV"
+    },
+    "17dc0c11e481f1c0eef55662cc34371b3d2df4003807153653a1df76c3203ae0": {
+      "name": "TR Sport",
+      "date": "2026-12-16",
+      "status": "played",
+      "confirmation": "owner_confirmed_latest_batch",
+      "device": "LG webOS / SS IPTV"
+    }
+  },
+  "lg_vod_observations": {
+    "6f9348c2ae3f7d29ac5ac971d029c9a09e5833c61f08eed30b1439eb0db5529a": {
+      "id": "caminandes-archive-3",
+      "title": "Llamigos",
+      "date": "2026-12-16",
+      "status": "played",
+      "confirmation": "owner_confirmed_latest_batch",
+      "device": "LG webOS / SS IPTV",
+      "display": "confirmed",
+      "seek_forward": true,
+      "seek_backward": true
+    },
+    "07e13cc0897ec3c89bfc2d03bce11f4904b509b1264e550a022d36fa4d1f4b13": {
+      "id": "wing-it-2023",
+      "title": "Wing It! (2023)",
+      "date": "2026-12-16",
+      "status": "played",
+      "confirmation": "owner_confirmed_latest_batch",
+      "device": "LG webOS / SS IPTV",
+      "display": "confirmed",
+      "seek_forward": true,
+      "seek_backward": true
+    },
+    "95171840c2aa9fe6793df1684f36f32037c5e6a8291b3a6ec66a08d09abb0f15": {
+      "id": "cosmos-laundromat-2015",
+      "title": "First Cycle",
+      "date": "2026-12-16",
+      "status": "played",
+      "confirmation": "owner_confirmed_latest_batch",
+      "device": "LG webOS / SS IPTV",
+      "display": "confirmed",
+      "seek_forward": true,
+      "seek_backward": true
+    },
+    "b72c28e82392f443a14779c4d31e7b3f8ec7b9a39cb5152af297159559179458": {
+      "id": "spring-2019",
+      "title": "Spring (2019)",
+      "date": "2026-12-16",
+      "status": "played",
+      "confirmation": "owner_confirmed_latest_batch",
+      "device": "LG webOS / SS IPTV",
+      "display": "confirmed",
+      "seek_forward": true,
+      "seek_backward": true
+    },
+    "b4d0122a206dff0085b99f981210e094ebf17fc4af3eab237c15a3e68360b2f0": {
+      "id": "sprite-fright-2021",
+      "title": "Sprite Fright (2021)",
+      "date": "2026-12-16",
+      "status": "played",
+      "confirmation": "owner_confirmed_latest_batch",
+      "device": "LG webOS / SS IPTV",
+      "display": "confirmed",
+      "seek_forward": true,
+      "seek_backward": true
     }
   }
 }
