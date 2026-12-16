@@ -1170,6 +1170,19 @@
       "evidence": "https://github.com/Samanmkh/global-iptv-hub/actions?query=event%3Aschedule",
       "reason": "Main cron unchanged; filtered schedule history shows no newer Probe streams run since 2026-12-15T13:23:34Z. Permanent omission not established.",
       "progress_json_status": "latest snapshot run 49713758312"
+    },
+    {
+      "key": "vod:49731908096:pending",
+      "workflow": "Refresh VOD catalog",
+      "run_id": 49731908096,
+      "trigger": "schedule",
+      "status": "pending",
+      "conclusion": null,
+      "created_at": "2026-12-16T06:06:16Z",
+      "observed_at": "2026-12-16T06:10:31Z",
+      "evidence": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/49731908096",
+      "reason": "First newly observed scheduled VOD run since 2026-12-15T10:18:46Z; created before next cron slot 2026-12-16T06:37:00Z. Exact originating slot unknown; jobs list empty at observation. Shared concurrency group with active Probe streams, but cause of pending not established. Regular recovery not established.",
+      "progress_json_status": "not applicable to Live progress.json"
     }
   ],
   "persisted": {
