@@ -1,97 +1,95 @@
 {
-  "eligible": 14440,
+  "eligible": 14485,
   "tested_this_run": 100,
-  "successful_this_run": 65,
-  "new_this_run": 60,
-  "retries_this_run": 40,
-  "unseen_remaining": 6792,
-  "historical_tested": 7681,
-  "historical_ever_successful": 4559,
+  "successful_this_run": 64,
+  "new_this_run": 53,
+  "retries_this_run": 47,
+  "unseen_remaining": 6782,
+  "historical_tested": 7734,
+  "historical_ever_successful": 4603,
   "queue_by_priority": {
     "P0": {
       "eligible": 313,
       "unseen": 0,
-      "due": 48,
-      "deferred": 265,
+      "due": 41,
+      "deferred": 272,
       "selected": 17,
       "host_blocked": 0
     },
     "P1": {
-      "eligible": 526,
+      "eligible": 525,
       "unseen": 0,
-      "due": 209,
-      "deferred": 317,
-      "selected": 9,
+      "due": 218,
+      "deferred": 307,
+      "selected": 17,
       "host_blocked": 0
     },
     "P2": {
-      "eligible": 3566,
-      "unseen": 834,
-      "due": 2476,
-      "deferred": 256,
+      "eligible": 3579,
+      "unseen": 842,
+      "due": 2486,
+      "deferred": 251,
       "selected": 14,
-      "host_blocked": 834
+      "host_blocked": 841
     },
     "P3": {
-      "eligible": 10035,
-      "unseen": 6018,
-      "due": 2730,
-      "deferred": 1287,
-      "selected": 60,
-      "host_blocked": 493
+      "eligible": 10068,
+      "unseen": 5993,
+      "due": 2823,
+      "deferred": 1252,
+      "selected": 52,
+      "host_blocked": 534
     }
   },
   "source_candidate_priorities": {
     "P0": 313,
-    "P1": 520,
-    "P2": 3566,
-    "P3": 10035
+    "P1": 519,
+    "P2": 3579,
+    "P3": 10068
   },
   "successful_rechecks": 20,
   "by_priority": {
     "P0": {
       "tested": 17,
-      "passed": 13
+      "passed": 16
     },
     "P1": {
-      "tested": 9,
-      "passed": 1
+      "tested": 17,
+      "passed": 0
     },
     "P2": {
       "tested": 14,
-      "passed": 13
+      "passed": 14
     },
     "P3": {
-      "tested": 60,
-      "passed": 38
+      "tested": 52,
+      "passed": 34
     }
   },
   "failures": {
-    "missing_av_stream": 7,
-    "timeout": 7,
     "metadata_failed": 19,
-    "decode_failed": 2
+    "timeout": 11,
+    "missing_av_stream": 5,
+    "decode_failed": 1
   },
   "probe_lg_comparison": {
-    "decoded_av_with_h264_buffering_warning": 8,
+    "decoded_av_with_h264_buffering_warning": 10,
     "lg_played_at_previous_test": 3,
     "lg_played_but_strict_failed": 0,
     "lg_no_playback_at_previous_test": 0
   },
   "source_documents": 27,
   "source_errors": 1,
-  "unique_url_hashes": 22301,
+  "unique_url_hashes": 22248,
   "published": false,
   "playlist_selected": 0,
   "iran_stability": {
     "iran_duration": 300,
     "iran_tested": 4,
-    "iran_passed": 3,
+    "iran_passed": 4,
     "iran_paired_targets_tested": 0,
     "diagnostics": {
-      "unpaced_only_slow": 1,
-      "unpaced_only_realtime_rate": 2,
-      "both_passed": 1
+      "both_passed": 4
     }
   },
   "core_identity_coverage": {
@@ -221,7 +219,7 @@
     "AU - Culture": 1,
     "AU - Education": 1,
     "AU - Entertainment": 4,
-    "AU - General": 9,
+    "AU - General": 10,
     "AU - Kids": 8,
     "AU - Lifestyle": 2,
     "AU - Movies": 2,
@@ -229,7 +227,7 @@
     "AU - Network 10 Group": 2,
     "AU - News": 4,
     "AU - Nickelodeon Group": 1,
-    "AU - Pluto TV Group": 3,
+    "AU - Pluto TV Group": 4,
     "AU - Religious": 5,
     "AU - SBS Television Group": 4,
     "AU - Series": 1,
@@ -565,7 +563,7 @@
     "DE - Documentary": 27,
     "DE - EWTN Group": 1,
     "DE - Education": 5,
-    "DE - Entertainment": 29,
+    "DE - Entertainment": 30,
     "DE - Folx Network Group": 5,
     "DE - General": 47,
     "DE - Kids": 19,
@@ -575,7 +573,7 @@
     "DE - News": 4,
     "DE - News 360 Group": 1,
     "DE - Nickelodeon Group": 3,
-    "DE - Pluto TV Group": 157,
+    "DE - Pluto TV Group": 158,
     "DE - RT Group": 1,
     "DE - Religious": 6,
     "DE - Series": 40,
@@ -648,11 +646,11 @@
     "EN - Comedy": 78,
     "EN - Cooking": 33,
     "EN - Culture": 44,
-    "EN - Documentary": 86,
+    "EN - Documentary": 87,
     "EN - Education": 70,
     "EN - Entertainment": 230,
     "EN - Football": 5,
-    "EN - General": 307,
+    "EN - General": 308,
     "EN - Kids": 140,
     "EN - Lifestyle": 57,
     "EN - Movies": 179,
@@ -677,7 +675,7 @@
     "ES - EWTN Group": 1,
     "ES - Education": 1,
     "ES - Entertainment": 12,
-    "ES - General": 156,
+    "ES - General": 155,
     "ES - Kids": 9,
     "ES - Lifestyle": 4,
     "ES - Love Crime & History Group": 2,
@@ -1823,7 +1821,7 @@
     "US - Culture": 24,
     "US - Discovery Group": 10,
     "US - Disney Channels Group": 1,
-    "US - Documentary": 57,
+    "US - Documentary": 58,
     "US - ESPN Group": 10,
     "US - EWTN Group": 1,
     "US - Education": 48,
@@ -2000,9 +1998,9 @@
     "ZW - Religious": 1
   },
   "backup_preview_summary": {
-    "identities_tested": 4549,
-    "with_primary": 1169,
-    "with_two_backup_hosts": 9,
+    "identities_tested": 4579,
+    "with_primary": 1131,
+    "with_two_backup_hosts": 8,
     "core": {
       "IRIB1.ir": {
         "tested_variants": 2,
@@ -2145,20 +2143,20 @@
     "note": "Host diversity is not proof of independent origin or identical feed; preview only."
   },
   "quality_preview_summary": {
-    "feeds": 4549,
-    "with_options": 1248,
-    "with_three_distinct_host_options": 18,
+    "feeds": 4579,
+    "with_options": 1210,
+    "with_three_distinct_host_options": 16,
     "independent_origins_verified": false,
     "publication_approved": false
   },
   "media_recency_summary": {
-    "checked_at": "2026-12-16T08:15:53.677769+00:00",
+    "checked_at": "2026-12-16T10:14:08.343938+00:00",
     "feeds": 0,
     "recent_candidates": 0,
     "reserved_selected": 0,
     "playback_verified": false
   },
   "trigger": "workflow_dispatch",
-  "run_id": "49747927311",
-  "checked_at": "2026-12-16T07:54:46.058981+00:00"
+  "run_id": "49768827567",
+  "checked_at": "2026-12-16T09:54:33.638977+00:00"
 }

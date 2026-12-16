@@ -2,7 +2,7 @@
   "version": 1,
   "source": "global-test.m3u",
   "method": "Exact normalized labels and explicit aliases; not playback or rights proof",
-  "entries": 4592,
+  "entries": 4632,
   "targets": [
     {
       "target": "OXIR",
@@ -20,32 +20,22 @@
       "eligible_history": {
         "tested": 1,
         "untested": 0,
-        "latest_passed": 0,
-        "latest_failed": 1,
-        "attempts": 3,
-        "successes": 0,
-        "failure_reasons": {
-          "decode_failed": 1
-        },
-        "stable_latest_passed": 0,
-        "last_checked_at": "2026-12-14T01:14:08.452451+00:00",
-        "stable_latest_tested": 0,
+        "latest_passed": 1,
+        "latest_failed": 0,
+        "attempts": 4,
+        "successes": 1,
+        "failure_reasons": {},
+        "stable_latest_passed": 1,
+        "last_checked_at": "2026-12-16T09:55:47.531054+00:00",
+        "stable_latest_tested": 1,
         "latest_failure_diagnostics": {
-          "error_classes": {
-            "other": 1
-          },
-          "decoded_av": {
-            "both": 1
-          },
-          "exit_status": {
-            "zero": 1
-          },
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
           "class_evidence_missing": 0,
-          "error_details": {
-            "h264_buffering_sps": 1
-          },
+          "error_details": {},
           "detail_evidence_missing": 0,
-          "zero_exit_both_av_with_stderr": 1,
+          "zero_exit_both_av_with_stderr": 0,
           "zero_exit_both_av_stderr_unknown": 0
         }
       }
@@ -519,11 +509,11 @@
         "untested": 0,
         "latest_passed": 2,
         "latest_failed": 0,
-        "attempts": 13,
-        "successes": 12,
+        "attempts": 14,
+        "successes": 13,
         "failure_reasons": {},
         "stable_latest_passed": 2,
-        "last_checked_at": "2026-12-15T09:54:49.823009+00:00",
+        "last_checked_at": "2026-12-16T09:55:18.614658+00:00",
         "stable_latest_tested": 2,
         "latest_failure_diagnostics": {
           "error_classes": {},
@@ -3647,5 +3637,5 @@
   "matched_targets": 46,
   "history_note": "Historical exact-hash checks for currently eligible sources only; latest outcomes are not live playback or retry schedule proof. Diagnostic classes can overlap; missing evidence is not a clean decode.",
   "inventory_note": "Exact display label matches among resolved identities; eligibility is technical screening, not approval or playback.",
-  "checked_at": "2026-12-16T08:15:58.830137+00:00"
+  "checked_at": "2026-12-16T10:14:14.042786+00:00"
 }
