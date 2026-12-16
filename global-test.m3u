@@ -3065,7 +3065,7 @@ https://live-aburayhan1103.telewebion.ir/ek/ilam/live/576p/index.m3u8
 https://ncdn.telewebion.ir/ilam/live/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="8b49480e3639f3b669927032641485b3eaa8fe97d3088753e42975830022f6c4" group-title="Iran - IRIB",Iran Press [8b49480e]
 https://ip2stream.iranpress.com/hls/ip2.m3u8
-#EXTINF:-1 tvg-type="live" tvg-id="3edaf21f8e49a1cf1a7636a359e031310b747b8d29816218f8fa14180e88701f" group-title="Iran - IRIB" x-iptv-recheck="true",IRIB 1 [3edaf21f]
+#EXTINF:-1 tvg-type="live" tvg-id="3edaf21f8e49a1cf1a7636a359e031310b747b8d29816218f8fa14180e88701f" group-title="Iran - IRIB",IRIB 1 [3edaf21f]
 https://ncdn.telewebion.ir/tv1/live/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="77a2ffe1149148068f20364b3137fe78b64aaa1bb1b2125228d7197f009ed7a0" group-title="Iran - IRIB",IRIB 1 [77a2ffe1]
 https://live-aburayhan1108.telewebion.ir/ek/tv1/live/1080p/index.m3u8
@@ -3221,7 +3221,7 @@ https://live-aburayhan1102.telewebion.ir/ek/sport2/live/108050p/index.m3u8
 https://live-aburayhan1101.telewebion.ir/ek/sport3/live/108050p/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="67c35ec606b7a8e8c0fb92a2326ab21c6610058e1dfcb8a26857260feb0a4409" group-title="Iran - IRIB" x-iptv-recheck="true",Varzesh TV [67c35ec6]
 https://live-aburayhan1110.telewebion.ir/ek/varzesh/live/108050p/index.m3u8
-#EXTINF:-1 tvg-type="live" tvg-id="863c952a3a5c30efad292288c24f9f80310a91f40b2dbb28e07144ba6d7b18b7" group-title="Iran - IRIB" x-iptv-recheck="true",Varzesh TV [863c952a]
+#EXTINF:-1 tvg-type="live" tvg-id="863c952a3a5c30efad292288c24f9f80310a91f40b2dbb28e07144ba6d7b18b7" group-title="Iran - IRIB",Varzesh TV [863c952a]
 https://ncdn.telewebion.ir/varzesh/live/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="16f20f8d939b75154d2351fb7c172f8b0d91fd55c58af1ef4d5125da557f180b" group-title="Iran - IRIB",West Azerbaijan TV [16f20f8d]
 https://ncdn.telewebion.ir/azarbayjangharbi/live/playlist.m3u8
@@ -3343,6 +3343,10 @@ https://uni6rtmp.tulix.tv/ucur1/Payvand/playlist.m3u8
 https://iptv.tapesh.tv/tapesh/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="52b35d215c1d0f9d58c455e153ee01bb8d5a5070d49e5a904e07b1dfa04ae249" group-title="Iran - Other",Persiana Folk [52b35d21]
 https://sonhls.persiana.live/hls/stream.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="e004c98bb2de0f29e3da6c68f96c4d6460e268bc597831690ce3d78bb4ed02fc" group-title="Iran - Other",Persiana Latino [e004c98b]
+https://latinohls.persiana.live/hls/stream.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="df00d83af4cc2cb36ba7081fda12b201cac1863da51a31689e316aa0511a579c" group-title="Iran - Other",Persiana Reality [df00d83a]
+https://twohls.persiana.live/hls/stream.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="6a34850026e0e9feb403d7724a081e3bf93fa4046ff1e1eab3b165df2e8b36f6" group-title="Iran - Other",Persiana Vibe [6a348500]
 https://raphls.persiana.live/hls/stream.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="a462cba6816961fae972a96b59c334920c49e357a9d8cc41aa0704ea2312f661" group-title="Iran - Other" x-iptv-recheck="true",PMC [a462cba6]
@@ -6423,6 +6427,8 @@ https://globallive.tdm.com.mo/ch1/ch1.live/playlist.m3u8
 https://linear-799.frequency.stream/dist/xumo/799/hls/master/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="5f47090a427cd07e19638f14aebc1610440d49acaee4ca15a1e43c442476e1c7" group-title="Test - Unidentified",Unknown 5f47090a42 [5f47090a]
 https://streams2.sofast.tv/sofastplayout/71960d71-216f-47f3-bfe5-5b1386c05760_0_HLS/master.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="617e8aa49757d2abcaacc7bc13d7aba1cd0ac6adf25c1a4132c442c1eef19437" group-title="Test - Unidentified",Unknown 617e8aa497 [617e8aa4]
+https://ncdn.telewebion.ir/nesfejahan/live/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="619691701c2255450873b309c4a7464064d8d3caadb14d389fc2f479f4e6e929" group-title="Test - Unidentified",Unknown 619691701c [61969170]
 https://d3l6x4fdwxv0np.cloudfront.net/In_Depth_With_Graham_Bensinger.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="6303580d7a55de2197c9cf9907f2536be8c4a6b543f53b2cc589a7cb0bbabaa7" group-title="Test - Unidentified",Unknown 6303580d7a [6303580d]
@@ -6439,6 +6445,8 @@ https://amg00276-amg00276c5-vizio-us-4059.playouts.now.amagi.tv/playlist.m3u8
 https://ocko-live.ssl.cdn.cra.cz/channels/ocko/playlist/cze/live_hq.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="64761244b97274f6655ce94e3aa42686ac026b722f41dc0d53ae84aa0694b95f" group-title="Test - Unidentified",Unknown 64761244b9 [64761244]
 https://pb-162j8hrspp1iq.akamaized.net/History_365.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="64c123dadad71cf7880def4d54653df922f2436bed759962b4541aa11cb76f47" group-title="Test - Unidentified",Unknown 64c123dada [64c123da]
+https://ncdn.telewebion.ir/radiofarhang/live/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="65993ca7816d037fe1cd0528d8b5afb5c86145b19995e0f0ce55e52beb72bb3c" group-title="Test - Unidentified",Unknown 65993ca781 [65993ca7]
 https://amg00461-eone-amg00461c2-firetv-us-5210.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="65d2f4d3212a0f3ff8114c1b2d55b3d9097f9945ed253e508cc69ef7114f0fa0" group-title="Test - Unidentified",Unknown 65d2f4d321 [65d2f4d3]
@@ -6455,6 +6463,8 @@ https://d2uij1im12h4nm.cloudfront.net/playlist.m3u8
 https://linear-593.frequency.stream/dist/xumo/593/hls/master/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="67fd017c4e2b5b72442baca0b862f77bf2ee40e544bf2bf70557be9b480595f3" group-title="Test - Unidentified",Unknown 67fd017c4e [67fd017c]
 https://televisa-televisa-1-it.samsung.wurl.tv/playlist.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="682d20088e5dbfb2f5962e706c7a26513d1aed041d23f4c67df2ae9dbd9a5230" group-title="Test - Unidentified",Unknown 682d20088e [682d2008]
+https://ncdn.telewebion.ir/radiosaba/live/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="6838cb1b9a5d8fd39a8c393abc66cc788c13a9b5fb1d5ed194bac56e03abe4e0" group-title="Test - Unidentified",Unknown 6838cb1b9a [6838cb1b]
 https://d32bh11mbsmi60.cloudfront.net/Game_Fish_TV.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="694bf3e26c2e03a7885b2d1550ea4d960334ff403ad1a5cccd4dc3757e206777" group-title="Test - Unidentified",Unknown 694bf3e26c [694bf3e2]
@@ -6907,6 +6917,8 @@ https://langleyproductions-jail-1-us.vizio.wurl.tv/playlist.m3u8
 https://d1l7vcuh4hn9ei.cloudfront.net/8OutOf10Cats_GB.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="61b1ef2373a15fc7945d1d35a1e3b73b4c5ddd3b0565f35d9b05cf0d4f9fb4e9" group-title="United Kingdom - Entertainment",StarPlus [61b1ef23]
 https://d1rc86nwwc9fag.cloudfront.net/260723/starplusuk_2500/chunks.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="6c9b9fb9eeead522c5e712d7266a392f2e5152899fb516059c3f4f44ea06c376" group-title="United Kingdom - Entertainment",The Graham Norton Show [6c9b9fb9]
+https://i.mjh.nz/.r/10-grahamnorton.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="b18bfa3167c40eab0b83b5e6376154361cb565d7dc644bbf9f65b5b8f1e0fc08" group-title="United Kingdom - Entertainment",The Graham Norton Show [b18bfa31]
 https://amg00654-itv-amg00654c14-samsung-gb-2308.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="cae7dbe27946a2af8da7593bd0dcf3713e6a8d928e6a043c2b9ed2dbf05058b4" group-title="United Kingdom - Entertainment",The Graham Norton Show [cae7dbe2]
