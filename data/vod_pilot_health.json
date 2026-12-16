@@ -1,7 +1,7 @@
 {
   "tested": 10,
-  "passed": 8,
-  "retained_unverified": 2,
+  "passed": 9,
+  "retained_unverified": 1,
   "delivered": 8,
   "results": {
     "bbb-clip-480": {
@@ -155,15 +155,10 @@
       ]
     },
     "caminandes-archive-3": {
-      "success": false,
-      "reason": "probe_exception",
-      "error_type": "TimeoutExpired"
-    },
-    "wing-it-2023": {
-      "success": false,
-      "start_ok": false,
-      "midpoint_ok": false,
-      "duration": 237.937,
+      "success": true,
+      "start_ok": true,
+      "midpoint_ok": true,
+      "duration": 150.100998,
       "width": 1920,
       "height": 1080,
       "codec": "h264",
@@ -171,33 +166,38 @@
       "checks": [
         {
           "position": 0,
-          "video_frames": 0,
-          "audio_frames": 0,
-          "exit_code": 187,
-          "error_lines": 6,
-          "signatures": [
-            "tls",
-            "eof"
-          ],
-          "classes": [
-            "network"
-          ]
+          "video_frames": 120,
+          "audio_frames": 216,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
         },
         {
-          "position": 118,
-          "video_frames": 0,
-          "audio_frames": 0,
-          "exit_code": 183,
-          "error_lines": 8,
-          "signatures": [
-            "tls"
-          ],
-          "classes": [
-            "network",
-            "decode"
-          ]
+          "position": 75,
+          "video_frames": 120,
+          "audio_frames": 217,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
         }
       ]
+    },
+    "wing-it-2023": {
+      "success": false,
+      "reason": "metadata_failed",
+      "diagnostics": {
+        "exit_code": 1,
+        "error_lines": 6,
+        "signatures": [
+          "tls"
+        ],
+        "classes": [
+          "network",
+          "decode"
+        ]
+      }
     },
     "cosmos-laundromat-2015": {
       "success": true,

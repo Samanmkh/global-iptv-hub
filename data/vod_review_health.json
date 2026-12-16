@@ -5829,14 +5829,336 @@
           "classes": []
         }
       ]
+    },
+    "0ed19228d311900b7182492df3a9202787a238b791b6351982b9a24c07ccf34e": {
+      "candidate": {
+        "id": "0ed19228d311900b7182492df3a9202787a238b791b6351982b9a24c07ccf34e",
+        "archive_id": "ia:the-seniors-family-supernanny-uk-full-episode",
+        "title": "The Seniors Family Supernanny UK FULL EPISODE",
+        "kind": "series_review",
+        "url": "https://archive.org/download/the-seniors-family-supernanny-uk-full-episode/The%20Seniors%20Family%20-%20Supernanny%20UK%20FULL%20EPISODE.mp4",
+        "year": 2022,
+        "source": "https://archive.org/details/the-seniors-family-supernanny-uk-full-episode",
+        "license_claim": "http://creativecommons.org/publicdomain/mark/1.0/",
+        "approved": false,
+        "episode_hint": null
+      },
+      "checked_at": "2026-12-16T19:12:56.399049+00:00",
+      "success": false,
+      "reason": "metadata_failed",
+      "diagnostics": {
+        "exit_code": 1,
+        "error_lines": 2,
+        "signatures": [],
+        "classes": [
+          "network"
+        ]
+      }
+    },
+    "45dd68c0a1586561861d5bfe81612a5d2f3a935469f3ba39df64752d5e0dbb0c": {
+      "candidate": {
+        "id": "45dd68c0a1586561861d5bfe81612a5d2f3a935469f3ba39df64752d5e0dbb0c",
+        "archive_id": "ia:supernanny-the-collins-family",
+        "title": "Supernanny The Collins Family",
+        "kind": "series_review",
+        "url": "https://archive.org/download/supernanny-the-collins-family/Supernanny%20The%20Collins%20Family.mp4",
+        "year": 2022,
+        "source": "https://archive.org/details/supernanny-the-collins-family",
+        "license_claim": "http://creativecommons.org/publicdomain/mark/1.0/",
+        "approved": false,
+        "episode_hint": null
+      },
+      "checked_at": "2026-12-16T19:13:09.653297+00:00",
+      "success": false,
+      "reason": "metadata_failed",
+      "diagnostics": {
+        "exit_code": 1,
+        "error_lines": 3,
+        "signatures": [
+          "tls"
+        ],
+        "classes": [
+          "network"
+        ]
+      }
+    },
+    "53bddf9cdc7048861af9031c9e1d0691291667821296ad9ba8dcaa45cfa6c1d1": {
+      "candidate": {
+        "id": "53bddf9cdc7048861af9031c9e1d0691291667821296ad9ba8dcaa45cfa6c1d1",
+        "archive_id": "ia:supernanny-uk-the-woods-family-video-dailymotion",
+        "title": "Supernanny UK The Woods Family Video Dailymotion",
+        "kind": "series_review",
+        "url": "https://archive.org/download/supernanny-uk-the-woods-family-video-dailymotion/Supernanny%20UK%20The%20Woods%20family%20-%20Video%20Dailymotion.mp4",
+        "year": 2022,
+        "source": "https://archive.org/details/supernanny-uk-the-woods-family-video-dailymotion",
+        "license_claim": "http://creativecommons.org/publicdomain/mark/1.0/",
+        "approved": false,
+        "episode_hint": null
+      },
+      "checked_at": "2026-12-16T19:13:18.337717+00:00",
+      "success": true,
+      "start_ok": true,
+      "midpoint_ok": true,
+      "duration": 2656.24,
+      "width": 624,
+      "height": 352,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "checks": [
+        {
+          "position": 0,
+          "video_frames": 125,
+          "audio_frames": 216,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        },
+        {
+          "position": 1328,
+          "video_frames": 125,
+          "audio_frames": 216,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        }
+      ]
+    },
+    "24585da943fd2f5490740cccadfd7ddeab7c05f7713e6a49d1fbb8b69c9d2a7f": {
+      "candidate": {
+        "id": "24585da943fd2f5490740cccadfd7ddeab7c05f7713e6a49d1fbb8b69c9d2a7f",
+        "archive_id": "ia:child-of-the-stars-a-warrior-cats-oc-map",
+        "title": "Child of the Stars - A Warrior Cats OC MAP",
+        "kind": "movie",
+        "url": "https://archive.org/download/child-of-the-stars-a-warrior-cats-oc-map/youtube_3PAv6FD8rIk_1920x1080_h264.mp4",
+        "year": 2024,
+        "source": "https://archive.org/details/child-of-the-stars-a-warrior-cats-oc-map",
+        "license_claim": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "approved": false,
+        "episode_hint": null
+      },
+      "checked_at": "2026-12-16T19:13:33.695615+00:00",
+      "success": false,
+      "reason": "metadata_failed",
+      "diagnostics": {
+        "exit_code": 1,
+        "error_lines": 2,
+        "signatures": [],
+        "classes": [
+          "network"
+        ]
+      }
+    },
+    "397ae2d9d405d846834ed6d8a5e60d0de472b2f73154c28398c2cc65b9c4012a": {
+      "candidate": {
+        "id": "397ae2d9d405d846834ed6d8a5e60d0de472b2f73154c28398c2cc65b9c4012a",
+        "archive_id": "ia:welcome-2-new-york-complete-warrior-cats-into-the-wild-map",
+        "title": "WELCOME 2 NEW YORK // Complete Warrior Cats Into The Wild MAP",
+        "kind": "movie",
+        "url": "https://archive.org/download/welcome-2-new-york-complete-warrior-cats-into-the-wild-map/WELCOME%202%20NEW%20YORK%20__%20Complete%20warrior%20cats%20into%20the%20wild%20MAP.mp4",
+        "year": 2024,
+        "source": "https://archive.org/details/welcome-2-new-york-complete-warrior-cats-into-the-wild-map",
+        "license_claim": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "approved": false,
+        "episode_hint": null
+      },
+      "checked_at": "2026-12-16T19:13:46.051266+00:00",
+      "success": true,
+      "start_ok": true,
+      "midpoint_ok": true,
+      "duration": 224.467302,
+      "width": 1920,
+      "height": 1080,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "checks": [
+        {
+          "position": 0,
+          "video_frames": 150,
+          "audio_frames": 216,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        },
+        {
+          "position": 112,
+          "video_frames": 149,
+          "audio_frames": 216,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        }
+      ]
+    },
+    "3d4e3fa0a3f02e64ea16cfdbad0d3ddd3dc80bd30228ff510e2f8d8a5d74e04f": {
+      "candidate": {
+        "id": "3d4e3fa0a3f02e64ea16cfdbad0d3ddd3dc80bd30228ff510e2f8d8a5d74e04f",
+        "archive_id": "ia:shut-eye-ll-complete-hollyleaf-pmvamv-map-tw",
+        "title": "Shut eye ll Complete HollyLeaf PMV/AMV map (TW)",
+        "kind": "movie",
+        "url": "https://archive.org/download/shut-eye-ll-complete-hollyleaf-pmvamv-map-tw/youtube_Sft6tBumPj8_1920x1080_h264.mp4",
+        "year": 2024,
+        "source": "https://archive.org/details/shut-eye-ll-complete-hollyleaf-pmvamv-map-tw",
+        "license_claim": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "approved": false,
+        "episode_hint": null
+      },
+      "checked_at": "2026-12-16T19:14:37.148224+00:00",
+      "success": false,
+      "start_ok": true,
+      "midpoint_ok": false,
+      "duration": 174.880363,
+      "width": 1920,
+      "height": 1080,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "checks": [
+        {
+          "position": 0,
+          "video_frames": 146,
+          "audio_frames": 214,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        },
+        {
+          "position": 87,
+          "video_frames": 0,
+          "audio_frames": 0,
+          "exit_code": 0,
+          "error_lines": 2,
+          "signatures": [
+            "tls"
+          ],
+          "classes": [
+            "network"
+          ]
+        }
+      ]
+    },
+    "511fc56004596834f1f6bd4085419adf2adf5cfa4f89e9506dd7fe734564335c": {
+      "candidate": {
+        "id": "511fc56004596834f1f6bd4085419adf2adf5cfa4f89e9506dd7fe734564335c",
+        "archive_id": "ia:ghost-city-tokyo-complete-scourge-map",
+        "title": "Ghost City Tokyo - Complete Scourge Map",
+        "kind": "movie",
+        "url": "https://archive.org/download/ghost-city-tokyo-complete-scourge-map/Ghost%20City%20Tokyo%20-%20Complete%20Scourge%20Map.mp4",
+        "year": 2024,
+        "source": "https://archive.org/details/ghost-city-tokyo-complete-scourge-map",
+        "license_claim": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "approved": false,
+        "episode_hint": null
+      },
+      "checked_at": "2026-12-16T19:14:50.801077+00:00",
+      "success": true,
+      "start_ok": true,
+      "midpoint_ok": true,
+      "duration": 319.924535,
+      "width": 1920,
+      "height": 1080,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "checks": [
+        {
+          "position": 0,
+          "video_frames": 300,
+          "audio_frames": 216,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        },
+        {
+          "position": 159,
+          "video_frames": 300,
+          "audio_frames": 216,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        }
+      ]
+    },
+    "58fa5a57f782ca4e299d0b5109c6cf7a0e1d4c8820d9477193c8b23fd6c4b2d7": {
+      "candidate": {
+        "id": "58fa5a57f782ca4e299d0b5109c6cf7a0e1d4c8820d9477193c8b23fd6c4b2d7",
+        "archive_id": "ia:im-in-love-with-someone-complete-thrushpelt-map",
+        "title": "I’m In Love With Someone Complete Thrushpelt MAP",
+        "kind": "movie",
+        "url": "https://archive.org/download/im-in-love-with-someone-complete-thrushpelt-map/I%E2%80%99m%20in%20love%20with%20someone__Complete%20thrushpelt%20MAP.mp4",
+        "year": 2024,
+        "source": "https://archive.org/details/im-in-love-with-someone-complete-thrushpelt-map",
+        "license_claim": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "approved": false,
+        "episode_hint": null
+      },
+      "checked_at": "2026-12-16T19:14:56.100070+00:00",
+      "success": false,
+      "reason": "too_short"
+    },
+    "5ad17be9fe3d476d983ea772b79a10a69f4745918eb52892d053f4287c24d1a3": {
+      "candidate": {
+        "id": "5ad17be9fe3d476d983ea772b79a10a69f4745918eb52892d053f4287c24d1a3",
+        "archive_id": "ia:army-dreamers-complete-badgerfang-fernshade-map",
+        "title": "Army Dreamers 🌿🦡 Complete Badgerfang & Fernshade Map 🦡🌿",
+        "kind": "movie",
+        "url": "https://archive.org/download/army-dreamers-complete-badgerfang-fernshade-map/Army%20dreamers%20%F0%9F%8C%BF%F0%9F%A6%A1%20Complete%20Badgerfang%20%26%20Fernshade%20Map%20%F0%9F%A6%A1%F0%9F%8C%BF.mp4",
+        "year": 2024,
+        "source": "https://archive.org/details/army-dreamers-complete-badgerfang-fernshade-map",
+        "license_claim": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "approved": false,
+        "episode_hint": null
+      },
+      "checked_at": "2026-12-16T19:15:01.792219+00:00",
+      "success": false,
+      "reason": "metadata_failed",
+      "diagnostics": {
+        "exit_code": 1,
+        "error_lines": 1,
+        "signatures": [
+          "http_404"
+        ],
+        "classes": [
+          "other"
+        ]
+      }
+    },
+    "5feb3f547a434a360a58186fd7319a070621fa7eb0d6412d72e6b1b5e21d779a": {
+      "candidate": {
+        "id": "5feb3f547a434a360a58186fd7319a070621fa7eb0d6412d72e6b1b5e21d779a",
+        "archive_id": "ia:cupid-complete-bluestar-map",
+        "title": "Cupid // Complete Bluestar MAP",
+        "kind": "movie",
+        "url": "https://archive.org/download/cupid-complete-bluestar-map/Cupid__Complete%20Bluestar%20MAP.mp4",
+        "year": 2024,
+        "source": "https://archive.org/details/cupid-complete-bluestar-map",
+        "license_claim": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "approved": false,
+        "episode_hint": null
+      },
+      "checked_at": "2026-12-16T19:15:10.193435+00:00",
+      "success": false,
+      "reason": "metadata_failed",
+      "diagnostics": {
+        "exit_code": 1,
+        "error_lines": 2,
+        "signatures": [],
+        "classes": [
+          "network"
+        ]
+      }
     }
   },
   "last_report": {
     "tested": 10,
-    "passed": 7,
-    "total": 141,
+    "passed": 3,
+    "total": 151,
     "approved_rechecks": 0,
-    "series_review": 1,
+    "series_review": 3,
     "published": 0
   }
 }
