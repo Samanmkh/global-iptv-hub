@@ -5474,14 +5474,369 @@
       "success": false,
       "reason": "probe_exception",
       "error_type": "TimeoutExpired"
+    },
+    "18d78fd8e4724d701bf26c52042b3103be60c6a27de0f4aa58e73aa81540b9dd": {
+      "candidate": {
+        "id": "18d78fd8e4724d701bf26c52042b3103be60c6a27de0f4aa58e73aa81540b9dd",
+        "archive_id": "ia:MRT-News-Intros-Since-1976",
+        "title": "MRT News Intros Since 1976",
+        "kind": "series_review",
+        "url": "https://archive.org/download/MRT-News-Intros-Since-1976/First%20Youtube%20Fix.mp4",
+        "year": 2022,
+        "source": "https://archive.org/details/MRT-News-Intros-Since-1976",
+        "license_claim": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "approved": false,
+        "episode_hint": null
+      },
+      "checked_at": "2026-12-16T17:37:19.384057+00:00",
+      "success": true,
+      "start_ok": true,
+      "midpoint_ok": true,
+      "duration": 288.789,
+      "width": 1920,
+      "height": 1080,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "checks": [
+        {
+          "position": 0,
+          "video_frames": 300,
+          "audio_frames": 235,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        },
+        {
+          "position": 144,
+          "video_frames": 300,
+          "audio_frames": 235,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        }
+      ]
+    },
+    "70f1927c955c466a15d8d32b01388e1d989e96eef67db8e195a651678b22b24c": {
+      "candidate": {
+        "id": "70f1927c955c466a15d8d32b01388e1d989e96eef67db8e195a651678b22b24c",
+        "archive_id": "ia:goodinme",
+        "title": "⚡️Good in me⚡️- Complete AU Map",
+        "kind": "movie",
+        "url": "https://archive.org/download/goodinme/goodinme.mp4",
+        "year": 2025,
+        "source": "https://archive.org/details/goodinme",
+        "license_claim": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "approved": false,
+        "episode_hint": null
+      },
+      "checked_at": "2026-12-16T17:37:27.605026+00:00",
+      "success": true,
+      "start_ok": true,
+      "midpoint_ok": true,
+      "duration": 68.847166,
+      "width": 640,
+      "height": 360,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "checks": [
+        {
+          "position": 0,
+          "video_frames": 150,
+          "audio_frames": 216,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        },
+        {
+          "position": 34,
+          "video_frames": 150,
+          "audio_frames": 216,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        }
+      ]
+    },
+    "7417c17e7e69935858dd21ddfe1d0be95798a1891323c2cd52db6384fc2adec1": {
+      "candidate": {
+        "id": "7417c17e7e69935858dd21ddfe1d0be95798a1891323c2cd52db6384fc2adec1",
+        "archive_id": "ia:drunken-wu-tang-aka-taoism-drunkard-Miracle-Fighters-and-Shaolin-Drunkard",
+        "title": "Drunken Wu -Tang aka Taoism Drunkard [鬼馬天師], Miracle Fighters [鬼馬天師], & Shaolin Drunkard [天師撞邪],",
+        "kind": "movie",
+        "url": "https://archive.org/download/drunken-wu-tang-aka-taoism-drunkard-Miracle-Fighters-and-Shaolin-Drunkard/Miracle%20Fighters.mp4",
+        "year": 2025,
+        "source": "https://archive.org/details/drunken-wu-tang-aka-taoism-drunkard-Miracle-Fighters-and-Shaolin-Drunkard",
+        "license_claim": "https://creativecommons.org/licenses/by/4.0/",
+        "approved": false,
+        "episode_hint": null
+      },
+      "checked_at": "2026-12-16T17:38:27.205581+00:00",
+      "success": false,
+      "reason": "probe_exception",
+      "error_type": "TimeoutExpired"
+    },
+    "9796a81438010ffdfec0b025e604e73bfef92cc9eb47b6b01273ce3882851ed3": {
+      "candidate": {
+        "id": "9796a81438010ffdfec0b025e604e73bfef92cc9eb47b6b01273ce3882851ed3",
+        "archive_id": "ia:double-feature-the-most-dangerous-game-and-night-of-the-blood-beast-with-vintage-cartoons",
+        "title": "Double Feature The Most Dangerous Game And Night Of The Blood Beast With Vintage Cartoons",
+        "kind": "movie",
+        "url": "https://archive.org/download/double-feature-the-most-dangerous-game-and-night-of-the-blood-beast-with-vintage-cartoons/Double%20Feature%20-%20The%20Most%20Dangerous%20Game%20and%20Night%20of%20the%20Blood%20Beast%20with%20vintage%20cartoons.mp4",
+        "year": 2025,
+        "source": "https://archive.org/details/double-feature-the-most-dangerous-game-and-night-of-the-blood-beast-with-vintage-cartoons",
+        "license_claim": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "approved": false,
+        "episode_hint": null
+      },
+      "checked_at": "2026-12-16T17:39:16.361189+00:00",
+      "success": false,
+      "reason": "probe_exception",
+      "error_type": "TimeoutExpired"
+    },
+    "d896fe237d1f2d5077031105041cc1d9575a92fc64d8daf270587a5fd98a7041": {
+      "candidate": {
+        "id": "d896fe237d1f2d5077031105041cc1d9575a92fc64d8daf270587a5fd98a7041",
+        "archive_id": "ia:kojak-chronicles-s-05e-05-08-once-more-from-birdland-caper-on-a-quiet-street-",
+        "title": "Kojak Chronicles S05e05-08 Once More From Birdland, Caper On A Quiet Street, Letters Of Death, & Tears For All Who Love Her",
+        "kind": "movie",
+        "url": "https://archive.org/download/kojak-chronicles-s-05e-05-08-once-more-from-birdland-caper-on-a-quiet-street-/2.%20Kojak%20Chronicles%20S05e05-08%20Once%20More%20From%20Birdland%2C%20Caper%20On%20A%20Quiet%20Street%2C%20Letters%20Of%20Death%2C%20%26%20Tears%20For%20All%20Who%20Love%20Her.mp4",
+        "year": 2025,
+        "source": "https://archive.org/details/kojak-chronicles-s-05e-05-08-once-more-from-birdland-caper-on-a-quiet-street-",
+        "license_claim": "https://creativecommons.org/licenses/by/4.0/",
+        "approved": false,
+        "episode_hint": null
+      },
+      "checked_at": "2026-12-16T17:39:54.392520+00:00",
+      "success": false,
+      "reason": "probe_exception",
+      "error_type": "TimeoutExpired"
+    },
+    "efa33b002ce40cdd8c980a41e3f33c3561384e97fcf950d8f64be85b7a8d58e5": {
+      "candidate": {
+        "id": "efa33b002ce40cdd8c980a41e3f33c3561384e97fcf950d8f64be85b7a8d58e5",
+        "archive_id": "ia:dont-fuck-with-mantis",
+        "title": "You Don't Fuck With The Muthafuckin' Mantis!! (Mantis Fists, and Tiger Claws & The Thundering Mantis) [GeekJuiceMedia] (Goldig Films) {With extra Huggbees Riff)",
+        "kind": "movie",
+        "url": "https://archive.org/download/dont-fuck-with-mantis/2.%20Huggbees%20Riff%20%20%5BMantis%20Fists%20and%20Tiger%20Claws%5D.mp4",
+        "year": 2025,
+        "source": "https://archive.org/details/dont-fuck-with-mantis",
+        "license_claim": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "approved": false,
+        "episode_hint": null
+      },
+      "checked_at": "2026-12-16T17:40:13.968500+00:00",
+      "success": true,
+      "start_ok": true,
+      "midpoint_ok": true,
+      "duration": 6419.11,
+      "width": 720,
+      "height": 404,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "checks": [
+        {
+          "position": 0,
+          "video_frames": 150,
+          "audio_frames": 216,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        },
+        {
+          "position": 3209,
+          "video_frames": 150,
+          "audio_frames": 216,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        }
+      ]
+    },
+    "112dfe1f1be09179501f9f370a56461a2e6fc78ffdb6f460c165c41fc00bffce": {
+      "candidate": {
+        "id": "112dfe1f1be09179501f9f370a56461a2e6fc78ffdb6f460c165c41fc00bffce",
+        "archive_id": "ia:daisycomplete-uncommon-ship-map",
+        "title": "🌻DAISY🌻//COMPLETE UNCOMMON SHIP MAP",
+        "kind": "movie",
+        "url": "https://archive.org/download/daisycomplete-uncommon-ship-map/youtube_gNwqJn5Lg7g_1280x720_h264.mp4",
+        "year": 2024,
+        "source": "https://archive.org/details/daisycomplete-uncommon-ship-map",
+        "license_claim": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "approved": false,
+        "episode_hint": null
+      },
+      "checked_at": "2026-12-16T17:40:28.331469+00:00",
+      "success": true,
+      "start_ok": true,
+      "midpoint_ok": true,
+      "duration": 102.595873,
+      "width": 1280,
+      "height": 720,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "checks": [
+        {
+          "position": 0,
+          "video_frames": 149,
+          "audio_frames": 214,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        },
+        {
+          "position": 51,
+          "video_frames": 150,
+          "audio_frames": 217,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        }
+      ]
+    },
+    "1b7fe55939c5211724072c24b6eea1eff7833b2dfa0a51839f32900b3df5f7fb": {
+      "candidate": {
+        "id": "1b7fe55939c5211724072c24b6eea1eff7833b2dfa0a51839f32900b3df5f7fb",
+        "archive_id": "ia:vampire-a-complete-squirrelflight-map",
+        "title": "Vampire - A Complete Squirrelflight MAP",
+        "kind": "movie",
+        "url": "https://archive.org/download/vampire-a-complete-squirrelflight-map/Vampire%20-%20A%20Complete%20Squirrelflight%20MAP.mp4",
+        "year": 2024,
+        "source": "https://archive.org/details/vampire-a-complete-squirrelflight-map",
+        "license_claim": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "approved": false,
+        "episode_hint": null
+      },
+      "checked_at": "2026-12-16T17:40:45.421675+00:00",
+      "success": true,
+      "start_ok": true,
+      "midpoint_ok": true,
+      "duration": 452.371156,
+      "width": 1920,
+      "height": 1080,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "checks": [
+        {
+          "position": 0,
+          "video_frames": 150,
+          "audio_frames": 216,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        },
+        {
+          "position": 226,
+          "video_frames": 149,
+          "audio_frames": 216,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        }
+      ]
+    },
+    "1c4109415ba0dbb109399e528e4dc6f3126dc5f0d05ad6f017348031f3318256": {
+      "candidate": {
+        "id": "1c4109415ba0dbb109399e528e4dc6f3126dc5f0d05ad6f017348031f3318256",
+        "archive_id": "ia:thiskidsnotalright-complete-warrior-cats-apprentices-map",
+        "title": "THISKIDSNOTALRIGHT ◇ Complete Warrior Cats Apprentices MAP ◇",
+        "kind": "movie",
+        "url": "https://archive.org/download/thiskidsnotalright-complete-warrior-cats-apprentices-map/THISKIDSNOTALRIGHT%20%E2%97%87%20Complete%20Warrior%20Cats%20Apprentices%20MAP%20%E2%97%87.mp4",
+        "year": 2024,
+        "source": "https://archive.org/details/thiskidsnotalright-complete-warrior-cats-apprentices-map",
+        "license_claim": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "approved": false,
+        "episode_hint": null
+      },
+      "checked_at": "2026-12-16T17:40:55.950683+00:00",
+      "success": true,
+      "start_ok": true,
+      "midpoint_ok": true,
+      "duration": 188.267392,
+      "width": 1920,
+      "height": 1076,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "checks": [
+        {
+          "position": 0,
+          "video_frames": 150,
+          "audio_frames": 216,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        },
+        {
+          "position": 94,
+          "video_frames": 150,
+          "audio_frames": 216,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        }
+      ]
+    },
+    "1c61dcc0f36a31265a443a884f8e59af4eccaa85e2c43d43ca47234def8e6a65": {
+      "candidate": {
+        "id": "1c61dcc0f36a31265a443a884f8e59af4eccaa85e2c43d43ca47234def8e6a65",
+        "archive_id": "ia:caillou-complete-snowkit-spoof-map",
+        "title": "Caillou! Complete Snowkit SPOOF MAP!",
+        "kind": "movie",
+        "url": "https://archive.org/download/caillou-complete-snowkit-spoof-map/Caillou%21__Complete%20Snowkit%20SPOOF%20MAP%21.mp4",
+        "year": 2024,
+        "source": "https://archive.org/details/caillou-complete-snowkit-spoof-map",
+        "license_claim": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "approved": false,
+        "episode_hint": null
+      },
+      "checked_at": "2026-12-16T17:41:09.788609+00:00",
+      "success": true,
+      "start_ok": true,
+      "midpoint_ok": true,
+      "duration": 45.580771,
+      "width": 1554,
+      "height": 1080,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "checks": [
+        {
+          "position": 0,
+          "video_frames": 146,
+          "audio_frames": 216,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        },
+        {
+          "position": 22,
+          "video_frames": 145,
+          "audio_frames": 216,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        }
+      ]
     }
   },
   "last_report": {
     "tested": 10,
-    "passed": 6,
-    "total": 131,
+    "passed": 7,
+    "total": 141,
     "approved_rechecks": 0,
-    "series_review": 0,
+    "series_review": 1,
     "published": 0
   }
 }
