@@ -1,5 +1,17 @@
 # Global IPTV Hub — Current state
 
+## Automation recovery · 16 December 2026 · Istanbul
+
+Changes 3b492ca7 and b0fd4bd1. The previous [Probe #112](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49743613338) failed at persistence. Its exact cause is unconfirmed. Probe and VOD now publish staged files onto the fetched main tree with bounded, fast-forward-only retries. If publication inputs change during a run, the remote combined playlist is kept and publication waits for a fresh build. A competing database edit still blocks the write. Git integration tests cover independent edits, playlist conflicts and database rejection. Check the next production Probe and VOD writes.
+
+Recovery runs at UTC minutes 09/24/39/54 and after fixtures, Probe or VOD complete. It checks six schedules, allows grace for the existing external scheduler, and skips active jobs. The [first recovery](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49787101701) dispatched [event review](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49787170046) and [provider trial](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49787164657). Both completed successfully. GitHub delivery time can vary. Cloudflare configuration is unchanged.
+
+The monitor records trigger types separately, checks recovery health, and looks for failures in the latest 100 main runs since the previous observation with at least two hours of coverage. Check the [archive](data/monitoring/independent-history.json) and [issues](https://github.com/Samanmkh/global-iptv-hub/issues). Historical alerts may remain open after recovery.
+
+The [guide](data/monitoring/football-guide.md) identifies provider freshness. Timezone Football still returned data older than 24 hours after cache revalidation. Its outdated rows are excluded. The independent review found 10 fresh ESPN leads. These are provisional broadcaster names. Recheck provider freshness and league coverage on the next fixture cycle.
+
+[Project checks](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49787428408) passed 288 tests and the synthetic playback check. [Independent monitoring](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49787428354) archived both recovered run IDs with zero new execution alerts at 14:37 Istanbul.
+
 ## GEM expansion · 16 December 2026 · LG playback confirmed
 
 Refresh the current SS IPTV list and open **Iran - All**. Added GEM Drama, GEM River, GEM Rubix, GEM Series and GEM TV from the [public catalog](https://github.com/mahvareh-online/mahvareh-online/blob/ba9cfd8b6458c1eb7aa55260f7120d464a73ee17/web/darknama-alt.m3u). The group now has 67 rows including 18 GEM labels. The owner confirmed these five after the first 13. All 18 [delivered GEM entries](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49743775757) have [LG webOS / SS IPTV playback observations](data/tv_observations.json). Duration was not measured. No changes to the stable list or subscription settings.
