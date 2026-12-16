@@ -32,8 +32,8 @@ jobs:
           # Sources: https://github.com/mahvareh-online/mahvareh-online/blob/ba9cfd8b6458c1eb7aa55260f7120d464a73ee17/web/darknama-alt.m3u
           # Read public catalog entries at a pinned revision. Never log opaque media IDs.
           # Plus labels from https://github.com/madmaxmehdi44/momsat/blob/928e14473da09d4b3fa3fc3d6e499d31e6fba67f/prisma/seed-data/seed-data.csv
-          targets=[["GEM Series +","https://cp12.adabmedia.com/hls/live3/stream.m3u8"],["GEM Drama +","https://cp12.adabmedia.com/hls/dramap/stream.m3u8"],["TyC Sports","https://amg26268-amg26268c14-freelivesports-emea-10267.playouts.now.amagi.tv/ts-us-e2-n2/playlist/amg26268-sportsstudio-tycsports-freelivesportsemea/playlist.m3u8"],["N Sports","https://ogc-nsprt-tcl-roku-syndication.otteravision.com/ogc/nsprt/nsprt.m3u8"],["Esport3","https://directes-tv-int.3catdirectes.cat/live-content/esport3-hls/master.m3u8"],["Sport1","https://r.eu.cdn-redge.media/livehls/oeu/mt/live/sport1/live.livx/playlist.m3u8"],["TR Sport","https://livetr.teleromagna.it/mia/live/playlist.m3u8"],["Bahrain Sports 1","https://5c7b683162943.streamlock.net/live/ngrp:sportsone_all/playlist.m3u8"],["Bahrain Sports 2","https://5c7b683162943.streamlock.net/live/ngrp:bahrainsportstwo_all/playlist.m3u8"],["Oman Sports TV","https://partneta.cdn.mgmlcdn.com/omsport/smil:omsport.stream.smil/chunklist.m3u8"],["TRT 1","https://tv-trt1.medya.trt.com.tr/master.m3u8"]]
-          allowed=["cp12.adabmedia.com","amg26268-amg26268c14-freelivesports-emea-10267.playouts.now.amagi.tv","ogc-nsprt-tcl-roku-syndication.otteravision.com","directes-tv-int.3catdirectes.cat","r.eu.cdn-redge.media","livetr.teleromagna.it","5c7b683162943.streamlock.net","partneta.cdn.mgmlcdn.com","tv-trt1.medya.trt.com.tr"]
+          targets=[["Gol Play","https://goltelevision.akamaized.net/hls/live/2036291/gol/master.m3u8"],["Abu Dhabi Sports 1","https://vo-live.cdb.cdn.orange.com/Content/Channel/AbuDhabiSportsChannel1/HLS/index.m3u8"],["Abu Dhabi Sports 1","https://vo-live-media.cdb.cdn.orange.com/Content/Channel/AbuDhabiSportsChannel1/HLS/index.m3u8"],["Abu Dhabi Sports 2","https://vo-live-media.cdb.cdn.orange.com/Content/Channel/AbuDhabiSportsChannel2/HLS/index.m3u8"],["Abu Dhabi Sports 2 (1080p)","https://vo-live.cdb.cdn.orange.com/Content/Channel/AbuDhabiSportsChannel2/HLS/index.m3u8"],["KSA Sports 1","https://live20.bozztv.com/gin-36bay3/ga-ksaports1/index.m3u8"],["KSA Sports 1","https://edge.taghtia.com/sa/9.m3u8"],["KSA Sports 2 (1080p) [Not 24/7]","https://edge.taghtia.com/sa/10.m3u8"],["TyC Sports","https://amg26268-amg26268c14-freelivesports-emea-10267.playouts.now.amagi.tv/ts-us-e2-n2/playlist/amg26268-sportsstudio-tycsports-freelivesportsemea/playlist.m3u8"],["TR Sport","https://livetr.teleromagna.it/mia/live/playlist.m3u8"],["GEM Drama +","https://cp12.adabmedia.com/hls/dramap/stream.m3u8"]]
+          allowed=["goltelevision.akamaized.net","vo-live.cdb.cdn.orange.com","vo-live-media.cdb.cdn.orange.com","live20.bozztv.com","edge.taghtia.com","amg26268-amg26268c14-freelivesports-emea-10267.playouts.now.amagi.tv","livetr.teleromagna.it","cp12.adabmedia.com"]
           video_sets={}
           def check(i):
               name, url = targets[i]
@@ -51,7 +51,7 @@ jobs:
                       master="#EXT-X-STREAM-INF" in body
                       child=urljoin(url,rows[len(rows)//2] if master else rows[max(0,len(rows)-3)])
                       p=urlsplit(child)
-                      if p.scheme!="https" or p.netloc!=origin or p.query or p.fragment: return "external_or_dynamic"
+                      if p.scheme!="https" or p.netloc!=origin or p.query or p.fragment: return "external_or_dynamic "+str((p.hostname,bool(p.query)))
                       url=child
                       if not master:
                           if "#EXTINF:" not in body: return "no_media"
@@ -95,24 +95,4 @@ jobs:
           for a,v in video_sets.items():
               for b,w in video_sets.items():
                   if a<b and len(v&w)>2: print("CHECK shared frames",a,b,len(v&w))
-          PY
-  open-film-metadata:
-    runs-on: ubuntu-latest
-    timeout-minutes: 3
-    steps:
-      - name: Find catalog records for named open films
-        run: |
-          python3 - <<'PY'
-          import re, json, urllib.request, urllib.parse, time
-          def read(url):
-              with urllib.request.urlopen(url,timeout=12) as r:
-                  return r.read(3000000)
-          for title in ["Caminandes", "Spring Blender", "Sprite Fright", "Wing It Blender", "Cosmos Laundromat", "Sintel"]:
-              words=" AND ".join("title:"+x for x in title.split())
-              params=urllib.parse.urlencode({"q":"mediatype:movies AND "+words,"rows":16,"fl[]":"identifier","output":"json"})
-              try:
-                  docs=json.loads(read("https://archive.org/advancedsearch.php?"+params))["response"]["docs"]
-                  print("FILM",title,[d["identifier"] for d in docs if re.fullmatch(r"[a-zA-Z0-9_.-]{1,85}",d["identifier"])])
-              except Exception as e: print("FILM",title,type(e).__name__)
-              time.sleep(1)
           PY
