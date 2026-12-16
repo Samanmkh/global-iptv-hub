@@ -38,7 +38,7 @@ jobs:
           pages=sorted(set(re.findall(r'/live-tv/(gem[-a-z0-9]+)\.html',homepage)) | {"gem-tv"})
           print("PAGE listings",pages)
           targets=[]
-          for slug in sorted(set(pages) & {"gem-drama","gem-onyx","gem-onyx-tv","gem-river","gem-rubix","gem-series","gem-tv"}):
+          for slug in sorted(set(pages) & {"gem-river","gem-rubix","gem-series","gem-tv"}):
               try:
                   live=homepage if slug=="gem-tv" else page(urljoin(index,slug+".html"))
                   seen=set()
@@ -51,9 +51,9 @@ jobs:
                           if set(params)=={"url"} and len(params["url"])==1:
                               direct=params["url"][0]
                               if re.fullmatch(r"https://gg\.hls2\.xyz/live/IR - GEM [a-zA-Z0-9 +_-]{1,26}/chunks\.m3u8",direct,re.I):
-                                  src=quote(direct,safe=":/")
+                                  src=u
                                   if src not in dict(targets).values():
-                                      print("PAGE public",slug,src)
+                                      print("PAGE public player",slug)
                                       targets.append((slug,src))
                       key=(link.hostname, bool(link.query),bool(link.fragment),len(link.path),link.path.endswith('.m3u8'))
                       if key in seen: continue
@@ -68,7 +68,7 @@ jobs:
           def check(i):
               name, url = targets[i]
               origin = urlsplit(url).netloc
-              if origin not in ("gg.hls2.xyz","ib.abntv.live","cp11.adabmedia.com","ca-rt.onetv.app"):return "outside_review"
+              if origin not in ("aparatchi-hls-proxy.mushtaba.workers.dev","gg.hls2.xyz","ib.abntv.live","cp11.adabmedia.com","ca-rt.onetv.app"):return "outside_review"
               try:
                   for depth in range(3):
                       body=get(url,300000).decode(errors="replace")
@@ -81,7 +81,12 @@ jobs:
                       master="#EXT-X-STREAM-INF" in body
                       child=urljoin(url,rows[0] if master else rows[max(0,len(rows)-3)])
                       p=urlsplit(child)
-                      if p.scheme!="https" or p.netloc!=origin or p.query or p.fragment: return "external_or_dynamic"
+                      if p.scheme!="https" or p.netloc!=origin or p.fragment: return "external_or_dynamic"
+                      if p.query:
+                          args=parse_qs(p.query)
+                          if (origin!="aparatchi-hls-proxy.mushtaba.workers.dev" or set(args)!={"url"}
+                                  or len(args["url"])!=1 or not re.fullmatch(r"https://gg\.hls2\.xyz/live/IR - GEM [a-zA-Z0-9 +_-]{1,26}/[a-zA-Z0-9_.-]{1,90}\.ts",args["url"][0],re.I)):
+                              return "external_or_dynamic"
                       url=child
                       if not master:
                           if "#EXTINF:" not in body: return "no_media"
