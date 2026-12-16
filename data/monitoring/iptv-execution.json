@@ -1079,6 +1079,31 @@
       "evidence": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/49689898137",
       "reason": "Repository run history shows in progress; dispatch origin not established.",
       "progress_json_status": "not applicable to Live progress.json"
+    },
+    {
+      "key": "vod:49689898137:success",
+      "workflow": "Refresh VOD catalog",
+      "run_id": 49689898137,
+      "trigger": "workflow_dispatch",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-16T01:07:52Z",
+      "completed_at": "2026-12-16T01:11:07Z",
+      "evidence": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/49689898137",
+      "reason": "Repository run history confirms success; output persistence not independently verified; dispatch origin not established.",
+      "progress_json_status": "not applicable to Live progress.json"
+    },
+    {
+      "key": "probe:49696723966:in_progress",
+      "workflow": "Probe streams",
+      "run_id": 49696723966,
+      "trigger": "workflow_dispatch",
+      "status": "in_progress",
+      "conclusion": null,
+      "started_at": "2026-12-16T01:53:46Z",
+      "evidence": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/49696723966",
+      "reason": "Repository run history shows in progress; dispatch origin not established.",
+      "progress_json_status": "not yet reflected; historical_tested remains 7467"
     }
   ],
   "persisted": {
