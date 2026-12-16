@@ -31,29 +31,14 @@ jobs:
           import re,html
           # Sources: https://github.com/mahvareh-online/mahvareh-online/blob/ba9cfd8b6458c1eb7aa55260f7120d464a73ee17/web/darknama-alt.m3u
           # Read public catalog entries at a pinned revision. Never log opaque media IDs.
-          targets=[["GEM Series","https://cp13.adabmedia.com/hls/live1/stream.m3u8"],["GEM TV","https://cp13.adabmedia.com/hls/live4/stream.m3u8"],["GEM Rubix","https://cp13.adabmedia.com/hls/RUB/stream.m3u8"],["GEM River","https://cp13.adabmedia.com/hls/RIV/stream.m3u8"],["GEM Drama","https://cp13.adabmedia.com/hls/drama/stream.m3u8"]]
-          targets.append(("GEM Drama","https://soltaan.com/iptv/gemdrama.m3u8"))
-          catalog="https://raw.githubusercontent.com/alireza-spec/family-night-site/49742ad21557f0f520789b751b22aa4118861f83/download-data/tv-extra-channels.json"
-          allowed={"gemtv.ardanmi.com","serversecond.ardanmi.com","river.ardanmi.com","main.ardanmi.com","gems1.ardanmi.com","gems1-new.ardanmi.com","10g.vitarani.com","back-tv-series.tamashaland.com"}
-          labels={"Gem TV","Gem Drama","Gem Series","Gem Onyx","Gem Sport","Gem Documentary","Gem Mifa","RUBIX TV","River","RIVER TV +"}
-          try:
-              records=json.loads(get(catalog,3000000))
-              for row in records:
-                  name=row.get("name_en")
-                  if name not in labels: continue
-                  for item in [row]+(row.get("servers") or []):
-                      url=item.get("url","")
-                      link=urlsplit(url)
-                      if link.netloc in allowed and link.scheme=="https" and not link.query and not link.fragment and re.fullmatch(r"/live/[a-zA-Z0-9_-]{20,28}/master\.m3u8",link.path) and url not in [u for n,u in targets]:
-                          targets.append((name,url))
-          except Exception as e:
-              print("PAGE catalog",type(e).__name__)
-          print("PAGE entries",len(targets))
+          # Plus labels from https://github.com/madmaxmehdi44/momsat/blob/928e14473da09d4b3fa3fc3d6e499d31e6fba67f/prisma/seed-data/seed-data.csv
+          targets=[["GEM Series","https://cp13.adabmedia.com/hls/live1/stream.m3u8"],["GEM TV","https://cp13.adabmedia.com/hls/live4/stream.m3u8"],["GEM Rubix","https://cp13.adabmedia.com/hls/RUB/stream.m3u8"],["GEM River","https://cp13.adabmedia.com/hls/RIV/stream.m3u8"],["GEM Drama","https://cp13.adabmedia.com/hls/drama/stream.m3u8"],["GEM Series +","https://cp12.adabmedia.com/hls/live3/stream.m3u8"],["GEM Drama +","https://cp12.adabmedia.com/hls/dramap/stream.m3u8"]]
+          allowed={"cp13.adabmedia.com","cp12.adabmedia.com"}
           video_sets={}
           def check(i):
               name, url = targets[i]
               origin = urlsplit(url).netloc
-              if origin not in allowed | {"cp13.adabmedia.com","soltaan.com"}:return "outside_review"
+              if origin not in allowed:return "outside_review"
               try:
                   for depth in range(3):
                       body=get(url,300000).decode(errors="replace")
@@ -70,19 +55,29 @@ jobs:
                       url=child
                       if not master:
                           if "#EXTINF:" not in body: return "no_media"
-                          data=get(url,4000000)
-                          proc=subprocess.run(["ffprobe","-v","error","-protocol_whitelist","pipe","-f","mpegts","-show_entries","stream=codec_type,codec_name,height","-of","json","pipe:0"],input=data,capture_output=True,timeout=8)
+                          if len(rows)<2: return "too_few_segments"
+                          parts=[]
+                          for row in rows[-4:]:
+                              segment=urlsplit(urljoin(url,row))
+                              if segment.scheme!="https" or segment.netloc!=origin or segment.query or segment.fragment:
+                                  return "external_or_dynamic"
+                              chunk=get(segment.geturl(),4000001)
+                              if not chunk or len(chunk)>4000000: return "segment_size"
+                              parts.append(chunk)
+                          data=b"".join(parts)
+                          proc=subprocess.run(["ffprobe","-v","error","-protocol_whitelist","pipe","-f","mpegts","-show_entries","stream=codec_type,codec_name,height,width:format=duration","-of","json","pipe:0"],input=data,capture_output=True,timeout=8)
                           items=json.loads(proc.stdout).get("streams",[])
+                          print("CHECK sample",name,"segments",len(parts),"seconds",json.loads(proc.stdout).get("format",{}).get("duration"))
                           kinds={x.get("codec_type") for x in items}
                           if not {"audio","video"} <= kinds: return "media_unverified"
-                          run=subprocess.run(["ffmpeg","-nostdin","-v","error","-protocol_whitelist","pipe","-f","mpegts","-i","pipe:0","-map","0:v:0","-map","0:a:0","-t","3","-f","framehash","-"],input=data,capture_output=True,timeout=9)
+                          run=subprocess.run(["ffmpeg","-nostdin","-v","error","-protocol_whitelist","pipe","-f","mpegts","-i","pipe:0","-map","0:v:0","-map","0:a:0","-t","16","-f","framehash","-"],input=data,capture_output=True,timeout=9)
                           decoded={line.split(b",",1)[0] for line in run.stdout.splitlines() if not line.startswith(b"#")}
                           ok=run.returncode==0 and {b"0",b"1"}<=decoded
                           frames={line.split(b",")[-1].strip() for line in run.stdout.splitlines() if line.startswith(b"0,")}
                           warnings=sorted(set(w for w in ("SPS","PPS","non-existing","corrupt","Invalid","error","missing") if w.encode() in run.stderr))
                           if ok:
                               video_sets[origin+" "+name]=frames
-                          return str((len(frames),warnings))+" "+("decoded" if ok else "metadata_only")+(" warning" if run.stderr else "")+" "+str([(x.get("codec_name"),x.get("height")) for x in items[:4]])
+                          return str((len(frames),warnings))+" "+("decoded" if ok else "metadata_only")+(" warning" if run.stderr else "")+" "+str([(x.get("codec_name"),x.get("width"),x.get("height")) for x in items[:4]])
                   return "depth"
               except Exception as exc:
                   if getattr(exc,"code",0) in (301,302,307,308): return "redirect "+str(urlsplit(exc.headers.get("Location","")).hostname)
