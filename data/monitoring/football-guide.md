@@ -1,6 +1,6 @@
 # Football on TV
 
-Fixture snapshot 2026-12-16 14:42 Istanbul
+Fixture snapshot 2026-12-16 15:42 Istanbul
 
 Click a listing for evidence. Times follow the fixture feed. Leads and provider listings are provisional. Folder labels identify candidates only. Access, commentary and actual match playback are unverified. A dash means no reviewed mapping.
 
@@ -23,7 +23,7 @@ Timezone Football status: stale. Fresh ESPN broadcast leads: 10. Unspecified mea
 | 16 Dec 23:00 | Copa del Rey | Sant Andreu – Valencia | [ES · Movistar (reviewed)](https://rfef.es/es/noticias/fechas-horarios-y-televisiones-de-los-dieciseisavos-de-copa)<br>[Unspecified · ESPN+ (provider)](https://www.espn.com/soccer/match/_/gameId/401938069) | — |
 | 16 Dec 23:00 | Copa del Rey | Arosa – Atlético Madrid | [ES · Movistar (reviewed)](https://rfef.es/es/noticias/fechas-horarios-y-televisiones-de-los-dieciseisavos-de-copa)<br>[Unspecified · ESPN+ (provider)](https://www.espn.com/soccer/match/_/gameId/401938081) | — |
 | 16 Dec 23:00 | Copa del Rey | Mirandés – Deportivo | [ES · Movistar (reviewed)](https://rfef.es/es/noticias/fechas-horarios-y-televisiones-de-los-dieciseisavos-de-copa)<br>[Unspecified · ESPN+ (provider)](https://www.espn.com/soccer/match/_/gameId/401938084) | — |
-| 17 Dec 14:30 | Iran Persian Gulf Pro League | Tractor – Nassaji Mazandaran | [IR · IRIB Varzesh (fan report, time conflict)](https://t.me/s/tractorfc_official/129401)<br>[IR · Sahand TV (fan report, time conflict)](https://t.me/s/tractorfc_official/129401) | Iran - IRIB / Sahand TV [cef0f55e]<br>Iran - IRIB / Sahand TV [d7764873]<br>Iran - IRIB / Varzesh TV [67c35ec6] (recheck)<br>Iran - IRIB / Varzesh TV [863c952a] (recheck) |
+| 17 Dec 14:30 | Iran Persian Gulf Pro League | Tractor – Nassaji Mazandaran | [IR · IRIB Varzesh (fan report, time conflict)](https://t.me/s/tractorfc_official/129401)<br>[IR · Sahand TV (fan report, time conflict)](https://t.me/s/tractorfc_official/129401) | Iran - IRIB / Sahand TV [cef0f55e]<br>Iran - IRIB / Sahand TV [d7764873]<br>Iran - IRIB / Varzesh TV [67c35ec6] (recheck)<br>Iran - IRIB / Varzesh TV [863c952a] |
 | 17 Dec 17:45 | Saudi Pro League | Al Riyadh – Al Ittihad | — | — |
 | 17 Dec 19:00 | Saudi Pro League | Al Hilal – Abha | — | — |
 | 17 Dec 21:00 | Copa del Rey | Cádiz – Sporting Gijón | — | — |
