@@ -23,6 +23,14 @@ def license_hint(value):
 SERIES_EXCLUDE=re.compile(r"(?i)\b(?:commercials?|promos?|trailers?|teasers?|clips?|excerpts?|roller[ -]derby|advertisements?)\b")
 EPISODE_HINT=re.compile(r"(?i)(?:\bS\d{1,2}[ ._-]*E\d{1,3}\b|\bseason\s*\d{1,2}\b|\bepisode\s*\d{1,3}\b|\b\d{1,2}x\d{1,3}\b)")
 
+TITLE_YEAR = re.compile(r"[(\[]\s*((?:18|19|20)\d{2})(?=\s*[,;)\]])")
+
+
+def title_year_conflict(title, year):
+    """Defer explicit conflicting dates without inferring a release year."""
+    return any(int(value) != year for value in TITLE_YEAR.findall(title))
+
+
 def series_rank(row):
     text=row.get("title","")+" "+row.get("archive_id","")
     return 0 if EPISODE_HINT.search(text) else 1
@@ -50,6 +58,8 @@ def choose(candidates,items,history,now,limit=LIMIT):
         is_series=bool({"series_candidate","open_series_candidate"} & set(candidate.get("discovered_categories",[]) + [candidate.get("kind")]))
         title=item.get("title") or candidate.get("title")
         if not isinstance(title,str) or not title.strip():
+            continue
+        if title_year_conflict(title, year):
             continue
         if SERIES_EXCLUDE.search((title+" "+key).replace("_"," ")):
             continue

@@ -1,5 +1,11 @@
 # Changelog
 
+## Fixture listings and VOD date checks · 17 December 2026 · Istanbul
+
+Added TRT 1 for Red Star Belgrade vs Trabzonspor and Movistar for four Copa del Rey fixtures in config/fixture_listings.json. Local rendering with the five fixture records and current Football labels matched TRT 1 [2dfdb9c7] only. Postponement suppressed the mapping. The official schedules linked in the configuration do not verify stream access during a match.
+
+Technical review now defers explicit bracketed title years conflicting with the catalog year. Discovery data and past tests remain intact. Two new unit tests passed locally. At the 03:37 Istanbul scheduling time, a dry run on the saved metadata before new discovery gave ten selections, including two series candidates and zero feature hints. Both previous long candidates had conflicting years (1953 and 1932 vs 2021). Check the next actual VOD refresh and guide archive. No playlist edits.
+
 ## Open films and review scheduling · 17 December 2026 · Istanbul
 
 [Publication 7b65651b](https://github.com/Samanmkh/global-iptv-hub/commit/7b65651bb0c0683c8327736e4d5d53c33c2b7615) added Hero, Agent 327: Operation Barbershop, Tears of Steel, Sintel and Elephants Dream. [Credits and source licenses](OPEN_FILMS.md) cover the five individually reviewed shorts. [Sample checks](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49918979550) decoded audio and video at the start and midpoint. LG verification remains pending for these five. [Delivery audit](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49919748752) matched every one of 4,885 rows including 4,872 live memberships, nine movies and four episodes. All 13 reviewed VOD IDs and URLs matched. The SS IPTV address is unchanged.
