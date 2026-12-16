@@ -1,8 +1,8 @@
 # Global IPTV Hub
 
-## GEM expansion · 16 December 2026 · LG test pending
+## GEM expansion · 16 December 2026 · LG playback confirmed
 
-Refresh the current SS IPTV list and open **Iran - All**. Added GEM Drama, GEM River, GEM Rubix, GEM Series and GEM TV from the [public catalog](https://github.com/mahvareh-online/mahvareh-online/blob/ba9cfd8b6458c1eb7aa55260f7120d464a73ee17/web/darknama-alt.m3u). The group now has 67 rows including 18 GEM labels. The owner previously confirmed the first 13 on LG. The five new links remain experimental. No changes to the stable list or subscription settings.
+Refresh the current SS IPTV list and open **Iran - All**. Added GEM Drama, GEM River, GEM Rubix, GEM Series and GEM TV from the [public catalog](https://github.com/mahvareh-online/mahvareh-online/blob/ba9cfd8b6458c1eb7aa55260f7120d464a73ee17/web/darknama-alt.m3u). The group now has 67 rows including 18 GEM labels. The owner confirmed these five after the first 13. All 18 [delivered GEM entries](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49743775757) have [LG webOS / SS IPTV playback observations](data/tv_observations.json). Duration was not measured. No changes to the stable list or subscription settings.
 
 ## Independent monitoring and LG results · 16 December 2026
 
