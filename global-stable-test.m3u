@@ -121,8 +121,6 @@ https://live-aburayhan1113.telewebion.ir/ek/alborz/live/576p/index.m3u8
 https://ncdn.telewebion.ir/amouzesh/live/playlist.m3u8
 #EXTINF:-1 tvg-id="c195b7c902c15c9de9bdeb5ef2adf94181120cde7ead550f6f420dff8546508d" group-title="Iran - IRIB",Amouzesh TV [c195b7c9]
 https://live-aburayhan1103.telewebion.ir/ek/amouzesh/live/576p/index.m3u8
-#EXTINF:-1 tvg-id="298d5d3f755da2618151fbc5babf8a8490c7567ea5b274d8a49de7b893134831" group-title="Iran - IRIB",Ara TV [298d5d3f]
-https://ncdn.telewebion.ir/ara/live/playlist.m3u8
 #EXTINF:-1 tvg-id="6699b47cc221c1fa330e501a323e7a2599a5fbf5abe8bf18d475ca105fc30737" group-title="Iran - IRIB",Atrak TV [6699b47c]
 https://live-aburayhan1104.telewebion.ir/ek/atrak/live/576p/index.m3u8
 #EXTINF:-1 tvg-id="abede7a481b04b2e5227826cb456b889c3b9d01cccc2961ff9609717be28e94a" group-title="Iran - IRIB",Atrak TV [abede7a4]
@@ -303,8 +301,6 @@ https://live-aburayhan1108.telewebion.ir/ek/tehran/live/1080p/index.m3u8
 https://live-aburayhan1102.telewebion.ir/ek/sport2/live/108050p/index.m3u8
 #EXTINF:-1 tvg-id="d088a65e16d7d42e5734206d037005c4ffa20f1fcf84e00b12a17095bb3f3b2c" group-title="Iran - IRIB",Telewebion Sport 3 [d088a65e]
 https://live-aburayhan1101.telewebion.ir/ek/sport3/live/108050p/index.m3u8
-#EXTINF:-1 tvg-id="67c35ec606b7a8e8c0fb92a2326ab21c6610058e1dfcb8a26857260feb0a4409" group-title="Iran - IRIB",Varzesh TV [67c35ec6]
-https://live-aburayhan1110.telewebion.ir/ek/varzesh/live/108050p/index.m3u8
 #EXTINF:-1 tvg-id="16f20f8d939b75154d2351fb7c172f8b0d91fd55c58af1ef4d5125da557f180b" group-title="Iran - IRIB",West Azerbaijan TV [16f20f8d]
 https://ncdn.telewebion.ir/azarbayjangharbi/live/playlist.m3u8
 #EXTINF:-1 tvg-id="379bc703cda7b41e002a8658d5602aec8e6ffb8b64afe1fdd1a16fa88ea36868" group-title="Iran - IRIB",West Azerbaijan TV [379bc703]
@@ -321,6 +317,8 @@ https://live-aburayhan1109.telewebion.ir/ek/zagros/live/576p/index.m3u8
 https://hls.247box.live/hls/stream.m3u8
 #EXTINF:-1 tvg-id="5e2e378561cc92866ec027534e626fabe06b9d5b4200c91ca12702099e23711a" group-title="Iran - Other",4 Music [5e2e3785]
 https://musichls.persiana.live/hls/stream.m3u8
+#EXTINF:-1 tvg-id="aa61253f2670bdbcfd18ad4e6d87038baae42e9caeb491f81f304756a3f6b1bc" group-title="Iran - Other",4 Music [aa61253f]
+https://itthls.wns.live/hls/stream.m3u8
 #EXTINF:-1 tvg-id="17de203d858346c7672ec39d72a68edeec9d10e24daaed81bd0e51b05e5f6d18" group-title="Iran - Other",4U TV [17de203d]
 https://hls.4utv.live/hls/stream.m3u8
 #EXTINF:-1 tvg-id="66ffb34853b4758d654909ea591a14a477295c6717954d1d4ab3f0423522ca61" group-title="Iran - Other",AFN TV [66ffb348]
@@ -395,6 +393,8 @@ https://hls.irannrtv.live/hls/stream.m3u8
 https://klmhls.wns.live/hls/stream.m3u8
 #EXTINF:-1 tvg-id="9f6d30f18f2e17148629987ff0c1d41f7f97afe1cec29dc9ac147a5a43fbcba9" group-title="Iran - Other",Kalemeh TV [9f6d30f1]
 https://player.kalemeh.tv/live/ngrp:kalemeh_all/playlist.m3u8
+#EXTINF:-1 tvg-id="ad5f1a0db3290557689e5a2738092125ebfa40fda903b38d909c6867826b83a2" group-title="Iran - Other",Kanal Jadid [ad5f1a0d]
+https://kjhls.wns.live/hls/stream.m3u8
 #EXTINF:-1 tvg-id="2f957430a211ea85b7ccaf5798127924391ad5654b2310c9bdb835124b0f5695" group-title="Iran - Other",Maah TV [2f957430]
 https://hls.maahtv.live/hls/stream.m3u8
 #EXTINF:-1 tvg-id="05fb070a9a3eefb969d888408f97f4bc07e632c364b5be2feb421a92535c3b2a" group-title="Iran - Other",MBC Persia [05fb070a]
@@ -413,8 +413,12 @@ https://hls.navahang.live/hls/stream.m3u8
 https://newfhls.wns.live/hls/stream.m3u8
 #EXTINF:-1 tvg-id="2fef9b076d0f17636ef867687483f182ea11776289ceeee38358978b66513dad" group-title="Iran - Other",Novin TV [2fef9b07]
 https://stream.novin.live/hls/playlist.m3u8
+#EXTINF:-1 tvg-id="b9bb8add6971fb568f61b4fc9486c4f9e577a7d107fd448620529b9785999a6f" group-title="Iran - Other",Omid e Iran TV [b9bb8add]
+https://oitnhls.wns.live/hls/stream.m3u8
 #EXTINF:-1 tvg-id="b45783458bab0f8c05c9ad96eb6cb1a54aace43a54b5d69c600b9d969f6b20cf" group-title="Iran - Other",Omid Javedan [b4578345]
 https://livestream.5centscdn.com/pwocchurchweb1/cebac1e921182acff008ab1222f0c916.sdp/playlist.m3u8
+#EXTINF:-1 tvg-id="bc5184fd6af9b14194cd91eba3684ad6e21420cd7a5a3ecb059a5bb9781a2926" group-title="Iran - Other",Pars TV [bc5184fd]
+https://parshls.wns.live/hls/stream.m3u8
 #EXTINF:-1 tvg-id="c2ad07dd7573048f87738a250624bfef7b1d9dd4fe16c1635ce969820bbd5ef7" group-title="Iran - Other",Pars TV [c2ad07dd]
 https://livestream.5centscdn.com/parstvtvweb1/e8ac8f595b3003ea3d22178c05c67593.sdp/playlist.m3u8
 #EXTINF:-1 tvg-id="17dfb687201b7c647467b164d5e94b0640ce5654f09b38b5b64d375bdafcb192" group-title="Iran - Other",Payame Aramesh TV [17dfb687]
@@ -433,8 +437,12 @@ https://familyhls.persiana.live/hls/stream.m3u8
 https://fighthls.persiana.live/hls/stream.m3u8
 #EXTINF:-1 tvg-id="52b35d215c1d0f9d58c455e153ee01bb8d5a5070d49e5a904e07b1dfa04ae249" group-title="Iran - Other",Persiana Folk [52b35d21]
 https://sonhls.persiana.live/hls/stream.m3u8
+#EXTINF:-1 tvg-id="b2fc09dd4613a04b38d4ddfdb0801f85761f68511aa597a4a7e858b31c37e956" group-title="Iran - Other",Persiana Iranian [b2fc09dd]
+https://irhls.persiana.live/hls/stream.m3u8
 #EXTINF:-1 tvg-id="566b817d3259ed6480e48402f3e09ca6ef2539c4a631a77b43dbb77389e34bad" group-title="Iran - Other",Persiana Junior [566b817d]
 https://junhls.persiana.live/hls/stream.m3u8
+#EXTINF:-1 tvg-id="b1c0aebc858ad6bb3ccac8a241690d92c136434034c41c00f69e68a724ff2799" group-title="Iran - Other",Persiana Korea [b1c0aebc]
+https://korhls.persiana.live/hls/stream.m3u8
 #EXTINF:-1 tvg-id="3f67f0ad29be5f1311aa189a59bbf53b6d838df2ac0986d9f3ef5b8999ac4f2b" group-title="Iran - Other",Persiana Medical [3f67f0ad]
 https://phd2hls.persiana.live/hls/stream.m3u8
 #EXTINF:-1 tvg-id="a607efbc3d033688bf01475a0e313d7f080ffe517aaa83f2f2d6f2efb39fc45e" group-title="Iran - Other",Persiana Turkiye [a607efbc]
@@ -471,6 +479,8 @@ https://hls.tmtv.live/hls/stream.m3u8
 https://itnhls.wns.live/hls/stream.m3u8
 #EXTINF:-1 tvg-id="20b41bb42872643da34b486a09ce1c202262817bb9383e683d516e6a3a80ffb2" group-title="Iran - Other",Velayat TV Network [20b41bb4]
 https://nl.livekadeh.com/hls2/velayattv.m3u8
+#EXTINF:-1 tvg-id="b657b0b155e52f3bbf7d33222456ae602a09d571512dd4295eab7570a8ef3b14" group-title="Iran - Other",VoA TV Persian [b657b0b1]
+https://voaphls.wns.live/hls/stream.m3u8
 #EXTINF:-1 tvg-id="179c2e407aa62a64a1c3ff00ae7190a489be568123949cb707553f9b63b2a363" group-title="Iran - Other",YourTime TV [179c2e40]
 https://live.yourtime.tv/hls/stream.m3u8
 #EXTINF:-1 tvg-id="6ec7b49000704612906d47b7104c6213a59f86df72aacfc5ac4e7d1e43fd0335" group-title="Iran - Other",Zed TV [6ec7b490]

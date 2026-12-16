@@ -2,7 +2,7 @@
   "version": 1,
   "source": "global-test.m3u",
   "method": "Exact normalized labels and explicit aliases; not playback or rights proof",
-  "entries": 4530,
+  "entries": 4592,
   "targets": [
     {
       "target": "OXIR",
@@ -555,13 +555,13 @@
         "untested": 0,
         "latest_passed": 1,
         "latest_failed": 1,
-        "attempts": 16,
+        "attempts": 17,
         "successes": 9,
         "failure_reasons": {
           "timeout": 1
         },
         "stable_latest_passed": 2,
-        "last_checked_at": "2026-12-15T21:55:45.597324+00:00",
+        "last_checked_at": "2026-12-16T07:55:41.842904+00:00",
         "stable_latest_tested": 2,
         "latest_failure_diagnostics": {
           "error_classes": {},
@@ -1137,9 +1137,11 @@
     {
       "target": "GEM Bollywood",
       "priority": "P0",
-      "matches": [],
-      "entries": 0,
-      "recheck_entries": 0,
+      "matches": [
+        "GEM Bollywood"
+      ],
+      "entries": 1,
+      "recheck_entries": 1,
       "inventory_labels": [],
       "inventory_stream_count": 0,
       "eligible_stream_count": 0,
@@ -1169,9 +1171,11 @@
     {
       "target": "GEM Classic",
       "priority": "P0",
-      "matches": [],
-      "entries": 0,
-      "recheck_entries": 0,
+      "matches": [
+        "GEM Classic"
+      ],
+      "entries": 1,
+      "recheck_entries": 1,
       "inventory_labels": [],
       "inventory_stream_count": 0,
       "eligible_stream_count": 0,
@@ -1201,9 +1205,11 @@
     {
       "target": "GEM Comedy",
       "priority": "P0",
-      "matches": [],
-      "entries": 0,
-      "recheck_entries": 0,
+      "matches": [
+        "GEM Comedy"
+      ],
+      "entries": 1,
+      "recheck_entries": 1,
       "inventory_labels": [],
       "inventory_stream_count": 0,
       "eligible_stream_count": 0,
@@ -1265,8 +1271,10 @@
     {
       "target": "GEM Drama",
       "priority": "P0",
-      "matches": [],
-      "entries": 0,
+      "matches": [
+        "GEM Drama"
+      ],
+      "entries": 1,
       "recheck_entries": 0,
       "inventory_labels": [],
       "inventory_stream_count": 0,
@@ -1329,9 +1337,11 @@
     {
       "target": "GEM Entertainment",
       "priority": "P0",
-      "matches": [],
-      "entries": 0,
-      "recheck_entries": 0,
+      "matches": [
+        "GEM Entertainment"
+      ],
+      "entries": 1,
+      "recheck_entries": 1,
       "inventory_labels": [],
       "inventory_stream_count": 0,
       "eligible_stream_count": 0,
@@ -1361,9 +1371,11 @@
     {
       "target": "GEM Film",
       "priority": "P0",
-      "matches": [],
-      "entries": 0,
-      "recheck_entries": 0,
+      "matches": [
+        "GEM Film"
+      ],
+      "entries": 1,
+      "recheck_entries": 1,
       "inventory_labels": [],
       "inventory_stream_count": 0,
       "eligible_stream_count": 0,
@@ -1393,9 +1405,11 @@
     {
       "target": "GEM Fit",
       "priority": "P0",
-      "matches": [],
-      "entries": 0,
-      "recheck_entries": 0,
+      "matches": [
+        "GEM FIT"
+      ],
+      "entries": 1,
+      "recheck_entries": 1,
       "inventory_labels": [],
       "inventory_stream_count": 0,
       "eligible_stream_count": 0,
@@ -1425,9 +1439,11 @@
     {
       "target": "GEM Food",
       "priority": "P0",
-      "matches": [],
-      "entries": 0,
-      "recheck_entries": 0,
+      "matches": [
+        "GEM Food"
+      ],
+      "entries": 1,
+      "recheck_entries": 1,
       "inventory_labels": [],
       "inventory_stream_count": 0,
       "eligible_stream_count": 0,
@@ -1457,9 +1473,11 @@
     {
       "target": "GEM Junior",
       "priority": "P0",
-      "matches": [],
-      "entries": 0,
-      "recheck_entries": 0,
+      "matches": [
+        "GEM Junior"
+      ],
+      "entries": 1,
+      "recheck_entries": 1,
       "inventory_labels": [],
       "inventory_stream_count": 0,
       "eligible_stream_count": 0,
@@ -1489,9 +1507,11 @@
     {
       "target": "GEM Kids",
       "priority": "P0",
-      "matches": [],
-      "entries": 0,
-      "recheck_entries": 0,
+      "matches": [
+        "GEM Kids"
+      ],
+      "entries": 1,
+      "recheck_entries": 1,
       "inventory_labels": [],
       "inventory_stream_count": 0,
       "eligible_stream_count": 0,
@@ -1553,9 +1573,11 @@
     {
       "target": "GEM Life",
       "priority": "P0",
-      "matches": [],
-      "entries": 0,
-      "recheck_entries": 0,
+      "matches": [
+        "GEM Life"
+      ],
+      "entries": 1,
+      "recheck_entries": 1,
       "inventory_labels": [],
       "inventory_stream_count": 0,
       "eligible_stream_count": 0,
@@ -1681,9 +1703,11 @@
     {
       "target": "GEM Nature",
       "priority": "P0",
-      "matches": [],
-      "entries": 0,
-      "recheck_entries": 0,
+      "matches": [
+        "GEM Nature"
+      ],
+      "entries": 1,
+      "recheck_entries": 1,
       "inventory_labels": [],
       "inventory_stream_count": 0,
       "eligible_stream_count": 0,
@@ -1745,9 +1769,11 @@
     {
       "target": "GEM Pixel",
       "priority": "P0",
-      "matches": [],
-      "entries": 0,
-      "recheck_entries": 0,
+      "matches": [
+        "GEM Pixel"
+      ],
+      "entries": 1,
+      "recheck_entries": 1,
       "inventory_labels": [
         "GEM Pixel"
       ],
@@ -1789,8 +1815,10 @@
     {
       "target": "GEM River",
       "priority": "P0",
-      "matches": [],
-      "entries": 0,
+      "matches": [
+        "GEM River"
+      ],
+      "entries": 1,
       "recheck_entries": 0,
       "inventory_labels": [],
       "inventory_stream_count": 0,
@@ -1853,8 +1881,10 @@
     {
       "target": "GEM Rubix",
       "priority": "P0",
-      "matches": [],
-      "entries": 0,
+      "matches": [
+        "GEM Rubix"
+      ],
+      "entries": 1,
       "recheck_entries": 0,
       "inventory_labels": [],
       "inventory_stream_count": 0,
@@ -1917,8 +1947,10 @@
     {
       "target": "GEM Series",
       "priority": "P0",
-      "matches": [],
-      "entries": 0,
+      "matches": [
+        "GEM Series"
+      ],
+      "entries": 1,
       "recheck_entries": 0,
       "inventory_labels": [],
       "inventory_stream_count": 0,
@@ -2013,8 +2045,10 @@
     {
       "target": "GEM TV",
       "priority": "P0",
-      "matches": [],
-      "entries": 0,
+      "matches": [
+        "GEM TV"
+      ],
+      "entries": 1,
       "recheck_entries": 0,
       "inventory_labels": [
         "Gem TV"
@@ -3481,13 +3515,13 @@
         "untested": 0,
         "latest_passed": 0,
         "latest_failed": 1,
-        "attempts": 3,
+        "attempts": 4,
         "successes": 0,
         "failure_reasons": {
           "missing_av_stream": 1
         },
         "stable_latest_passed": 0,
-        "last_checked_at": "2026-12-14T05:55:42.429304+00:00",
+        "last_checked_at": "2026-12-16T07:55:56.538547+00:00",
         "stable_latest_tested": 0,
         "latest_failure_diagnostics": {
           "error_classes": {},
@@ -3610,8 +3644,8 @@
       }
     }
   ],
-  "matched_targets": 29,
+  "matched_targets": 46,
   "history_note": "Historical exact-hash checks for currently eligible sources only; latest outcomes are not live playback or retry schedule proof. Diagnostic classes can overlap; missing evidence is not a clean decode.",
   "inventory_note": "Exact display label matches among resolved identities; eligibility is technical screening, not approval or playback.",
-  "checked_at": "2026-12-16T06:15:05.413530+00:00"
+  "checked_at": "2026-12-16T08:15:58.830137+00:00"
 }
