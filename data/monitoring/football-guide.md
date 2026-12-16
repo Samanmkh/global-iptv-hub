@@ -13,8 +13,8 @@ Timezone Football status: stale. Fresh ESPN broadcast leads: 35. Unspecified mea
 | 17 Dec 14:30 | Iran Persian Gulf Pro League | Tractor – Nassaji Mazandaran | [IR · IRIB Varzesh (fan report, time conflict)](https://t.me/s/tractorfc_official/129401)<br>[IR · Sahand TV (fan report, time conflict)](https://t.me/s/tractorfc_official/129401) | Iran - IRIB / Sahand TV [cef0f55e]<br>Iran - IRIB / Sahand TV [d7764873]<br>Iran - IRIB / Varzesh TV [67c35ec6] (recheck)<br>Iran - IRIB / Varzesh TV [863c952a] |
 | 17 Dec 17:45 | Saudi Pro League | Al Riyadh – Al Ittihad | — | — |
 | 17 Dec 19:00 | Saudi Pro League | Al Hilal – Abha | — | — |
-| 17 Dec 21:00 | Copa del Rey | Cádiz – Sporting Gijón | [Unspecified · ESPN+ (provider)](https://www.espn.com/soccer/match/_/gameId/401938068) | — |
-| 17 Dec 21:00 | Copa del Rey | FC Andorra – Tenerife | [Unspecified · ESPN+ (provider)](https://www.espn.com/soccer/match/_/gameId/401938073) | — |
+| 17 Dec 21:00 | Copa del Rey | Cádiz – Sporting Gijón | [ES · Movistar (official schedule)](https://rfef.es/es/noticias/fechas-horarios-y-televisiones-de-los-dieciseisavos-de-copa)<br>[Unspecified · ESPN+ (provider)](https://www.espn.com/soccer/match/_/gameId/401938068) | — |
+| 17 Dec 21:00 | Copa del Rey | FC Andorra – Tenerife | [ES · Movistar (official schedule)](https://rfef.es/es/noticias/fechas-horarios-y-televisiones-de-los-dieciseisavos-de-copa)<br>[Unspecified · ESPN+ (provider)](https://www.espn.com/soccer/match/_/gameId/401938073) | — |
 | 17 Dec 23:00 | UEFA Conference League | Universitatea Craiova – F.C. København | [Unspecified · Paramount+ (provider)](https://www.espn.com/soccer/match/_/gameId/401915613) | — |
 | 17 Dec 23:00 | UEFA Conference League | Braga – Egnatia | [Unspecified · Paramount+ (provider)](https://www.espn.com/soccer/match/_/gameId/401915614) | — |
 | 17 Dec 23:00 | UEFA Conference League | CSKA Sofia – FC Thun | [Unspecified · Paramount+ (provider)](https://www.espn.com/soccer/match/_/gameId/401915615) | — |
@@ -24,7 +24,7 @@ Timezone Football status: stale. Fresh ESPN broadcast leads: 35. Unspecified mea
 | 17 Dec 23:00 | UEFA Conference League | Inter D&#x27;Escaldes – AGF | [Unspecified · Paramount+ (provider)](https://www.espn.com/soccer/match/_/gameId/401915619) | — |
 | 17 Dec 23:00 | UEFA Conference League | Kauno Zalgiris – SC Freiburg | [Unspecified · Paramount+ (provider)](https://www.espn.com/soccer/match/_/gameId/401915620) | — |
 | 17 Dec 23:00 | UEFA Conference League | Jablonec – Iberia 1999 | [Unspecified · Paramount+ (provider)](https://www.espn.com/soccer/match/_/gameId/401915621) | — |
-| 17 Dec 23:00 | UEFA Conference League | Red Star Belgrade – Trabzonspor | [Unspecified · Paramount+ (provider)](https://www.espn.com/soccer/match/_/gameId/401915622) | — |
+| 17 Dec 23:00 | UEFA Conference League | Red Star Belgrade – Trabzonspor | [TR · TRT 1 (official schedule)](https://www.trthaber.com/yayin-akisi/trt-1/17-12-2026)<br>[Unspecified · Paramount+ (provider)](https://www.espn.com/soccer/match/_/gameId/401915622) | Football / TRT 1 [2dfdb9c7] |
 | 17 Dec 23:00 | UEFA Conference League | Borac Banja Luka – Riga FC | [Unspecified · Paramount+ (provider)](https://www.espn.com/soccer/match/_/gameId/401915623) | — |
 | 17 Dec 23:00 | UEFA Conference League | FC Twente – Kairat Almaty | [Unspecified · Paramount+ (provider)](https://www.espn.com/soccer/match/_/gameId/401915624) | — |
 | 17 Dec 23:00 | UEFA Conference League | FC Lugano – Sint-Truidense | [Unspecified · Paramount+ (provider)](https://www.espn.com/soccer/match/_/gameId/401915625) | — |
@@ -34,8 +34,8 @@ Timezone Football status: stale. Fresh ESPN broadcast leads: 35. Unspecified mea
 | 17 Dec 23:00 | UEFA Conference League | FC Midtjylland – Hajduk Split | [Unspecified · Paramount+ (provider)](https://www.espn.com/soccer/match/_/gameId/401915730) | — |
 | 17 Dec 23:00 | UEFA Conference League | Ajax Amsterdam – Getafe | [Unspecified · Paramount+ (provider)](https://www.espn.com/soccer/match/_/gameId/401915731) | — |
 | 17 Dec 23:00 | Carabao Cup | Fleetwood Town – Everton | [Unspecified · Paramount+ (provider)](https://www.espn.com/soccer/match/_/gameId/401932186) | — |
-| 17 Dec 23:00 | Copa del Rey | Granada – Athletic Club | [Unspecified · ESPN+ (provider)](https://www.espn.com/soccer/match/_/gameId/401938070) | — |
-| 17 Dec 23:00 | Copa del Rey | Real Ávila – Real Madrid | [US · ESPN Deportes (provider)](https://www.espn.com/soccer/match/_/gameId/401938083)<br>[Unspecified · ESPN+ (provider)](https://www.espn.com/soccer/match/_/gameId/401938083) | — |
+| 17 Dec 23:00 | Copa del Rey | Granada – Athletic Club | [ES · Movistar (official schedule)](https://rfef.es/es/noticias/fechas-horarios-y-televisiones-de-los-dieciseisavos-de-copa)<br>[Unspecified · ESPN+ (provider)](https://www.espn.com/soccer/match/_/gameId/401938070) | — |
+| 17 Dec 23:00 | Copa del Rey | Real Ávila – Real Madrid | [ES · Movistar (official schedule)](https://rfef.es/es/noticias/fechas-horarios-y-televisiones-de-los-dieciseisavos-de-copa)<br>[US · ESPN Deportes (provider)](https://www.espn.com/soccer/match/_/gameId/401938083)<br>[Unspecified · ESPN+ (provider)](https://www.espn.com/soccer/match/_/gameId/401938083) | — |
 | 18 Dec 20:00 | Super Lig | Kasımpaşa – Fenerbahçe | [TR · beIN SPORTS (guide, feed unspecified)](https://www.kanalda.com.tr/lig/super-lig) | — |
 | 18 Dec 20:30 | Serie A | Frosinone Calcio – SS Lazio | — | — |
 | 18 Dec 22:00 | Eredivisie | Telstar 1963 – Willem II Tilburg | — | — |
