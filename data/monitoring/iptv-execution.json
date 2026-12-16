@@ -1104,6 +1104,45 @@
       "evidence": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/49696723966",
       "reason": "Repository run history shows in progress; dispatch origin not established.",
       "progress_json_status": "not yet reflected; historical_tested remains 7467"
+    },
+    {
+      "key": "probe:49696723966:success",
+      "workflow": "Probe streams",
+      "run_id": 49696723966,
+      "trigger": "workflow_dispatch",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-16T01:53:46Z",
+      "completed_at": "2026-12-16T02:15:43Z",
+      "evidence": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/49696723966",
+      "reason": "Run and jobs confirm success including Persist health history; main progress.json matches run ID and trigger. Dispatch origin not established.",
+      "progress_json_status": "confirmed",
+      "tested": 100,
+      "passed": 48
+    },
+    {
+      "key": "probe:2026-12-16T01:23:00Z:scheduled_overdue",
+      "workflow": "Probe streams",
+      "run_id": null,
+      "trigger": "schedule",
+      "status": "overdue_not_observed",
+      "expected_at": "2026-12-16T01:23:00Z",
+      "observed_at": "2026-12-16T03:10:30Z",
+      "evidence": "https://github.com/Samanmkh/global-iptv-hub/actions?query=event%3Aschedule",
+      "reason": "Main cron unchanged; filtered schedule history shows no newer Probe streams run since 2026-12-15T13:23:34Z. Permanent omission not established.",
+      "progress_json_status": "latest snapshot run 49696723966"
+    },
+    {
+      "key": "vod:2026-12-16T00:37:00Z:scheduled_overdue",
+      "workflow": "Refresh VOD catalog",
+      "run_id": null,
+      "trigger": "schedule",
+      "status": "overdue_not_observed",
+      "expected_at": "2026-12-16T00:37:00Z",
+      "observed_at": "2026-12-16T03:10:30Z",
+      "evidence": "https://github.com/Samanmkh/global-iptv-hub/actions?query=event%3Aschedule",
+      "reason": "Main cron unchanged; filtered schedule history shows no newer Refresh VOD catalog run since 2026-12-15T10:18:46Z. Permanent omission not established.",
+      "progress_json_status": "not applicable to Live progress.json"
     }
   ],
   "persisted": {
