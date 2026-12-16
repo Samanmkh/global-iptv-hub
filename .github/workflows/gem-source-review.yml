@@ -43,9 +43,11 @@ jobs:
               targets=[(x,x) for x in sorted(set(re.findall(r'https://ib\.abntv\.live/hls/gem[a-z0-9]+\.m3u8',body)))]
           from urllib.parse import parse_qs
           for m in re.finditer(r'"name":"GEM Sports 2"',body):
-              part=body[m.start():m.start()+900]
+              part=body[m.start():m.start()+900].split('{"id":',1)[0]
               for u in re.findall(r'"url":"(https://[^"]+)"',part):
                   info=urlsplit(u)
+                  if info.netloc=="mxstr.abntv.live" and not info.query and not info.fragment and re.fullmatch(r"/[a-zA-Z0-9_./-]{1,90}", info.path) and "GEM Sports 2" not in dict(targets):
+                      targets.insert(0,("GEM Sports 2",u))
                   print("PAGE sport",info.hostname,info.path if re.fullmatch(r'/hls/[a-z0-9_-]+\.m3u8',info.path) else "other",bool(info.query))
           for page in ["gem-tv","gem-series","gem-tv-sport","gem-drama","gem-onyx","gem-river","gem-rubix","gem-film"]:
               try:
@@ -62,11 +64,14 @@ jobs:
           def check(i):
               name, url = targets[i]
               origin = urlsplit(url).netloc
+              if origin not in ("mxstr.abntv.live","ib.abntv.live"):return "outside_review"
               try:
                   for depth in range(3):
                       body=get(url,300000).decode(errors="replace")
                       if not body.lstrip().startswith("#EXTM3U") or "#EXT-X-KEY:" in body or "#EXT-X-SESSION-KEY" in body or "#EXT-X-ENDLIST" in body:
                           return "not_clear_live"
+                      if name=="GEM Sports 2" and depth==0:
+                          print("PAGE sport public HLS",urlsplit(url).path if "gem" in urlsplit(url).path.lower() else "unconfirmed label")
                       rows=[x.strip() for x in body.splitlines() if x and not x.startswith("#")]
                       if not rows: return "empty"
                       master="#EXT-X-STREAM-INF" in body
