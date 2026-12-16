@@ -99,12 +99,9 @@ jobs:
           sys.path.insert(0,"scripts")
           from broadcast_provider_trial import PROVIDERS, MAX_BYTES
           from monitor_football import timestamp, provider_leads
-          now = datetime.now(timezone.utc)
-          # One shared eight-hour key to compare with the canonical monitor response.
-          bucket = int(now.timestamp()) // 28800
-          url = PROVIDERS["Timezone Football"] + "?v=" + str(bucket)
+          url = PROVIDERS["Timezone Football"]
           try:
-              request = urllib.request.Request(url,headers={"Accept":"application/json","User-Agent":"Global-IPTV-Hub-schedule-metadata/1.0"})
+              request = urllib.request.Request(url,headers={"Cache-Control":"no-cache","Accept":"application/json","User-Agent":"Global-IPTV-Hub-schedule-metadata/1.0"})
               with urllib.request.urlopen(request,timeout=15) as r:
                   print("PROVIDER HTTP",r.status,"date",r.headers.get("Date"),"age",r.headers.get("Age"),"cache",r.headers.get("CF-Cache-Status"))
                   data = r.read(MAX_BYTES+1)
