@@ -7,7 +7,7 @@ on:
   schedule:
     - cron: '9,24,39,54 * * * *'
   workflow_run:
-    workflows: ['Refresh football fixtures', 'Probe streams', 'Refresh VOD catalog']
+    workflows: ['Refresh football fixtures', 'Probe streams', 'Refresh VOD catalog', 'Scheduler and delivery audit']
     types: [completed]
     branches: [main]
 permissions:
