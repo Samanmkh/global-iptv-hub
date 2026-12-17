@@ -2,6 +2,7 @@
 Keep technical success separate from identity and publication approval.
 """
 import json
+from vod_scope import documentary
 import re
 import hashlib
 import math
@@ -49,6 +50,9 @@ def select(history, approvals, now):
         status=classify(record)
         approval=approvals.get(key,{})
         c=record.get("candidate",{})
+        if documentary(c,approval):
+            report[key]="documentary_excluded"
+            continue
         episode_mode=status=="series_identity_review"
         if (status=="feature_length_candidate" or episode_mode) and approval.get("approved") is True:
             url=c.get("url","")

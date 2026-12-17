@@ -1,5 +1,13 @@
 # Global IPTV Hub — Current state
 
+## Viewing scope and public relay review · 17 December 2026 · Istanbul
+
+The owner confirms publication permission for the project channels and titles and accepts intermediaries. Existing public relays may be reviewed. No new proxy, credentials or account URLs. A relay alone is not a rejection reason. Only exact listed URL and channel pairs with explicit source and successful decode records may enter the manual export. No relay entry added in this change.
+
+[Relay check](https://github.com/Samanmkh/global-iptv-hub/actions/runs/50008676838) saw HTTP 403 for GEM Drama Plus and DNS failure for GEM Mifa. The remaining five on the first host were skipped, not tested. Manual source reviews rotate starting entries and keep host backoff.
+
+Only long movies and series episodes are wanted. Exclude documentary signals in discovery, stored metadata, review, renewals, pilot selection, promotion and rendering. Retain history and live TV. Removed both documentary searches and the dedicated documentary audit. The existing runtime and 2026-first rules stay in place. Untagged content still requires identity and release-year checks. The production refresh after this change is pending.
+
 ## International source checks and long-form intake · 17 December 2026 · Istanbul
 
 [First review](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49937472192) exposed misleading paired uploads among the 2026 film results. [Second review](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49937681539) and [repeat](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49937949580) each decoded three segments from Sport1 (Germany), 960x540 H.264/AAC, 150 video frames. Catalog source and reviewed URL in config/manual_tv_test.json. Add d3045cf5 to Football and match only German SPORT1 listings. [SS IPTV audit](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49938251503) matched all 4,885 live rows line for line, including 54 Football entries, one Sport1 Germany and 18 distinct GEM labels. [Checks](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49938251560) passed 300 tests plus synthetic playback at 099b6009. [Independent monitoring and archive](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49938251572) succeeded. Sustained playback, commentary and LG check pending.

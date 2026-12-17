@@ -8,6 +8,7 @@ permissions:
   contents: read
 jobs:
   review:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 9
     steps:
@@ -32,11 +33,15 @@ jobs:
           # Exact public entries from https://github.com/mehrdad-dd/myiptv/blob/main/core.m3u
           targets=[["GEM Drama Plus","https://still-mud-3642.nqanzvyuupxwcahtfq.workers.dev/?url=https://ca-rt.onetv.app/gemdramaplus/index-0.m3u8"],["GEM Mifa","https://wild-dawn-81ef.srmhoburfqyupzwxbu.workers.dev/?url=https://ca-rt.onetv.app/gemmifa/index-0.m3u8"],["GEM Mifa Plus","https://still-mud-3642.nqanzvyuupxwcahtfq.workers.dev/?url=https://ca-rt.onetv.app/gemmifaplus/index-0.m3u8"],["GEM Onyx","https://still-mud-3642.nqanzvyuupxwcahtfq.workers.dev/?url=https://ca-rt.onetv.app/gemonyx/index-0.m3u8"],["GEM River Plus","https://still-mud-3642.nqanzvyuupxwcahtfq.workers.dev/?url=https://ca-rt.onetv.app/gemriverplus/index-0.m3u8"],["GEM Rubix Plus","https://still-mud-3642.nqanzvyuupxwcahtfq.workers.dev/?url=https://ca-rt.onetv.app/gemrubixplus/index-0.m3u8"],["GEM Series Plus","https://still-mud-3642.nqanzvyuupxwcahtfq.workers.dev/?url=https://ca-rt.onetv.app/gemseriesplus/index-0.m3u8"]]
           allowed=["still-mud-3642.nqanzvyuupxwcahtfq.workers.dev","wild-dawn-81ef.srmhoburfqyupzwxbu.workers.dev"]
-          redirects={}
+          relay_hosts=set(allowed)
+          redirects={"r.eu.cdn-redge.media":"n-5-1.eu.cdn-redge.media"}
+          targets+=[["Sport1","https://r.eu.cdn-redge.media/livehls/oeu/mt/live/sport1/live.livx/playlist.m3u8"],["Dubai Sports 1","https://dmidspta.cdn.mgmlcdn.com/dubaisports/smil:dubaisports.stream.smil/chunklist.m3u8"],["Alkass One","https://liveeu-gcp.alkassdigital.net/alkass1-p/main.m3u8"],["Alkass Two","https://liveeu-gcp.alkassdigital.net/alkass2-p/main.m3u8"],["Alkass Three","https://liveeu-gcp.alkassdigital.net/alkass3-p/main.m3u8"],["Alkass Four","https://liveeu-gcp.alkassdigital.net/alkass4-p/main.m3u8"],["Abu Dhabi Sports 1","https://admdn1.cdn.mangomolo.com/adsports1/smil:adsports1.stream.smil/chunklist_b1800000_t64NzIwcA==.m3u8"],["Abu Dhabi Sports 2","https://admdn5.cdn.mangomolo.com/adsports2/smil:adsports2.stream.smil/chunklist_b1800000_t64NzIwcA==.m3u8"],["Abu Dhabi Sports 3","https://admdn3.cdn.mangomolo.com/adsports3/smil:adsports3.stream.smil/chunklist_b1800000_t64NzIwcA==.m3u8"],["RFEF TV","https://rfef-live3.flumotion.com/playlist.m3u8"]]
+          allowed+=["r.eu.cdn-redge.media","dmidspta.cdn.mgmlcdn.com","liveeu-gcp.alkassdigital.net","admdn1.cdn.mangomolo.com","admdn5.cdn.mangomolo.com","admdn3.cdn.mangomolo.com","rfef-live3.flumotion.com"]
           from urllib.parse import parse_qsl
           def safe(value,origin):
               u=urlsplit(value)
               if u.scheme!="https" or u.fragment: return False
+              if origin not in relay_hosts: return u.netloc==origin and not u.query
               if u.netloc=="ca-rt.onetv.app": return not u.query
               if u.netloc!=origin: return False
               if not u.query: return True
@@ -104,6 +109,9 @@ jobs:
                   if getattr(exc,"code",0) in (301,302,307,308): return "redirect "+str(urlsplit(exc.headers.get("Location","")).hostname)
                   return str(getattr(exc,"code",type(exc).__name__)) + (" "+type(exc.reason).__name__ if hasattr(exc,"reason") else "")
           
+          import datetime
+          shift=datetime.date.today().toordinal()%len(targets)
+          targets=targets[shift:]+targets[:shift]
           stopped=set()
           for i,t in enumerate(targets):
               host=urlsplit(t[1]).netloc
@@ -121,3 +129,15 @@ jobs:
           PY
 
 
+  scope:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check viewing scope and public relay restrictions
+        run: |
+          python3 -m unittest discover -s tests -p 'test_vod_scope.py'
+          python3 -m unittest discover -s tests -p 'test_relay_scope.py'

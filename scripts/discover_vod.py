@@ -2,6 +2,7 @@
 Labels are source claims; candidates never become published entries automatically.
 """
 import json
+from vod_scope import documentary
 import re
 from pathlib import Path
 from urllib.parse import urlencode
@@ -17,6 +18,8 @@ def parse_items(docs, category='movie_candidate'):
         ident=d.get("identifier")
         if not isinstance(ident,str) or not re.fullmatch(r"[A-Za-z0-9_.-]{1,160}",ident):
             continue
+        if documentary(d, {"kind":category}):
+            continue
         title=d.get("title")
         if not isinstance(title,str) or not title.strip():
             continue
@@ -26,13 +29,11 @@ def parse_items(docs, category='movie_candidate'):
     return result
 QUERIES={
     "independent_movie_candidate":'mediatype:movies AND licenseurl:[* TO *] AND (title:"feature film" OR subject:"independent film" OR subject:"indie film") AND NOT title:(short OR trailer OR clips OR teaser)',
-    "long_documentary_candidate":'mediatype:movies AND licenseurl:[* TO *] AND title:documentary AND NOT title:(short OR trailer OR clips OR teaser)',
     "web_series_candidate":'mediatype:movies AND licenseurl:[* TO *] AND (subject:"web series" OR subject:webseries) AND NOT title:(short OR trailer OR clips OR teaser)',
     "long_movie_candidate":'mediatype:movies AND licenseurl:[* TO *] AND (subject:"feature film" OR subject:"full movie" OR subject:"feature length") AND NOT title:(trailer OR teaser OR clip OR short)',
     "long_series_candidate":'mediatype:movies AND licenseurl:[* TO *] AND (title:episode OR title:season OR subject:"television series") AND NOT title:(trailer OR teaser OR clip OR short)',
     "movie_candidate":"mediatype:movies AND collection:feature_films",
     "series_candidate":"mediatype:movies AND collection:classic_tv",
-    "documentary_candidate":"mediatype:movies AND collection:documentary_films",
     "animation_candidate":"mediatype:movies AND collection:animationandcartoons",
     "open_series_candidate":'mediatype:movies AND collection:classic_tv AND licenseurl:[* TO *]',
     "open_movie_candidate":'mediatype:movies AND collection:feature_films AND licenseurl:[* TO *]',
@@ -42,7 +43,7 @@ PAGE_SIZE=100
 
 def fetch_page(query,page,sort):
     params=[("q",query),("rows",str(PAGE_SIZE)),("page",str(page)),("sort[]",sort),("output","json")]
-    params += [("fl[]",x) for x in ("identifier","title","year","language","licenseurl")]
+    params += [("fl[]",x) for x in ("identifier","title","year","language","licenseurl","subject","collection")]
     with urlopen(API+"?"+urlencode(params),timeout=25) as response:
         body=response.read(4_000_001)
         if len(body)>4_000_000:
@@ -66,7 +67,7 @@ def refresh(prior,fetch=fetch_page):
     successes=0
     for category,query in QUERIES.items():
         page=max(1,int(cursors.get("year_v2:"+category,1)))
-        query+=f" AND year:[2000 TO {current}]"
+        query+=f" AND year:[2000 TO {current}] AND NOT collection:documentary_films AND NOT title:(documentary OR documentaries OR docuseries)"
         summary={"backfill_page":page,"requests_ok":0,"seen":0,"errors":[]}
         matched=set()
         for mode,p,sort in (("recent",1,"year desc"),("backfill",page,"year desc")):

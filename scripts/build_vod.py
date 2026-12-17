@@ -1,5 +1,6 @@
 """Build separate VOD M3U files from explicitly reviewed direct media entries."""
 import json
+from vod_scope import documentary
 from pathlib import Path
 from urllib.parse import urlsplit
 ROOT=Path(__file__).resolve().parents[1]
@@ -13,7 +14,7 @@ def render(rows,kind):
     lines=["#EXTM3U"]
     seen=set()
     for r in rows:
-        if r.get("kind")!=kind or r.get("approved") is not True:
+        if documentary(r) or r.get("kind")!=kind or r.get("approved") is not True:
             continue
         if (release_year(r.get("year")) or 9999)>2026 or r.get("test_clip") or not r.get("year_reference"):
             continue

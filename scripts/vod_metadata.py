@@ -1,5 +1,6 @@
 """Inspect archival item metadata; never promote unreviewed files to playback."""
 import json
+from vod_scope import documentary
 import re
 from pathlib import Path
 from datetime import datetime, timezone
@@ -37,7 +38,7 @@ def extract(payload,indexed_year=None):
         if not isinstance(name,str) or not name.lower().endswith((".mp4",".webm",".mkv")) or f.get("private") in (True,"true","1"):
             continue
         files.append({k:f.get(k) for k in ("name","format","size","length","width","height","source")})
-    return dict(title=meta.get("title"),description=str(meta.get("description",""))[:1500],
+    return dict(is_documentary=documentary(meta),title=meta.get("title"),description=str(meta.get("description",""))[:1500],
                 license_claim=meta.get("licenseurl"),language=meta.get("language"),
                 year=year,year_basis=basis,files=files[:50],file_count=len(files),approved=False)
 
@@ -61,11 +62,11 @@ def refresh(candidates,prior,fetcher=fetch,limit=LIMIT):
         return (now-datetime.fromisoformat(old["checked_at"])).total_seconds()>=interval
     from vod_review_queue import license_hint, compilation_hint, title_year_conflict
     from vod_year_policy import release_year
-    eligible=[k for k in candidates if k.startswith("ia:") and due(k) and not compilation_hint(candidates[k].get("title"),k)
+    eligible=[k for k in candidates if k.startswith("ia:") and due(k) and not documentary(candidates[k],items.get(k)) and not compilation_hint(candidates[k].get("title"),k)
               and not title_year_conflict(str(candidates[k].get("title") or ""),release_year(candidates[k].get("year")))
               and release_year(candidates[k].get("year"),min(now.year,2026)) is not None]
     def rank(k):
-        return (-release_year(candidates[k]["year"],now.year),not license_hint(candidates[k].get("source_license")),not bool({"long_movie_candidate","long_series_candidate","independent_movie_candidate","long_documentary_candidate","web_series_candidate"} & set(candidates[k].get("discovered_categories",[]))),k in items,items.get(k,{}).get("checked_at",""),k)
+        return (-release_year(candidates[k]["year"],now.year),not license_hint(candidates[k].get("source_license")),not bool({"long_movie_candidate","long_series_candidate","independent_movie_candidate","web_series_candidate"} & set(candidates[k].get("discovered_categories",[]))),k in items,items.get(k,{}).get("checked_at",""),k)
     # Reserve general discovery slots only among candidates from the same year.
     keys=[]
     for year in sorted({rank(k)[0] for k in eligible}):

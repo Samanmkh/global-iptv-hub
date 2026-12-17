@@ -405,13 +405,36 @@ def manual_group(stream):
     return "Iran - All"
 
 
+# These are test candidates only. No entry is added by this table.
+# Public fixed relay URLs are exact matches, never arbitrary query strings.
+GEM_RELAY_CANDIDATES = {
+    "GEM Drama Plus": "https://still-mud-3642.nqanzvyuupxwcahtfq.workers.dev/?url=https://ca-rt.onetv.app/gemdramaplus/index-0.m3u8",
+    "GEM Mifa": "https://wild-dawn-81ef.srmhoburfqyupzwxbu.workers.dev/?url=https://ca-rt.onetv.app/gemmifa/index-0.m3u8",
+    "GEM Mifa Plus": "https://still-mud-3642.nqanzvyuupxwcahtfq.workers.dev/?url=https://ca-rt.onetv.app/gemmifaplus/index-0.m3u8",
+    "GEM Onyx": "https://still-mud-3642.nqanzvyuupxwcahtfq.workers.dev/?url=https://ca-rt.onetv.app/gemonyx/index-0.m3u8",
+    "GEM River Plus": "https://still-mud-3642.nqanzvyuupxwcahtfq.workers.dev/?url=https://ca-rt.onetv.app/gemriverplus/index-0.m3u8",
+    "GEM Rubix Plus": "https://still-mud-3642.nqanzvyuupxwcahtfq.workers.dev/?url=https://ca-rt.onetv.app/gemrubixplus/index-0.m3u8",
+    "GEM Series Plus": "https://still-mud-3642.nqanzvyuupxwcahtfq.workers.dev/?url=https://ca-rt.onetv.app/gemseriesplus/index-0.m3u8"
+}
+
+
+def reviewed_relay(stream):
+    name=stream.get("name")
+    return (name in GEM_RELAY_CANDIDATES
+            and stream.get("url")==GEM_RELAY_CANDIDATES[name]
+            and stream.get("manifest_check")=="public_media_playlist"
+            and stream.get("short_check")=="decoded"
+            and type(stream.get("check_run")) is int and stream["check_run"]>0
+            and bool(stream.get("source")))
+
+
 def manual_tv_rows(streams):
     result = {}
     for stream in streams:
         reviewed_media = bool(stream.get("source")) and stream.get("manifest_check") in {
             "public_media_playlist", "public_transport_stream",
         }
-        if not public_candidate(stream, {}, reviewed_media=reviewed_media):
+        if not reviewed_relay(stream) and not public_candidate(stream, {}, reviewed_media=reviewed_media):
             raise ValueError("Manual TV test requires a public HLS URL or a reviewed public media URL")
         url = stream["url"]
         key = hashlib.sha256(url.encode()).hexdigest()

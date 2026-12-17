@@ -1,5 +1,6 @@
 """Build a bounded technical review queue from archival metadata, not a public playlist."""
 import json
+from vod_scope import documentary
 import re
 import hashlib
 from pathlib import Path
@@ -60,6 +61,8 @@ def choose(candidates,items,history,now,limit=LIMIT):
         if not license_hint(item.get("license_claim")):
             continue
         candidate=candidates.get(key,{})
+        if documentary(candidate,item,{"archive_id":key}):
+            continue
         year=release_year(item.get("year"),min(now.year,2026))
         if year is None or (candidate.get("year") is not None and release_year(candidate.get("year"),now.year)!=year):
             continue
@@ -73,6 +76,8 @@ def choose(candidates,items,history,now,limit=LIMIT):
             continue
         files=[]
         for f in item.get("files",[]):
+            if documentary(f):
+                continue
             name=f.get("name")
             if not isinstance(name,str) or not name.lower().endswith(".mp4") or any(x in name for x in ("\\","\r","\n")) or any(x in ("",".","..") for x in name.split("/")):
                 continue
@@ -128,6 +133,8 @@ def approved_due(history, approvals, now, limit=RECHECK_LIMIT):
     for key, approval in approvals.items():
         record=history.get(key,{})
         row=record.get("candidate",{})
+        if documentary(row,approval):
+            continue
         if release_year(approval.get("year"),now.year) is None or approval.get("approved") is not True or not row.get("url") or approval.get("url")!=row["url"] or hashlib.sha256(row["url"].encode()).hexdigest()!=key:
             continue
         try:
