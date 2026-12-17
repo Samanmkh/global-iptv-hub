@@ -91,6 +91,8 @@ https://live2.tensila.com/knut-v-1.choice/hls/master.m3u8
 https://tv.webmedialive.com/jmrtv/live/playlist.m3u8
 #EXTINF:-1 tvg-id="1f0ce2572d81af7d4e2e275b8bf7b4d7ae53e5706af62ac00d916be01926f1a8" group-title="India - Entertainment",Star Vijay [1f0ce257]
 https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starvijayuk.smil/playlist.m3u8
+#EXTINF:-1 tvg-id="95052202609275cf20dac2a5a5ff0edc629793fb9968133ea614af86717ea9fc" group-title="India - News",Prudent Media [95052202]
+https://prudentmcdn.rixcast.com/prudentm.m3u8
 #EXTINF:-1 tvg-id="4cef34067f5efd1ce369f684af3bde2d0cd97013a3a6f791f49f7bc17f5c347b" group-title="India - Sports",DD Sports [4cef3406]
 https://mumbai-edge.smartplaytv.in/DDSportsHD/index.m3u8
 #EXTINF:-1 tvg-id="03275cb260784ade57c93bcefbbe57a7e8e977e42d94e8c605eb73f3ffdffdd5" group-title="Iran - All",Arvan TV [03275cb2]
@@ -171,6 +173,8 @@ https://live.presstv.co.uk/hls/ifilmen.m3u8
 https://live.presstv.co.uk/hls/ifilmfa.m3u8
 #EXTINF:-1 tvg-id="aa0d99e4a2f55c10501126e926ddd21fb9785c29a491fd1ec5d45c5146f899b8" group-title="Iran - IRIB",iFilm Persian [aa0d99e4]
 https://live.presstv.co.uk/hls/ifilmfa_4_482/index.m3u8
+#EXTINF:-1 tvg-id="b2769cbab725cb18a3a81fd506cefe7a6307e3250effb035f2ecec8bcbbcceac" group-title="Iran - IRIB",iFilm Persian [b2769cba]
+https://ncdn.telewebion.ir/ifilm/live/playlist.m3u8
 #EXTINF:-1 tvg-id="c3f8a0725bade9437062cefdd363763615714f2eef196d9debf259370848b9e4" group-title="Iran - IRIB",iFilm Persian [c3f8a072]
 https://live-aburayhan1113.telewebion.ir/ek/ifilm/live/1080p/index.m3u8
 #EXTINF:-1 tvg-id="6ba3af160458a6cbc4105cc91bab3a98f7a18237314eb20e295bd7d544d4357b" group-title="Iran - IRIB",Ilam TV [6ba3af16]
@@ -423,8 +427,6 @@ https://hls.navahang.live/hls/stream.m3u8
 https://simahls.wns.live/hls/stream.m3u8
 #EXTINF:-1 tvg-id="55bd77c2f94392b0776981cc05f3bb6dd22cb13a1aad0c3f7cd646f1a7b228c5" group-title="Iran - Other",NewFlix [55bd77c2]
 https://newfhls.wns.live/hls/stream.m3u8
-#EXTINF:-1 tvg-id="2fef9b076d0f17636ef867687483f182ea11776289ceeee38358978b66513dad" group-title="Iran - Other",Novin TV [2fef9b07]
-https://stream.novin.live/hls/playlist.m3u8
 #EXTINF:-1 tvg-id="b9bb8add6971fb568f61b4fc9486c4f9e577a7d107fd448620529b9785999a6f" group-title="Iran - Other",Omid e Iran TV [b9bb8add]
 https://oitnhls.wns.live/hls/stream.m3u8
 #EXTINF:-1 tvg-id="b45783458bab0f8c05c9ad96eb6cb1a54aace43a54b5d69c600b9d969f6b20cf" group-title="Iran - Other",Omid Javedan [b4578345]
@@ -443,6 +445,8 @@ https://uni6rtmp.tulix.tv/ucur1/Payvand/playlist.m3u8
 https://iptv.tapesh.tv/tapesh/playlist.m3u8
 #EXTINF:-1 tvg-id="9b02a1c5e573eb8eeda6be5b7bd33fdf16fd6d00275edc0b973be7e978759aa6" group-title="Iran - Other",Persiana Cinema [9b02a1c5]
 https://cinehls.persiana.live/hls/stream.m3u8
+#EXTINF:-1 tvg-id="9e8718bf5fd2724f3fa731c6d08216b8638945a7905114edad99f732c24394ff" group-title="Iran - Other",Persiana Comedy [9e8718bf]
+https://comedyhls.persiana.live/hls/stream.m3u8
 #EXTINF:-1 tvg-id="8851089efeb8b4893d445092068a36a8ae613d1bcc1f236cc435e6fd71755213" group-title="Iran - Other",Persiana Docs [8851089e]
 https://scihls.persiana.live/hls/stream.m3u8
 #EXTINF:-1 tvg-id="9ac16b56af9620f8a3b9d0de41d5c6b708bbaaee3609cabc9715d95a16b75d85" group-title="Iran - Other",Persiana Family [9ac16b56]
@@ -655,6 +659,8 @@ https://lotus.stingray.com/manifest/ose-347ads-montreal/samsungtvplus/master.m3u
 https://pulsehls.wns.live/hls/stream.m3u8
 #EXTINF:-1 tvg-id="9b4db1bcdde360c0782f1b06feec3a4ec3ebb79543b3a43a5ae8610d22d3d268" group-title="Test - Unidentified",Unknown 9b4db1bcdd [9b4db1bc]
 https://gatvhls.wns.live/hls/stream.m3u8
+#EXTINF:-1 tvg-id="b9e742b8fe50f65d19b5a671ccf14f4d72823e69d180b95934f2e7a938ad1b00" group-title="Test - Unidentified",Unknown b9e742b8fe [b9e742b8]
+https://live-aburayhan1107.telewebion.ir/ek/makran/live/1080p/index.m3u8
 #EXTINF:-1 tvg-id="c3ed93a64d28790f1f66e51f6606248128e173c18297c9c2340adb7feda864a9" group-title="Test - Unidentified",Unknown c3ed93a64d [c3ed93a6]
 https://podhls.persiana.live/hls/stream.m3u8
 #EXTINF:-1 tvg-id="d2d930ae8f0e483a9ac4bcdaa3334ed3eacb195b939868dfcc981f884ad2b470" group-title="Test - Unidentified",Unknown d2d930ae8f [d2d930ae]
