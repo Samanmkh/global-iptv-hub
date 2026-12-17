@@ -1,6 +1,8 @@
 name: Review GEM and football sources
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '23 5 * * 1'
   push:
     branches: [main]
     paths: ['.github/workflows/gem-source-review.yml']
@@ -129,6 +131,21 @@ jobs:
           PY
 
 
+  official_catalog:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check official GEM catalog availability
+        run: |
+          python3 - <<'PY'
+          from urllib.request import Request, urlopen
+          url = 'https://gemgroup.tv/en/channels'
+          with urlopen(Request(url, headers={'User-Agent':'Global-IPTV-Hub-Catalog/1.0'}), timeout=20) as response:
+              body = response.read(2000000)
+              print('Official GEM catalog HTTP', response.status, 'bytes', len(body))
+              if not body: raise ValueError('Empty catalog')
+          PY
   scope:
     runs-on: ubuntu-latest
     permissions:
