@@ -1,5 +1,8 @@
 name: Refresh VOD catalog
 on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/vod_refresh.yml']
   workflow_dispatch:
   schedule:
     - cron: '37 */6 * * *'
@@ -10,6 +13,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   discover:
+    if: github.event_name != 'push' || github.event.before == '9071c5f4c1ea7ef795ccf0d28d4222915374864e'
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
