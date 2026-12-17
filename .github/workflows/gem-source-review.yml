@@ -18,7 +18,7 @@ jobs:
       - name: Verify public live sources
         run: |
           python3 - <<'PY'
-          """Test only fixed HTTPS manifests and same-origin TS media. No redirects, keys or saved media."""
+          """Test only fixed HTTPS manifests and reviewed relay and origin TS media. No redirects, keys or saved media."""
           import urllib.request as http
           import subprocess, json, concurrent.futures, time
           from urllib.parse import urljoin, urlsplit
@@ -29,21 +29,26 @@ jobs:
               with http.build_opener(NoRedirect).open(http.Request(url,headers={"User-Agent":"Global-IPTV-Hub-Channel-Review/1.0"}),timeout=9) as r:
                   return r.read(limit)
           import re,html
-          # Public catalog references for this batch
-          # https://github.com/adnenmb/iptv/blob/main/ara.m3u
-          # https://github.com/okalharbi/Arabic_channels/blob/main/ar_list.m3u
-          # https://github.com/Semangat-Pagi/SPORTS/blob/main/m3u8
-          # https://github.com/Gladiator21091972/canales-en-abierto
-          targets=[["Sport1","https://r.eu.cdn-redge.media/livehls/oeu/mt/live/sport1/live.livx/playlist.m3u8"],["Dubai Sports 1","https://dmidspta.cdn.mgmlcdn.com/dubaisports/smil:dubaisports.stream.smil/chunklist.m3u8"],["Alkass One","https://liveeu-gcp.alkassdigital.net/alkass1-p/main.m3u8"],["Alkass Two","https://liveeu-gcp.alkassdigital.net/alkass2-p/main.m3u8"],["Alkass Three","https://liveeu-gcp.alkassdigital.net/alkass3-p/main.m3u8"],["Alkass Four","https://liveeu-gcp.alkassdigital.net/alkass4-p/main.m3u8"],["Abu Dhabi Sports 1","https://admdn1.cdn.mangomolo.com/adsports1/smil:adsports1.stream.smil/chunklist_b1800000_t64NzIwcA==.m3u8"],["Abu Dhabi Sports 2","https://admdn5.cdn.mangomolo.com/adsports2/smil:adsports2.stream.smil/chunklist_b1800000_t64NzIwcA==.m3u8"],["Abu Dhabi Sports 3","https://admdn3.cdn.mangomolo.com/adsports3/smil:adsports3.stream.smil/chunklist_b1800000_t64NzIwcA==.m3u8"],["RFEF TV","https://rfef-live3.flumotion.com/playlist.m3u8"]]
-          redirects={"r.eu.cdn-redge.media":"n-5-1.eu.cdn-redge.media"}
-          allowed=["r.eu.cdn-redge.media","dmidspta.cdn.mgmlcdn.com","liveeu-gcp.alkassdigital.net","admdn1.cdn.mangomolo.com","admdn5.cdn.mangomolo.com","admdn3.cdn.mangomolo.com","rfef-live3.flumotion.com"]
-          # Follow the exact public manifest as a normal client would. Same HTTPS host only.
-          # Never store or print child URLs. Require clear media and a fixed query-free entry.
+          # Exact public entries from https://github.com/mehrdad-dd/myiptv/blob/main/core.m3u
+          targets=[["GEM Drama Plus","https://still-mud-3642.nqanzvyuupxwcahtfq.workers.dev/?url=https://ca-rt.onetv.app/gemdramaplus/index-0.m3u8"],["GEM Mifa","https://wild-dawn-81ef.srmhoburfqyupzwxbu.workers.dev/?url=https://ca-rt.onetv.app/gemmifa/index-0.m3u8"],["GEM Mifa Plus","https://still-mud-3642.nqanzvyuupxwcahtfq.workers.dev/?url=https://ca-rt.onetv.app/gemmifaplus/index-0.m3u8"],["GEM Onyx","https://still-mud-3642.nqanzvyuupxwcahtfq.workers.dev/?url=https://ca-rt.onetv.app/gemonyx/index-0.m3u8"],["GEM River Plus","https://still-mud-3642.nqanzvyuupxwcahtfq.workers.dev/?url=https://ca-rt.onetv.app/gemriverplus/index-0.m3u8"],["GEM Rubix Plus","https://still-mud-3642.nqanzvyuupxwcahtfq.workers.dev/?url=https://ca-rt.onetv.app/gemrubixplus/index-0.m3u8"],["GEM Series Plus","https://still-mud-3642.nqanzvyuupxwcahtfq.workers.dev/?url=https://ca-rt.onetv.app/gemseriesplus/index-0.m3u8"]]
+          allowed=["still-mud-3642.nqanzvyuupxwcahtfq.workers.dev","wild-dawn-81ef.srmhoburfqyupzwxbu.workers.dev"]
+          redirects={}
+          from urllib.parse import parse_qsl
+          def safe(value,origin):
+              u=urlsplit(value)
+              if u.scheme!="https" or u.fragment: return False
+              if u.netloc=="ca-rt.onetv.app": return not u.query
+              if u.netloc!=origin: return False
+              if not u.query: return True
+              params=parse_qsl(u.query,keep_blank_values=True)
+              if len(params)!=1 or params[0][0]!="url": return False
+              inner=urlsplit(params[0][1])
+              return inner.scheme=="https" and inner.netloc=="ca-rt.onetv.app" and not (inner.query or inner.fragment)
           video_sets={}
           def check(i):
               name, url = targets[i]
               origin = urlsplit(url).netloc
-              if origin not in allowed or urlsplit(url).query:return "outside_review"
+              if origin not in allowed or not safe(url,origin):return "outside_review"
               try:
                   for depth in range(3):
                       try:
@@ -66,7 +71,7 @@ jobs:
                       base_url=url
                       child=urljoin(url,rows[len(rows)//2] if master else rows[max(0,len(rows)-3)])
                       p=urlsplit(child)
-                      if p.scheme!="https" or p.netloc!=origin or p.fragment: return "external_or_dynamic "+str((p.hostname,bool(p.query)))
+                      if not safe(child,origin): return "external_or_dynamic "+str((p.hostname,bool(p.query)))
                       url=child
                       if not master:
                           if "#EXTINF:" not in body: return "no_media"
@@ -75,7 +80,7 @@ jobs:
                           parts=[]
                           for row in rows[-3:]:
                               segment=urlsplit(urljoin(manifest,row))
-                              if segment.scheme!="https" or segment.netloc!=origin or segment.fragment:
+                              if not safe(segment.geturl(),origin):
                                   return "external_or_dynamic"
                               chunk=get(segment.geturl(),8000001)
                               if not chunk or len(chunk)>8000000: return "segment_size"
@@ -102,7 +107,9 @@ jobs:
           stopped=set()
           for i,t in enumerate(targets):
               host=urlsplit(t[1]).netloc
-              if host in stopped: continue
+              if host in stopped:
+                  print("CHECK skipped",t[0],"host paused")
+                  continue
               result=check(i)
               print("CHECK",host,t[0],result)
               if result.split()[0] in ("401","403","429","URLError","TimeoutError"): stopped.add(host)
@@ -114,27 +121,3 @@ jobs:
           PY
 
 
-  documentary:
-    runs-on: ubuntu-latest
-    timeout-minutes: 3
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - name: Inspect public documentary metadata and technical suitability
-        run: |
-          PYTHONPATH=scripts python3 - <<'PY'
-          import json, re
-          from vod_metadata import fetch,extract
-          from vod_review_queue import choose
-          from datetime import datetime,timezone
-          key="ia:geert-maas-documentary-movie-1440"
-          data=fetch(key[3:])
-          meta=data.get("metadata",{})
-          for field in ("creator","title","year","date","licenseurl","rights","source","description"):
-              value=re.sub(r"<[^>]+>"," ",str(meta.get(field,"")))
-              print("DETAIL",field,json.dumps(value[:650]))
-          for f in extract(data,2026)["files"]:
-              if str(f.get("name","")).lower().endswith(".mp4"):
-                  print("FILE",json.dumps(f))
-          PY
