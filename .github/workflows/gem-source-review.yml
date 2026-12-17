@@ -29,10 +29,14 @@ jobs:
               with http.build_opener(NoRedirect).open(http.Request(url,headers={"User-Agent":"Global-IPTV-Hub-Channel-Review/1.0"}),timeout=9) as r:
                   return r.read(limit)
           import re,html
-          # https://github.com/iptv-restream/mxtv/blob/2c5fc752fe3143439be20588977d32691edf4e92/countries/GEM%20ONLINE.txt
-          targets=[["GEM Onyx","https://d2e40kvaojifd6.cloudfront.net/stream/onyx/playlist.m3u8"],["GEM Modern Economy","https://d2e40kvaojifd6.cloudfront.net/stream/modern_economy/playlist.m3u8"],["GEM AZ","https://d2e40kvaojifd6.cloudfront.net/stream/gem_az/playlist.m3u8"],["GEM Arabia","https://d2e40kvaojifd6.cloudfront.net/stream/gem_arabia/playlist.m3u8"],["Sportitalia Solocalcio","https://distribution.sportitalialive.it/sportitalia/sisolocalcio_abr/playlist.m3u8"],["Sport1","https://r.eu.cdn-redge.media/livehls/oeu/mt/live/sport1/live.livx/playlist.m3u8"],["TyC Sports","https://amg26268-amg26268c14-freelivesports-emea-10267.playouts.now.amagi.tv/ts-us-e2-n2/playlist/amg26268-sportsstudio-tycsports-freelivesportsemea/playlist.m3u8"]]
-          redirects={"distribution.sportitalialive.it":"origin-001.streamup.eu","r.eu.cdn-redge.media":"n-5-1.eu.cdn-redge.media","amg26268-amg26268c14-freelivesports-emea-10267.playouts.now.amagi.tv":"sofastplaylist.akamaized.net"}
-          allowed=["d2e40kvaojifd6.cloudfront.net",*redirects]
+          # Public catalog references for this batch
+          # https://github.com/adnenmb/iptv/blob/main/ara.m3u
+          # https://github.com/okalharbi/Arabic_channels/blob/main/ar_list.m3u
+          # https://github.com/Semangat-Pagi/SPORTS/blob/main/m3u8
+          # https://github.com/Gladiator21091972/canales-en-abierto
+          targets=[["Sport1","https://r.eu.cdn-redge.media/livehls/oeu/mt/live/sport1/live.livx/playlist.m3u8"],["Dubai Sports 1","https://dmidspta.cdn.mgmlcdn.com/dubaisports/smil:dubaisports.stream.smil/chunklist.m3u8"],["Alkass One","https://liveeu-gcp.alkassdigital.net/alkass1-p/main.m3u8"],["Alkass Two","https://liveeu-gcp.alkassdigital.net/alkass2-p/main.m3u8"],["Alkass Three","https://liveeu-gcp.alkassdigital.net/alkass3-p/main.m3u8"],["Alkass Four","https://liveeu-gcp.alkassdigital.net/alkass4-p/main.m3u8"],["Abu Dhabi Sports 1","https://admdn1.cdn.mangomolo.com/adsports1/smil:adsports1.stream.smil/chunklist_b1800000_t64NzIwcA==.m3u8"],["Abu Dhabi Sports 2","https://admdn5.cdn.mangomolo.com/adsports2/smil:adsports2.stream.smil/chunklist_b1800000_t64NzIwcA==.m3u8"],["Abu Dhabi Sports 3","https://admdn3.cdn.mangomolo.com/adsports3/smil:adsports3.stream.smil/chunklist_b1800000_t64NzIwcA==.m3u8"],["RFEF TV","https://rfef-live3.flumotion.com/playlist.m3u8"]]
+          redirects={"r.eu.cdn-redge.media":"n-5-1.eu.cdn-redge.media"}
+          allowed=["r.eu.cdn-redge.media","dmidspta.cdn.mgmlcdn.com","liveeu-gcp.alkassdigital.net","admdn1.cdn.mangomolo.com","admdn5.cdn.mangomolo.com","admdn3.cdn.mangomolo.com","rfef-live3.flumotion.com"]
           # Follow the exact public manifest as a normal client would. Same HTTPS host only.
           # Never store or print child URLs. Require clear media and a fixed query-free entry.
           video_sets={}
@@ -109,44 +113,28 @@ jobs:
                   if a<b and len(v&w)>2: print("CHECK shared frames",a,b,len(v&w))
           PY
 
-  long-form:
+
+  documentary:
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 3
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Check production long-format queries and durations without publication
+      - name: Inspect public documentary metadata and technical suitability
         run: |
           PYTHONPATH=scripts python3 - <<'PY'
-          from discover_vod import QUERIES, fetch_page, parse_items
-          from vod_review_queue import license_hint, choose
-          from vod_metadata import extract, fetch
-          from datetime import datetime, timezone
-          from collections import Counter
-          import time, json
-          now=datetime.now(timezone.utc)
-          QUERIES={
-              'documentary':'mediatype:movies AND licenseurl:[* TO *] AND title:documentary AND NOT title:(short OR trailer OR clips OR teaser)',
-              'feature':'mediatype:movies AND licenseurl:[* TO *] AND (title:"feature film" OR subject:"independent film" OR subject:"indie film") AND NOT title:(short OR trailer OR clips OR teaser)',
-              'series_candidate':'mediatype:movies AND licenseurl:[* TO *] AND (subject:"web series" OR subject:webseries) AND NOT title:(short OR trailer OR clips OR teaser)'}
-          for category in QUERIES:
-              try:
-                  docs,total=fetch_page(QUERIES[category]+" AND year:[2000 TO 2026]",1,"year desc")
-              except Exception as e:
-                  print("CATALOG_ERROR",category,type(e).__name__,getattr(e,"code",None))
-                  continue
-              matches=parse_items(docs,category)
-              eligible={k:v for k,v in matches.items() if license_hint(v["source_license"])}
-              print("CATALOG",category,total,len(matches),len(eligible),Counter(str(v["year"]) for v in eligible.values()))
-              items={}
-              for key,item in list(eligible.items())[:7]:
-                  try:
-                      items[key]=dict(extract(fetch(key[3:]),item["year"]),status="metadata_ok")
-                  except Exception as e:
-                      print("DETAIL_ERROR",type(e).__name__,getattr(e,"code",None))
-                  time.sleep(1)
-              print("CATALOG details",len(items),Counter(str(v["year"]) for v in items.values()))
-              for r in choose(eligible,items,{},now):
-                  print("REVIEW",json.dumps([r["archive_id"],r["year"],r["duration_hint"],r["title"][:90]],ensure_ascii=True))
+          import json, re
+          from vod_metadata import fetch,extract
+          from vod_review_queue import choose
+          from datetime import datetime,timezone
+          key="ia:geert-maas-documentary-movie-1440"
+          data=fetch(key[3:])
+          meta=data.get("metadata",{})
+          for field in ("creator","title","year","date","licenseurl","rights","source","description"):
+              value=re.sub(r"<[^>]+>"," ",str(meta.get(field,"")))
+              print("DETAIL",field,json.dumps(value[:650]))
+          for f in extract(data,2026)["files"]:
+              if str(f.get("name","")).lower().endswith(".mp4"):
+                  print("FILE",json.dumps(f))
           PY
