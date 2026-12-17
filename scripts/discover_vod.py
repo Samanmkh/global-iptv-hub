@@ -2,7 +2,7 @@
 Labels are source claims; candidates never become published entries automatically.
 """
 import json
-from vod_scope import documentary
+from vod_scope import documentary, animation, excluded_vod
 import re
 from pathlib import Path
 from urllib.parse import urlencode
@@ -18,7 +18,7 @@ def parse_items(docs, category='movie_candidate'):
         ident=d.get("identifier")
         if not isinstance(ident,str) or not re.fullmatch(r"[A-Za-z0-9_.-]{1,160}",ident):
             continue
-        if documentary(d, {"kind":category}):
+        if excluded_vod(d, {"kind":category}):
             continue
         title=d.get("title")
         if not isinstance(title,str) or not title.strip():
@@ -36,10 +36,8 @@ QUERIES={
     "long_series_candidate":'mediatype:movies AND licenseurl:[* TO *] AND (title:episode OR title:season OR subject:"television series") AND NOT title:(trailer OR teaser OR clip OR short)',
     "movie_candidate":"mediatype:movies AND collection:feature_films",
     "series_candidate":"mediatype:movies AND collection:classic_tv",
-    "animation_candidate":"mediatype:movies AND collection:animationandcartoons",
     "open_series_candidate":'mediatype:movies AND collection:classic_tv AND licenseurl:[* TO *]',
     "open_movie_candidate":'mediatype:movies AND collection:feature_films AND licenseurl:[* TO *]',
-    "open_animation_candidate":'mediatype:movies AND collection:animationandcartoons AND licenseurl:[* TO *]',
 }
 PAGE_SIZE=100
 
@@ -69,7 +67,7 @@ def refresh(prior,fetch=fetch_page):
     successes=0
     for category,query in QUERIES.items():
         page=max(1,int(cursors.get("year_v2:"+category,1)))
-        query+=f" AND year:[2000 TO {current}] AND NOT collection:documentary_films AND NOT title:(documentary OR documentaries OR docuseries)"
+        query+=f" AND year:[2000 TO {current}] AND NOT collection:animationandcartoons AND NOT collection:documentary_films AND NOT title:(documentary OR documentaries OR docuseries)"
         summary={"backfill_page":page,"requests_ok":0,"seen":0,"errors":[]}
         matched=set()
         for mode,p,sort in (("recent",1,"year desc"),("backfill",page,"year desc")):
