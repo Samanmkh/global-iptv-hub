@@ -1,91 +1,92 @@
 {
-  "eligible": 14526,
+  "eligible": 14525,
   "tested_this_run": 100,
-  "successful_this_run": 64,
+  "successful_this_run": 60,
   "new_this_run": 60,
   "retries_this_run": 40,
-  "unseen_remaining": 6224,
-  "historical_tested": 8335,
-  "historical_ever_successful": 5004,
+  "unseen_remaining": 6164,
+  "historical_tested": 8395,
+  "historical_ever_successful": 5045,
   "queue_by_priority": {
     "P0": {
       "eligible": 313,
       "unseen": 0,
-      "due": 50,
-      "deferred": 263,
-      "selected": 20,
-      "host_blocked": 23
+      "due": 60,
+      "deferred": 253,
+      "selected": 23,
+      "host_blocked": 22
     },
     "P1": {
       "eligible": 529,
       "unseen": 0,
-      "due": 276,
-      "deferred": 253,
-      "selected": 20,
+      "due": 261,
+      "deferred": 268,
+      "selected": 5,
       "host_blocked": 0
     },
     "P2": {
       "eligible": 3579,
       "unseen": 835,
-      "due": 2487,
-      "deferred": 257,
-      "selected": 0,
+      "due": 2499,
+      "deferred": 245,
+      "selected": 12,
       "host_blocked": 835
     },
     "P3": {
-      "eligible": 10105,
-      "unseen": 5449,
-      "due": 3499,
-      "deferred": 1157,
+      "eligible": 10104,
+      "unseen": 5389,
+      "due": 3556,
+      "deferred": 1159,
       "selected": 60,
-      "host_blocked": 572
+      "host_blocked": 585
     }
   },
   "source_candidate_priorities": {
     "P0": 313,
     "P1": 523,
     "P2": 3579,
-    "P3": 10105
+    "P3": 10104
   },
   "successful_rechecks": 20,
   "by_priority": {
     "P0": {
-      "tested": 20,
-      "passed": 20
+      "tested": 23,
+      "passed": 19
     },
     "P1": {
-      "tested": 20,
-      "passed": 1
+      "tested": 5,
+      "passed": 0
     },
     "P2": {
-      "tested": 0,
-      "passed": 0
+      "tested": 12,
+      "passed": 2
     },
     "P3": {
       "tested": 60,
-      "passed": 43
+      "passed": 39
     }
   },
   "failures": {
-    "metadata_failed": 20,
-    "missing_av_stream": 6,
-    "timeout": 10
+    "timeout": 10,
+    "metadata_failed": 19,
+    "missing_av_stream": 10,
+    "decode_failed": 1
   },
   "probe_lg_comparison": {
-    "decoded_av_with_h264_buffering_warning": 2,
-    "lg_played_at_previous_test": 1,
+    "decoded_av_with_h264_buffering_warning": 8,
+    "lg_played_at_previous_test": 3,
     "lg_played_but_strict_failed": 0,
     "lg_no_playback_at_previous_test": 0
   },
   "source_documents": 27,
   "source_errors": 1,
-  "unique_url_hashes": 22304,
+  "unique_url_hashes": 22303,
   "published": false,
   "playlist_selected": 0,
   "iran_stability": {
     "iran_duration": 300,
     "iran_tested": 4,
-    "iran_passed": 4,
+    "iran_passed": 3,
     "iran_paired_targets_tested": 0,
     "diagnostics": {
       "both_passed": 3,
@@ -867,7 +868,7 @@
     "HU - Series": 2,
     "HU - Sports": 8,
     "HU - Travel": 1,
-    "HU - Unclassified": 29,
+    "HU - Unclassified": 33,
     "ID - Business": 1,
     "ID - Cooking": 1,
     "ID - Culture": 3,
@@ -1644,13 +1645,13 @@
     "SV - Animation": 1,
     "SV - Entertainment": 1,
     "SV - General": 17,
-    "SV - Grupo TL+ Group": 1,
+    "SV - Multistar Internacional Group": 1,
     "SV - News": 2,
     "SV - Religious": 13,
     "SV - Series": 1,
     "SV - Unclassified": 1,
     "SX - Music": 1,
-    "SY - General": 2,
+    "SY - General": 1,
     "SY - News": 5,
     "SY - Prime Group": 1,
     "SY - Sports": 1,
@@ -2000,9 +2001,9 @@
     "ZW - Religious": 1
   },
   "backup_preview_summary": {
-    "identities_tested": 4921,
-    "with_primary": 1065,
-    "with_two_backup_hosts": 8,
+    "identities_tested": 4955,
+    "with_primary": 1056,
+    "with_two_backup_hosts": 9,
     "core": {
       "IRIBOmid.ir": {
         "tested_variants": 2,
@@ -2144,20 +2145,20 @@
     "note": "Host diversity is not proof of independent origin or identical feed; preview only."
   },
   "quality_preview_summary": {
-    "feeds": 4921,
-    "with_options": 1114,
+    "feeds": 4955,
+    "with_options": 1103,
     "with_three_distinct_host_options": 10,
     "independent_origins_verified": false,
     "publication_approved": false
   },
   "media_recency_summary": {
-    "checked_at": "2026-12-17T04:15:36.257552+00:00",
+    "checked_at": "2026-12-17T06:13:47.076799+00:00",
     "feeds": 0,
     "recent_candidates": 0,
     "reserved_selected": 0,
     "playback_verified": false
   },
   "trigger": "workflow_dispatch",
-  "run_id": "49971312866",
-  "checked_at": "2026-12-17T03:54:39.131153+00:00"
+  "run_id": "49987356180",
+  "checked_at": "2026-12-17T05:54:38.101229+00:00"
 }
