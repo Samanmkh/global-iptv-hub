@@ -10,7 +10,7 @@ def clean(value):
 
 def render(rows,kind):
     from vod_year_policy import release_year
-    rows=sorted(rows,key=lambda r:(-(release_year(r.get('year')) or 0),str(r.get('series_id') or ''),str(r.get('id') or '')))
+    rows=sorted(rows,key=lambda r:(-(release_year(r.get('year')) or 0),str(r.get('series_id') or ''),r.get('season') or 0,r.get('episode') or 0,str(r.get('id') or '')))
     lines=["#EXTM3U"]
     seen=set()
     for r in rows:

@@ -67,15 +67,15 @@ def refresh(candidates,prior,fetcher=fetch,limit=LIMIT):
               and release_year(candidates[k].get("year"),min(now.year,2026)) is not None]
     def rank(k):
         return (-release_year(candidates[k]["year"],now.year),not license_hint(candidates[k].get("source_license")),not bool({"long_movie_candidate","long_series_candidate","fiction_movie_candidate","independent_movie_candidate","web_series_candidate"} & set(candidates[k].get("discovered_categories",[]))),k in items,items.get(k,{}).get("checked_at",""),k)
+    def format_group(key):
+        entry=candidates[key]
+        tags=set(entry.get("discovered_categories",[]))|{entry.get("kind")}
+        if tags & {"long_series_candidate","web_series_candidate","open_series_candidate","series_candidate"}:
+            return "series"
+        if tags & {"movie_candidate","open_movie_candidate","fiction_movie_candidate","independent_movie_candidate","long_movie_candidate"}:
+            return "movie"
+        return "other"
     def balanced(pool, count):
-        def format_group(key):
-            entry=candidates[key]
-            tags=set(entry.get("discovered_categories",[]))|{entry.get("kind")}
-            if tags & {"long_series_candidate","web_series_candidate","open_series_candidate","series_candidate"}:
-                return "series"
-            if tags & {"movie_candidate","open_movie_candidate","fiction_movie_candidate","independent_movie_candidate","long_movie_candidate"}:
-                return "movie"
-            return "other"
         selected=[]
         for fmt in ("movie","series"):
             selected.extend([k for k in pool if format_group(k)==fmt][:count//2])
@@ -94,6 +94,16 @@ def refresh(candidates,prior,fetcher=fetch,limit=LIMIT):
         picked=set(preferred)
         rest=sorted((k for k in pool if k not in picked),key=lambda k:not rank(k)[1])
         keys.extend(preferred+rest[:room-len(preferred)])
+    # Keep the newest independent movie lane moving when a newer series
+    # fills all remaining seats. Only replace surplus series slots.
+    needed=max(0,limit//4-sum(format_group(k)=="movie" for k in keys))
+    if needed:
+        movies=sorted((k for k in eligible if k not in keys and format_group(k)=="movie"
+                       and license_hint(candidates[k].get("source_license"))),key=rank)
+        replace=[i for i,k in enumerate(keys) if format_group(k)=="series"][limit//2:]
+        for i,k in zip(reversed(replace),movies[:needed]):
+            keys[i]=k
+        keys.sort(key=rank)
     ok=0
     for key in keys:
         try:

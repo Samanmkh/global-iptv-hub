@@ -47,6 +47,8 @@ def discussion(row):
 
 def non_fiction_program(row):
     text=" ".join(str(row.get(k) or "") for k in ("title","archive_id","id","description")).replace("_"," ")
+    if re.search(r"(?i)\b(?:news report|news bulletin|DVD disc|video game megamix|going buoy!|season \d+ (?:to \d+|VCD))(?=\W|$)",str(row.get("title",""))):
+        return True
     return discussion(row) or bool(re.search(
         r"\b(?:gameplay|let['’]s play|madden(?: nfl)?|all.pro football 2k8|apf 2k8|sports simulation|full game replay)\b",
         text,re.I))

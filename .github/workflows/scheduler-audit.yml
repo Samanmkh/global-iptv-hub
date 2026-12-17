@@ -68,6 +68,11 @@ jobs:
                           print("CHECK persisted probe", progress.get("run_id"), "tested", progress.get("tested_this_run"), "passed", progress.get("successful_this_run"))
                           types = Counter(t for line in live if line.startswith("#EXTINF") for t in ("live","movie","serie") if 'tvg-type="'+t+'"' in line)
                           print("CHECK delivered types",dict(types))
+                          episode_rows=[line for line in live if line.startswith("#EXTINF") and 'tvg-type="serie"' in line]
+                          identities=[tuple(line.split(field+'="',1)[1].split('"',1)[0] for field in ("tvg-serie","tvg-season","tvg-episode")) for line in episode_rows]
+                          print("CHECK episode identities",len(identities),"unique",len(set(identities)))
+                          if len(identities)!=len(set(identities)):
+                              bad.append(path)
                           promotion=json.loads(Path("data/vod_promotion_report.json").read_text())
                           approved=json.loads(Path("config/vod_publication_approvals.json").read_text())["entries"]
                           chosen={k for k,v in promotion.get("classifications",{}).items() if v=="selected"}

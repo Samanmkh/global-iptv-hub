@@ -91,8 +91,11 @@ def build(fixtures, curated, findings, extra, items, now):
             if (row.get("fixture_id") == m["id"] and row.get("status") == "documented_lead") or same_game(m,row):
                 for region, label in (row.get("country_listings") or {}).items():
                     add(region,label,"provider",row.get("evidence_url"))
-        specific = extra.get(m["id"],{})
-        if same_game(m,specific):
+        candidates = [extra.get(m["id"],{})]
+        candidates.extend(v for k,v in extra.items() if str(k).startswith("exact:"))
+        for specific in candidates:
+            if not same_game(m,specific):
+                continue
             for row in specific.get("listings",[]):
                 for channel in row["broadcasters"]:
                     add(row["territory"],channel,row["kind"],row["evidence_url"])
