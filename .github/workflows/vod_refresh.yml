@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   discover:
-    if: github.event_name != 'push' || github.event.before == '9071c5f4c1ea7ef795ccf0d28d4222915374864e'
+    if: github.event_name != 'push' || github.event.before == '6e1e37aebcd36fde4cf44d3de93df65abd05f3b1'
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
