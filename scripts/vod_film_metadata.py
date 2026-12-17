@@ -29,7 +29,11 @@ def catalog_targets(now, fetcher, prior):
              f'FILTER(?date >= "{year}-01-01T00:00:00Z"^^xsd:dateTime && ?date < "{year+1}-01-01T00:00:00Z"^^xsd:dateTime) '
              'SERVICE wikibase:label { bd:serviceParam wikibase:language "en". } } '
              f"ORDER BY ?imdb ?film LIMIT 100 OFFSET {offset}")
-    rows = fetcher(query)
+    try:
+        rows = fetcher(query)
+    except (OSError, ValueError, KeyError, TypeError):
+        prior["catalog_cursor"] = (cursor+1)%len(years)
+        raise
     targets = prior.setdefault("catalog_targets", {})
     for row in rows:
         title = row.get("filmLabel", {}).get("value", "")
@@ -101,7 +105,7 @@ def refresh(candidates, prior, fetcher, now, limit=LIMIT):
             items[ident] = dict(row or {}, status="matched" if row else "unconfirmed_or_outside_scope", checked_at=now.isoformat())
         except (OSError, ValueError, TypeError, KeyError) as exc:
             items[ident] = dict(items.get(ident,{}), status="error", error_code="HTTP_"+str(exc.code) if isinstance(exc, HTTPError) else type(exc).__name__, checked_at=now.isoformat())
-    prior["last_report"] = dict(attempted=min(limit,len(eligible)), matched=sum(x.get("status")=="matched" for x in items.values()))
+    prior["last_report"] = dict(attempted=min(limit,len(eligible)), matched=sum(x.get("status")=="matched" for x in items.values()), errors=sum(x.get("status")=="error" for x in items.values()), catalog_titles=len(prior.get("catalog_targets", {})))
     return prior
 
 def normalized_query(title):
@@ -130,7 +134,7 @@ def main():
     try:
         candidates.update(catalog_targets(now, public_catalog, prior))
     except (OSError, ValueError, KeyError, TypeError) as exc:
-        print("Public catalog unavailable:", type(exc).__name__)
+        print("Public catalog unavailable:", "HTTP_"+str(exc.code) if isinstance(exc, HTTPError) else type(exc).__name__)
         candidates.update(prior.get("catalog_targets", {}))
     result = refresh(candidates, prior, lambda t,y: lookup(t,y,key), now)
     atomic_write(path,json.dumps(result,ensure_ascii=False,indent=2)+"\n")
