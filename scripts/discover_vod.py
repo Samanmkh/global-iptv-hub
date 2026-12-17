@@ -62,12 +62,12 @@ def refresh(prior,fetch=fetch_page):
     cursors=prior.setdefault("pages",{})
     report={}
     from vod_year_policy import release_year
-    current=min(2026,datetime.now(timezone.utc).year)
+    current=datetime.now(timezone.utc).year
     initial=len(old)
     successes=0
     for category,query in QUERIES.items():
         page=max(1,int(cursors.get("year_v2:"+category,1)))
-        query+=f" AND year:[2000 TO {current}] AND NOT collection:animationandcartoons AND NOT collection:documentary_films AND NOT title:(documentary OR documentaries OR docuseries OR anime OR cartoon OR animation OR animated)"
+        query+=f" AND year:[2020 TO {current}] AND NOT collection:animationandcartoons AND NOT collection:documentary_films AND NOT title:(documentary OR documentaries OR docuseries OR anime OR cartoon OR animation OR animated)"
         summary={"backfill_page":page,"requests_ok":0,"seen":0,"errors":[]}
         matched=set()
         for mode,p,sort in (("recent",1,"year desc"),("backfill",page,"year desc")):
