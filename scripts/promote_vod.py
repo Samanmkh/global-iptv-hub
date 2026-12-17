@@ -70,7 +70,7 @@ def select(history, approvals, now):
                 fresh=timedelta(0)<=age<=timedelta(days=7)
             except (TypeError,ValueError,KeyError):
                 fresh=False
-            year=release_year(approval.get("year"),min(2026,now.year))
+            year=release_year(approval.get("year"),now.year)
             if year is None or not approval.get("year_reference"):
                 status="release_year_review_required"
             elif guide and (not episode_mode or any(approval.get(k)!=guide[k] for k in ("season","episode"))):
