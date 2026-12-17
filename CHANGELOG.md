@@ -1,5 +1,15 @@
 # Changelog
 
+## First long-form delivery · 17 December 2026 · Istanbul
+
+[Scheduled Probe](https://github.com/Samanmkh/global-iptv-hub/actions/runs/50028996218) passed 111 of 200 tests. The initial VOD request 50028489419 was cancelled while pending. dc3d312d keeps both writers serialized with queue: max to prevent pending replacements. No manual trigger retained beyond the original workflow_dispatch.
+
+[Production VOD refresh](https://github.com/Samanmkh/global-iptv-hub/actions/runs/50029564642) saved 23add5b9. 362 additions, 15,407 catalog items, no failed query category, 40 of 40 detail requests succeeded. Six episodes and two of four films passed, with two timeouts. No automatic promotions. The Magic Sword description states 1962, below the year floor. The series need original date and identity review before selection.
+
+[Nilanjona (2026)](https://timesofindia.indiatimes.com/entertainment/latest-new-movies/bengali/romance/61017832) matches director, lead, year and runtime. The 3,301-second 1280x720 H.264/AAC file passed start and midpoint checks. Owner confirmation covers link publication. No independent conclusion about public domain status. [Promotion](https://github.com/Samanmkh/global-iptv-hub/actions/runs/50034578841) through normal selection and merge functions saved d4e8297a. One exact approval in Movies, zero episodes. Normal VOD triggers restored in 28390bc4. LG playback and seeking remain unverified.
+
+[SS IPTV audit](https://github.com/Samanmkh/global-iptv-hub/actions/runs/50034726949) matched all 5,236 rows line by line including the promoted movie ID and URL, 5,235 live entries, 54 Football memberships and 18 GEM entries. [Project checks](https://github.com/Samanmkh/global-iptv-hub/actions/runs/50034726847) passed 308 tests and synthetic playback.
+
 ## Episode dates and remaining relay results · 17 December 2026 · Istanbul
 
 [Five distinct GEM attempts](https://github.com/Samanmkh/global-iptv-hub/actions/runs/50010512615) returned HTTP 403 for Mifa Plus, Onyx, River Plus, Rubix Plus and Series Plus. No alternate credentials or playback claim. The manual review retains those entries. No playlist edits.
