@@ -73,6 +73,8 @@ def select(history, approvals, now):
             year=release_year(approval.get("year"),now.year)
             if year is None or not approval.get("year_reference"):
                 status="release_year_review_required"
+            elif not episode_mode and record.get("end_ok") is not True:
+                status="three_point_probe_required"
             elif not episode_mode and not film_preference(approval):
                 status="film_country_or_imdb_review_required"
             elif guide and (not episode_mode or any(approval.get(k)!=guide[k] for k in ("season","episode"))):

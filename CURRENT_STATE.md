@@ -1,5 +1,9 @@
 # Global IPTV Hub — Current state
 
+## 18 December 2026 — Automated readiness gate
+
+OMDb title identity verified; 20 metadata matches recorded in run 50175512074, zero selected movies. GEM official catalogue HTTP 200; reviewed alternative sources failed. Three-point audiovisual sampling is required for new movie promotions. VOD runs after relevant code or approval changes and every six hours. Readiness report distinguishes metadata, approved source and selected movie; LG playback remains a device-side test. No new source rights or playback were verified by this change.
+
 ## 18 December 2026 — Rolling movie discovery
 
 Owner scope supersedes the earlier 2024–2026 restriction: live-action US/UK feature films including co-productions, IMDb strictly above 7, 2020 through current year, newest first. OMDb control verified in run 50173895716. Title-first seed and rotating Wikidata catalog implemented; metadata is not playback or publication approval. Catalog network execution, review integration, authorized source matching and missing GEM feeds remain unverified. Existing independent monitoring continues.

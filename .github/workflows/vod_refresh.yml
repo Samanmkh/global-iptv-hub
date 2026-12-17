@@ -6,6 +6,10 @@ on:
     paths:
       - 'scripts/vod_film_metadata.py'
       - 'scripts/vod_review_queue.py'
+      - 'scripts/probe_vod.py'
+      - 'scripts/promote_vod.py'
+      - 'scripts/vod_readiness.py'
+      - 'config/vod_publication_approvals.json'
       - '.github/workflows/vod_refresh.yml'
   schedule:
     - cron: '37 */6 * * *'
@@ -47,16 +51,17 @@ jobs:
           trap 'rm -rf "$tmp"' EXIT
           ffmpeg -v error -f lavfi -i testsrc2=size=320x180:rate=25 -f lavfi -i sine=frequency=1000:sample_rate=48000 -t 24 -c:v libx264 -threads:v 1 -c:a aac "$tmp/control.mp4"
           ffprobe -v error -show_streams -show_format -of json "$tmp/control.mp4" > "$tmp/meta.json"
-          for pos in 0 12; do
+          for pos in 0 12 14; do
             ffmpeg -nostdin -v error -ss "$pos" -i "$tmp/control.mp4" -map 0:v:0 -map 0:a:0 -t 5 -c:v rawvideo -threads:v 1 -c:a pcm_s16le -f framehash pipe:1 > "$tmp/frames.txt"
             grep -Eq '^0 *,' "$tmp/frames.txt"
             grep -Eq '^1 *,' "$tmp/frames.txt"
           done
-          echo "Local audiovisual control passed at start and midpoint"
+          echo "Local audiovisual control passed at start, midpoint and near end"
       - run: python scripts/probe_vod.py
       - run: python scripts/vod_review_queue.py
       - run: python scripts/promote_vod.py
       - run: python scripts/merge_vod.py
+      - run: python scripts/vod_readiness.py
       - name: Persist discovery catalog
         env:
           PUSH_TOKEN: ${{ github.token }}
@@ -65,4 +70,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -f data/vod_discovery.json data/vod_metadata.json data/vod_pilot_health.json data/vod_last_good.json data/vod_review_health.json data/vod_promotion_report.json movies-test.m3u series-test.m3u vod-test.m3u global-test.m3u
           if [ -f data/vod_film_metadata.json ]; then git add -f data/vod_film_metadata.json; fi
+          git add -f data/vod_readiness.json
           bash scripts/persist_outputs.sh vod
