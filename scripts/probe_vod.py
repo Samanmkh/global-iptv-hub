@@ -1,5 +1,6 @@
 """Playback and seek checks for reviewed VOD pilots only."""
 import json
+import math
 from vod_scope import documentary, animation, excluded_vod
 import re
 import time
@@ -32,19 +33,19 @@ def probe(row):
         meta=json.loads(result.stdout)
         duration=float(meta["format"]["duration"])
         video=next(s for s in meta["streams"] if s["codec_type"]=="video")
-        if duration<20:
+        if not math.isfinite(duration) or duration<20:
             return {"success":False,"reason":"too_short"}
         audio=next((s for s in meta["streams"] if s["codec_type"]=="audio"),None)
         if not audio:
             return {"success":False,"reason":"missing_audio","duration":duration}
         checks=[]
         details=[]
-        for position in (0,int(duration/2)):
+        for position in (0,int(duration/2),max(0,int(duration)-10)):
             r=subprocess.run(["ffmpeg","-nostdin",*common,"-ss",str(position),"-i",url,"-map","0:v:0","-map","0:a:0","-t","5","-c:v","rawvideo","-threads:v","1","-c:a","pcm_s16le","-f","framehash","pipe:1"],capture_output=True,text=True,timeout=45)
             frames=[s for s in r.stdout.splitlines() if s and not s.startswith("#")]
             details.append(dict(position=position,video_frames=sum(s.split(",")[0].strip()=="0" for s in frames),audio_frames=sum(s.split(",")[0].strip()=="1" for s in frames),**diagnostics(r)))
             checks.append(r.returncode==0 and not r.stderr.strip() and any(s.split(",")[0].strip()=="0" for s in frames) and any(s.split(",")[0].strip()=="1" for s in frames))
-        return dict(success=all(checks),start_ok=checks[0],midpoint_ok=checks[1],duration=duration,width=video.get("width"),height=video.get("height"),codec=video.get("codec_name"),audio_codec=audio.get("codec_name"),checks=details)
+        return dict(success=all(checks),start_ok=checks[0],midpoint_ok=checks[1],end_ok=checks[2],duration=duration,width=video.get("width"),height=video.get("height"),codec=video.get("codec_name"),audio_codec=audio.get("codec_name"),checks=details)
     except (OSError,ValueError,KeyError,StopIteration,subprocess.TimeoutExpired) as e:
         return {"success":False,"reason":"probe_exception","error_type":type(e).__name__}
 
