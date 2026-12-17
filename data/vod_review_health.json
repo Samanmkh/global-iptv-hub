@@ -12722,19 +12722,454 @@
           ]
         }
       ]
+    },
+    "1e257dae872b2a98422a7aea184569d34a96948735547b461e50173536db10cb": {
+      "candidate": {
+        "id": "1e257dae872b2a98422a7aea184569d34a96948735547b461e50173536db10cb",
+        "archive_id": "ia:httpswww.youtube.comwatchvmntbr5coifu",
+        "title": "The Walking Dead Episode 1 Is ACTUALLY Really Good... Episode 1 | Part. 2",
+        "kind": "series_review",
+        "url": "https://archive.org/download/httpswww.youtube.comwatchvmntbr5coifu/The%20Walking%20Dead%20Episode%201%20Is%20ACTUALLY%20Really%20Good...%20Episode%201%20-%20Part.2.mp4",
+        "year": 2026,
+        "feature_hint": false,
+        "duration_hint": 1274.06,
+        "source": "https://archive.org/details/httpswww.youtube.comwatchvmntbr5coifu",
+        "license_claim": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "approved": false,
+        "episode_hint": null
+      },
+      "checked_at": "2026-12-17T22:43:57.139149+00:00",
+      "success": true,
+      "start_ok": true,
+      "midpoint_ok": true,
+      "duration": 1274.054422,
+      "width": 1920,
+      "height": 1080,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "checks": [
+        {
+          "position": 0,
+          "video_frames": 300,
+          "audio_frames": 216,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        },
+        {
+          "position": 637,
+          "video_frames": 300,
+          "audio_frames": 216,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        }
+      ]
+    },
+    "1ff68111c36e79d36bc165a4232099909ee33ee4529ce8fb5da19e865bc01038": {
+      "candidate": {
+        "id": "1ff68111c36e79d36bc165a4232099909ee33ee4529ce8fb5da19e865bc01038",
+        "archive_id": "ia:endride-episode-17-vf",
+        "title": "Endride ( Episode 17) ( VF)",
+        "kind": "series_review",
+        "url": "https://archive.org/download/endride-episode-17-vf/Endride%20%28Episode%2017%29%20%28VF%29.mp4",
+        "year": 2026,
+        "feature_hint": false,
+        "duration_hint": 1360.86,
+        "source": "https://archive.org/details/endride-episode-17-vf",
+        "license_claim": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "approved": false,
+        "episode_hint": null
+      },
+      "checked_at": "2026-12-17T22:44:14.878325+00:00",
+      "success": false,
+      "reason": "metadata_failed",
+      "diagnostics": {
+        "exit_code": 1,
+        "error_lines": 3,
+        "signatures": [
+          "tls"
+        ],
+        "classes": [
+          "network"
+        ]
+      }
+    },
+    "23ad28a72995f87f1a7249e392305041cb12fb2d03a24703e520ab55f697ba77": {
+      "candidate": {
+        "id": "23ad28a72995f87f1a7249e392305041cb12fb2d03a24703e520ab55f697ba77",
+        "archive_id": "ia:dramatical-murders-episode-01-vostfr",
+        "title": "Dramatical Murders ( Episode 01) ( VOSTFR)",
+        "kind": "series_review",
+        "url": "https://archive.org/download/dramatical-murders-episode-01-vostfr/Dramatical%20Murders%20%28Episode%2001%29%20%28VOSTFR%29.mp4",
+        "year": 2026,
+        "feature_hint": false,
+        "duration_hint": 1485.1,
+        "source": "https://archive.org/details/dramatical-murders-episode-01-vostfr",
+        "license_claim": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "approved": false,
+        "episode_hint": null
+      },
+      "checked_at": "2026-12-17T22:44:23.452233+00:00",
+      "success": true,
+      "start_ok": true,
+      "midpoint_ok": true,
+      "duration": 1485.193527,
+      "width": 1280,
+      "height": 720,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "checks": [
+        {
+          "position": 0,
+          "video_frames": 117,
+          "audio_frames": 212,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        },
+        {
+          "position": 742,
+          "video_frames": 119,
+          "audio_frames": 217,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        }
+      ]
+    },
+    "346960544aaf30e052e23e9fbdb8eabe22520af985b1ab068c0cb09cbb60a610": {
+      "candidate": {
+        "id": "346960544aaf30e052e23e9fbdb8eabe22520af985b1ab068c0cb09cbb60a610",
+        "archive_id": "ia:all-out-01-vf",
+        "title": "All Out (Episode 01) (VF)",
+        "kind": "series_review",
+        "url": "https://archive.org/download/all-out-01-vf/All_Out_-_01_VF.mp4",
+        "year": 2026,
+        "feature_hint": false,
+        "duration_hint": 1420.96,
+        "source": "https://archive.org/details/all-out-01-vf",
+        "license_claim": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "approved": false,
+        "episode_hint": null
+      },
+      "checked_at": "2026-12-17T22:44:32.364049+00:00",
+      "success": true,
+      "start_ok": true,
+      "midpoint_ok": true,
+      "duration": 1420.961189,
+      "width": 1280,
+      "height": 720,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "checks": [
+        {
+          "position": 0,
+          "video_frames": 120,
+          "audio_frames": 216,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        },
+        {
+          "position": 710,
+          "video_frames": 120,
+          "audio_frames": 216,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        }
+      ]
+    },
+    "370587cd914346a27c4862a8bb168047c3d91e3f5c50dd56170afcd4ace72709": {
+      "candidate": {
+        "id": "370587cd914346a27c4862a8bb168047c3d91e3f5c50dd56170afcd4ace72709",
+        "archive_id": "ia:all-out-21-vf",
+        "title": "All Out (Episode 21) (VF)",
+        "kind": "series_review",
+        "url": "https://archive.org/download/all-out-21-vf/All_Out_-_21_VF.mp4",
+        "year": 2026,
+        "feature_hint": false,
+        "duration_hint": 1420.97,
+        "source": "https://archive.org/details/all-out-21-vf",
+        "license_claim": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "approved": false,
+        "episode_hint": null
+      },
+      "checked_at": "2026-12-17T22:44:43.664258+00:00",
+      "success": true,
+      "start_ok": true,
+      "midpoint_ok": true,
+      "duration": 1420.969002,
+      "width": 1920,
+      "height": 1080,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "checks": [
+        {
+          "position": 0,
+          "video_frames": 120,
+          "audio_frames": 216,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        },
+        {
+          "position": 710,
+          "video_frames": 120,
+          "audio_frames": 216,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        }
+      ]
+    },
+    "fd7dfe5117a99568d11f999dc4d6de4d6d9949ae7a570b1fcd36141281b532e2": {
+      "candidate": {
+        "id": "fd7dfe5117a99568d11f999dc4d6de4d6d9949ae7a570b1fcd36141281b532e2",
+        "archive_id": "ia:perfect-final-cut",
+        "title": "Perfect (2021) Feature Film",
+        "kind": "movie",
+        "url": "https://archive.org/download/perfect-final-cut/PERFECT%20FINAL%20CUT.mp4",
+        "year": 2021,
+        "feature_hint": true,
+        "duration_hint": 2940.04,
+        "source": "https://archive.org/details/perfect-final-cut",
+        "license_claim": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "approved": false,
+        "episode_hint": null
+      },
+      "checked_at": "2026-12-17T22:44:57.238443+00:00",
+      "success": true,
+      "start_ok": true,
+      "midpoint_ok": true,
+      "duration": 2940.0,
+      "width": 888,
+      "height": 480,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "checks": [
+        {
+          "position": 0,
+          "video_frames": 120,
+          "audio_frames": 235,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        },
+        {
+          "position": 1470,
+          "video_frames": 120,
+          "audio_frames": 235,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        }
+      ]
+    },
+    "ada5313a545b1fcbf9ef81e57c2f5dde2415d256e614534172b4cbb671676368": {
+      "candidate": {
+        "id": "ada5313a545b1fcbf9ef81e57c2f5dde2415d256e614534172b4cbb671676368",
+        "archive_id": "ia:qlimax-2020-the-source-full-hd-movie",
+        "title": "ecruoS ehT :xamilQ",
+        "kind": "movie",
+        "url": "https://archive.org/download/qlimax-2020-the-source-full-hd-movie/Qlimax%202020%20The%20Source%20-%20FULL%20HD%20Movie.mp4",
+        "year": 2020,
+        "feature_hint": true,
+        "duration_hint": 3585.67,
+        "source": "https://archive.org/details/qlimax-2020-the-source-full-hd-movie",
+        "license_claim": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "approved": false,
+        "episode_hint": null
+      },
+      "checked_at": "2026-12-17T22:45:07.661405+00:00",
+      "success": true,
+      "start_ok": true,
+      "midpoint_ok": true,
+      "duration": 3585.671837,
+      "width": 640,
+      "height": 360,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "checks": [
+        {
+          "position": 0,
+          "video_frames": 150,
+          "audio_frames": 216,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        },
+        {
+          "position": 1792,
+          "video_frames": 150,
+          "audio_frames": 216,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        }
+      ]
+    },
+    "bc4655f1cb93bc8ac2a33a5782d7925db5193c404a199c41a763eccac7b5467a": {
+      "candidate": {
+        "id": "bc4655f1cb93bc8ac2a33a5782d7925db5193c404a199c41a763eccac7b5467a",
+        "archive_id": "ia:zorrowesternstarringalaindelonfullmovieenglishfreeclassicfeaturefilmyoutubemovies",
+        "title": "Zorro ( Western Starring ALAIN DELON, Full Movie, English, Free Classic Feature Film) Youtube Movies",
+        "kind": "movie",
+        "url": "https://archive.org/download/zorrowesternstarringalaindelonfullmovieenglishfreeclassicfeaturefilmyoutubemovies/Zorro%20%28Western%20starring%20ALAIN%20DELON%2C%20Full%20Movie%2C%20English%2C%20Free%20Classic%20Feature%20Film%29%20youtube%20movies.mp4",
+        "year": 2020,
+        "feature_hint": true,
+        "duration_hint": 5346.37,
+        "source": "https://archive.org/details/zorrowesternstarringalaindelonfullmovieenglishfreeclassicfeaturefilmyoutubemovies",
+        "license_claim": "http://creativecommons.org/publicdomain/mark/1.0/",
+        "approved": false,
+        "episode_hint": null
+      },
+      "checked_at": "2026-12-17T22:45:16.038818+00:00",
+      "success": true,
+      "start_ok": true,
+      "midpoint_ok": true,
+      "duration": 5346.371338,
+      "width": 640,
+      "height": 346,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "checks": [
+        {
+          "position": 0,
+          "video_frames": 120,
+          "audio_frames": 216,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        },
+        {
+          "position": 2673,
+          "video_frames": 120,
+          "audio_frames": 216,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        }
+      ]
+    },
+    "e2395098dec1d0c51321e3f3da1ae30254fec50311430703930ad067bf140681": {
+      "candidate": {
+        "id": "e2395098dec1d0c51321e3f3da1ae30254fec50311430703930ad067bf140681",
+        "archive_id": "ia:genesis-full-movie-kjv_202007",
+        "title": "Genesis KJV (The Book of Genesis Visual Bible) Full Movie | Genesis Bible Movie in the King James Version",
+        "kind": "movie",
+        "url": "https://archive.org/download/genesis-full-movie-kjv_202007/Genesis%20Full%20Movie%20%28KJV%29.mp4",
+        "year": 2020,
+        "feature_hint": true,
+        "duration_hint": 12900.19,
+        "source": "https://archive.org/details/genesis-full-movie-kjv_202007",
+        "license_claim": "http://creativecommons.org/publicdomain/mark/1.0/",
+        "approved": false,
+        "episode_hint": null
+      },
+      "checked_at": "2026-12-17T22:45:26.968313+00:00",
+      "success": true,
+      "start_ok": true,
+      "midpoint_ok": true,
+      "duration": 12900.194104,
+      "width": 1280,
+      "height": 720,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "checks": [
+        {
+          "position": 0,
+          "video_frames": 150,
+          "audio_frames": 216,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        },
+        {
+          "position": 6450,
+          "video_frames": 150,
+          "audio_frames": 216,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        }
+      ]
+    },
+    "fd85033f82c77d28fb95d8b353e72f6253664354498d517d755ff1a1d986d9fd": {
+      "candidate": {
+        "id": "fd85033f82c77d28fb95d8b353e72f6253664354498d517d755ff1a1d986d9fd",
+        "archive_id": "ia:betaal-2020-full-movie-part-1",
+        "title": "Betaal 2020 Full Movie Part 1",
+        "kind": "movie",
+        "url": "https://archive.org/download/betaal-2020-full-movie-part-1/Betaal%20Tamil%20HDRip%20-%20Season%201%20Part%201.mp4",
+        "year": 2020,
+        "feature_hint": true,
+        "duration_hint": 5765.12,
+        "source": "https://archive.org/details/betaal-2020-full-movie-part-1",
+        "license_claim": "http://creativecommons.org/publicdomain/mark/1.0/",
+        "approved": false,
+        "episode_hint": null
+      },
+      "checked_at": "2026-12-17T22:45:39.922089+00:00",
+      "success": true,
+      "start_ok": true,
+      "midpoint_ok": true,
+      "duration": 5765.095,
+      "width": 640,
+      "height": 272,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "checks": [
+        {
+          "position": 0,
+          "video_frames": 150,
+          "audio_frames": 236,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        },
+        {
+          "position": 2882,
+          "video_frames": 150,
+          "audio_frames": 235,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        }
+      ]
     }
   },
   "last_report": {
     "tested": 10,
     "passed": 9,
-    "total": 296,
+    "total": 306,
     "approved_rechecks": 0,
     "series_review": 5,
     "published": 0,
     "feature_hints": 5,
-    "feature_passes": 4,
-    "episode_passes": 5,
+    "feature_passes": 5,
+    "episode_passes": 4,
     "movie_review": 5,
+    "metadata_matched_movies": 0,
     "review_years": [
       2026,
       2026,
@@ -12742,10 +13177,10 @@
       2026,
       2026,
       2021,
-      2021,
-      2021,
-      2021,
-      2021
+      2020,
+      2020,
+      2020,
+      2020
     ]
   }
 }
