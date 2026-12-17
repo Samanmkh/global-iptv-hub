@@ -1,92 +1,91 @@
 {
-  "eligible": 14525,
-  "tested_this_run": 200,
-  "successful_this_run": 119,
-  "new_this_run": 120,
-  "retries_this_run": 80,
-  "unseen_remaining": 6283,
-  "historical_tested": 8275,
-  "historical_ever_successful": 4960,
+  "eligible": 14526,
+  "tested_this_run": 100,
+  "successful_this_run": 64,
+  "new_this_run": 60,
+  "retries_this_run": 40,
+  "unseen_remaining": 6224,
+  "historical_tested": 8335,
+  "historical_ever_successful": 5004,
   "queue_by_priority": {
     "P0": {
       "eligible": 313,
       "unseen": 0,
-      "due": 56,
-      "deferred": 257,
-      "selected": 31,
-      "host_blocked": 25
+      "due": 50,
+      "deferred": 263,
+      "selected": 20,
+      "host_blocked": 23
     },
     "P1": {
       "eligible": 529,
-      "unseen": 4,
-      "due": 268,
-      "deferred": 257,
-      "selected": 16,
+      "unseen": 0,
+      "due": 276,
+      "deferred": 253,
+      "selected": 20,
       "host_blocked": 0
     },
     "P2": {
       "eligible": 3579,
       "unseen": 835,
-      "due": 2517,
-      "deferred": 227,
-      "selected": 30,
+      "due": 2487,
+      "deferred": 257,
+      "selected": 0,
       "host_blocked": 835
     },
     "P3": {
-      "eligible": 10104,
-      "unseen": 5564,
-      "due": 3467,
-      "deferred": 1073,
-      "selected": 123,
-      "host_blocked": 570
+      "eligible": 10105,
+      "unseen": 5449,
+      "due": 3499,
+      "deferred": 1157,
+      "selected": 60,
+      "host_blocked": 572
     }
   },
   "source_candidate_priorities": {
     "P0": 313,
     "P1": 523,
     "P2": 3579,
-    "P3": 10104
+    "P3": 10105
   },
-  "successful_rechecks": 40,
+  "successful_rechecks": 20,
   "by_priority": {
     "P0": {
-      "tested": 31,
-      "passed": 25
+      "tested": 20,
+      "passed": 20
     },
     "P1": {
-      "tested": 16,
-      "passed": 4
+      "tested": 20,
+      "passed": 1
     },
     "P2": {
-      "tested": 30,
-      "passed": 16
+      "tested": 0,
+      "passed": 0
     },
     "P3": {
-      "tested": 123,
-      "passed": 74
+      "tested": 60,
+      "passed": 43
     }
   },
   "failures": {
-    "timeout": 19,
-    "metadata_failed": 50,
-    "missing_av_stream": 8,
-    "decode_failed": 4
+    "metadata_failed": 20,
+    "missing_av_stream": 6,
+    "timeout": 10
   },
   "probe_lg_comparison": {
-    "decoded_av_with_h264_buffering_warning": 8,
-    "lg_played_at_previous_test": 3,
+    "decoded_av_with_h264_buffering_warning": 2,
+    "lg_played_at_previous_test": 1,
     "lg_played_but_strict_failed": 0,
     "lg_no_playback_at_previous_test": 0
   },
   "source_documents": 27,
   "source_errors": 1,
-  "unique_url_hashes": 22303,
+  "unique_url_hashes": 22304,
   "published": false,
   "playlist_selected": 0,
   "iran_stability": {
     "iran_duration": 300,
     "iran_tested": 4,
-    "iran_passed": 2,
+    "iran_passed": 4,
     "iran_paired_targets_tested": 0,
     "diagnostics": {
       "both_passed": 3,
@@ -2001,8 +2000,8 @@
     "ZW - Religious": 1
   },
   "backup_preview_summary": {
-    "identities_tested": 4883,
-    "with_primary": 1063,
+    "identities_tested": 4921,
+    "with_primary": 1065,
     "with_two_backup_hosts": 8,
     "core": {
       "IRIBOmid.ir": {
@@ -2145,20 +2144,20 @@
     "note": "Host diversity is not proof of independent origin or identical feed; preview only."
   },
   "quality_preview_summary": {
-    "feeds": 4883,
+    "feeds": 4921,
     "with_options": 1114,
     "with_three_distinct_host_options": 10,
     "independent_origins_verified": false,
     "publication_approved": false
   },
   "media_recency_summary": {
-    "checked_at": "2026-12-17T02:15:50.373284+00:00",
+    "checked_at": "2026-12-17T04:15:36.257552+00:00",
     "feeds": 0,
     "recent_candidates": 0,
     "reserved_selected": 0,
     "playback_verified": false
   },
-  "trigger": "schedule",
-  "run_id": "49954211787",
-  "checked_at": "2026-12-17T01:51:43.718859+00:00"
+  "trigger": "workflow_dispatch",
+  "run_id": "49971312866",
+  "checked_at": "2026-12-17T03:54:39.131153+00:00"
 }
