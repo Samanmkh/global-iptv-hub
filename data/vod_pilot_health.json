@@ -8,6 +8,7 @@
       "success": true,
       "start_ok": true,
       "midpoint_ok": true,
+      "end_ok": true,
       "duration": 30.0,
       "width": 854,
       "height": 480,
@@ -31,6 +32,15 @@
           "error_lines": 0,
           "signatures": [],
           "classes": []
+        },
+        {
+          "position": 20,
+          "video_frames": 120,
+          "audio_frames": 235,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
         }
       ]
     },
@@ -38,6 +48,7 @@
       "success": true,
       "start_ok": true,
       "midpoint_ok": true,
+      "end_ok": true,
       "duration": 30.0,
       "width": 1920,
       "height": 1080,
@@ -55,6 +66,15 @@
         },
         {
           "position": 15,
+          "video_frames": 300,
+          "audio_frames": 235,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        },
+        {
+          "position": 20,
           "video_frames": 300,
           "audio_frames": 235,
           "exit_code": 0,
