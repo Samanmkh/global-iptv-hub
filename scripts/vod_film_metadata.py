@@ -13,6 +13,12 @@ from vod_year_policy import release_year
 
 ROOT = Path(__file__).resolve().parents[1]
 LIMIT = 30
+# Metadata-only starting points; never treated as playable files or licenses.
+SEEDS = {2025: ["Sinners", "Hamnet", "One Battle After Another", "F1", "Weapons", "Train Dreams"], 2024: ["Dune: Part Two", "The Brutalist", "Conclave", "Anora", "Sing Sing", "A Real Pain", "The Substance"], 2023: ["Oppenheimer", "The Holdovers", "Past Lives", "Poor Things"], 2022: ["Top Gun: Maverick", "The Banshees of Inisherin", "Aftersun"], 2021: ["Dune", "The Last Duel", "The Power of the Dog"], 2020: ["The Father", "Sound of Metal"]}
+
+def title_targets(now):
+    return {f"title:{year}:{normalized(title)}": dict(title=title, year=year, kind="movie_candidate") for year, titles in SEEDS.items() if release_year(year, now.year) for title in titles}
+
 
 def normalized(title):
     title = re.sub(r"\s*\(\d{4}\)\s*$", "", str(title or ""))
@@ -59,7 +65,7 @@ def refresh(candidates, prior, fetcher, now, limit=LIMIT):
         except (KeyError, ValueError, TypeError):
             pass
         eligible.append((-year, ident, title))
-    eligible.sort()
+    eligible.sort(key=lambda x: (not x[1].startswith("title:"), x[0], x[1]))
     for negyear, ident, title in eligible[:limit]:
         try:
             row = evidence(title, -negyear, fetcher(normalized_query(title), -negyear))
@@ -90,7 +96,9 @@ def main():
     path = ROOT/"data/vod_film_metadata.json"
     prior = json.loads(path.read_text()) if path.exists() else {}
     candidates = json.loads((ROOT/"data/vod_discovery.json").read_text())["candidates"]
-    result = refresh(candidates, prior, lambda t,y: lookup(t,y,key), datetime.now(timezone.utc))
+    now = datetime.now(timezone.utc)
+    candidates.update(title_targets(now))
+    result = refresh(candidates, prior, lambda t,y: lookup(t,y,key), now)
     atomic_write(path,json.dumps(result,ensure_ascii=False,indent=2)+"\n")
     print(json.dumps(result["last_report"]))
 
