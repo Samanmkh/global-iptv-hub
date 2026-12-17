@@ -1,6 +1,6 @@
 # Football on TV
 
-Fixture snapshot 2026-12-18 01:45 Istanbul
+Fixture snapshot 2026-12-18 01:48 Istanbul
 
 Click a listing for evidence. Times follow the fixture feed. Leads and provider listings are provisional. Folder labels identify candidates only. Access, commentary and actual match playback are unverified. A dash means no reviewed mapping.
 
@@ -10,6 +10,7 @@ Timezone Football status: stale. Fresh ESPN broadcast leads: 25. Unspecified mea
 
 | Istanbul | Competition | Fixture | Territory and broadcaster | Playlist candidates |
 |---|---|---|---|---|
+| 18 Dec 14:30 | Iran Persian Gulf Pro League | Kheybar Khorramabad – Malavan | — | — |
 | 18 Dec 16:00 | Saudi Pro League | Al Khaleej – Al Diriyah | — | — |
 | 18 Dec 17:45 | Saudi Pro League | Al Taawoun – Al Faisaly | — | — |
 | 18 Dec 20:00 | Super Lig | Kasimpasa – Fenerbahce | — | — |
