@@ -1,5 +1,9 @@
 # Global IPTV Hub — Current state
 
+## 17 December 2026 — Owner correction: live-action VOD only
+
+Exclude all animation, anime and cartoons from VOD discovery, review, renewal, promotion and delivery, including feature-length animation. Withdraw Hilda and Heat Guy J from active VOD while retaining historical evidence. Keep live TV unchanged. Retain live-action fiction films (40+ minutes) and series episodes (20+ minutes), newest release year first from 2026. Implementation and delivery audit pending; this entry records policy only.
+
 ## 17 December 2026 · Series continuity and football checks · Istanbul
 
 [65806282](https://github.com/Samanmkh/global-iptv-hub/commit/6580628259655ba371440a8544f8325b0d1d0fff) withdrew a file labeled Hilda S03E07 that actually pointed to Word World. File size had won over identity in a mixed archive. The replacement Strange Frequencies file measured 1,505 seconds and passed [direct file checks](https://github.com/Samanmkh/global-iptv-hub/actions/runs/50084835831). Check filenames before ranking and at promotion. Retain the old hash only as withdrawn history.
