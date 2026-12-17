@@ -1,6 +1,6 @@
 """Inspect archival item metadata; never promote unreviewed files to playback."""
 import json
-from vod_scope import documentary
+from vod_scope import documentary, non_fiction_program
 import re
 from pathlib import Path
 from datetime import datetime, timezone
@@ -62,11 +62,27 @@ def refresh(candidates,prior,fetcher=fetch,limit=LIMIT):
         return (now-datetime.fromisoformat(old["checked_at"])).total_seconds()>=interval
     from vod_review_queue import license_hint, compilation_hint, title_year_conflict
     from vod_year_policy import release_year
-    eligible=[k for k in candidates if k.startswith("ia:") and due(k) and not documentary(candidates[k],items.get(k)) and not compilation_hint(candidates[k].get("title"),k)
+    eligible=[k for k in candidates if k.startswith("ia:") and due(k) and not non_fiction_program(candidates[k]) and not documentary(candidates[k],items.get(k)) and not compilation_hint(candidates[k].get("title"),k)
               and not title_year_conflict(str(candidates[k].get("title") or ""),release_year(candidates[k].get("year")))
               and release_year(candidates[k].get("year"),min(now.year,2026)) is not None]
     def rank(k):
-        return (-release_year(candidates[k]["year"],now.year),not license_hint(candidates[k].get("source_license")),not bool({"long_movie_candidate","long_series_candidate","independent_movie_candidate","web_series_candidate"} & set(candidates[k].get("discovered_categories",[]))),k in items,items.get(k,{}).get("checked_at",""),k)
+        return (-release_year(candidates[k]["year"],now.year),not license_hint(candidates[k].get("source_license")),not bool({"long_movie_candidate","long_series_candidate","fiction_movie_candidate","independent_movie_candidate","web_series_candidate"} & set(candidates[k].get("discovered_categories",[]))),k in items,items.get(k,{}).get("checked_at",""),k)
+    def balanced(pool, count):
+        def format_group(key):
+            entry=candidates[key]
+            tags=set(entry.get("discovered_categories",[]))|{entry.get("kind")}
+            if tags & {"long_series_candidate","web_series_candidate","open_series_candidate","series_candidate"}:
+                return "series"
+            if tags & {"movie_candidate","open_movie_candidate","fiction_movie_candidate","independent_movie_candidate","long_movie_candidate"}:
+                return "movie"
+            return "other"
+        selected=[]
+        for fmt in ("movie","series"):
+            selected.extend([k for k in pool if format_group(k)==fmt][:count//2])
+        used=set(selected)
+        selected.extend([k for k in pool if k not in used][:count-len(selected)])
+        return selected
+
     # Reserve general discovery slots only among candidates from the same year.
     keys=[]
     for year in sorted({rank(k)[0] for k in eligible}):
@@ -74,7 +90,7 @@ def refresh(candidates,prior,fetcher=fetch,limit=LIMIT):
         if room<=0:
             break
         pool=sorted((k for k in eligible if rank(k)[0]==year),key=rank)
-        preferred=[k for k in pool if not rank(k)[1]][:room-room//4]
+        preferred=balanced([k for k in pool if not rank(k)[1]],room-room//4)
         picked=set(preferred)
         rest=sorted((k for k in pool if k not in picked),key=lambda k:not rank(k)[1])
         keys.extend(preferred+rest[:room-len(preferred)])

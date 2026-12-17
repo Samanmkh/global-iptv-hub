@@ -2,7 +2,7 @@
 Keep technical success separate from identity and publication approval.
 """
 import json
-from vod_scope import documentary
+from vod_scope import documentary, non_fiction_program, airdate_record, effective_year
 import re
 import hashlib
 import math
@@ -53,6 +53,13 @@ def select(history, approvals, now):
         if documentary(c,approval):
             report[key]="documentary_excluded"
             continue
+        if non_fiction_program(c):
+            report[key]="outside_feature_and_episode_scope"
+            continue
+        guide=airdate_record(c)
+        if guide and not approval.get("approved"):
+            report[key]="guide_year_"+guide["airdate"][:4]+"_unapproved"
+            continue
         episode_mode=status=="series_identity_review"
         if (status=="feature_length_candidate" or episode_mode) and approval.get("approved") is True:
             url=c.get("url","")
@@ -65,7 +72,9 @@ def select(history, approvals, now):
             year=release_year(approval.get("year"),min(2026,now.year))
             if year is None or not approval.get("year_reference"):
                 status="release_year_review_required"
-            elif c.get("year") is not None and release_year(c["year"],now.year)!=year:
+            elif guide and (not episode_mode or any(approval.get(k)!=guide[k] for k in ("season","episode"))):
+                status="episode_mapping_mismatch"
+            elif effective_year(c) is not None and release_year(effective_year(c),now.year)!=year:
                 status="release_year_mismatch"
             elif not (fresh and p.scheme=="https" and p.hostname=="archive.org" and p.path.startswith("/download/") and not any((p.query,p.fragment,p.username,p.password)) and hashlib.sha256(url.encode()).hexdigest()==key and approval.get("url")==url and approval.get("title") and approval.get("rights_basis") and approval.get("identity_reference") and license_hint(c.get("license_claim"))):
                 status="approval_or_freshness_mismatch"

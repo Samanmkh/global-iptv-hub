@@ -1,6 +1,6 @@
 """Build a bounded technical review queue from archival metadata, not a public playlist."""
 import json
-from vod_scope import documentary
+from vod_scope import documentary, non_fiction_program, airdate_record, effective_year
 import re
 import hashlib
 from pathlib import Path
@@ -61,7 +61,7 @@ def choose(candidates,items,history,now,limit=LIMIT):
         if not license_hint(item.get("license_claim")):
             continue
         candidate=candidates.get(key,{})
-        if documentary(candidate,item,{"archive_id":key}):
+        if non_fiction_program(item) or non_fiction_program(candidate) or documentary(candidate,item,{"archive_id":key}):
             continue
         year=release_year(item.get("year"),min(now.year,2026))
         if year is None or (candidate.get("year") is not None and release_year(candidate.get("year"),now.year)!=year):
@@ -101,6 +101,13 @@ def choose(candidates,items,history,now,limit=LIMIT):
         _,feature,_,_,name,seconds=max(files)
         url="https://archive.org/download/"+quote(key[3:],safe="")+"/"+quote(name,safe="/")
         ident=hashlib.sha256(url.encode()).hexdigest()
+        guide=airdate_record(dict(id=ident,archive_id=key,title=title[:300]))
+        if guide:
+            year=release_year(guide["airdate"][:4],min(2026,now.year))
+            if year is None:
+                continue
+            is_series=True
+            feature=False
         old=history.get(ident,{})
         if old:
             try:
@@ -112,28 +119,25 @@ def choose(candidates,items,history,now,limit=LIMIT):
         out.append(dict(id=ident,archive_id=key,title=title[:300],kind="series_review" if is_series else "movie",url=url,
                         year=year,feature_hint=feature,duration_hint=seconds or None,
                         source=candidate.get("source"),license_claim=item["license_claim"],approved=False,
-                        episode_hint=episode_hint(title,key,name) if is_series else None))
+                        episode_hint=({k:guide[k] for k in ("season","episode")} if guide else episode_hint(title,key,name) if is_series else None)))
     out.sort(key=lambda r:(-r["year"],r["id"] in history,history.get(r["id"],{}).get("checked_at",""),r["id"]))
     cap=max(0,min(limit,LIMIT))
-    # Prefer known lengths within each year. Interleave both formats on ties.
-    selected=[]
-    for year in sorted({r["year"] for r in out},reverse=True):
-        for known in (True,False):
-            pool=[r for r in out if r["year"]==year and (r["duration_hint"] is not None)==known]
-            films=[r for r in pool if r["kind"]=="movie"]
-            shows=sorted((r for r in pool if r["kind"]=="series_review"),key=series_rank)
-            for i in range(max(len(films),len(shows))):
-                selected.extend(films[i:i+1]+shows[i:i+1])
-                if len(selected)>=cap:
-                    return selected[:cap]
-    return selected[:cap]
+    # Reserve up to half per format, descending within each. Fill unused seats.
+    ranked=sorted(out,key=lambda r:(-r["year"],r["duration_hint"] is None,
+                                      0 if r.get("episode_hint") else 1+series_rank(r)))
+    movies=[r for r in ranked if r["kind"]=="movie"]
+    series=[r for r in ranked if r["kind"]=="series_review"]
+    chosen=movies[:cap//2]+series[:cap//2]
+    used={r["id"] for r in chosen}
+    chosen.extend([r for r in ranked if r["id"] not in used][:cap-len(chosen)])
+    return sorted(chosen,key=lambda r:-r["year"])
 
 def approved_due(history, approvals, now, limit=RECHECK_LIMIT):
     rows=[]
     for key, approval in approvals.items():
         record=history.get(key,{})
         row=record.get("candidate",{})
-        if documentary(row,approval):
+        if documentary(row,approval) or (airdate_record(row) and effective_year(row)!=release_year(approval.get("year"),now.year)):
             continue
         if release_year(approval.get("year"),now.year) is None or approval.get("approved") is not True or not row.get("url") or approval.get("url")!=row["url"] or hashlib.sha256(row["url"].encode()).hexdigest()!=key:
             continue
@@ -157,7 +161,7 @@ def main():
     approvals=json.loads((ROOT/"config/vod_publication_approvals.json").read_text())["entries"]
     renew=approved_due(history,approvals,now)
     renewal_ids={r["id"] for r in renew}
-    queue=renew+[r for r in choose(candidates,items,history,now) if r["id"] not in renewal_ids][:LIMIT-len(renew)]
+    queue=renew+[r for r in choose(candidates,items,history,now,limit=LIMIT-len(renew)) if r["id"] not in renewal_ids]
     queue.sort(key=lambda r:-int(r.get("year") or approvals.get(r["id"],{}).get("year") or 0))
     passed=0
     for row in queue:
@@ -173,6 +177,7 @@ def main():
     state["last_report"]["episode_passes"]=sum(
         r["kind"]=="series_review" and bool(history[r["id"]].get("success"))
         and 1200<=(duration_hint(history[r["id"]].get("duration")) or 0)<=10800 for r in queue)
+    state["last_report"]["movie_review"]=sum(r["kind"]=="movie" for r in queue)
     state["last_report"]["review_years"]=[r.get("year") for r in queue]
     atomic_write(path,json.dumps(state,ensure_ascii=False,indent=2)+"\n")
     print(json.dumps({"vod_review":state["last_report"]}))

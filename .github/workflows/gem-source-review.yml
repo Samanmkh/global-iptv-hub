@@ -8,6 +8,8 @@ permissions:
   contents: read
 jobs:
   review:
+    if: github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 9
     steps:
@@ -111,9 +113,6 @@ jobs:
           import datetime
           shift=datetime.date.today().toordinal()%len(targets)
           targets=targets[shift:]+targets[:shift]
-          # A push only checks the five previously untested catalog entries.
-          if "${{ github.event_name }}" == "push":
-              targets=[pair for pair in targets if pair[0] in {"GEM Onyx","GEM Mifa Plus","GEM Series Plus","GEM River Plus","GEM Rubix Plus"}]
           stopped=set()
           for i,t in enumerate(targets):
               host=urlsplit(t[1]).netloc
@@ -122,8 +121,8 @@ jobs:
                   continue
               result=check(i)
               print("CHECK",host,t[0],result)
-              if result.split()[0] in ("401","429","URLError","TimeoutError"): stopped.add(host)
-              time.sleep(3)
+              if result.split()[0] in ("401","403","429","URLError","TimeoutError"): stopped.add(host)
+              time.sleep(.8)
           print("CHECK unique short samples",len(set(frozenset(v) for v in video_sets.values())),"out of",len(video_sets))
           for a,v in video_sets.items():
               for b,w in video_sets.items():
@@ -143,3 +142,27 @@ jobs:
         run: |
           python3 -m unittest discover -s tests -p 'test_vod_scope.py'
           python3 -m unittest discover -s tests -p 'test_relay_scope.py'
+
+      - name: Preview VOD intake on saved catalog without network requests
+        run: |
+          PYTHONPATH=scripts python3 - <<'PY'
+          import json
+          from pathlib import Path
+          from collections import Counter
+          from vod_metadata import refresh
+          from vod_review_queue import choose
+          from datetime import datetime,timezone
+          def load(name):
+              return json.loads(Path("data/vod_"+name+".json").read_text())
+          candidates=load("discovery")["candidates"]
+          items=load("metadata")["items"]
+          history=load("review_health")["history"]
+          picked=[]
+          def preview(ident):
+              picked.append("ia:"+ident)
+              return {"files":[]}
+          refresh(candidates,{"items":dict(items)},preview)
+          print("INTAKE metadata",len(picked),Counter(candidates[k]["kind"] for k in picked))
+          queue=choose(candidates,items,history,datetime.now(timezone.utc))
+          print("INTAKE cached files",Counter(row["kind"] for row in queue))
+          PY

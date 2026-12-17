@@ -1,5 +1,7 @@
 """Viewing preference only. Live TV is independent of VOD filters."""
 import re
+import json
+from pathlib import Path
 from urllib.parse import unquote
 
 DOC = re.compile(
@@ -22,3 +24,29 @@ def documentary(*rows):
             if value and DOC.search(unquote(str(value)).replace("_"," ")):
                 return True
     return False
+
+AIR_DATES=json.loads((Path(__file__).resolve().parents[1]/"config/episode_airdates.json").read_text())
+
+
+def airdate_record(row):
+    """A guide identifies the episode. It never grants publication approval."""
+    entry=AIR_DATES.get(row.get("id"))
+    if entry and all(entry[k]==row.get(k) for k in ("archive_id","title")):
+        return entry
+    return None
+
+
+def effective_year(row):
+    entry=airdate_record(row)
+    return int(entry["airdate"][:4]) if entry else row.get("year")
+
+
+def discussion(row):
+    return bool(re.search(r"\b(?:talk show|podcast|video podcast|hosts? discuss|\b\w+ (?:and|&amp;|&) \w+ talk about)\b",
+                          str(row.get("description",""))+" "+str(row.get("title","")),re.I))
+
+def non_fiction_program(row):
+    text=" ".join(str(row.get(k) or "") for k in ("title","archive_id","id","description")).replace("_"," ")
+    return discussion(row) or bool(re.search(
+        r"\b(?:gameplay|let['’]s play|madden(?: nfl)?|all.pro football 2k8|apf 2k8|sports simulation|full game replay)\b",
+        text,re.I))
