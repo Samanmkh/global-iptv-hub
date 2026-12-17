@@ -25,6 +25,29 @@ def documentary(*rows):
                 return True
     return False
 
+
+ANIMATION = re.compile(
+    r"\b(?:animation(?:andcartoons)?|animated|anime|cartoons?|animacion|animación|animasyon|dessins? animés?|انیمیشن|انیمه|کارتون|hilda|heat[ -]+guy[ -]+j)\b",
+    re.IGNORECASE,
+)
+
+def animation(*rows):
+    for row in rows:
+        if not row:
+            continue
+        if row.get("is_animation") is True:
+            return True
+        for field in ("title", "series_title", "series_id", "kind", "archive_id", "identifier",
+                      "subject", "collection", "genre", "genres", "category", "categories",
+                      "discovered_categories", "name", "url"):
+            value = row.get(field)
+            if value and ANIMATION.search(unquote(str(value)).replace("_", " ").replace("-", " ")):
+                return True
+    return False
+
+def excluded_vod(*rows):
+    return documentary(*rows) or animation(*rows)
+
 AIR_DATES=json.loads((Path(__file__).resolve().parents[1]/"config/episode_airdates.json").read_text())
 
 
