@@ -29,11 +29,11 @@ jobs:
           git ls-files scripts tests config .github/workflows
           python -m compileall -q scripts tests
           python -c 'import json,pathlib; [json.loads(p.read_text()) for p in pathlib.Path("config").rglob("*.json")]'
+      - name: Ensure playback test dependencies
+        run: bash scripts/ensure_ffmpeg.sh
       - name: Run regression suite
         if: ${{ !cancelled() }}
         run: python -m unittest discover -s tests -v
-      - name: Ensure playback test dependencies
-        run: bash scripts/ensure_ffmpeg.sh
       - name: Run synthetic playback check
         if: ${{ !cancelled() }}
         run: python scripts/probe_streams.py --self-test
