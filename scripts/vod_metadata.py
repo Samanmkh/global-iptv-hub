@@ -64,7 +64,7 @@ def refresh(candidates,prior,fetcher=fetch,limit=LIMIT):
     from vod_year_policy import release_year
     eligible=[k for k in candidates if k.startswith("ia:") and due(k) and not non_fiction_program(candidates[k]) and not excluded_vod(candidates[k],items.get(k)) and not compilation_hint(candidates[k].get("title"),k)
               and not title_year_conflict(str(candidates[k].get("title") or ""),release_year(candidates[k].get("year")))
-              and release_year(candidates[k].get("year"),min(now.year,2026)) is not None]
+              and release_year(candidates[k].get("year"),now.year) is not None]
     def rank(k):
         return (-release_year(candidates[k]["year"],now.year),not license_hint(candidates[k].get("source_license")),"continuing_series_candidate" not in candidates[k].get("discovered_categories",[]),not bool({"long_movie_candidate","long_series_candidate","fiction_movie_candidate","independent_movie_candidate","web_series_candidate"} & set(candidates[k].get("discovered_categories",[]))),k in items,items.get(k,{}).get("checked_at",""),k)
     def format_group(key):
