@@ -16,6 +16,35 @@ LIMIT = 30
 # Metadata-only starting points; never treated as playable files or licenses.
 SEEDS = {2025: ["Sinners", "Hamnet", "One Battle After Another", "F1", "Weapons", "Train Dreams"], 2024: ["Dune: Part Two", "The Brutalist", "Conclave", "Anora", "Sing Sing", "A Real Pain", "The Substance"], 2023: ["Oppenheimer", "The Holdovers", "Past Lives", "Poor Things"], 2022: ["Top Gun: Maverick", "The Banshees of Inisherin", "Aftersun"], 2021: ["Dune", "The Last Duel", "The Power of the Dog"], 2020: ["The Father", "Sound of Metal"]}
 
+def catalog_targets(now, fetcher, prior):
+    """Rotate release years using public film metadata, never video links."""
+    years = list(range(now.year, 2019, -1))
+    cursor = int(prior.get("catalog_cursor", 0)) % len(years)
+    year = years[cursor]
+    offsets = prior.setdefault("catalog_offsets", {})
+    offset = int(offsets.get(str(year), 0))
+    query = ("SELECT DISTINCT ?film ?filmLabel ?imdb WHERE { "
+             "?film wdt:P31 wd:Q11424; wdt:P495 ?country; wdt:P577 ?date; wdt:P345 ?imdb. "
+             "VALUES ?country { wd:Q30 wd:Q145 } "
+             f'FILTER(?date >= "{year}-01-01T00:00:00Z"^^xsd:dateTime && ?date < "{year+1}-01-01T00:00:00Z"^^xsd:dateTime) '
+             'SERVICE wikibase:label { bd:serviceParam wikibase:language "en". } } '
+             f"ORDER BY ?imdb ?film LIMIT 100 OFFSET {offset}")
+    rows = fetcher(query)
+    targets = prior.setdefault("catalog_targets", {})
+    for row in rows:
+        title = row.get("filmLabel", {}).get("value", "")
+        ident = row.get("imdb", {}).get("value", "")
+        if title and re.fullmatch(r"tt[0-9]{7,}", ident):
+            targets["title:"+str(year)+":"+normalized(title)] = dict(title=title, year=year, kind="movie_candidate")
+    offsets[str(year)] = offset+100 if len(rows)==100 else 0
+    prior["catalog_cursor"] = (cursor+1)%len(years)
+    return targets
+
+def public_catalog(query):
+    url = "https://query.wikidata.org/sparql?" + urlencode(dict(query=query, format="json"))
+    with urlopen(Request(url, headers={"User-Agent":"Global-IPTV-Hub/1.0 (metadata catalog)","Accept":"application/sparql-results+json"}), timeout=25) as response:
+        return json.loads(response.read(4000000))["results"]["bindings"]
+
 def title_targets(now):
     return {f"title:{year}:{normalized(title)}": dict(title=title, year=year, kind="movie_candidate") for year, titles in SEEDS.items() if release_year(year, now.year) for title in titles}
 
@@ -98,6 +127,11 @@ def main():
     candidates = json.loads((ROOT/"data/vod_discovery.json").read_text())["candidates"]
     now = datetime.now(timezone.utc)
     candidates.update(title_targets(now))
+    try:
+        candidates.update(catalog_targets(now, public_catalog, prior))
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        print("Public catalog unavailable:", type(exc).__name__)
+        candidates.update(prior.get("catalog_targets", {}))
     result = refresh(candidates, prior, lambda t,y: lookup(t,y,key), now)
     atomic_write(path,json.dumps(result,ensure_ascii=False,indent=2)+"\n")
     print(json.dumps(result["last_report"]))
