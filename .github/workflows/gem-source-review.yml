@@ -167,7 +167,7 @@ jobs:
           PY
   episodes:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 24
     steps:
       - uses: actions/checkout@v4
         with:
@@ -197,7 +197,8 @@ jobs:
               priority=0 if show.lower()=="amour océan" and number in (105,106,102,109) else 1 if show.lower()=="hilda" and season else 2 if show.lower()=="heat guy j" and number<=13 else 3
               options.append((priority,number,key))
               print("LABEL",json.dumps([key,title[:90]]))
-          for _,_,key in sorted(options)[:8]:
+          checked=["ia:amour-ocean-episode-102-vf","ia:hilda-season-3-episode-1-the-train-to-tofoten","ia:hilda-season-2-episode-3-chapter-3-the-witch_202607","ia:hilda-season-2-episode-11-chapter-11-the-jorts-incident_202611","ia:hilda-season-2-episode-13-chapter-13-the-stone-forest_202610","ia:heat.-guy.-j.-s-01-e-03.-multi.-dvdrip.x-264-enthalpy","ia:heat.-guy.-j.-s-01-e-05.-multi.-dvdrip.x-264-enthalpy","ia:heat.-guy.-j.-s-01-e-06.-multi.-dvdrip.x-264-enthalpy"]
+          for _,_,key in [row for row in sorted(options) if row[2] not in checked][:23]:
               try:
                   row=fresh[key]
                   item=dict(extract(fetch(key[3:]),row.get("year")),status="metadata_ok")
