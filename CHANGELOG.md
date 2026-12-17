@@ -1,5 +1,15 @@
 # Changelog
 
+## First long-form series delivery · 17 December 2026 · Istanbul
+
+[84820f09](https://github.com/Samanmkh/global-iptv-hub/commit/84820f094308cc40aba292f43a97d0a6131fc57c) added eleven individually reviewed links with original episode dates, exact file identities and owner-confirmed playlist permission. No reliance on archive public-domain labels. The partial sets cover Hilda S03E05, S03E07, S01E13, Amour Océan S01E104, E107, E108 and Heat Guy J S01E02, E04, E08, E10, E12. Remaining Heat Guy J numbers above 13 require season reconciliation. VF is source metadata only. Tests sampled audio and video at start and midpoint. LG playback, language and full duration viewing remain unconfirmed.
+
+[Delivery audit](https://github.com/Samanmkh/global-iptv-hub/actions/runs/50080148928) matched all 5,308 entries line for line, including 5,296 live placements, Nilanjona and eleven distinct episode identities. All twelve promoted IDs and URLs matched. 54 Football entries including 25 rechecks, 18 GEM labels. The seven public relay leads still use the same two hosts and were not republished. Timezone Football is still stale and excluded.
+
+[Earlier VOD refresh](https://github.com/Samanmkh/global-iptv-hub/actions/runs/50067675217) had ten series samples and zero films. Preserve up to one quarter of the metadata budget for eligible films when newer series would crowd out everything else, newest first per format. Reject news reports, disc collections and identified gaming shows. Sort by release year then series, season and numeric episode. Recheck the next production movie count and renewal results.
+
+[Project checks](https://github.com/Samanmkh/global-iptv-hub/actions/runs/50080148999) passed all 311 tests and synthetic playback. Local subset passed 72 tests. [Monitor and archive](https://github.com/Samanmkh/global-iptv-hub/actions/runs/50080148908) succeeded with no execution alerts. d0a84c83 confirmed HT Spor [7e516907] for Real Ávila vs Real Madrid at 23:00 Istanbul, plus an explicit Al Hilal vs Abha fixture time conflict (19:00 feed vs 20:30 broadcaster). This HT Spor feed retains recheck status.
+
 ## First long-form delivery · 17 December 2026 · Istanbul
 
 [Scheduled Probe](https://github.com/Samanmkh/global-iptv-hub/actions/runs/50028996218) passed 111 of 200 tests. The initial VOD request 50028489419 was cancelled while pending. dc3d312d keeps both writers serialized with queue: max to prevent pending replacements. No manual trigger retained beyond the original workflow_dispatch.
