@@ -1,10 +1,10 @@
 # Football on TV
 
-Fixture snapshot 2026-12-17 23:42 Istanbul
+Fixture snapshot 2026-12-18 00:42 Istanbul
 
 Click a listing for evidence. Times follow the fixture feed. Leads and provider listings are provisional. Folder labels identify candidates only. Access, commentary and actual match playback are unverified. A dash means no reviewed mapping.
 
-Timezone Football status: stale. Fresh ESPN broadcast leads: 24. Unspecified means no territory was supplied.
+Timezone Football status: stale. Fresh ESPN broadcast leads: 25. Unspecified means no territory was supplied.
 
 ## Upcoming and ongoing
 
@@ -71,3 +71,4 @@ Timezone Football status: stale. Fresh ESPN broadcast leads: 24. Unspecified mea
 | 17 Dec 17:45 | Saudi Pro League | Al Riyadh – Al Ittihad | — | — |
 | 17 Dec 19:00 | Saudi Pro League | Al Hilal – Abha | [TR · HT Spor (time conflict, HT Spor 20:30 Istanbul)](https://www.htspor.com/)<br>[HT Spor · official player](https://www.htspor.com/canli-yayin) | Football / HT Spor [7e516907] (recheck) |
 | 17 Dec 21:00 | Copa del Rey | Cádiz – Sporting Gijón | [ES · Movistar (official schedule)](https://rfef.es/es/noticias/fechas-horarios-y-televisiones-de-los-dieciseisavos-de-copa)<br>[Unspecified · ESPN+ (provider)](https://www.espn.com/soccer/match/_/gameId/401938068) | — |
+| 17 Dec 21:00 | Copa del Rey | FC Andorra – Tenerife | [ES · Movistar (official schedule)](https://rfef.es/es/noticias/fechas-horarios-y-televisiones-de-los-dieciseisavos-de-copa)<br>[Unspecified · ESPN+ (provider)](https://www.espn.com/soccer/match/_/gameId/401938073) | — |
