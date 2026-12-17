@@ -165,39 +165,3 @@ jobs:
           queue=choose(candidates,items,history,datetime.now(timezone.utc))
           print("INTAKE cached files",Counter(row["kind"] for row in queue))
           PY
-  episodes:
-    runs-on: ubuntu-latest
-    timeout-minutes: 24
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - run: bash scripts/ensure_ffmpeg.sh
-      - name: Sample series from saved metadata and check for missing adjacent listings
-        run: |
-          PYTHONPATH=scripts python3 - <<'PY'
-          import json,time,re
-          from datetime import datetime,timezone
-          from pathlib import Path
-          from discover_vod import fetch_page,parse_items
-          from vod_metadata import fetch,extract
-          from vod_review_queue import choose
-          from probe_vod import probe
-          candidates=json.loads(Path("data/vod_discovery.json").read_text())["candidates"]
-          items=json.loads(Path("data/vod_metadata.json").read_text())["items"]
-          for n,title in [(7,"Strange Frequencies"),(1,"The Train To Tofoten")]:
-              key=f"ia:hilda-season-3-episode-{n}-"+title.lower().replace(" ","-")
-              if key not in items:
-                  candidates[key]=dict(kind="series_candidate",year=2026,source="https://archive.org/details/"+key[3:])
-                  items[key]=dict(extract(fetch(key[3:]),2026),status="metadata_ok")
-              item=items[key]
-              for file in item["files"]:
-                  name=file["name"]
-                  if not re.fullmatch(r"Hilda Season 3 Episode [1-8] [A-Za-z ]+\.mp4",name,re.I): continue
-                  print("LABEL",json.dumps([name,file.get("length")]))
-                  single=dict(item,files=[file],title=name[:-4])
-                  for entry in choose({key:candidates[key]},{key:single},{},datetime.now(timezone.utc)):
-                      result=probe(entry)
-                      print("EPISODE",json.dumps(dict(candidate=entry,checked_at=datetime.now(timezone.utc).isoformat(),**result)))
-                      time.sleep(3)
-          PY

@@ -7,12 +7,12 @@ from pathlib import Path
 from urllib.parse import quote, urlsplit
 from datetime import datetime, timezone, timedelta
 from playlist_guard import atomic_write
-from episode_identity import episode_hint
+from episode_identity import episode_hint, compatible_file
 from vod_year_policy import release_year
 
 ROOT=Path(__file__).resolve().parents[1]
 LIMIT=10
-RECHECK_LIMIT=3
+RECHECK_LIMIT=5
 
 def license_hint(value):
     # A source claim is evidence for review, not proof of authorization.
@@ -66,7 +66,7 @@ def choose(candidates,items,history,now,limit=LIMIT):
         year=release_year(item.get("year"),min(now.year,2026))
         if year is None or (candidate.get("year") is not None and release_year(candidate.get("year"),now.year)!=year):
             continue
-        is_series=bool({"series_candidate","open_series_candidate","long_series_candidate","web_series_candidate"} & set(candidate.get("discovered_categories",[]) + [candidate.get("kind")]))
+        is_series=bool({"continuing_series_candidate","series_candidate","open_series_candidate","long_series_candidate","web_series_candidate"} & set(candidate.get("discovered_categories",[]) + [candidate.get("kind")]))
         title=item.get("title") or candidate.get("title")
         if not isinstance(title,str) or not title.strip():
             continue
@@ -75,6 +75,7 @@ def choose(candidates,items,history,now,limit=LIMIT):
         if SERIES_EXCLUDE.search((title+" "+key).replace("_"," ")):
             continue
         files=[]
+        multiple=sum(str(f.get("name","")).lower().endswith(".mp4") for f in item.get("files",[]))>1
         for f in item.get("files",[]):
             if documentary(f):
                 continue
@@ -87,6 +88,8 @@ def choose(candidates,items,history,now,limit=LIMIT):
             except (ValueError,TypeError):
                 continue
             if size<1000000 or size>4000000000:
+                continue
+            if is_series and not compatible_file(title,name,multiple=multiple):
                 continue
             if SERIES_EXCLUDE.search(name.replace("_"," ")):
                 continue
@@ -125,9 +128,16 @@ def choose(candidates,items,history,now,limit=LIMIT):
     # Reserve up to half per format, descending within each. Fill unused seats.
     ranked=sorted(out,key=lambda r:(-r["year"],r["duration_hint"] is None,
                                       0 if r.get("episode_hint") else 1+series_rank(r)))
+    # Favor entries from ongoing series within the same year, never auto-approve.
+    def continuing(row):
+        source=candidates.get(row["archive_id"],{})
+        return ("continuing_series_candidate" in source.get("discovered_categories",[])
+                or source.get("kind")=="continuing_series_candidate")
     movies=[r for r in ranked if r["kind"]=="movie"]
-    series=[r for r in ranked if r["kind"]=="series_review"]
+    series=sorted((r for r in ranked if r["kind"]=="series_review"),key=lambda r:(-r["year"],not continuing(r)))
     chosen=movies[:cap//2]+series[:cap//2]
+    if len(movies)<cap//2:
+        chosen=movies+series[:cap-len(movies)]
     used={r["id"] for r in chosen}
     chosen.extend([r for r in ranked if r["id"] not in used][:cap-len(chosen)])
     return sorted(chosen,key=lambda r:-r["year"])
@@ -162,7 +172,7 @@ def main():
     renew=approved_due(history,approvals,now)
     renewal_ids={r["id"] for r in renew}
     queue=renew+[r for r in choose(candidates,items,history,now,limit=LIMIT-len(renew)) if r["id"] not in renewal_ids]
-    queue.sort(key=lambda r:-int(r.get("year") or approvals.get(r["id"],{}).get("year") or 0))
+    queue.sort(key=lambda r:-int(effective_year(r) or approvals.get(r["id"],{}).get("year") or 0))
     passed=0
     for row in queue:
         result=probe(row)
@@ -178,7 +188,7 @@ def main():
         r["kind"]=="series_review" and bool(history[r["id"]].get("success"))
         and 1200<=(duration_hint(history[r["id"]].get("duration")) or 0)<=10800 for r in queue)
     state["last_report"]["movie_review"]=sum(r["kind"]=="movie" for r in queue)
-    state["last_report"]["review_years"]=[r.get("year") for r in queue]
+    state["last_report"]["review_years"]=[effective_year(r) for r in queue]
     atomic_write(path,json.dumps(state,ensure_ascii=False,indent=2)+"\n")
     print(json.dumps({"vod_review":state["last_report"]}))
 

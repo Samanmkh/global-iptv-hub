@@ -71,6 +71,10 @@ jobs:
                           episode_rows=[line for line in live if line.startswith("#EXTINF") and 'tvg-type="serie"' in line]
                           identities=[tuple(line.split(field+'="',1)[1].split('"',1)[0] for field in ("tvg-serie","tvg-season","tvg-episode")) for line in episode_rows]
                           print("CHECK episode identities",len(identities),"unique",len(set(identities)))
+                          for series,season in sorted({(sid,season) for sid,season,_ in identities}):
+                              numbers=sorted(int(ep) for sid,sn,ep in identities if (sid,sn)==(series,season))
+                              gaps=[(a+1,b-1) for a,b in zip(numbers,numbers[1:]) if b>a+1]
+                              print("CHECK season",series,season,"episodes",numbers,"internal gaps",gaps)
                           if len(identities)!=len(set(identities)):
                               bad.append(path)
                           promotion=json.loads(Path("data/vod_promotion_report.json").read_text())

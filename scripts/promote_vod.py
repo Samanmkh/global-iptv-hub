@@ -11,6 +11,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from playlist_guard import atomic_write
 from build_vod import render
+from episode_identity import compatible_file
 from vod_review_queue import license_hint
 from vod_year_policy import release_year
 
@@ -78,6 +79,8 @@ def select(history, approvals, now):
                 status="release_year_mismatch"
             elif not (fresh and p.scheme=="https" and p.hostname=="archive.org" and p.path.startswith("/download/") and not any((p.query,p.fragment,p.username,p.password)) and hashlib.sha256(url.encode()).hexdigest()==key and approval.get("url")==url and approval.get("title") and approval.get("rights_basis") and approval.get("identity_reference") and license_hint(c.get("license_claim"))):
                 status="approval_or_freshness_mismatch"
+            elif episode_mode and not compatible_file(c.get("title",""),p.path):
+                status="episode_filename_mismatch"
             elif episode_mode and not (
                 approval.get("kind")=="serie" and approval.get("series_id") and approval.get("series_title")
                 and type(approval.get("season")) is int and type(approval.get("episode")) is int

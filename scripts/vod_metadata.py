@@ -66,11 +66,11 @@ def refresh(candidates,prior,fetcher=fetch,limit=LIMIT):
               and not title_year_conflict(str(candidates[k].get("title") or ""),release_year(candidates[k].get("year")))
               and release_year(candidates[k].get("year"),min(now.year,2026)) is not None]
     def rank(k):
-        return (-release_year(candidates[k]["year"],now.year),not license_hint(candidates[k].get("source_license")),not bool({"long_movie_candidate","long_series_candidate","fiction_movie_candidate","independent_movie_candidate","web_series_candidate"} & set(candidates[k].get("discovered_categories",[]))),k in items,items.get(k,{}).get("checked_at",""),k)
+        return (-release_year(candidates[k]["year"],now.year),not license_hint(candidates[k].get("source_license")),"continuing_series_candidate" not in candidates[k].get("discovered_categories",[]),not bool({"long_movie_candidate","long_series_candidate","fiction_movie_candidate","independent_movie_candidate","web_series_candidate"} & set(candidates[k].get("discovered_categories",[]))),k in items,items.get(k,{}).get("checked_at",""),k)
     def format_group(key):
         entry=candidates[key]
         tags=set(entry.get("discovered_categories",[]))|{entry.get("kind")}
-        if tags & {"long_series_candidate","web_series_candidate","open_series_candidate","series_candidate"}:
+        if tags & {"continuing_series_candidate","long_series_candidate","web_series_candidate","open_series_candidate","series_candidate"}:
             return "series"
         if tags & {"movie_candidate","open_movie_candidate","fiction_movie_candidate","independent_movie_candidate","long_movie_candidate"}:
             return "movie"

@@ -105,6 +105,8 @@ def build(fixtures, curated, findings, extra, items, now):
         for region,label,kind,url in sorted(listings,key=lambda x:(x[0]!="TR",x[0]!="IR",x)):
             links.append(f"[{cell(region)} · {cell(label)} ({cell(kind)})]({url})")
             feeds.update(resolve(region,label,items))
+        if any(region=="TR" and label=="HT Spor" for region,label,_,_ in listings):
+            links.append("[HT Spor · official player](https://www.htspor.com/canli-yayin)")
         games.append((kickoff, m, links, sorted(feeds)))
     if not games:
         return None
