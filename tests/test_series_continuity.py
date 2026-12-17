@@ -63,7 +63,7 @@ class SeriesContinuityTests(unittest.TestCase):
                          dict(name=title+".mp4",length=1505,height=480,size=86000000)])
         batch=choose({"ia:show":{"kind":"series_candidate"}},{"ia:show":item},{},datetime(2026,12,17,tzinfo=timezone.utc))
         self.assertEqual(len(batch),1)
-        self.assertIn("Example Drama%20Season",batch[0]["url"])
+        self.assertIn("Example%20Drama%20Season",batch[0]["url"])
         self.assertEqual(batch[0]["episode_hint"],{"season":3,"episode":7})
 
     def test_renew_large_cohort_before_expiry_window(self):
