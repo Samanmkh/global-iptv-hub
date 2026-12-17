@@ -1,8 +1,5 @@
 name: Refresh VOD catalog
 on:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/vod_refresh.yml']
   workflow_dispatch:
   schedule:
     - cron: '37 */6 * * *'
@@ -10,10 +7,10 @@ permissions:
   contents: write
 concurrency:
   group: iptv-db-writes
+  queue: max
   cancel-in-progress: false
 jobs:
   discover:
-    if: github.event_name != 'push' || github.event.before == '6e1e37aebcd36fde4cf44d3de93df65abd05f3b1'
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
