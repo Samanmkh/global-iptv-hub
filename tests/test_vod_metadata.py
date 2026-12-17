@@ -32,7 +32,7 @@ class VODMetadataTests(unittest.TestCase):
         self.assertEqual(sum(k.startswith("ia:a") for k in result["items"]),1)
 
     def test_newest_first(self):
-        candidates={"ia:old":{"year":1999},"ia:earlier":{"year":2000},"ia:new":{"year":2026},"ia:unknown":{}}
+        candidates={"ia:old":{"year":1999},"ia:earlier":{"year":2020},"ia:new":{"year":2026},"ia:unknown":{}}
         result=refresh(candidates,{},lambda key:{"files":[]},limit=1)
         self.assertEqual(list(result["items"]),["ia:new"])
 
