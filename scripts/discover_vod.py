@@ -28,7 +28,7 @@ def parse_items(docs, category='movie_candidate'):
             year=d.get("year"),language=d.get("language"))
     return result
 QUERIES={
-    "continuing_series_candidate":'mediatype:movies AND licenseurl:[* TO *] AND (title:"Amour Océan" OR title:"Amour Ocean" OR title:"Heat Guy J" OR title:"Hilda Season" OR title:"Hilda Episode") AND NOT title:(trailer OR teaser OR clip OR compilation)',
+    "continuing_series_candidate":'mediatype:movies AND licenseurl:[* TO *] AND (title:"Amour Océan" OR title:"Amour Ocean") AND NOT title:(trailer OR teaser OR clip OR compilation)',
     "fiction_movie_candidate":'mediatype:movies AND licenseurl:[* TO *] AND (subject:"feature film" OR title:"full length movie" OR subject:"independent cinema" OR subject:"narrative film") AND (subject:drama OR subject:comedy OR subject:thriller OR subject:horror OR subject:romance OR subject:fiction) AND NOT title:(trailer OR clips OR short OR compilation)',
     "independent_movie_candidate":'mediatype:movies AND licenseurl:[* TO *] AND (title:"feature film" OR subject:"independent film" OR subject:"indie film") AND NOT title:(short OR trailer OR clips OR teaser)',
     "web_series_candidate":'mediatype:movies AND licenseurl:[* TO *] AND (subject:"web series" OR subject:webseries) AND NOT title:(short OR trailer OR clips OR teaser)',
@@ -67,7 +67,7 @@ def refresh(prior,fetch=fetch_page):
     successes=0
     for category,query in QUERIES.items():
         page=max(1,int(cursors.get("year_v2:"+category,1)))
-        query+=f" AND year:[2000 TO {current}] AND NOT collection:animationandcartoons AND NOT collection:documentary_films AND NOT title:(documentary OR documentaries OR docuseries)"
+        query+=f" AND year:[2000 TO {current}] AND NOT collection:animationandcartoons AND NOT collection:documentary_films AND NOT title:(documentary OR documentaries OR docuseries OR anime OR cartoon OR animation OR animated)"
         summary={"backfill_page":page,"requests_ok":0,"seen":0,"errors":[]}
         matched=set()
         for mode,p,sort in (("recent",1,"year desc"),("backfill",page,"year desc")):
