@@ -1,6 +1,12 @@
 name: Refresh VOD catalog
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/vod_film_metadata.py'
+      - 'scripts/vod_review_queue.py'
+      - '.github/workflows/vod_refresh.yml'
   schedule:
     - cron: '37 */6 * * *'
 permissions:
