@@ -29,9 +29,10 @@ jobs:
               with http.build_opener(NoRedirect).open(http.Request(url,headers={"User-Agent":"Global-IPTV-Hub-Channel-Review/1.0"}),timeout=9) as r:
                   return r.read(limit)
           import re,html
-          # Public listings from iptv-org/iptv streams and Free-TV/IPTV UAE.
-          targets=[["0 N Sports","https://ogc-nsprt-tcl-roku-syndication.otteravision.com/ogc/nsprt/nsprt.m3u8"],["1 Esport3","https://directes-tv-int.3catdirectes.cat/live-content/esport3-hls/master.m3u8"],["2 Esport3","https://directes-tv-int.3catdirectes.cat/live-origin/esport3-hls/master.m3u8"],["3 Sportitalia","https://edge-001.streamup.eu/sportitalia/sihd_abr/playlist.m3u8"],["4 Sportitalia Solocalcio","https://distribution.sportitalialive.it/sportitalia/sisolocalcio_abr/playlist.m3u8"],["5 Sportitalia Solocalcio","https://edge-001.streamup.eu/sportitalia/sisolocalcio_abr/playlist.m3u8"],["6 Sport1","https://r.eu.cdn-redge.media/livehls/oeu/mt/live/sport1/live.livx/playlist.m3u8"],["7 Azteca Deportes Network","https://live-manifest.production-public.tubi.io/live/6bf131c3-d664-424c-93c9-49188a788980/playlist.m3u8"],["8 TyC Sports","https://amg26268-amg26268c14-freelivesports-emea-10267.playouts.now.amagi.tv/ts-us-e2-n2/playlist/amg26268-sportsstudio-tycsports-freelivesportsemea/playlist.m3u8"],["9 Abu Dhabi Sports 1","https://vo-live.cdb.cdn.orange.com/Content/Channel/AbuDhabiSportsChannel1/HLS/index.m3u8"],["10 Abu Dhabi Sports 2","https://vo-live.cdb.cdn.orange.com/Content/Channel/AbuDhabiSportsChannel2/HLS/index.m3u8"],["11 Dubai Sports 1","https://dmitnthfr.cdn.mgmlcdn.com/dubaisports/smil:dubaisports.stream.smil/chunklist.m3u8"],["12 Dubai Sports 2","https://dmitwlvvll.cdn.mangomolo.com/dubaisportshd/smil:dubaisportshd.smil/index.m3u8"],["13 Dubai Sports 3","https://dmitwlvvll.cdn.mangomolo.com/dubaisportshd5/smil:dubaisportshd5.smil/index.m3u8"]]
-          allowed=["ogc-nsprt-tcl-roku-syndication.otteravision.com","directes-tv-int.3catdirectes.cat","edge-001.streamup.eu","distribution.sportitalialive.it","r.eu.cdn-redge.media","live-manifest.production-public.tubi.io","amg26268-amg26268c14-freelivesports-emea-10267.playouts.now.amagi.tv","vo-live.cdb.cdn.orange.com","dmitnthfr.cdn.mgmlcdn.com","dmitwlvvll.cdn.mangomolo.com"]
+          # https://github.com/iptv-restream/mxtv/blob/2c5fc752fe3143439be20588977d32691edf4e92/countries/GEM%20ONLINE.txt
+          targets=[["GEM Onyx","https://d2e40kvaojifd6.cloudfront.net/stream/onyx/playlist.m3u8"],["GEM Modern Economy","https://d2e40kvaojifd6.cloudfront.net/stream/modern_economy/playlist.m3u8"],["GEM AZ","https://d2e40kvaojifd6.cloudfront.net/stream/gem_az/playlist.m3u8"],["GEM Arabia","https://d2e40kvaojifd6.cloudfront.net/stream/gem_arabia/playlist.m3u8"],["Sportitalia Solocalcio","https://distribution.sportitalialive.it/sportitalia/sisolocalcio_abr/playlist.m3u8"],["Sport1","https://r.eu.cdn-redge.media/livehls/oeu/mt/live/sport1/live.livx/playlist.m3u8"],["TyC Sports","https://amg26268-amg26268c14-freelivesports-emea-10267.playouts.now.amagi.tv/ts-us-e2-n2/playlist/amg26268-sportsstudio-tycsports-freelivesportsemea/playlist.m3u8"]]
+          redirects={"distribution.sportitalialive.it":"origin-001.streamup.eu","r.eu.cdn-redge.media":"n-5-1.eu.cdn-redge.media","amg26268-amg26268c14-freelivesports-emea-10267.playouts.now.amagi.tv":"sofastplaylist.akamaized.net"}
+          allowed=["d2e40kvaojifd6.cloudfront.net",*redirects]
           # Follow the exact public manifest as a normal client would. Same HTTPS host only.
           # Never store or print child URLs. Require clear media and a fixed query-free entry.
           video_sets={}
@@ -41,7 +42,16 @@ jobs:
               if origin not in allowed or urlsplit(url).query:return "outside_review"
               try:
                   for depth in range(3):
-                      body=get(url,300000).decode(errors="replace")
+                      try:
+                          body=get(url,300000).decode(errors="replace")
+                      except http.HTTPError as exc:
+                          if depth or exc.code not in (301,302,307,308) or origin not in redirects: raise
+                          dest=urlsplit(exc.headers.get("Location",""))
+                          if (dest.scheme!="https" or dest.netloc!=redirects[origin] or dest.query or dest.fragment
+                              or not dest.path.endswith(".m3u8")): return "unapproved_redirect"
+                          url=dest.geturl()
+                          origin=dest.netloc
+                          body=get(url,300000).decode(errors="replace")
                       if not body.lstrip().startswith("#EXTM3U") or "#EXT-X-KEY:" in body or "#EXT-X-SESSION-KEY" in body or "#EXT-X-ENDLIST" in body:
                           return "not_clear_live"
                       if name=="GEM Sports 2" and depth==0:
@@ -116,7 +126,11 @@ jobs:
           from collections import Counter
           import time, json
           now=datetime.now(timezone.utc)
-          for category in ("long_movie_candidate","long_series_candidate"):
+          QUERIES={
+              'documentary':'mediatype:movies AND licenseurl:[* TO *] AND title:documentary AND NOT title:(short OR trailer OR clips OR teaser)',
+              'feature':'mediatype:movies AND licenseurl:[* TO *] AND (title:"feature film" OR subject:"independent film" OR subject:"indie film") AND NOT title:(short OR trailer OR clips OR teaser)',
+              'series_candidate':'mediatype:movies AND licenseurl:[* TO *] AND (subject:"web series" OR subject:webseries) AND NOT title:(short OR trailer OR clips OR teaser)'}
+          for category in QUERIES:
               try:
                   docs,total=fetch_page(QUERIES[category]+" AND year:[2000 TO 2026]",1,"year desc")
               except Exception as e:
@@ -126,7 +140,7 @@ jobs:
               eligible={k:v for k,v in matches.items() if license_hint(v["source_license"])}
               print("CATALOG",category,total,len(matches),len(eligible),Counter(str(v["year"]) for v in eligible.values()))
               items={}
-              for key,item in list(eligible.items())[:9]:
+              for key,item in list(eligible.items())[:7]:
                   try:
                       items[key]=dict(extract(fetch(key[3:]),item["year"]),status="metadata_ok")
                   except Exception as e:
