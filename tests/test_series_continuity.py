@@ -43,7 +43,7 @@ class SeriesContinuityTests(unittest.TestCase):
             url=f"https://archive.org/download/example/{n}.mp4"
             key=hashlib.sha256(url.encode()).hexdigest()
             history[key]=dict(candidate=dict(id=key,url=url),checked_at=f"2026-12-10T0{n}:00:00+00:00",success=True)
-            approvals[key]=dict(approved=True,year=2026,url=url)
+            approvals[key]=dict(approved=True,year=2026,url=url,genre="Drama",genre_reference="Synthetic fixture")
         renewal=approved_due(history,approvals,now)
         self.assertEqual(len(renewal),5)
         self.assertLessEqual(len(renewal),LIMIT//2)
@@ -75,6 +75,6 @@ class SeriesContinuityTests(unittest.TestCase):
             url=f"https://archive.org/download/sample/{n}.mp4"
             key=hashlib.sha256(url.encode()).hexdigest()
             h[key]=dict(candidate={"url":url},checked_at="2026-12-14T00:00:00+00:00",success=True)
-            a[key]=dict(approved=True,year=2026,url=url)
+            a[key]=dict(approved=True,year=2026,url=url,genre="Drama",genre_reference="Synthetic fixture")
         self.assertEqual(len(approved_due(h,a,now)),5)
         self.assertEqual(approved_due(h,a,now,limit=0),[])

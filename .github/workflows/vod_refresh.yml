@@ -6,6 +6,8 @@ on:
     paths:
       - 'scripts/vod_film_metadata.py'
       - 'scripts/vod_scope.py'
+      - 'tests/test_vod*.py'
+      - 'tests/test_series_continuity.py'
       - 'scripts/vod_review_queue.py'
       - 'scripts/probe_vod.py'
       - 'scripts/promote_vod.py'

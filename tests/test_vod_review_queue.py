@@ -28,8 +28,11 @@ class ReviewQueueTests(unittest.TestCase):
         key=hashlib.sha256(url.encode()).hexdigest()
         row={"id":key,"url":url}
         h={key:{"candidate":row,"checked_at":(now-timedelta(days=6)).isoformat(),"success":True}}
-        a={key:{"approved":True,"url":url,"year":2025}}
+        a={key:{"approved":True,"url":url,"year":2025,"genre":"Drama","genre_reference":"Synthetic fixture"}}
         self.assertEqual(approved_due(h,a,now),[row])
+        a[key]["genre"]="Animation"
+        self.assertEqual(approved_due(h,a,now),[])
+        a[key]["genre"]="Drama"
         h[key]["checked_at"]=(now-timedelta(days=4)).isoformat()
         self.assertEqual(approved_due(h,a,now),[])
         h[key]["success"]=False
