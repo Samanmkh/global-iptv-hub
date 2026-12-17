@@ -78,7 +78,7 @@ def non_fiction_program(row):
 
 
 def film_preference(row):
-    """Require recorded IMDb identity, rating and production-country evidence."""
+    """Require recorded IMDb identity, rating and production-country or original-language evidence."""
     from math import isfinite
     rating = row.get("imdb_rating")
     countries = row.get("production_countries")
@@ -89,4 +89,7 @@ def film_preference(row):
         return False
     if not isinstance(rating, (int, float)) or isinstance(rating, bool) or not isfinite(rating) or not 7 < rating <= 10:
         return False
-    return bool(set(str(c).strip().upper() for c in countries) & {"US", "GB", "UK", "UNITED STATES", "UNITED KINGDOM"}) and row.get("imdb_reference") == f"https://www.imdb.com/title/{imdb_id}/" and bool(row.get("country_reference"))
+    country_ok = bool(set(str(c).strip().upper() for c in countries) & {"US", "GB", "UK", "UNITED STATES", "UNITED KINGDOM"}) and bool(row.get("country_reference"))
+    languages = row.get("original_languages", [])
+    english_ok = isinstance(languages, list) and bool(set(str(x).strip().casefold() for x in languages) & {"en", "eng", "english"}) and bool(row.get("language_reference"))
+    return (country_ok or english_ok) and row.get("imdb_reference") == f"https://www.imdb.com/title/{imdb_id}/"

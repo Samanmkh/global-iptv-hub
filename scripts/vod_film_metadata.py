@@ -24,8 +24,8 @@ def catalog_targets(now, fetcher, prior):
     offsets = prior.setdefault("catalog_offsets", {})
     offset = int(offsets.get(str(year), 0))
     query = ("SELECT DISTINCT ?film ?filmLabel ?imdb WHERE { "
-             "?film wdt:P31 wd:Q11424; wdt:P495 ?country; wdt:P577 ?date; wdt:P345 ?imdb. "
-             "VALUES ?country { wd:Q30 wd:Q145 } "
+             "?film wdt:P31 wd:Q11424; wdt:P577 ?date; wdt:P345 ?imdb. "
+             "{ ?film wdt:P495 ?country. VALUES ?country { wd:Q30 wd:Q145 } } UNION { ?film wdt:P364 wd:Q1860. } "
              f'FILTER(?date >= "{year}-01-01T00:00:00Z"^^xsd:dateTime && ?date < "{year+1}-01-01T00:00:00Z"^^xsd:dateTime) '
              'SERVICE wikibase:label { bd:serviceParam wikibase:language "en". } } '
              f"ORDER BY ?imdb ?film LIMIT 100 OFFSET {offset}")
@@ -77,6 +77,7 @@ def evidence(title, year, result):
     except (ValueError, TypeError, KeyError):
         return None
     row = dict(imdb_id=ident, imdb_rating=score, production_countries=[x.strip() for x in str(result.get("Country","")).split(",") if x.strip()],
+               original_languages=[x.strip() for x in str(result.get("Language","")).split(",") if x.strip()], language_reference="https://www.omdbapi.com/",
                imdb_reference=f"https://www.imdb.com/title/{ident}/", country_reference="https://www.omdbapi.com/",
                title=title, year=year, metadata_provider="OMDb")
     return row if film_preference(row) else None
@@ -93,7 +94,7 @@ def refresh(candidates, prior, fetcher, now, limit=LIMIT):
             continue
         old = items.get(ident,{})
         try:
-            if now-datetime.fromisoformat(old["checked_at"]) < timedelta(days=7 if old.get("status")!="error" else 1):
+            if old.get("scope_version")==2 and now-datetime.fromisoformat(old["checked_at"]) < timedelta(days=7 if old.get("status")!="error" else 1):
                 continue
         except (KeyError, ValueError, TypeError):
             pass
@@ -102,7 +103,7 @@ def refresh(candidates, prior, fetcher, now, limit=LIMIT):
     for negyear, ident, title in eligible[:limit]:
         try:
             row = evidence(title, -negyear, fetcher(normalized_query(title), -negyear))
-            items[ident] = dict(row or {}, status="matched" if row else "unconfirmed_or_outside_scope", checked_at=now.isoformat())
+            items[ident] = dict(row or {}, status="matched" if row else "unconfirmed_or_outside_scope", checked_at=now.isoformat(), scope_version=2)
         except (OSError, ValueError, TypeError, KeyError) as exc:
             items[ident] = dict(items.get(ident,{}), status="error", error_code="HTTP_"+str(exc.code) if isinstance(exc, HTTPError) else type(exc).__name__, checked_at=now.isoformat())
     prior["last_report"] = dict(attempted=min(limit,len(eligible)), matched=sum(x.get("status")=="matched" for x in items.values()), errors=sum(x.get("status")=="error" for x in items.values()), catalog_titles=len(prior.get("catalog_targets", {})))

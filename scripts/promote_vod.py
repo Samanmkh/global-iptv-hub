@@ -105,6 +105,7 @@ def select(history, approvals, now):
                     row.update({k:approval[k] for k in ("series_id","series_title","season","episode")})
                 else:
                     row.update({k:approval[k] for k in ("imdb_id","imdb_rating","imdb_reference","production_countries","country_reference")})
+                    row.update({k:approval[k] for k in ("original_languages","language_reference") if k in approval})
                 selected.append(row)
                 status="selected"
         report[key]=status

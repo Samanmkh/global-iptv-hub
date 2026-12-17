@@ -18,3 +18,9 @@ class FilmMetadataTests(unittest.TestCase):
         state=refresh(c,{},lambda t,y:self.row,now)
         self.assertEqual(state["last_report"]["matched"],1)
         self.assertEqual(refresh(c,state,lambda t,y:self.fail("Unexpected request"),now)["last_report"]["attempted"],0)
+
+    def test_english_language_alternative(self):
+        row=dict(self.row,Country="Canada",Language="English")
+        self.assertIsNotNone(evidence("Example",2025,row))
+        self.assertIsNone(evidence("Example",2025,dict(row,Language="French")))
+        self.assertIsNone(evidence("Example",2025,dict(row,imdbRating="7.0")))

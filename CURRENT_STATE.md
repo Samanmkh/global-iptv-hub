@@ -1,5 +1,9 @@
 # Global IPTV Hub — Current state
 
+## 18 December 2026 — Expanded movie language scope
+
+Owner accepts feature films produced in US/UK OR originally English-language from any country. Other criteria unchanged: IMDb strictly above 7, 2020 through current year, live action, full length, uncut preference, authorized external playback. Paid IPTV provider excluded from sourcing for now. OMDb language evidence and Wikidata original-language union added; cached metadata will be re-evaluated under expanded scope. No new playback source verified by this change.
+
 ## 18 December 2026 — Automated readiness gate
 
 OMDb title identity verified; 20 metadata matches recorded in run 50175512074, zero selected movies. GEM official catalogue HTTP 200; reviewed alternative sources failed. Three-point audiovisual sampling is required for new movie promotions. VOD runs after relevant code or approval changes and every six hours. Readiness report distinguishes metadata, approved source and selected movie; LG playback remains a device-side test. No new source rights or playback were verified by this change.
