@@ -65,3 +65,16 @@ class SeriesContinuityTests(unittest.TestCase):
         self.assertEqual(len(batch),1)
         self.assertIn("Hilda%20Season",batch[0]["url"])
         self.assertEqual(batch[0]["episode_hint"],{"season":3,"episode":7})
+
+    def test_renew_large_cohort_before_expiry_window(self):
+        import hashlib
+        from vod_review_queue import approved_due
+        now=datetime(2026,12,17,tzinfo=timezone.utc)
+        h,a={},{}
+        for n in range(50):
+            url=f"https://archive.org/download/sample/{n}.mp4"
+            key=hashlib.sha256(url.encode()).hexdigest()
+            h[key]=dict(candidate={"url":url},checked_at="2026-12-14T00:00:00+00:00",success=True)
+            a[key]=dict(approved=True,year=2026,url=url)
+        self.assertEqual(len(approved_due(h,a,now)),5)
+        self.assertEqual(approved_due(h,a,now,limit=0),[])

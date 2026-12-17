@@ -143,7 +143,7 @@ def choose(candidates,items,history,now,limit=LIMIT):
     return sorted(chosen,key=lambda r:-r["year"])
 
 def approved_due(history, approvals, now, limit=RECHECK_LIMIT):
-    rows=[]
+    eligible=[]
     for key, approval in approvals.items():
         record=history.get(key,{})
         row=record.get("candidate",{})
@@ -155,9 +155,14 @@ def approved_due(history, approvals, now, limit=RECHECK_LIMIT):
             age=now-datetime.fromisoformat(record["checked_at"])
         except (KeyError,ValueError,TypeError):
             continue
-        if age>=timedelta(days=5 if record.get("success") else 1):
-            rows.append((record["checked_at"],key,row))
-    return [r for _,_,r in sorted(rows)[:limit]]
+        eligible.append((age,key,row,record.get("success")))
+    # Four refreshes per day, reserve one day of headroom before seven-day expiry.
+    # Keep the same request budget even if a large batch was published together.
+    capacity=max(1,4*limit)
+    days=max(2,min(5,6-(len(eligible)+capacity-1)//capacity))
+    due=[(-age,key,row) for age,key,row,passed in eligible
+         if age>=timedelta(days=days if passed else 1)]
+    return [r for _,_,r in sorted(due)[:max(0,limit)]]
 
 def main():
     from probe_vod import probe

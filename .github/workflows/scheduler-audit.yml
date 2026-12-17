@@ -84,6 +84,20 @@ jobs:
                                    and any(('tvg-id="'+k+'"') in line and live[i+1]==approved[k].get("url")
                                            for i,line in enumerate(live[:-1]) if line.startswith("#EXTINF"))}
                           print("CHECK promoted VOD",len(chosen),"exact matches",len(matches))
+                          mapped=0
+                          for line,identity in zip(episode_rows,identities):
+                              key=line.split('tvg-id="',1)[1].split('"',1)[0]
+                              if key not in chosen:
+                                  continue
+                              row=approved.get(key,{})
+                              expected_identity=tuple(str(row.get(f)) for f in ("series_id","season","episode"))
+                              if identity!=expected_identity or ('tvg-year="'+str(row.get("year"))+'"') not in line:
+                                  bad.append(path)
+                              else:
+                                  mapped+=1
+                          print("CHECK verified episode number and year",mapped)
+                          if mapped!=promotion.get("episodes",0):
+                              bad.append(path)
                           if matches!=chosen or len(chosen)!=promotion.get("selected"):
                               bad.append(path)
                           # Match both ID and URL, without writing any media URLs to logs.
