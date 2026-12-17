@@ -5,7 +5,8 @@ import re
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from urllib.parse import urlencode
-from urllib.request import urlopen
+from urllib.request import urlopen, Request
+from urllib.error import HTTPError
 from playlist_guard import atomic_write
 from vod_scope import excluded_vod, film_preference
 from vod_year_policy import release_year
@@ -19,7 +20,7 @@ def normalized(title):
 
 def lookup(title, year, key):
     params = urlencode(dict(apikey=key, t=title, y=year, type="movie", r="json"))
-    with urlopen("https://www.omdbapi.com/?" + params, timeout=12) as response:
+    with urlopen(Request("https://www.omdbapi.com/?" + params, headers={"User-Agent":"Global-IPTV-Hub/1.0","Accept":"application/json"}), timeout=12) as response:
         return json.loads(response.read(1000000))
 
 def evidence(title, year, result):
@@ -63,8 +64,8 @@ def refresh(candidates, prior, fetcher, now, limit=LIMIT):
         try:
             row = evidence(title, -negyear, fetcher(normalized_query(title), -negyear))
             items[ident] = dict(row or {}, status="matched" if row else "unconfirmed_or_outside_scope", checked_at=now.isoformat())
-        except (OSError, ValueError, TypeError, KeyError):
-            items[ident] = dict(items.get(ident,{}), status="error", checked_at=now.isoformat())
+        except (OSError, ValueError, TypeError, KeyError) as exc:
+            items[ident] = dict(items.get(ident,{}), status="error", error_code="HTTP_"+str(exc.code) if isinstance(exc, HTTPError) else type(exc).__name__, checked_at=now.isoformat())
     prior["last_report"] = dict(attempted=min(limit,len(eligible)), matched=sum(x.get("status")=="matched" for x in items.values()))
     return prior
 
@@ -76,6 +77,16 @@ def main():
     if not key:
         print("Film metadata: OMDB_API_KEY not configured; existing metadata preserved")
         return
+    try:
+        control = lookup("Dune: Part Two", 2024, key.strip())
+        if control.get("Response") != "True" or control.get("imdbID") != "tt15239678":
+            print("OMDb control: response not verified; check activation and quota")
+            return
+        print("OMDb control: verified title identity")
+    except (OSError, ValueError, TypeError, KeyError) as exc:
+        print("OMDb control failed:", "HTTP_"+str(exc.code) if isinstance(exc, HTTPError) else type(exc).__name__)
+        return
+    key = key.strip()
     path = ROOT/"data/vod_film_metadata.json"
     prior = json.loads(path.read_text()) if path.exists() else {}
     candidates = json.loads((ROOT/"data/vod_discovery.json").read_text())["candidates"]
