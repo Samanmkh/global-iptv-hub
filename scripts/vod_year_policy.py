@@ -10,4 +10,4 @@ def release_year(value, current=None):
         year=int(value)
     else:
         return None
-    return year if 2000<=year<=current else None
+    return year if 2020<=year<=current else None
