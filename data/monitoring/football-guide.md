@@ -11,7 +11,7 @@ Timezone Football status: stale. Fresh ESPN broadcast leads: 25. Unspecified mea
 | Istanbul | Competition | Fixture | Territory and broadcaster | Playlist candidates |
 |---|---|---|---|---|
 | 17 Dec 17:45 | Saudi Pro League | Al Riyadh – Al Ittihad | — | — |
-| 17 Dec 19:00 | Saudi Pro League | Al Hilal – Abha | — | — |
+| 17 Dec 19:00 | Saudi Pro League | Al Hilal – Abha | [TR · HT Spor (time conflict, HT Spor 20:30 Istanbul)](https://www.htspor.com/) | Football / HT Spor [7e516907] (recheck) |
 | 17 Dec 21:00 | Copa del Rey | Cádiz – Sporting Gijón | [ES · Movistar (official schedule)](https://rfef.es/es/noticias/fechas-horarios-y-televisiones-de-los-dieciseisavos-de-copa)<br>[Unspecified · ESPN+ (provider)](https://www.espn.com/soccer/match/_/gameId/401938068) | — |
 | 17 Dec 21:00 | Copa del Rey | FC Andorra – Tenerife | [ES · Movistar (official schedule)](https://rfef.es/es/noticias/fechas-horarios-y-televisiones-de-los-dieciseisavos-de-copa)<br>[Unspecified · ESPN+ (provider)](https://www.espn.com/soccer/match/_/gameId/401938073) | — |
 | 17 Dec 23:00 | UEFA Conference League | Universitatea Craiova – F.C. København | [Unspecified · Paramount+ (provider)](https://www.espn.com/soccer/match/_/gameId/401915613) | — |
@@ -34,7 +34,7 @@ Timezone Football status: stale. Fresh ESPN broadcast leads: 25. Unspecified mea
 | 17 Dec 23:00 | UEFA Conference League | Ajax Amsterdam – Getafe | [Unspecified · Paramount+ (provider)](https://www.espn.com/soccer/match/_/gameId/401915731) | — |
 | 17 Dec 23:00 | Carabao Cup | Fleetwood Town – Everton | [Unspecified · Paramount+ (provider)](https://www.espn.com/soccer/match/_/gameId/401932186) | — |
 | 17 Dec 23:00 | Copa del Rey | Granada – Athletic Club | [ES · Movistar (official schedule)](https://rfef.es/es/noticias/fechas-horarios-y-televisiones-de-los-dieciseisavos-de-copa)<br>[Unspecified · ESPN+ (provider)](https://www.espn.com/soccer/match/_/gameId/401938070) | — |
-| 17 Dec 23:00 | Copa del Rey | Real Ávila – Real Madrid | [ES · Movistar (official schedule)](https://rfef.es/es/noticias/fechas-horarios-y-televisiones-de-los-dieciseisavos-de-copa)<br>[US · ESPN Deportes (provider)](https://www.espn.com/soccer/match/_/gameId/401938083)<br>[Unspecified · ESPN+ (provider)](https://www.espn.com/soccer/match/_/gameId/401938083) | — |
+| 17 Dec 23:00 | Copa del Rey | Real Ávila – Real Madrid | [TR · HT Spor (official schedule)](https://www.htspor.com/)<br>[ES · Movistar (official schedule)](https://rfef.es/es/noticias/fechas-horarios-y-televisiones-de-los-dieciseisavos-de-copa)<br>[US · ESPN Deportes (provider)](https://www.espn.com/soccer/match/_/gameId/401938083)<br>[Unspecified · ESPN+ (provider)](https://www.espn.com/soccer/match/_/gameId/401938083) | Football / HT Spor [7e516907] (recheck) |
 | 18 Dec 14:30 | Iran Persian Gulf Pro League | Kheybar Khorramabad – Malavan | — | — |
 | 18 Dec 16:00 | Saudi Pro League | Al Khaleej – Al Diriyah | — | — |
 | 18 Dec 17:45 | Saudi Pro League | Al Taawoun – Al Faisaly | — | — |
