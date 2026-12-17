@@ -7,7 +7,7 @@ The owner confirms publication permission for the project channels and titles an
 
 [Relay check](https://github.com/Samanmkh/global-iptv-hub/actions/runs/50008676838) saw HTTP 403 for GEM Drama Plus and DNS failure for GEM Mifa. The remaining five on the first host were skipped, not tested. Manual source reviews rotate starting entries and keep host backoff.
 
-Only long movies and series episodes are wanted. Exclude documentary signals in discovery, stored metadata, review, renewals, pilot selection, promotion and rendering. Retain history and live TV. Removed both documentary searches and the dedicated documentary audit. The existing runtime and 2026-first rules stay in place. Untagged content still requires identity and release-year checks. The production refresh after this change is pending.
+Only long movies and series episodes are wanted. Exclude documentary signals in discovery, stored metadata, review, renewals, pilot selection, promotion and rendering. Retain history and live TV. Removed both documentary searches and the dedicated documentary audit. The existing runtime and 2026-first rules stay in place. Untagged content still requires identity and release-year checks. At d93d3093 [all 304 tests](https://github.com/Samanmkh/global-iptv-hub/actions/runs/50009055058) and [scope checks](https://github.com/Samanmkh/global-iptv-hub/actions/runs/50009055200) passed. Local replay excluded all 300 previously documentary-tagged catalog IDs from 15,045 records. Production refresh pending.
 
 ## International source checks and long-form intake · 17 December 2026 · Istanbul
 
