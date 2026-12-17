@@ -9,6 +9,8 @@ from datetime import datetime, timezone, timedelta
 from playlist_guard import atomic_write
 from episode_identity import episode_hint, compatible_file
 from vod_year_policy import release_year
+from vod_film_metadata import normalized
+from vod_scope import film_preference
 
 ROOT=Path(__file__).resolve().parents[1]
 LIMIT=10
@@ -53,7 +55,16 @@ def duration_hint(value):
     return seconds if 0 < seconds <= 86400 else None
 
 
-def choose(candidates,items,history,now,limit=LIMIT):
+def choose(candidates,items,history,now,limit=LIMIT,film_metadata=None):
+    verified={}
+    for row in (film_metadata or {}).values():
+        if row.get("status")=="matched" and film_preference(row):
+            try:
+                fresh=timedelta(0)<=now-datetime.fromisoformat(row["checked_at"])<=timedelta(days=14)
+            except (KeyError,ValueError,TypeError):
+                fresh=False
+            if fresh:
+                verified[(normalized(row.get("title")),row.get("year"))]=row["imdb_id"]
     out=[]
     for key,item in items.items():
         if not re.fullmatch(r"ia:[A-Za-z0-9_.-]{1,160}",key) or item.get("status")!="metadata_ok":
@@ -134,6 +145,11 @@ def choose(candidates,items,history,now,limit=LIMIT):
         return ("continuing_series_candidate" in source.get("discovered_categories",[])
                 or source.get("kind")=="continuing_series_candidate")
     movies=[r for r in ranked if r["kind"]=="movie"]
+    for row in movies:
+        match=verified.get((normalized(row["title"]),row["year"]))
+        if match:
+            row["metadata_match_hint"]=match
+    movies.sort(key=lambda r:(not bool(r.get("metadata_match_hint")),-r["year"]))
     series=sorted((r for r in ranked if r["kind"]=="series_review"),key=lambda r:(-r["year"],not continuing(r)))
     chosen=movies[:cap//2]+series[:cap//2]
     if len(movies)<cap//2:
@@ -174,9 +190,11 @@ def main():
     history=state["history"]
     now=datetime.now(timezone.utc)
     approvals=json.loads((ROOT/"config/vod_publication_approvals.json").read_text())["entries"]
+    film_path=ROOT/"data/vod_film_metadata.json"
+    film_metadata=json.loads(film_path.read_text()).get("items",{}) if film_path.exists() else {}
     renew=approved_due(history,approvals,now)
     renewal_ids={r["id"] for r in renew}
-    queue=renew+[r for r in choose(candidates,items,history,now,limit=LIMIT-len(renew)) if r["id"] not in renewal_ids]
+    queue=renew+[r for r in choose(candidates,items,history,now,limit=LIMIT-len(renew),film_metadata=film_metadata) if r["id"] not in renewal_ids]
     queue.sort(key=lambda r:-int(effective_year(r) or approvals.get(r["id"],{}).get("year") or 0))
     passed=0
     for row in queue:
@@ -193,6 +211,7 @@ def main():
         r["kind"]=="series_review" and bool(history[r["id"]].get("success"))
         and 1200<=(duration_hint(history[r["id"]].get("duration")) or 0)<=10800 for r in queue)
     state["last_report"]["movie_review"]=sum(r["kind"]=="movie" for r in queue)
+    state["last_report"]["metadata_matched_movies"]=sum(bool(r.get("metadata_match_hint")) for r in queue)
     state["last_report"]["review_years"]=[effective_year(r) for r in queue]
     atomic_write(path,json.dumps(state,ensure_ascii=False,indent=2)+"\n")
     print(json.dumps({"vod_review":state["last_report"]}))
