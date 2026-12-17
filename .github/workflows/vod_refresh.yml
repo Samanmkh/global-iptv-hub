@@ -1,8 +1,5 @@
 name: Refresh VOD catalog
 on:
-  push:
-    branches: [main]
-    paths: ['config/vod_publication_approvals.json']
   workflow_dispatch:
   schedule:
     - cron: '37 */6 * * *'
@@ -14,7 +11,6 @@ concurrency:
   cancel-in-progress: false
 jobs:
   discover:
-    if: github.event_name != 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
@@ -58,40 +54,4 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -f data/vod_discovery.json data/vod_metadata.json data/vod_pilot_health.json data/vod_last_good.json data/vod_review_health.json data/vod_promotion_report.json movies-test.m3u series-test.m3u vod-test.m3u global-test.m3u
-          bash scripts/persist_outputs.sh vod
-  reviewed-film:
-    if: github.event_name == 'push' && github.event.before == '23add5b970f842f2cfcb9f88a5dbc84e824ec7df'
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: main
-          fetch-depth: 0
-          persist-credentials: false
-      - name: Publish only the reviewed film from the verified empty baseline
-        run: |
-          set -eu
-          python3 - <<'PY'
-          from pathlib import Path
-          assert all(Path(n+'-test.m3u').read_text().strip()=='#EXTM3U' for n in ('vod','movies','series'))
-          PY
-          python3 scripts/promote_vod.py
-          python3 scripts/merge_vod.py
-          python3 - <<'PY'
-          import json
-          from pathlib import Path
-          key="987339e36e1ca45214676e9ed38057ef4b662e594f0be0a771f711c2cd6530e0"
-          report=json.loads(Path("data/vod_promotion_report.json").read_text())
-          assert report["selected"]==1 and report["classifications"][key]=="selected"
-          for f in ["global-test.m3u","movies-test.m3u","vod-test.m3u"]:
-              assert Path(f).read_text().count(key)==1
-          PY
-      - name: Persist reviewed outputs
-        env:
-          PUSH_TOKEN: ${{ github.token }}
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f data/vod_promotion_report.json movies-test.m3u series-test.m3u vod-test.m3u global-test.m3u
           bash scripts/persist_outputs.sh vod

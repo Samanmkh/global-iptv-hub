@@ -68,6 +68,15 @@ jobs:
                           print("CHECK persisted probe", progress.get("run_id"), "tested", progress.get("tested_this_run"), "passed", progress.get("successful_this_run"))
                           types = Counter(t for line in live if line.startswith("#EXTINF") for t in ("live","movie","serie") if 'tvg-type="'+t+'"' in line)
                           print("CHECK delivered types",dict(types))
+                          promotion=json.loads(Path("data/vod_promotion_report.json").read_text())
+                          approved=json.loads(Path("config/vod_publication_approvals.json").read_text())["entries"]
+                          chosen={k for k,v in promotion.get("classifications",{}).items() if v=="selected"}
+                          matches={k for k in chosen if k in approved and approved[k].get("approved") is True
+                                   and any(('tvg-id="'+k+'"') in line and live[i+1]==approved[k].get("url")
+                                           for i,line in enumerate(live[:-1]) if line.startswith("#EXTINF"))}
+                          print("CHECK promoted VOD",len(chosen),"exact matches",len(matches))
+                          if matches!=chosen or len(chosen)!=promotion.get("selected"):
+                              bad.append(path)
                           # Match both ID and URL, without writing any media URLs to logs.
                           catalog = json.loads(Path("data/vod_catalog.json").read_text())["entries"]
                           by_id = {row["id"]:row for row in catalog if row.get("approved") and not row.get("test_clip")}
