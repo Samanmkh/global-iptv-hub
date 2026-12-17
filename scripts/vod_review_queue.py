@@ -63,7 +63,7 @@ def choose(candidates,items,history,now,limit=LIMIT):
         candidate=candidates.get(key,{})
         if non_fiction_program(item) or non_fiction_program(candidate) or excluded_vod(candidate,item,{"archive_id":key}):
             continue
-        year=release_year(item.get("year"),min(now.year,2026))
+        year=release_year(item.get("year"),now.year)
         if year is None or (candidate.get("year") is not None and release_year(candidate.get("year"),now.year)!=year):
             continue
         is_series=bool({"continuing_series_candidate","series_candidate","open_series_candidate","long_series_candidate","web_series_candidate"} & set(candidate.get("discovered_categories",[]) + [candidate.get("kind")]))
@@ -106,7 +106,7 @@ def choose(candidates,items,history,now,limit=LIMIT):
         ident=hashlib.sha256(url.encode()).hexdigest()
         guide=airdate_record(dict(id=ident,archive_id=key,title=title[:300]))
         if guide:
-            year=release_year(guide["airdate"][:4],min(2026,now.year))
+            year=release_year(guide["airdate"][:4],now.year)
             if year is None:
                 continue
             is_series=True
