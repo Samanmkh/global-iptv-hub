@@ -2,7 +2,7 @@
 Keep technical success separate from identity and publication approval.
 """
 import json
-from vod_scope import documentary, non_fiction_program, airdate_record, effective_year
+from vod_scope import documentary, animation, excluded_vod, non_fiction_program, airdate_record, effective_year
 import re
 import hashlib
 import math
@@ -51,8 +51,8 @@ def select(history, approvals, now):
         status=classify(record)
         approval=approvals.get(key,{})
         c=record.get("candidate",{})
-        if documentary(c,approval):
-            report[key]="documentary_excluded"
+        if excluded_vod(c,approval):
+            report[key]="animation_excluded" if animation(c,approval) else "documentary_excluded"
             continue
         if non_fiction_program(c):
             report[key]="outside_feature_and_episode_scope"
