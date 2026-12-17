@@ -1,6 +1,6 @@
 """Playback and seek checks for reviewed VOD pilots only."""
 import json
-from vod_scope import documentary
+from vod_scope import documentary, animation, excluded_vod
 import re
 import time
 import subprocess
@@ -71,7 +71,7 @@ def checked_pilot(row, retry_available):
 
 def main():
     rows=json.loads((ROOT/"data/vod_catalog.json").read_text())["entries"]
-    rows=[r for r in rows if not documentary(r)]
+    rows=[r for r in rows if not excluded_vod(r)]
     results={}
     passed=[]
     retry_available=True
