@@ -49,9 +49,9 @@ class VODTests(unittest.TestCase):
 
     def test_release_year_policy(self):
         from vod_year_policy import release_year
-        for value in (None,1999,2027,"2001-02-03",True):
+        for value in (None,1999,2027,"2021-02-03",True):
             self.assertIsNone(release_year(value,2026))
-        self.assertEqual(release_year("2000",2026),2000)
+        self.assertEqual(release_year("2020",2026),2020)
         self.assertEqual(release_year(2026,2026),2026)
 
     def test_render_rejects_unknown_old_and_clips(self):
