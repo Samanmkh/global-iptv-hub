@@ -51,10 +51,10 @@ class SeriesContinuityTests(unittest.TestCase):
 
     def test_file_name_precedes_resolution_and_size(self):
         from episode_identity import compatible_file
-        title="Hilda Season 3 Episode 7 Strange Frequencies"
+        title="Example Drama Season 3 Episode 7 Strange Frequencies"
         self.assertFalse(compatible_file(title,"Word%20World%20Episode%2017.mp4"))
         self.assertFalse(compatible_file(title,"Other Season 3 Episode 7.mp4"))
-        self.assertFalse(compatible_file(title,"Hilda.S01E07.mp4"))
+        self.assertFalse(compatible_file(title,"Example Drama.S01E07.mp4"))
         self.assertFalse(compatible_file(title,"clip.mp4",multiple=True))
         self.assertTrue(compatible_file("Heat Guy J (Episode 18)","Heat.Guy.J.S01E18.mp4"))
         item=dict(status="metadata_ok",year=2026,title=title,
@@ -63,7 +63,7 @@ class SeriesContinuityTests(unittest.TestCase):
                          dict(name=title+".mp4",length=1505,height=480,size=86000000)])
         batch=choose({"ia:show":{"kind":"series_candidate"}},{"ia:show":item},{},datetime(2026,12,17,tzinfo=timezone.utc))
         self.assertEqual(len(batch),1)
-        self.assertIn("Hilda%20Season",batch[0]["url"])
+        self.assertIn("Example Drama%20Season",batch[0]["url"])
         self.assertEqual(batch[0]["episode_hint"],{"season":3,"episode":7})
 
     def test_renew_large_cohort_before_expiry_window(self):
