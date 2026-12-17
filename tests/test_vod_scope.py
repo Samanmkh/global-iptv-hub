@@ -3,7 +3,7 @@ import unittest
 from datetime import datetime, timezone
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
-from vod_scope import documentary
+from vod_scope import documentary, animation, excluded_vod
 from discover_vod import parse_items,QUERIES
 from vod_metadata import extract,refresh
 from vod_review_queue import choose
@@ -39,3 +39,18 @@ class ScopeTests(unittest.TestCase):
         self.assertEqual(select({"old":{"candidate":item}}, {}, now)[1]["old"],"documentary_excluded")
         item.update(approved=True,year_reference="fixture",kind="movie")
         self.assertEqual(render([item],"movie"),"#EXTM3U\n")
+
+    def test_animation_exclusion(self):
+        self.assertFalse(any("animation" in name for name in QUERIES))
+        for row in ({"title":"Hilda S03E07"}, {"series_id":"heat-guy-j"},
+                    {"genre":["Anime"]}, {"collection":"animationandcartoons"},
+                    {"subject":"انیمیشن"}, {"is_animation":True}):
+            self.assertTrue(animation(row), row)
+            self.assertTrue(excluded_vod(row), row)
+            self.assertEqual(render([dict(row, kind="serie", approved=True)], "serie"), "#EXTM3U\\n".replace("\\n","\n"))
+        self.assertFalse(animation({"series_title":"Amour Océan"}))
+        row=dict(identifier="cartoon",title="Example",subject=["Animation"])
+        self.assertEqual(parse_items([row]),{})
+        self.assertTrue(extract({"metadata":row})["is_animation"])
+        now=datetime(2026,12,17,tzinfo=timezone.utc)
+        self.assertEqual(select({"old":{"candidate":{"series_title":"Hilda"}}},{},now)[1]["old"],"animation_excluded")
