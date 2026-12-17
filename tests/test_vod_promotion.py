@@ -12,7 +12,7 @@ class PromotionTests(unittest.TestCase):
         self.url="https://archive.org/download/film/film.mp4"
         self.key=hashlib.sha256(self.url.encode()).hexdigest()
         self.record=dict(success=True,end_ok=True,duration=3600,codec="h264",audio_codec="aac",checked_at=self.now.isoformat(),candidate=dict(title="Film",url=self.url,source="https://archive.org/details/film",license_claim="https://creativecommons.org/licenses/by/4.0/"))
-        self.approval=dict(approved=True,url=self.url,title="Film",work_id="film-1",rights_basis="Reviewed test fixture",identity_reference="Test fixture",year=2025,year_reference="Synthetic fixture",imdb_id="tt1234567",imdb_rating=7.5,imdb_reference="https://www.imdb.com/title/tt1234567/",production_countries=["GB"],country_reference="Synthetic fixture")
+        self.approval=dict(approved=True,url=self.url,title="Film",work_id="film-1",rights_basis="Reviewed test fixture",identity_reference="Test fixture",year=2025,year_reference="Synthetic fixture",imdb_id="tt1234567",imdb_rating=7.5,imdb_reference="https://www.imdb.com/title/tt1234567/",production_countries=["GB"],country_reference="Synthetic fixture",genre="Drama",genre_reference="Synthetic fixture")
     def test_classification(self):
         self.assertEqual(classify(self.record),"feature_length_candidate")
         self.assertEqual(classify(dict(self.record,duration=81)),"short_or_episode_review")

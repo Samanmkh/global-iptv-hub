@@ -1,5 +1,9 @@
 # Global IPTV Hub — Current state
 
+## 18 December 2026 — Positive fiction identity gate
+
+Production review now requires positive independently recorded fictional genre and title/year metadata for films, or exact reviewed episode approval with genre evidence for series. Unknown titles are deferred rather than consuming playback probes. Publication additionally requires genre evidence and three-point samples for both formats. Existing OMDb metadata will refresh with genre fields. This intentionally may leave the queue empty until matching sources are established; it does not create playable sources or certify all live-action content.
+
 ## 18 December 2026 — Animation review correction
 
 Run 50182182495 tested ten episodes from eight animated series whose archive labels did not identify animation. None were published. Known series identities now excluded upstream, with regression tests and description-based screening. This is not a comprehensive genre classifier; unknown titles still require identity and genre review before publication. OMDb old errors are historical; current control and Wikidata catalog (200 titles) passed. No new playable movie or series was established.

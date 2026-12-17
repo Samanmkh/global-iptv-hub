@@ -97,3 +97,11 @@ def film_preference(row):
     languages = row.get("original_languages", [])
     english_ok = isinstance(languages, list) and bool(set(str(x).strip().casefold() for x in languages) & {"en", "eng", "english"}) and bool(row.get("language_reference"))
     return (country_ok or english_ok) and row.get("imdb_reference") == f"https://www.imdb.com/title/{imdb_id}/"
+
+
+def verified_fiction(row):
+    """Require positive recorded genre evidence rather than absence of a blacklist hit."""
+    genres = row.get("genre")
+    if not isinstance(genres, str) or not row.get("genre_reference") or excluded_vod(row):
+        return False
+    return bool(set(x.strip().casefold() for x in genres.split(",")) & {"drama", "comedy", "action", "adventure", "crime", "thriller", "horror", "romance", "sci-fi", "fantasy", "mystery", "western", "war"}) and not bool(re.search(r"(?i)\b(?:short|reality-tv|game-show|talk-show|news)\b", genres))

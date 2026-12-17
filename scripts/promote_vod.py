@@ -2,7 +2,7 @@
 Keep technical success separate from identity and publication approval.
 """
 import json
-from vod_scope import film_preference, documentary, animation, excluded_vod, non_fiction_program, airdate_record, effective_year
+from vod_scope import verified_fiction, film_preference, documentary, animation, excluded_vod, non_fiction_program, airdate_record, effective_year
 import re
 import hashlib
 import math
@@ -73,7 +73,9 @@ def select(history, approvals, now):
             year=release_year(approval.get("year"),now.year)
             if year is None or not approval.get("year_reference"):
                 status="release_year_review_required"
-            elif not episode_mode and record.get("end_ok") is not True:
+            elif not verified_fiction(approval):
+                status="fiction_genre_review_required"
+            elif record.get("end_ok") is not True:
                 status="three_point_probe_required"
             elif not episode_mode and not film_preference(approval):
                 status="film_country_or_imdb_review_required"
@@ -101,6 +103,7 @@ def select(history, approvals, now):
                 identity=("serie",approval["series_id"],approval["season"],approval["episode"]) if episode_mode else ("movie",approval["work_id"])
                 seen.add(identity)
                 row=dict(id=key,kind="serie" if episode_mode else "movie",title=approval["title"],url=url,source=c["source"],rights_basis=approval["rights_basis"],year=year,year_reference=approval["year_reference"],group="Series" if episode_mode else "Movies",approved=True,duration=record["duration"])
+                row.update({k:approval[k] for k in ("genre","genre_reference")})
                 if episode_mode:
                     row.update({k:approval[k] for k in ("series_id","series_title","season","episode")})
                 else:

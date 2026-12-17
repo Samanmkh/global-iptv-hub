@@ -10,7 +10,7 @@ from playlist_guard import atomic_write
 from episode_identity import episode_hint, compatible_file
 from vod_year_policy import release_year
 from vod_film_metadata import normalized
-from vod_scope import film_preference
+from vod_scope import film_preference, verified_fiction
 
 ROOT=Path(__file__).resolve().parents[1]
 LIMIT=10
@@ -55,10 +55,10 @@ def duration_hint(value):
     return seconds if 0 < seconds <= 86400 else None
 
 
-def choose(candidates,items,history,now,limit=LIMIT,film_metadata=None):
+def choose(candidates,items,history,now,limit=LIMIT,film_metadata=None,identity_gate=False,approvals=None):
     verified={}
     for row in (film_metadata or {}).values():
-        if row.get("status")=="matched" and film_preference(row):
+        if row.get("status")=="matched" and film_preference(row) and (not identity_gate or verified_fiction(row)):
             try:
                 fresh=timedelta(0)<=now-datetime.fromisoformat(row["checked_at"])<=timedelta(days=14)
             except (KeyError,ValueError,TypeError):
@@ -122,6 +122,13 @@ def choose(candidates,items,history,now,limit=LIMIT,film_metadata=None):
                 continue
             is_series=True
             feature=False
+        if identity_gate:
+            if is_series:
+                approval=(approvals or {}).get(ident,{})
+                if not (approval.get("approved") is True and approval.get("url")==url and approval.get("kind")=="serie" and approval.get("identity_reference") and approval.get("year_reference") and release_year(approval.get("year"),now.year)==year and verified_fiction(approval)):
+                    continue
+            elif (normalized(title),year) not in verified:
+                continue
         old=history.get(ident,{})
         if old:
             try:
@@ -165,6 +172,8 @@ def approved_due(history, approvals, now, limit=RECHECK_LIMIT):
         row=record.get("candidate",{})
         if excluded_vod(row,approval) or (airdate_record(row) and effective_year(row)!=release_year(approval.get("year"),now.year)):
             continue
+        if not verified_fiction(approval):
+            continue
         if release_year(approval.get("year"),now.year) is None or approval.get("approved") is not True or not row.get("url") or approval.get("url")!=row["url"] or hashlib.sha256(row["url"].encode()).hexdigest()!=key:
             continue
         try:
@@ -194,7 +203,7 @@ def main():
     film_metadata=json.loads(film_path.read_text()).get("items",{}) if film_path.exists() else {}
     renew=approved_due(history,approvals,now)
     renewal_ids={r["id"] for r in renew}
-    queue=renew+[r for r in choose(candidates,items,history,now,limit=LIMIT-len(renew),film_metadata=film_metadata) if r["id"] not in renewal_ids]
+    queue=renew+[r for r in choose(candidates,items,history,now,limit=LIMIT-len(renew),film_metadata=film_metadata,identity_gate=True,approvals=approvals) if r["id"] not in renewal_ids]
     queue.sort(key=lambda r:-int(effective_year(r) or approvals.get(r["id"],{}).get("year") or 0))
     passed=0
     for row in queue:

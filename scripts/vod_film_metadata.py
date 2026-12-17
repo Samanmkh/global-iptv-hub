@@ -8,7 +8,7 @@ from urllib.parse import urlencode
 from urllib.request import urlopen, Request
 from urllib.error import HTTPError
 from playlist_guard import atomic_write
-from vod_scope import excluded_vod, film_preference
+from vod_scope import excluded_vod, film_preference, verified_fiction
 from vod_year_policy import release_year
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -79,8 +79,8 @@ def evidence(title, year, result):
     row = dict(imdb_id=ident, imdb_rating=score, production_countries=[x.strip() for x in str(result.get("Country","")).split(",") if x.strip()],
                original_languages=[x.strip() for x in str(result.get("Language","")).split(",") if x.strip()], language_reference="https://www.omdbapi.com/",
                imdb_reference=f"https://www.imdb.com/title/{ident}/", country_reference="https://www.omdbapi.com/",
-               title=title, year=year, metadata_provider="OMDb")
-    return row if film_preference(row) else None
+               title=title, year=year, metadata_provider="OMDb", genre=result.get("Genre"), genre_reference="https://www.omdbapi.com/")
+    return row if film_preference(row) and verified_fiction(row) else None
 
 def refresh(candidates, prior, fetcher, now, limit=LIMIT):
     items = prior.setdefault("items", {})
@@ -94,7 +94,7 @@ def refresh(candidates, prior, fetcher, now, limit=LIMIT):
             continue
         old = items.get(ident,{})
         try:
-            if old.get("scope_version")==2 and now-datetime.fromisoformat(old["checked_at"]) < timedelta(days=7 if old.get("status")!="error" else 1):
+            if old.get("scope_version")==3 and now-datetime.fromisoformat(old["checked_at"]) < timedelta(days=7 if old.get("status")!="error" else 1):
                 continue
         except (KeyError, ValueError, TypeError):
             pass
@@ -103,7 +103,7 @@ def refresh(candidates, prior, fetcher, now, limit=LIMIT):
     for negyear, ident, title in eligible[:limit]:
         try:
             row = evidence(title, -negyear, fetcher(normalized_query(title), -negyear))
-            items[ident] = dict(row or {}, status="matched" if row else "unconfirmed_or_outside_scope", checked_at=now.isoformat(), scope_version=2)
+            items[ident] = dict(row or {}, status="matched" if row else "unconfirmed_or_outside_scope", checked_at=now.isoformat(), scope_version=3)
         except (OSError, ValueError, TypeError, KeyError) as exc:
             items[ident] = dict(items.get(ident,{}), status="error", error_code="HTTP_"+str(exc.code) if isinstance(exc, HTTPError) else type(exc).__name__, checked_at=now.isoformat(), scope_version=2)
     prior["last_report"] = dict(attempted=min(limit,len(eligible)), matched=sum(x.get("status")=="matched" for x in items.values()), errors=sum(x.get("status")=="error" for x in items.values()), catalog_titles=len(prior.get("catalog_targets", {})))

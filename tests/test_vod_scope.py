@@ -59,3 +59,12 @@ class ScopeTests(unittest.TestCase):
         for title in ("All Out (Episode 15) (VF)", "Meitantei PrettyCure Episode 39", "Gakuen Heaven (Episode 08)", "Arthur Episode 23 Bully For Binky", "Kid Cosmic Episode 2", "Lucky Star (Episode 01)", "Max et Compagnie (Episode 03)", "Elinor Wonders Why Season 2 Episode 3"):
             self.assertTrue(animation({"title":title}), title)
         self.assertFalse(animation({"title":"Arthur the King"}))
+
+    def test_positive_identity_gate(self):
+        now=datetime(2026,12,17,tzinfo=timezone.utc)
+        item=dict(title="Example",year=2026,status="metadata_ok",license_claim="https://creativecommons.org/licenses/by/4.0/",files=[dict(name="film.mp4",size=5000000,length=4100)])
+        self.assertEqual(choose({},{"ia:film":item},{},now,identity_gate=True),[])
+        film=dict(status="matched",title="Example",year=2026,checked_at=now.isoformat(),imdb_id="tt1234567",imdb_rating=8,imdb_reference="https://www.imdb.com/title/tt1234567/",production_countries=["US"],country_reference="fixture",genre="Drama",genre_reference="fixture")
+        self.assertEqual(len(choose({},{"ia:film":item},{},now,identity_gate=True,film_metadata={"film":film})),1)
+        film["genre"]="Animation, Drama"
+        self.assertEqual(choose({},{"ia:film":item},{},now,identity_gate=True,film_metadata={"film":film}),[])
