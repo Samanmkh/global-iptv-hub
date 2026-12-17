@@ -39,6 +39,8 @@ https://media.cdnvid.com/public/7c3g8h159tip.m3u8
 https://envivo.cespalarroyito.coop/live/Canal3Arroyito.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="302eeb0876b60ce38b27fa86e5352ae49e52de4a011a273ec2f3ada6bfc2a7bd" group-title="Argentina - General",Canal 3 La Pampa [302eeb08]
 https://stream.arcast.com.ar/c3lapampa/ngrp:c3lapampa_all/playlist.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="7ec909048ee8e3890967fc897b0c679c68f2d5677d370a76a04defaa3e1e5f2d" group-title="Argentina - General",Canal 4 San Juan [7ec90904]
+https://streamlov.alsolnet.com/canal4sanjuan/live/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="701fc2d0000cdfe6bb09de1b353cb6f9777551f75ecc23a53cba08786fe9452e" group-title="Argentina - General",Canal 7 Neuquen [701fc2d0]
 https://stream.arcast.com.ar/c7nq/ngrp:c7nq_all/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="1e603d7930cf6569461da181c0d5cdbe76d64c7ba21b915cdc037088460db967" group-title="Argentina - General",Canal Provincial [1e603d79]
@@ -47,6 +49,8 @@ https://streaming.telered.com.ar/provincial/streaming/mystream.m3u8
 https://media.cdnvid.com/public/1tgsjc7hs1kv.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="3eac4d9b698ac30a885ab99a63e56aad96331fd9ad17592ac11f6011c18aa9b6" group-title="Argentina - General",El Gourmet [3eac4d9b]
 https://iptv.bitred.cl/ELGOURMET_HD/index.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="80efe2afe3d22689fa6f0dd21442706659d84d51bfc335883a670203fab62a45" group-title="Argentina - General",El Trece [80efe2af]
+https://livetrx01.vodgc.net/eltrecetv/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="53121a1a593ec14f0876842ebee520caf72f19c6790513250eebb6573a4f99d7" group-title="Argentina - General",Itel TV Canal 2 [53121a1a]
 https://proxystream.iteltv.com.ar/output/iteltv/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="dce1454903beed4f2e131304e8f65388c5fabd0be270745fc6b38b5966d25da4" group-title="Argentina - General",Kpop Mix [dce14549]
@@ -59,8 +63,12 @@ https://live2.tensila.com/1-1-1.power-tv/hls/master.m3u8
 https://media.neuquen.gov.ar/rtn/television/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="28724906050eaf38ed29a872dcb0cb344d776f31f56a099a09c4e622757690b1" group-title="Argentina - General",RTN [28724906]
 https://media.neuquen.gov.ar/rtn/television/media.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="82a5031b70e755d2c63f8bdc771a2861abad71a4ec50322047c0e4176effae64" group-title="Argentina - General",Senillosa TV [82a5031b]
+https://player.videohost.click/senillosatv/senillosatv/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="6e1966a7b7c2fbc133e337e9f5b23328e88c3fbb4a34dac38880bf3cecf3a9fc" group-title="Argentina - General",Space [6e1966a7]
 https://cdnbarinas.tvzamora.com/space/index.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="81b1987860afb769aff68744fc881a7ba0367840727e1e6855ddb8f54bb3a68a" group-title="Argentina - General",Telemax [81b19878]
+https://stream-gtlc.telecentro.net.ar/hls/telemaxhls/main.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="0d0ec80a0bb6b846815f2785022468d7d50499c6ca3900fb62761869c429a615" group-title="Argentina - General",TV Publica Fueguina [0d0ec80a]
 https://nd106.republicaservers.com/hls/c8094/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="4e063a652235c5bc2ba993c7e3f4e8bb92d0fb3200b0a5f853a392f7612ddf93" group-title="Argentina - General",Urban Mix [4e063a65]
@@ -73,10 +81,14 @@ https://cdnbarinas.tvzamora.com/disneychannel/index.m3u8
 https://cdnbarinas.tvzamora.com/disneyjr/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="1b5a6bb0279e69e608c769fd7bf371b12d866ab5e56d0b453fe108f267217371" group-title="Argentina - Movies",AlternaTV [1b5a6bb0]
 https://tv.alterna.ar/live.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="7ec6f82d07d4ae568eaab4095f7bf6b30acbad282ecca28cf0985da04475ece4" group-title="Argentina - Movies",AlternaTV [7ec6f82d]
+https://tv.alterna.ar/web/live.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="75d4c04d9a862db9ffab2ac351182cc520abdcc0555c1713da40c42abd5eff9e" group-title="Argentina - Movies",Primired [75d4c04d]
 https://cdn.kift.live/webtv/Primired/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="292a192bc25a320b2f96b5856014a6be09fde7810883f9750b6c7549cf0fb300" group-title="Argentina - Movies",Xtrema Cine Clasico [292a192b]
 https://stmv6.voxtvhd.com.br/cineclasico/cineclasico/playlist.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="7ecfd14bf844e7a4144e650c6c0e726efbd610742804221a23dde859fe026841" group-title="Argentina - News",Canal 26 [7ecfd14b]
+https://stream-gtlc.telecentro.net.ar/hls/canal26hls/main.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="0410295b83f0895e73a1ac8788442830cc1bd4786c6800da6a6be908d9d8ba5e" group-title="Argentina - News",Multivision Federal [0410295b]
 https://videostream.shockmedia.com.ar/hls/multivisionfederal/multivisionfederal.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="d158735bd708abfeac352a24bc129acb0bf6493e18b4a1272d1ea02ae00ac14d" group-title="Argentina - Series",Europa Europa [d158735b]
@@ -135,6 +147,8 @@ https://streams2.sofast.tv/ptnr-yupptv/title-cricketgold/v1/master/611d79b11b77e
 https://d382r3rgbxdixq.cloudfront.net/scheduler/scheduleMaster/418.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="2ab607b06334018cad39e78bf83f8c054b1a65b40e029407a992423e949bf298" group-title="Austria - General",R9 [2ab607b0]
 https://ms01.w24.at/R9/smil:liveeventR9.smil/playlist.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="7e4570f6f699fc9dff9abbb599e4c1296922af22da4cafa5f68521e897ad676b" group-title="Austria - General",Schladming-Dachstein TV [7e4570f6]
+https://m317.video-stream-hosting.de/gzSoftware-live/_definst_/smil:livestream.smil/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="b59a8c3118abd20a953ee8cf69cdf178c90affe185c3c39e42fcf866f7f6e04c" group-title="Austria - General",Swamiji TV American [b59a8c31]
 https://stream.swamiji.tv/YogaIPTV/smil:YogaStreamUS.smil/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="a430d04189774934be7e7db0fd2e2d6a164ec88042f0d852ed0fa0a293a82703" group-title="Austria - General",Swamiji TV Australian [a430d041]
@@ -203,6 +217,8 @@ https://stream.digitalchannel.bj/live/ds_64de185c18c9d786a760f01e0e592348.m3u8
 https://rtmp.edentv.bj/hls/stream.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="10c19db09a16fed54257434738191cbdbc3d46be22921ed8b876e8d1f38a4a8e" group-title="Benin - General",Le Nouveau Manager TV [10c19db0]
 https://lnmlive.com/live/lnmtv.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="8044cf43bc04994c7633754b0e13c4cd18c928137aaee7b3d2bb2dede5129403" group-title="Benin - News",ICONE TV [8044cf43]
+https://lecteur.iconetv.bj/hls/live/streamafrika.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="79a8d59d4e7ecc42771ec10acac7ea287e1ddc17508e75e6286499829ab1a074" group-title="Bolivia - Entertainment",Bolivia Punto TV [79a8d59d]
 https://183.giatvcdn.com/ssh101/ssh101/bolivia2027/chunks.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="2a950d1d7176cd158d994da94364410a674cc21a6a51d22036d51aecc1f52263" group-title="Bolivia - Entertainment",Radio Universitaria San Andres [2a950d1d]
@@ -233,6 +249,8 @@ https://streamlov.alsolnet.com/grupocentrobo/live/playlist.m3u8
 https://2-fss-2.streamhoster.com/pl_120/200226-1449024-1/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="415e7b429252791b1e9ebf463b3c55689c7bdc6072a955ee0d2e935729279f95" group-title="Bolivia - General",RTP [415e7b42]
 https://rtp.noxun.net/hls/stream.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="8264a9070bd9d75b7ae379eb7c25999ac996722963d13ebf42a9eba7eb5ca20b" group-title="Bolivia - General",RTP [8264a907]
+https://rtp.noxun.net/hls720/stream3.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="6a8d4ecdc4c7ce897ed1f68a678e53e01bb23cbc3e5d98503f2503f98be7e8d8" group-title="Bolivia - General",SPC Canal 15 [6a8d4ecd]
 https://tv.centaurychile.com/magicatv/streams/22AdscM3Y6Un17Zo4747081346569358.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="68497f15a659ac42fe63803604477eeb54724bfd49549dcbafc0eb0355c64e8f" group-title="Bolivia - General",TV Latina [68497f15]
@@ -309,10 +327,14 @@ https://streaming.sattvgo.com.br/SBT_HD/playlist.m3u8
 https://video01.logicahost.com.br/tvalianca/tvalianca/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="3a550a7f5864d3079f30092a4e5e0b73057d3c5cd97ca2f2a50f0099ac5c6319" group-title="Brazil - General",TV Aparecida [3a550a7f]
 https://cdn.jmvstream.com/w/LVW-9716/LVW9716_HbtQtezcaw/playlist.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="154ef1ba7ee8a0d0f4140c646a820fa5f29763a983c37af819f0428cc49fac82" group-title="Brazil - General",TV Brasil [154ef1ba]
+https://cdn-6.nxplay.com.br/TV_BRASIL/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="52d795082bf2a2553ca379b1979a7389cfb10248580de8211a9a889baa8ced41" group-title="Brazil - General",TV Brasil [52d79508]
 https://tvbrasil-stream.ebc.com.br/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="0fcb6e3039905d4bc780c242c5b4b614b251e401ad4692006355637b18ede77e" group-title="Brazil - General",TV Camara [0fcb6e30]
 https://stream3.camara.gov.br/tv1/manifest.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="1a79919b42977fd193acbbf224b3f62eb61db94cce164c1639156dd8cf004c99" group-title="Brazil - General",TV Cancao Nova [1a79919b]
+https://streaming.sattvgo.com.br/CANCAO_NOVA_HD/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="7115dcf0bda9fbb3f44a2b9980819472b22597110805a19d338a2cec63eeab20" group-title="Brazil - General",TV Cidade Verde Cuiaba [7115dcf0]
 https://televisaocidadeverde.brasilstream.com.br/hls/televisaocidadeverde/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="0a25394ec724c5e15a30bd6db8e7d7223f87d2dbedf17e9fb5639de737ee8148" group-title="Brazil - General",TV Clube [0a25394e]
@@ -321,6 +343,8 @@ https://5c483b9d1019c.streamlock.net/8186/8186/playlist.m3u8
 https://player-tvcultura.stream.uol.com.br/live/tvcultura.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="416d31a385501a819663bea9a8af5ee5024785a22f80ac8ddeecffaf7944bf59" group-title="Brazil - General",TV Gazeta [416d31a3]
 https://tv.nuvemplay.live/hls/40gtv/stream.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="0558dc3ae2e7ca5b079439fe6a78653df01f0c920464bffdb21db085cd3c3083" group-title="Brazil - General",TV Globo Sao Paulo [0558dc3a]
+https://cdn-6.nxplay.com.br/GLOBO_SP_TK/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="60ee0a3920084c2a75afe84868eca7532a365134ac194362bd4970afd9610a48" group-title="Brazil - General",TV Globo Sao Paulo [60ee0a39]
 https://streaming.sattvgo.com.br/GLOBO_HD/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="0261d9a806f60f02e68c3a6084014d77f382e4bc99b32ea183890c666db1581c" group-title="Brazil - General",TV Guarapari [0261d9a8]
@@ -441,6 +465,8 @@ https://2-fss-2.streamhoster.com/pl_120/206508-3261972-1/playlist.m3u8
 https://dbcanada.sonarbanglatv.com/deshebideshe/dbtv/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="7b5b3615f7ef1939cb76acc355e7fe4e7f05bc37cc2109400cc92243812729ff" group-title="Canada - General",Doyel TV [7b5b3615]
 https://3d46w.doyeltv.com/memfs/aa3aa6f7-ec12-41a2-8183-a891e157bbf8.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="837b64de3399ceac995aabd0a6e50492f06e0698296e9b32725d481c0f0eead7" group-title="Canada - General",Eawaz TV [837b64de]
+https://streamer12.vdn.dstreamone.net/saazoawaz/saazoawaz/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="c67b7de6c79375780a0a635a7578e39e420537501b1748645f7d8d7d1731f032" group-title="Canada - General",GTN Canada [c67b7de6]
 https://streamer12.vdn.dstreamone.net/carishowtime/showtime/chunks.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="1d5fa285472aeb387a1edfe5a856448b072714deb59b3ea189ed5c4154d24cb1" group-title="Canada - General",Gusto TV [1d5fa285]
@@ -615,6 +641,8 @@ https://v2.tustreaming.cl/catvlive/index.m3u8
 https://pantera1-100gb-cl-movistar.dps.live/campustv/campustv.smil/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="79535f663779ec3153170492aa8ee1f6ff3f3afbe463bec3fc74ec3e661b65e7" group-title="Chile - General",Canal 13 [79535f66]
 https://pantera1-100gb-cl-movistar.dps.live/t13radio/t13radio.smil/playlist.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="7e4f71c67ed77c29cc49644ead7bfbc2fbc67a5787e1eca36983879ce7b1ec8e" group-title="Chile - General",Canal 30 Loncomilla [7e4f71c6]
+https://v1.tustreaming.cl/canal30loncomilla/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="07c3b256255cd9cd9c42b524d11aa1747ffb91278d8a9bd73d20656cf2de781f" group-title="Chile - General",Canal 9 Bio-Bio Television [07c3b256]
 https://unlimited6-cl.dps.live/c9/c9.smil/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="100f3506d4735afb1ecabd87f2fccd7e8751df12c1e9e6014b01ab211f8728ce" group-title="Chile - General",Chiloe Red 25 [100f3506]
@@ -671,6 +699,8 @@ https://v2.tustreaming.cl/radiovidacurico/index.m3u8
 https://stream.making.cl/memfs/ee909361-73e9-4e74-8391-5f1b0b8006c2.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="6db2e8cf10a751d2e25d9ce6bae868711f303e28cec87cea2d376e81f1ee23a4" group-title="Chile - General",Teleangol [6db2e8cf]
 https://pantera1-100gb-cl-movistar.dps.live/teleangol/teleangol.smil/playlist.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="7fca5ee63389293c6ce283f4d9827c7b4cbe10f478c2670324b07ad18cdcedba" group-title="Chile - General",Tendencias Prime [7fca5ee6]
+https://v4.tustreaming.cl/tendenciastv/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="1084d90b4cf5458fcb62c58f9b098679825e9f8f6ce76046545171a9ecedd905" group-title="Chile - General",Tevex [1084d90b]
 https://v2.tustreaming.cl/tevex/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="44fc1dc774e011dea252c2f8b70be9f9f34a1fb875c6f9a020490e2a5f5e6436" group-title="Chile - General",Tevex [44fc1dc7]
@@ -693,6 +723,8 @@ https://unlimited1-us.dps.live/campustv/campustv.smil/campustv/livestream1/chunk
 https://verso.coopcom.cl/live/SHf6GLCpn4hDSpWdzaDzgX0ciU82/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="3e5e5741480c98de478384db2847b6bec6269c7db5bd38871195ac4cf4e25257" group-title="Chile - General",VTV Valle de Aconcagua [3e5e5741]
 https://unlimited6-cl.dps.live/vtv/vtv.smil/playlist.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="807c57a519855c5ed5a509b97c9d4d04ccd6742a0b49c1f44ce307d283eb742f" group-title="Chile - General",VTV Valle de Aconcagua [807c57a5]
+https://unlimited1-us.dps.live/vtv/vtv.smil/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="40d00f1ffa01189efe79acb49a6b1d4faf5fef1caea8b13af2dd7736830a7ffa" group-title="Chile - Music",Genial TV [40d00f1f]
 https://v1.tustreaming.cl/genialtv/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="56573a628e2246e3a34a4e808a813a1f3317b7986926b665078cc2febe282add" group-title="Chile - Music",La Clave [56573a62]
@@ -709,6 +741,8 @@ https://unlimited2-cl-isp.dps.live/pudahueltv/pudahueltv.smil/playlist.m3u8
 https://streaming.purum.cl/ritoquetv/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="489ac8d33231a4311a29bf85311785785add36c41418292030059f737714adeb" group-title="Chile - Music",Ritoque TV [489ac8d3]
 https://v2.tustreaming.cl/unetev/index.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="7fdb187ec211f16216190bd869117303fb9c92f1ac91316bfc58e773e9a735fb" group-title="Chile - Music",Sabor TV [7fdb187e]
+https://v1.tustreaming.cl/sabortv/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="10011e695e06cf01f221ec0840fe8558124987c124e43875be9d067d5cd46d75" group-title="Chile - Music",Sensacion Costa [10011e69]
 https://tvcosta.gleeze.com/memfs/4d48db09-0b1e-4803-8da7-22be388bdd7e.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="76d5c52b52ecbeb9dd4fdf1b4cd799f284e8be3dd5280bfb5de7f3b2c7cff2df" group-title="Chile - Music",Solo Bailalo [76d5c52b]
@@ -749,6 +783,8 @@ https://ali-xwl.cztv.com/live/huzhouds.m3u8
 https://jiangning-tv-playing-t.cm.jstv.com/jiangning-tv/jnxwzh.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="3c2220c28dca804242c25c906b6b8d48f27c816a91dbc9f4c8dfeb0a539da495" group-title="China - General",Xinjiang TV 3 [3c2220c2]
 https://st-video.xjmty.com/fs/livedit/e55abfa37af26e19/8ce9971c2177b3dd.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="7e18d603e3c943165a024e2122276efaec23fe7cc21b2404cba82217aafbf376" group-title="China - General",Xizang TV Chinese [7e18d603]
+https://pili-live-hls-zdzz-tv.zzxwcm.cn/zdzz-tv/nqzh.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="588ca1457408b3b67ed7af568f3d7e2db113c6beb7ddea4c1c68b0cbf07bc1cd" group-title="China - General",Xizang TV Tibetan [588ca145]
 https://live.vtibet.cn/live/ZYWS20261016.stream.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="684c78e537e8c41ca11ab132300edd2f13950201216862cc57642a9b2e9366d2" group-title="China - General",Yanbian Cinese Comprehensive Channel [684c78e5]
@@ -761,6 +797,8 @@ https://ali-m-l.cztv.com/channels/lantian/channel003/1080p.m3u8
 https://ali-m-l.cztv.com/channels/lantian/channel004/1080p.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="257069a55a66a3e38354c987903edd2d9723601b439964edd98b7c68f4c47c81" group-title="China - General",Zhejiang International Channel [257069a5]
 https://ali-m-l.cztv.com/channels/lantian/channel10/1080p.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="7ed61953d3810fd8e7a83451b7c98530fd2ba1c683e14ee0a090a9841a48a8ae" group-title="China - General",Zhejiang Minsheng Leisure [7ed61953]
+https://ali-m-l.cztv.com/channels/lantian/channel006/1080p.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="2a9bc73bea45247cd1724180568b2de24e91c27d332f9dfd01ca06d92d0fa981" group-title="China - Movies",Harbin Movie Channel [2a9bc73b]
 https://stream.hrbtv.net/yspd/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="1ef1a9402f5b3ed863fd79cea0e92584cb265d09f7809af03d2fbd46f2fe89ef" group-title="China - News",CCTV+ 1 [1ef1a940]
@@ -811,6 +849,8 @@ https://s1.abntelevision.com/avivamientoabr/stream/avivamientohd/avivamientohd/p
 https://movil.ejeserver.com/live/visiondorada.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="6216d95ad38cd1da7e05269f37f7d7e90edef3d6f8eb6a02da8c12d54f9168b4" group-title="Colombia - General",Canal 2 Alpavision Neiva [6216d95a]
 https://stmv1.voxtvhd.com.br/alpavision/alpavision/playlist.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="7fc4be99a4c81f94e71a09deb61d7867ad3a9be180b40d9d1d0c3e6ecf524b36" group-title="Colombia - General",Canal 55 Telemorisco TV [7fc4be99]
+https://canal.mediaserver.com.co/live/telemorisco.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="1d8c045bf288a2499e2878a2376cfc02285b4c78e519cd6057865e69503f6958" group-title="Colombia - General",Canal 8 TV+ [1d8c045b]
 https://video.ejeserver.com/live/canal8tv.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="1d2a2819ba4f0f6c055aa31426da1af3117b37abb01433cf3c6ce89ed7994ec0" group-title="Colombia - General",Canal Calima TV [1d2a2819]
@@ -847,6 +887,8 @@ https://5e85d90130e77.streamlock.net/6020/6020/playlist.m3u8
 https://vs20.live.opencaster.com/panche_3c70d368/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="31cb264067a7ac7503249295d3a5c54036c878dc195750d590b7454708850419" group-title="Colombia - General",Radio Nacional [31cb2640]
 https://ztnr.rtve.es/ztnr/6982891.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="835265f94c8cc670415612219239dc59fe7aefa48289c3111b222b23f6bcaf9d" group-title="Colombia - General",Satel Canal 4 [835265f9]
+https://server.asilivehd.com/live/canal4tv.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="60f863ee4a942cfaebf200d31e648e4084a0f1372851d23d29d3156416f01fe2" group-title="Colombia - General",Telepacifico [60f863ee]
 https://play.cdn.enetres.net/6E5C615AA5FF4123ACAF0DAB57B7B8DC021/040/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="33887af647e6ad6ff90d5e102012946b1c9b7b2c8a299d7b4629f21b8157d470" group-title="Colombia - General",Tu Universo TV [33887af6]
@@ -867,6 +909,8 @@ https://cdnbarinas.tvzamora.com/rumbatv/index.m3u8
 https://stmv1.voxtvhd.com.br/salsagorda/salsagorda/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="53493faeceafece3f589769af5f529c6fdcf9afd70326d571cf299e823e645c1" group-title="Costa Rica - General",Agrotendencia TV [53493fae]
 https://5fc584f3f19c9.streamlock.net/agrotendencia/videoagrotendencia_hls1/playlist.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="3e4e3387e8366e5c81d08dd824cfa21ddba13389542444d89ac1413d13e5c3d9" group-title="Costa Rica - General",Conexion Positiva Television [3e4e3387]
+https://tvstream.conexionpositivaradio.com/memfs/69239c4d-4116-4f4f-b065-bf17e81b1411.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="482c253803a8168bd49d546cfd22c43f18af59ccdb65bcbff17f8fa4e55c08b1" group-title="Costa Rica - General",Los Santos TV [482c2538]
 https://tiquiciatv.com/hls/lstv.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="66926f42d26610e2f38abf7c9ed82400d34adaa499279513a99536dbc50ee2d3" group-title="Costa Rica - General",San Jose TV [66926f42]
@@ -889,6 +933,8 @@ https://stream.libertas.tv/memfs/6767a62d-34ce-4756-8df5-0722b0475870.m3u8
 https://hls.shift.tv/live/shifttv/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="650c4d479c9259cd4e2d0c4a07fb07581aa179eaadb9830f07bcb8828555b154" group-title="Croatia - Movies",Klasik [650c4d47]
 https://cdnsk003.panaccess.com/local/Markiza_Klasik/index.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="809d7e78d6cd575beaf094159a2b961fa8e8463503bab5c71dd78b298a0305c5" group-title="Curacao - Entertainment",Bonce TV [809d7e78]
+https://seswa.bonce.tv/hls/bonceswa.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="4574efa3c136a4908265121ff879c48a071a49565e51e882bf90acbb8a9c1d62" group-title="Curacao - General",TV Direct 13 [4574efa3]
 https://oqgdrog4d4rm-hls-live.5centscdn.com/tvdirect/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="d238d7124080b0baf2aea300298de28ff8e0723dd4dcbb1a3e569575b49c6257" group-title="Curacao - Music",Hype Radio TV [d238d712]
@@ -1057,6 +1103,8 @@ https://loretotv.moxapps.shop/live/QFM7KYOlxWd47ybXB3Z1u2P13Py1/index.m3u8
 https://app.viloud.tv/hls/channel/c8984eee3163b175a0c725860f53749d.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="0af3695907038131d49e62ae3a5d95ec5f38174ab6b1e4f2214b63757265d918" group-title="Ecuador - General",Nortvision [0af36959]
 https://server.asilivehd.com/live/nortvisi.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="7f4739d09d6f001c85d318655f429c46fb560b050cf0242f860bfb7bfb566f47" group-title="Ecuador - General",Oromar TV [7f4739d0]
+https://stream.oromar.tv/hls/oromartv_hi/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="07291eed52b2ab0d8e18e8667928451a6bafa765d39f4bbce7108c26ba36dc89" group-title="Ecuador - General",Oromar TV+ [07291eed]
 https://stream.oromar.tv/hls/camriva/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="35be7081021e3d9360e1d4f483b1064e9da7c04b85e17462ee518dd70780a901" group-title="Ecuador - General",Radio America Estereo Guayaquil [35be7081]
@@ -1165,16 +1213,12 @@ https://dc1644a9jazgj.cloudfront.net/beIN_Sports_Xtra_Espanol.m3u8
 https://bein-esp-xumo.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="28b86585a451421935575ca3b845c2c68d532a1d137e97e15f95cd9016853daa" group-title="Football" x-iptv-recheck="true",CBS Sports Golazo Network [28b86585]
 https://dai.google.com/linear/hls/event/7f3Wv6f7QEKfQna22jHqLQ/master.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="c6cd888ceed6be566297408813d5fbe7b78486ad75c0bbc7ba4f7e2ff5b8a3ba" group-title="Football" x-iptv-recheck="true",ESPN [c6cd888c]
+https://streaming.sattvgo.com.br/ESPN_HD/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="8880022041ee03a5f6f7d17543c5e88c2dd9ca6424534c5389851ac1db5f5a9f" group-title="Football" x-iptv-recheck="true",ESPN 3 [88800220]
 https://streaming.sattvgo.com.br/ESPN3_HD/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="4dd3439134154204356f938df8990228bd35f6dbb2e6753686e9009e68128c72" group-title="Football" x-iptv-recheck="true",ESPN 4 [4dd34391]
 https://streaming.sattvgo.com.br/ESPN4_HD/playlist.m3u8
-#EXTINF:-1 tvg-type="live" tvg-id="c6cd888ceed6be566297408813d5fbe7b78486ad75c0bbc7ba4f7e2ff5b8a3ba" group-title="Football" x-iptv-recheck="true",ESPN [c6cd888c]
-https://streaming.sattvgo.com.br/ESPN_HD/playlist.m3u8
-#EXTINF:-1 tvg-type="live" tvg-id="5cfdc2e4da392d777395219dc3f0214a127f996ae87d235ca55113a4e187d1cd" group-title="Football" x-iptv-recheck="true",FIFA+ (English FAST) [5cfdc2e4]
-https://a62dad94.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWV1X0ZJRkFQbHVzRW5nbGlzaF9ITFM/playlist.m3u8
-#EXTINF:-1 tvg-type="live" tvg-id="fb2605860cbbe6cbf11141d915c532182f5707895c92fd1cdfa16105bd86d8a4" group-title="Football" x-iptv-recheck="true",FIFA+ Women (Samsung UK) [fb260586]
-https://cffda8ff.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/U2Ftc3VuZy1nYl9GSUZBUGx1c3dvbWVuX0hMUw/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="0fa160448d54cd948e6bf8caa34a0cd310f8ef0da590c3bc8ca55e99c023bdcb" group-title="Football" x-iptv-recheck="true",FIFA+ [0fa16044]
 https://d2w9q46ikgrcwx.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-of5cbk3sav3w5/v1/sysdata_s_p_a_fifa_7/samsungheadend_us/latest/main/hls/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="113002c998414f1060bc5b26fac3a7c330b6a89f7dfa1d379bf402e68651885e" group-title="Football" x-iptv-recheck="true",FIFA+ [113002c9]
@@ -1195,6 +1239,10 @@ https://4397879b.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdX
 https://d2w9q46ikgrcwx.cloudfront.net/v1/sysdata_s_p_a_fifa_7/samsungheadend_us/latest/main/hls/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="d692edd111fce07a18ce60f795623a021fd107125bb25555796c93e5e713550b" group-title="Football" x-iptv-recheck="true",FIFA+ [d692edd1]
 https://37b4c228.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWZyX0ZJRkFQbHVzRnJlbmNoX0hMUw/playlist.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="5cfdc2e4da392d777395219dc3f0214a127f996ae87d235ca55113a4e187d1cd" group-title="Football" x-iptv-recheck="true",FIFA+ (English FAST) [5cfdc2e4]
+https://a62dad94.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWV1X0ZJRkFQbHVzRW5nbGlzaF9ITFM/playlist.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="fb2605860cbbe6cbf11141d915c532182f5707895c92fd1cdfa16105bd86d8a4" group-title="Football" x-iptv-recheck="true",FIFA+ Women (Samsung UK) [fb260586]
+https://cffda8ff.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/U2Ftc3VuZy1nYl9GSUZBUGx1c3dvbWVuX0hMUw/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="1cc83336001b68af9a139d7f820eb912016b4c0ce6c7e9f90a164d749622fba7" group-title="Football",Fubo Sports Network [1cc83336]
 https://dnf08l6u6uxnz.cloudfront.net/master.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="dfabbbce1d87a299428c883c5b55ff0c15a216484e99bcd0c08e775942b0ce82" group-title="Football",Fubo Sports Network [dfabbbce]
@@ -1209,10 +1257,10 @@ https://ciner-live.ercdn.net/htspor/htspor.m3u8
 https://d3k8wzt41aflvx.cloudfront.net/INTERTV/Live.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="4b437a3f9873095ce6e20a20e8b70aa9d0aec227e05969ce8b111784c1d95e08" group-title="Football" x-iptv-recheck="true",Jordan Sport [4b437a3f]
 https://jrtv-live.ercdn.net/jordansporthd/jordansporthd.m3u8
-#EXTINF:-1 tvg-type="live" tvg-id="1f20bde3c6c30abc6157969bede82f71321a8d1840c842b51263c103b67f3f0a" group-title="Football",KTV Sport Plus [1f20bde3]
-https://kwtsplta.cdn.mangomolo.com/spl/smil:spl.stream.smil/chunklist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="a234138a13720881507c47291b96fa81abbaae16d20c07298600175984d35ec8" group-title="Football",KTV Sport [a234138a]
 https://kwtspta.cdn.mangomolo.com/sp/smil:sp.stream.smil/chunklist.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="1f20bde3c6c30abc6157969bede82f71321a8d1840c842b51263c103b67f3f0a" group-title="Football",KTV Sport Plus [1f20bde3]
+https://kwtsplta.cdn.mangomolo.com/spl/smil:spl.stream.smil/chunklist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="2757b44360a35916a6509ba9bd1d24c28d76d385e61598520cdb59157812fc13" group-title="Football" x-iptv-recheck="true",L'Equipe [2757b443]
 https://dq37unyetkpcz.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-m04j89j7k5gtp/LEquipe_FR.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="a473fc40570f020281b0ebf7e7f7fde5a2ed72e1634655e72a1a023b17a6f030" group-title="Football" x-iptv-recheck="true",Oman Sports TV [a473fc40]
@@ -1241,12 +1289,12 @@ https://amg17560-fcb-amg17560c1-samsung-gb-9839.playouts.now.amagi.tv/playlist.m
 https://livetr.teleromagna.it/mia/live/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="2dfdb9c79c960858501e382884a0739527d38484c3f44b7d1086f4711dd22863" group-title="Football",TRT 1 [2dfdb9c7]
 https://tv-trt1.medya.trt.com.tr/master.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="4f46a19d9129a5277677a4b2f13e6f74d79934d0e92f6f22729a7d7ff4379b5c" group-title="Football",TRT Spor [4f46a19d]
+https://tv-trtspor1.medya.trt.com.tr/master.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="e28ce300f4ea1117b09704cd4e4dd9fb49dc6b587afb9321d935cb96c6fc9eb3" group-title="Football",TRT Spor (fixed variant) [e28ce300]
 https://tv-trtspor1.medya.trt.com.tr/master_720.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="251a9b1cd561541eade8c8a914d8b50d95d7d9bae6ca59673c79ed9edce2812e" group-title="Football",TRT Spor Yildiz [251a9b1c]
 https://tv-trtspor2.medya.trt.com.tr/master.m3u8
-#EXTINF:-1 tvg-type="live" tvg-id="4f46a19d9129a5277677a4b2f13e6f74d79934d0e92f6f22729a7d7ff4379b5c" group-title="Football",TRT Spor [4f46a19d]
-https://tv-trtspor1.medya.trt.com.tr/master.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="2a1cdba3b9bdaba19ac2552465bb17241153a23a08950f7e80abb64136563d48" group-title="Football",TVR Sport [2a1cdba3]
 https://tvr-sport.lg.mncdn.com/tvrsport/smil:tvrsport.smil/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="3b163a60f83c9eedf91c0b2ebf784233fca326a1b366c29a0ce4c5073b66ef05" group-title="Football",TVR Sport [3b163a60]
@@ -1265,6 +1313,8 @@ https://amg01596-gongnetworks-gong-ono-vh5f2.amagi.tv/1080p-vtt/index.m3u8
 https://static.lefigaro.fr/secom/tnt.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="2b68d7f5be64cfcb216e04cabc54e55d25f21b4cfb15fcd53151f44891a5ca06" group-title="France - General",Sud1ere [2b68d7f5]
 https://edge20.vedge.infomaniak.com/livecast/ik:33dm08/manifest.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="81c8d8416a6012963f9ece0a8f8f3436b6e14064d207975a26eb0ffdf17a2bc3" group-title="France - General",Tebeo TV [81c8d841]
+https://tebeo.streamakaci.tv/tebeo/tebeo-multi/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="21be965a36455f9088b023d3b29fd1c511841bea4ae8fa742a090db3d92a2610" group-title="France - General",TV Alsace [21be965a]
 https://tvs.kasumay.international/hls/radioalsace.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="909e870cb9a4afa9a30bc1020c8b92278cec0719cb3c3e686cd1279288a294ab" group-title="France - General",TV Alsace International [909e870c]
@@ -1275,6 +1325,8 @@ https://live.azenagroup.com/zenith/index.m3u8
 https://49d735318d6b4c30a24a7997ea594e1b.mediatailor.us-west-2.amazonaws.com/v1/master/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-820-FR-SONYONEFAVORIS-LG_FR/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="453493948dfa5bc47d561424636a9e3521930c2ec3a964ba57508a4617ad4274" group-title="France - Music",Air Connect TV [45349394]
 https://tv.airconnectradio.com/live.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="81806fa6fc7649cfec9d01e73f60f6547a4074cc452011a39c4f2c061b9b0e0f" group-title="France - Music",Trace Brazuca [81806fa6]
+https://amg01131-tracetv-amg01131c4-stirr-us-4390.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="0e171f5077ae088547e07c91d56af05d9e5d35572113dcb0993eff2834ffb3aa" group-title="France - Music",Trace Latina [0e171f50]
 https://amg01131-tracetv-tracelatina-glewed-vtnk7.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="824a4f88480068b4be9a38929b3f56175c9fe416b22bad30ec3293071cc98f06" group-title="France - Music",Trace Urban [824a4f88]
@@ -1351,6 +1403,8 @@ https://autentic-autentictravel-1-gb.samsung.wurl.tv/playlist.m3u8
 https://cb0c87cc605942ff9766a4e6744bbadc.mediatailor.us-east-1.amazonaws.com/v1/master/44f73ba4d03e9607dcd9bebdcb8494d86964f1d8/RlaxxTV-eu_AutenticTravel/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="281d23eb26d314ad9ea2deb414b20120189e68821aac23cc239901f23d12b78a" group-title="Germany - General",BR Fernsehen [281d23eb]
 https://mcdn.br.de/br/fs/bfs_nord/hls/de/master.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="80402067cd04acc96700029ba93de0e36397c951a21af694b0462ca0e2624730" group-title="Germany - General",BR Fernsehen [80402067]
+https://mcdn.br.de/br/fs/bfs_sued/hls/de/master.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="61aca5e81b87924fd35ff8c544b06bf8b9b866078985300f7068dd841bcb7088" group-title="Germany - General",EchtJetzt TV [61aca5e8]
 https://bibeltv03.iptv-playoutcenter.de/bibeltv03/bibeltv03.stream_all/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="2e8124afc60d8f667eb72e606f196e5053dae2cf84e2ec162a96c1330d72c2b1" group-title="Germany - General",Erz-TV Stollberg [2e8124af]
@@ -1363,6 +1417,8 @@ https://frankentv.iptv-playoutcenter.de/frankentv/frankentv.stream_1/playlist.m3
 https://mvg-mv.otteravision.com/mvg/mv/mv_1080p.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="cb3af96019daf3ff198bd377d2c08dbc28a0ab1cbfda5785480cd1267d2b3824" group-title="Germany - General",Motorvision [cb3af960]
 https://mvg-mv-xumo.otteravision.com/mvg/mv/mv.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="81f4a6e6afaf42afdbbae6ab13220540c7e910f67eed3a57b3b438a47a7883f8" group-title="Germany - General",n-tv [81f4a6e6]
+https://dash4.antik.sk/live/test_ntv_tizen/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="29cd2821722370a94c16919a526e896e531164001aa72bb15b6df630dd0e3d3a" group-title="Germany - General",NDR Fernsehen [29cd2821]
 https://mcdn.ndr.de/ndr/hls/ndr_fs/ndr_hh/master.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="3b80232cbadc57be035dd352ca086995d11087fef14fb6362f40a358ad77fd91" group-title="Germany - General",NDR Fernsehen [3b80232c]
@@ -1499,6 +1555,8 @@ https://telmaco-cdn.akamaized.net/starcgr/default/index.m3u8
 https://av.hellasnet.tv/rst/trt/main_stream.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="4e4c937c4da767072e8bff0fcf04ea5f7df89bdbe2af49a2ba105ae48c9491b2" group-title="Guadeloupe - General",ETV [4e4c937c]
 https://edge12.vedge.infomaniak.com/livecast/ik:etvgp/manifest.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="8066417600951dc983e61fc6f31c5ba39f91c96e10dc698664e106c614208164" group-title="Guadeloupe - Music",Madras FM TV [80664176]
+https://edge12.vedge.infomaniak.com/livecast/ik:madrasfmtv/manifest.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="54e72e6f38329eddd9b7cdc3468d6818e81dd80e2b5ed79751232e1d9b0c1537" group-title="Guam - Music",Star 101 FM [54e72e6f]
 https://live2.tensila.com/knut-v-1.choice/hls/master.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="2d59428f07dde8e259080078ac7cab160343ae00dda2283580e0c4717bdaa0bd" group-title="Guam - News",ThePOINT [2d59428f]
@@ -1525,6 +1583,8 @@ https://srv1964792.hstgr.cloud/tv/index.m3u8
 https://edge13.vedge.infomaniak.com/livecast/ik:kalactv/chunklist_w280736538.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="70c638a567919869a509c48fc4965af6410657229a55a2499402c39d6dc8fb30" group-title="Guinea - Movies",IBM Soul TV [70c638a5]
 https://playtv4k.live/live/ibmsoultv/index.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="7e40f780ecbfac3ea239c1eabf63768c04bd0dda0a8bc0985581ac3e2e887ff2" group-title="Haiti - General",Radio Tele Full Gospel [7e40f780]
+https://f-tx-edge-87.christianworldmedia.com/EJCFG/mp4:EJCFG/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="0af022a7c47ec599edcdf8b5dfe3980f2f49924d652fe8ee7920b7044729e38c" group-title="Haiti - Music",Radio Tele Hit [0af022a7]
 https://59d39900ebfb8.streamlock.net/RadioTelehit/RadioTelehit/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="544258f32f18ac6cf6478f29275c725261c8c957f106ac53487c976306f90faf" group-title="Haiti - News",Haiti News Channel [544258f3]
@@ -1639,6 +1699,8 @@ https://live.skystream.in/live/drishya5060/index.m3u8
 https://live-bangla.akamaized.net/liveabr/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="03bb64f6565357d5099e5414decb86257b0bdd5bd9159693e7c6a9e95f242d09" group-title="India - Entertainment",Epic Bharat [03bb64f6]
 https://mumt06.tangotv.in/qYyB8fXVEPICTV/index.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="804c39afeb1b58665bbee99056e9314cf6606a36a96d26b515f733047c8ede12" group-title="India - Entertainment",Epic Bharat [804c39af]
+https://fta.ektv.in/live/471/master.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="4b36d1e1dcee4cd70cb28fdfc5cafbfd1ff5aaa2800d9b8939d830159d5c53ed" group-title="India - Entertainment",ETV Plus [4b36d1e1]
 https://d1qqzrxc7kpb0u.cloudfront.net/v1/50e3ae620bd6496cb3ac4294c877c36a/airtTA6RA.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="705eb7b7971247216406a5328e316b1c3417d0db448db2f883aca71e2441a5e7" group-title="India - Entertainment",ETV Plus [705eb7b7]
@@ -1881,6 +1943,8 @@ https://mumt04.tangotv.in/m18aqlK4CVRHEALTH/index.m3u8
 https://mumt01.tangotv.in/O5aw8Zn3CVRSPRITUALOM/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="3ef406cced51b37297f2fe04b9bd07b221b0bb4239be3ea548caa39dc1ee15b6" group-title="India - General",CVR OM Spiritual [3ef406cc]
 https://cdn.pishow.tv/ott/live/957/master.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="8091b087928d7b63f9e9a8400c37a8fdbfe23c64dccdab70c5d3596caca7a821" group-title="India - General",Dangal TV [8091b087]
+https://mumt04.tangotv.in/m18aqlK4DANGAL/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="4132a4ddf3006ce5e437595c03bb0f62900a482e61cb974c2c291f0f9fb010b7" group-title="India - General",Darshan 24 [4132a4dd]
 https://mumt05.tangotv.in/87NeALx2DARSHAN24/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="4986759ea968b6f8c14ccf225246a852466b30613ddab46ddcf7a7b7b21f75e0" group-title="India - General",DD Arun Prabha [4986759e]
@@ -1961,6 +2025,8 @@ https://cdn.pishow.tv/ott/live/1624/master.m3u8
 https://fta.ektv.in/live/382/master.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="44f4fba467ca1ad34eaa80c0be06e33f05b1212e4cf3760ba125c1b1e9b44054" group-title="India - General",Divyavani TV [44f4fba4]
 https://mumbai-edge.smartplaytv.in/Divyavani/index.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="815614c1f232b9533d84ff260d3adf51bf326271ac11a9f831e70a3fc3db1646" group-title="India - General",Dukhnivaran Patiala Live [815614c1]
+https://samitaorigin.tangotv.in/DUKHNIWARAN/SAMITAORIGIN/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="0f7e18f027c720ac67e51130322aa9b2063945b7210bedd8c572f6aad933e7cb" group-title="India - General",ETV Comedy [0f7e18f0]
 https://cc-wie8j8y69d2uy.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-wie8j8y69d2uy/WWBI/Amagi/ETV_Comedy_IN/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="27f42a3441f6322fe0ba02428c3f0481593648be87c5b2f130c8306107a94d8a" group-title="India - General",ETV Life [27f42a34]
@@ -2091,6 +2157,8 @@ https://stream.ottlive.co.in/nkrtv/index.m3u8
 https://livetv.tarangplus.in/otv-origin/live/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="17e516b02db5a2614436f3ce62ff8bcc016dc3f1dca60d2e71915fad43f383a0" group-title="India - General",Odisha TV [17e516b0]
 https://cdn.pishow.tv/ott/live/1600/master.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="80b84b52b817fedee5c163560a832f28a08d6b4ab9775e07dd4356b007eb85d7" group-title="India - General",Odisha TV [80b84b52]
+https://streams.tangotv.in/OTVLIVE24X7/ORIGIN/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="3f6e2895ff34a8de9ee5420c2acd0d7a5fe33e2a200708b84a30eeb513586707" group-title="India - General",OM TV [3f6e2895]
 https://samitaorigin.tangotv.in/OMTV/SAMITAORIGIN/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="166730ec77fe578e9ccd1d73f40e8f01040cf38ab730a3246b6d899691b5e490" group-title="India - General",Padharo SA [166730ec]
@@ -2187,6 +2255,8 @@ https://d2g1vdc6ozl2o8.cloudfront.net/out/v1/0a0dc7d7911b4fddbb4dfc963fdd4b9e/in
 https://fta.ektv.in/live/627/master.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="0dad60d796120ca9de2af9362ece7ae10f34170a241cec58cf9edde3109a45ef" group-title="India - General",Shubhsandesh TV [0dad60d7]
 https://6284rn2xr7xv-hls-live.wmncdn.net/shubhsandeshtv1/live123.stream/index.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="82ee81170d40d548fc359f7e263f86cfee19124067edb38b37c829ef1db036df" group-title="India - General",Shubhsandesh TV [82ee8117]
+https://cdn.pishow.tv/ott/live/457/master.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="04646530a51f2d8cf133ba079c5f21462c8ae725724f3f11870ee696bfa361be" group-title="India - General",Sindh TV [04646530]
 https://samitaorigin.tangotv.in/SINDHTV/SAMITAORIGIN/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="315d766f529c5d65dc113bdf87a3ca185afe8dac74d75d4743ed099ae62797ba" group-title="India - General",Subhavaartha TV [315d766f]
@@ -2243,6 +2313,8 @@ https://b-tr1.planetcast.in/asianet/master.m3u8
 https://d2de7cj2i2iwkc.cloudfront.net/asianet/master.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="463437fe7538ba9663bcc1b15faf6e015766e021a0a1f0215cfc37378dbe0950" group-title="India - Movies",Asianet Movies [463437fe]
 https://da86m1sqpm3o0.cloudfront.net/28072023/smil:asianetmovies.smil/chunklist_b1928000.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="7f84e90a3782060e53fb285047f8f4474127d9c915de573e185d16fc5b7049c3" group-title="India - Movies",B4U Bhojpuri [7f84e90a]
+https://mumt05.tangotv.in/87NeALx2B4UBHOJPURI/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="5b0e33d332d73f572f6ea3f5919ca544bb95d621c1980bc17d3134fef18bb380" group-title="India - Movies",B4U Kadak [5b0e33d3]
 https://cdn.pishow.tv/ott/live/227/master.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="2875be1ead20768352d30c514a587123c9051b9ab0d51a995679837c5e875c1a" group-title="India - Movies",B4U Movies [2875be1e]
@@ -2367,6 +2439,8 @@ https://mumt04.tangotv.in/m18aqlK4INSYNC/index.m3u8
 https://mumbai-edge.smartplaytv.in/MastiMusic/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="0c8026431e1f9935451d77f27461a6054a5ea911e01b49e92f4a8af192d1cc15" group-title="India - Music",Music India [0c802643]
 https://streams.tangotv.in/MUSICINDIA/ORIGIN/index.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="7fb73e0940b850beb8c7cb08cfd09831b71e413be52586e17b18c6cd905f7101" group-title="India - Music",NH BollyRaga [7fb73e09]
+https://cc-up9j649x4thrj.akamaized.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-up9j649x4thrj/f935ee75-bf1b-4bf6-a30c-1f096a0083c5/0.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="164d6c3997dbea62c347b340e8ee629295f68482962ae424696abe74d4c24577" group-title="India - Music",Peppers TV [164d6c39]
 https://mumt07.tangotv.in/zHjX9OFlPEPPERS/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="0dae26f81b60e1c188a0bdb48130eb7cf6f1149a95afba3729e1e95231c9757c" group-title="India - Music",PTC Chakde [0dae26f8]
@@ -2603,6 +2677,8 @@ https://yuppmedtaorire.akamaized.net/v1/master/a0d007312bfd99c47f76b77ae26b1ccda
 https://d1msejlow1t3l4.cloudfront.net/fta/jantantratv/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="25f4a9c6f20589c0dc2eff19c747c4ac93ca3057bc5a3f78b18bbef23486a01c" group-title="India - News",K News India [25f4a9c6]
 https://mumt07.tangotv.in/zHjX9OFlKNEWSINDIA/index.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="80991cc8605b7fe6af6676ad22e7bd62f96ffa6341ad8277de00dfad31f2052e" group-title="India - News",Kairali News [80991cc8]
+https://cdn.pishow.tv/ott/live/1469/master.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="21c22d1579f45f62c769cef7dd7bf3a136bb4029fc5ea1d8ef5918b7f728e909" group-title="India - News",Kalinga TV [21c22d15]
 https://d1msejlow1t3l4.cloudfront.net/fta/kalingatv/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="304df240cbca743420158f8cf6c2612175c6792581c40e7eb84625008848e10d" group-title="India - News",Kalinga TV [304df240]
@@ -2637,6 +2713,8 @@ https://samitaorigin.tangotv.in/KOLKATATV/SAMITAORIGIN/index.m3u8
 https://tvsen6.aynaott.com/kolkatatv/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="497a3cc75012e26f19225efb623a8f9ca6e6b7bdd7fb0eaeb29f57ed068aef54" group-title="India - News",Kolkata TV [497a3cc7]
 https://vglivessai.akamaized.net/sg/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/d4017753-7155-4cee-8755-10f1b3eb6d77/index.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="8129df618d38f467a549280da23cb89d9b64092661cf44bafb0f80df3e24d82e" group-title="India - News",Kolkata TV [8129df61]
+https://cdn.ottlive.co.in/kolkatatv/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="2ed1acb89977b8921a8889cfaa39f7a5ac1692e670510dda3f76f59dab5a1a83" group-title="India - News",Live Times [2ed1acb8]
 https://stream.ottlive.co.in/livetimetv/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="352b3b515a7332de3c7eff360dff99c960ac832f5f75b6a2e370b447ae1c2be4" group-title="India - News",Living India News [352b3b51]
@@ -2645,6 +2723,8 @@ https://livingindia.ottlive.co.in/livingindia/index.m3u8
 https://livingindiaottlive.akamaized.net/livingindia/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="6bb07abffa8f8a1aeb72a60105e181faa01de5ce958240a65445cd7308165548" group-title="India - News",Madhimugam TV [6bb07abf]
 https://cdn.pishow.tv/ott/live/1476/master.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="838cfa88b1c69a353b26127489384578876ac981783e4cb08fad7daddbd0681b" group-title="India - News",Madhimugam TV [838cfa88]
+https://fta.ektv.in/live/711/master.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="38e291d198243133556facd8d5e8edb15c83b52e2aaf74705e06f5fe5faf38cc" group-title="India - News",Mahaa News [38e291d1]
 https://fta.ektv.in/live/689/master.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="2e1e1f50633982ff7d53ca47a91cc67ba16e0851574e76b8baec2b838accf68b" group-title="India - News",Malai Murasu TV [2e1e1f50]
@@ -2745,6 +2825,10 @@ https://samitaorigin.tangotv.in/NEWSINDIA24X7/SAMITAORIGIN/index.m3u8
 https://cdn.pishow.tv/ott/live/10003/master.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="08d07b821632d259172a0ea48d21a1a59f889d4a2fb6bd0b699a6b9b4225a013" group-title="India - News",News Nation [08d07b82]
 https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/6cd2f649739a45ca9de1daf81cc7d0f2/index.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="7f35d063c229789d063db67788576663c122e9e58bb16a2f6a0678729a841d50" group-title="India - News",News Nation [7f35d063]
+https://streams.tangotv.in/NEWSNATION/ORIGIN/index.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="817ab6729240dffd7a9bca256370fcfeb5df75b3d5934bb3cd3483ce8be8746f" group-title="India - News",News Nation [817ab672]
+https://nn-nextg.originein.in/nntv/national/master_nnna_nextg.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="0ecc88ae0a066c9dc47b7430e6d73d7de237c145ea418f4de76b376cf3db1db1" group-title="India - News",News Only [0ecc88ae]
 https://newsonly.kableone.com/newsonly/master.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="1da239dfc10808e9d2fcdb999c2fb32f2b8bc69765eb703fc351217b110919ad" group-title="India - News",News State Maharashtra Goa [1da239df]
@@ -2757,6 +2841,8 @@ https://n18syndication.akamaized.net/bpk-tv/News18_Bangla_NW18_MOB/output01/mast
 https://n18syndication.akamaized.net/bpk-tv/News18_JKLH_NW18_MOB/output01/master.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="499299647cd63342eb638e95e945a139430f0697660517dd5abf7811ea3bc3d1" group-title="India - News",News18 Kerala [49929964]
 https://n18syndication.akamaized.net/bpk-tv/News18_Kerala_NW18_MOB/output01/master.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="7eb730d1d7fa8700872abb69f687668176a3f1b58a3ee476e89f50d50e6638b2" group-title="India - News",News18 Madhya Pradesh/Chhattisgarh [7eb730d1]
+https://n18syndication.akamaized.net/bpk-tv/News18_MP_Chhattisgarh_NW18_MOB/output01/master.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="79a59ee87a0a103142a79e2cc69b0a57a0e222a01f0d38235d741a5ebcbc8824" group-title="India - News",News18 Marathi [79a59ee8]
 https://n18syndication.akamaized.net/bpk-tv/News18_Lokmat_NW18_MOB/output01/master.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="52d0b391adeb74591a10e6bce394cc19a15a3768a021a097fcf95f8f3125dcec" group-title="India - News",News18 Punjab/Haryana/Himachal [52d0b391]
@@ -2785,6 +2871,8 @@ https://cdn.pishow.tv/ott/live/1049/master.m3u8
 https://samitaorigin.tangotv.in/NEWSXWORLD/SAMITAORIGIN/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="1401292938ec6abca64eef86c4de1acffeaed62a55b08f81f1b7ffe02de60e21" group-title="India - News",NK TV 24x7 [14012929]
 https://stream.ottlive.co.in/nktv/index.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="7e425274b02cdaf657ffc7f1b016d8ef67291a327c5980996881222e0cd81bc8" group-title="India - News",NK TV 24x7 [7e425274]
+https://mumt05.tangotv.in/87NeALx2NKTVPLUS/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="60aba3061386c911df2697a157d764332c1f3056f99b33611bd8188b21763115" group-title="India - News",Non Stop Bharat [60aba306]
 https://samitaorigin.tangotv.in/CHAUKASTV/SAMITAORIGIN/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="73c8511b7782b61f5b2eecbaaf45b392c7c305e7bfc71db1b3ca14fb9df29c6d" group-title="India - News",Northeast Live [73c8511b]
@@ -2889,6 +2977,8 @@ https://streams.tangotv.in/SUDARSHANNEWS/ORIGIN/index.m3u8
 https://d1msejlow1t3l4.cloudfront.net/fta/suryasamachar/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="3fd4e3614fadf2fbd15d76316168f5b23915be042f1c53764083404e139a9823" group-title="India - News",Suvarna News [3fd4e361]
 https://cdn.pishow.tv/ott/live/445/master.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="7eeb6a68c243d21aa974ce473e7bc6d4649408d94e89aa80cf676e182173cedb" group-title="India - News",Suvarna News [7eeb6a68]
+https://streams.tangotv.in/SUVARNANEWS/ORIGIN/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="709ca0d0bee86519101601b037659952d3fb9944a39cbf1f984778e79f3cd78f" group-title="India - News",Swadesh News [709ca0d0]
 https://cdn.pishow.tv/ott/live/465/master.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="66a5dc350973fafb5a29951ca742d11147ff030e22114b64c85ea9f40c9c34c8" group-title="India - News",Swaraj Express SMBC [66a5dc35]
@@ -2919,6 +3009,8 @@ https://live1.ottlive.co.in/topnewsmarathi/topnewsmarathi/index.m3u8
 https://live.wrencdn.in/wrencdn/hls/tv13_web/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="35c3a15a0e703b11edda49bfc5cd1e627346af7d0606ada13dad60a2a92054cb" group-title="India - News",TV27 News [35c3a15a]
 https://stream.ottlive.co.in/tv27/index.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="81f0f3ebcbc61b8a6cfb33660aafc30303faef0660aef256a9ce9ba5caa60774" group-title="India - News",TV5 Kannada [81f0f3eb]
+https://cdn.pishow.tv/ott/live/1526/master.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="265d8c61ca8fb7024ca043f9951414bcf93e26314625362311bf18bcb0d1701a" group-title="India - News",TV5 News [265d8c61]
 https://mumbai-edge.smartplaytv.in/TV5Telugu/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="60a5cce6055aa8f44c20a00b0e5c8c5182b3a6e99e1db06cf9d2445244df4a24" group-title="India - News",TV5 News [60a5cce6]
@@ -2935,6 +3027,8 @@ https://dyjmyiv3bp2ez.cloudfront.net/pub-iotv9hinjzgtpe/liveabr/playlist.m3u8
 https://amg01106-amg01106c2-amgplt0747.playout.now3.amagi.tv/amg01106c2/hls.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="2c47c701f8a9ef9677f4a268c3b03acdf80160b92d10bdba370730cece8cc6c5" group-title="India - News",TV9 Gujarati [2c47c701]
 https://fta.ektv.in/live/652/master.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="839412ac7c2a1fb4bb11030fac13879135e035dda17bc3d90e7a78430bcc50f4" group-title="India - News",TV9 Gujarati [839412ac]
+https://amg01106-amg01106c6-amgplt0747.playout.now3.amagi.tv/amg01106c6/hls.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="0410d7c37708be49639b6154f172e0f2a8e0d94d08ad88644fbbfd2898948723" group-title="India - News",TV9 Kannada [0410d7c3]
 https://amg01106-amg01106c5-amgplt0747.playout.now3.amagi.tv/amg01106c5/hls.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="30d572e08b853ab657b5d2680f67200b155371dc8e22e846298189412b79a868" group-title="India - News",TV9 Kannada [30d572e0]
@@ -3019,6 +3113,8 @@ https://5bf7b725107e5.streamlock.net/abtv/abtv/playlist.m3u8
 https://5bf7b725107e5.streamlock.net/bmstv/bmstv/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="33da22b669d7768afb6ed709839293680d53e15f0d3be4d2b19812ba6230d421" group-title="Indonesia - General",Bungo TV [33da22b6]
 https://5bf7b725107e5.streamlock.net/bungotv/bungotv/playlist.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="7e4b58ebd5244fae316f8fab8f365433a9a6c07f09ed6b5a3de813a8acc9d54b" group-title="Indonesia - General",Caruban TV [7e4b58eb]
+https://stream.carubantv.id/hls/0/stream.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="21080d2c05b10c03ebd26c649c7e3d6978e9de429964d1df0e7578a44ea9da43" group-title="Indonesia - General",DAAI TV [21080d2c]
 https://pull.daaiplus.com/live-DAAIPLUS/live-DAAIPLUS_HD.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="4fedd1af9fd6144be559061899ffbe661b730ed5303981c82cbdd0c5c945d5f5" group-title="Indonesia - General",Dens Food Channel [4fedd1af]
@@ -3089,7 +3185,7 @@ https://arkhls.wns.live/hls/stream.m3u8
 https://me2hls.wns.live/hls/stream.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="fdb9fd65de7ab8350b99eb056ef6ece5ea2bf0818a770161dfe376810b87a8c4" group-title="Iran - All",Arvan TV [fdb9fd65]
 https://arvhls.wns.live/hls/stream.m3u8
-#EXTINF:-1 tvg-type="live" tvg-id="556ce4c1d459750b2eb4b85a214d92be6ea8fcd7064cfd27c786992034c9f392" group-title="Iran - All",AVA Family [556ce4c1]
+#EXTINF:-1 tvg-type="live" tvg-id="556ce4c1d459750b2eb4b85a214d92be6ea8fcd7064cfd27c786992034c9f392" group-title="Iran - All" x-iptv-recheck="true",AVA Family [556ce4c1]
 https://familyhls.avatv.live/hls/stream.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="03ca652a1ae0a675e050fe20e4eb8c876711a5827f7d4b1397803d4a1cf59482" group-title="Iran - All",AVA Series [03ca652a]
 https://avaserieshls.wns.live/hls/stream.m3u8
@@ -3301,7 +3397,7 @@ https://live-aburayhan1103.telewebion.ir/ek/ilam/live/576p/index.m3u8
 https://ncdn.telewebion.ir/ilam/live/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="8b49480e3639f3b669927032641485b3eaa8fe97d3088753e42975830022f6c4" group-title="Iran - IRIB",Iran Press [8b49480e]
 https://ip2stream.iranpress.com/hls/ip2.m3u8
-#EXTINF:-1 tvg-type="live" tvg-id="3edaf21f8e49a1cf1a7636a359e031310b747b8d29816218f8fa14180e88701f" group-title="Iran - IRIB",IRIB 1 [3edaf21f]
+#EXTINF:-1 tvg-type="live" tvg-id="3edaf21f8e49a1cf1a7636a359e031310b747b8d29816218f8fa14180e88701f" group-title="Iran - IRIB" x-iptv-recheck="true",IRIB 1 [3edaf21f]
 https://ncdn.telewebion.ir/tv1/live/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="77a2ffe1149148068f20364b3137fe78b64aaa1bb1b2125228d7197f009ed7a0" group-title="Iran - IRIB",IRIB 1 [77a2ffe1]
 https://live-aburayhan1108.telewebion.ir/ek/tv1/live/1080p/index.m3u8
@@ -3483,7 +3579,7 @@ https://bozztv.com/1gbw5/tintv2/tintv2/playlist.m3u8
 https://nl.livekadeh.com/hls2/alwilayah_tv.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="a45fe64f86765ec8f0da6b0cee7782fa04b994c70ab102d9f49c4e227720209d" group-title="Iran - Other",Al-Mahdi TV [a45fe64f]
 https://iptv.almahditv.com/almahditv/playlist.m3u8
-#EXTINF:-1 tvg-type="live" tvg-id="f392c4b631d84758bb1c4f93f1a9ab286908eec5d84383ad5a1d2b79e3c47547" group-title="Iran - Other",Asil TV [f392c4b6]
+#EXTINF:-1 tvg-type="live" tvg-id="f392c4b631d84758bb1c4f93f1a9ab286908eec5d84383ad5a1d2b79e3c47547" group-title="Iran - Other" x-iptv-recheck="true",Asil TV [f392c4b6]
 https://live.asil.tv/asiltv/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="4e0a5947fc00a12ea4d1ad2ee21d4891242e168e589aae0df912f127b32be4ee" group-title="Iran - Other" x-iptv-recheck="true",Assirat TV [4e0a5947]
 https://softverse.b-cdn.net/Assirat/assiratobs/playlist.m3u8
@@ -3797,6 +3893,8 @@ https://d3k8wzt41aflvx.cloudfront.net/RAIUSA/Live.m3u8
 https://d3k8wzt41aflvx.cloudfront.net/RAISA/Live.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="67d8b7b66b4857a2f9db3e88dc324011550435239806a7236f419fa3df78b0f9" group-title="Italy - General",RDS Social TV [67d8b7b6]
 https://stream.rdstv.radio/out/v1/ec85f72b87f04555aa41d616d5be41dc/index.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="82f67e5d38170b8e9966e955220398115a65262a691ee83c7a3e2ee54390d27a" group-title="Italy - General",RDS Social TV [82f67e5d]
+https://stream.rdstv.radio/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="06f1c74e36304fdcc3a1b99f7de57901c725d31bd057424c9b7701d2810bba4b" group-title="Italy - General",ReggioTV [06f1c74e]
 https://cdn10.streamshow.it/cloud-reggiotv/reggiotv/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="1e376a6c53d4abce44d67a44fadaa2d93edcf308edac7e1cb15de0458df003b0" group-title="Italy - General",Rei TV [1e376a6c]
@@ -3811,6 +3909,10 @@ https://stream10.xdevel.com/video0s977363-1901/stream/playlist_dvr.m3u8
 https://stream.rossinitv.it/memfs/3bca4ad7-adfc-4610-ac0e-e826743ddc57.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="1de8dc5bd2fb1d1af992a5e3b30cc4c1d9c9ae31c0aa8332c6ad89e00e6f1983" group-title="Italy - General",RTC Quarta Rete [1de8dc5b]
 https://msh0232.stream.seeweb.it/live/stream00.sdp/playlist.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="82bda4d95a457b1928160121a21968d1e24574873c891680e8d3a1cef3b635e3" group-title="Italy - General",RTC Telecalabria [82bda4d9]
+https://w1.mediastreaming.it/calabriachannel/livestream/playlist.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="821291eea327dbcfd916e63293f7d08508e83a4ddd3c6baa95a1296e0d1b374e" group-title="Italy - General",RTV38 [821291ee]
+https://845d8509d2cb4f249dd0b2ae5755b6c2.msvdn.net/rtv38/rtv38_live_main/mainabr/rtv38_live_main/main_576/chunks_dvr.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="2bf1292397ece4f37364d8913fbe1c4a18ff1c2c8dae10ab017a857482f023a2" group-title="Italy - General",Teatro TV [2bf12923]
 https://teatrotv.iostream.it/teatrotv.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="1be8234816cdd16c3da6e8560dcc5b0a11cdb81a2354c9e936beda5ba5bb300b" group-title="Italy - General",Tele Liguria Sud [1be82348]
@@ -3991,6 +4093,8 @@ https://stream-live.lrt.lt/opus/master.m3u8
 https://stream-live.lrt.lt/radijas/master.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="20df63754335440cf55f745c180b40616c8eeb87654e5e3de5b312a46d4be9d4" group-title="Luxembourg - General",Luxembourg Global Radio TV [20df6375]
 https://stream.globalradio.lu/lgr/index.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="7e7be654520fa9f17132c956a97683dd53cc8026d521d74d3ea899eb79ac573c" group-title="Luxembourg - General",MierschTV [7e7be654]
+https://streamer20.multimedia.blue/Post/MerschTV_IPTV/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="5bcb253db40e25779d5a755f848d5089cea5765941eb41c7aac9012e64c906c7" group-title="Luxembourg - General",RTL Zwee [5bcb253d]
 https://live-edge.rtl.lu/channel2/smil:channel2/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="ebc74f476e249d24102d2bdc87f4b0f9b5ced11fc8e95913401d659fa0beff14" group-title="Malawi - Sports",Mpira TV [ebc74f47]
@@ -4153,6 +4257,8 @@ https://dash3.antik.sk/live/test_docubox_medium_atk/playlist.m3u8
 https://amg00861-amg00861c7-firetv-us-4725.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="fb2a088c2a8fc683133a308904904896f25f9e6b87aa55a87a69bfc63542d73f" group-title="Netherlands - Documentary",INWILD [fb2a088c]
 https://amg00861-amg00861c7-stirr-us-8227.playouts.now.amagi.tv/playlist.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="7ff47c777b054496a33102d3fe4a6e8de34270099fa44ef2cbfe5f32f34d014c" group-title="Netherlands - General",1Twente TV [7ff47c77]
+https://ms7.mx-cd.net/dtv-11/198-989148/1Twente_TV.smil/chunklist_w954512639_b4292608_slNLD.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="090d5073b241a76a31983906d8928a3c663d4551330b784e84a6641ad36e3cee" group-title="Netherlands - General",Altena TV [090d5073]
 https://dnx1f4sl30ba2.cloudfront.net/nlpo/clr-nlpo/altenatv/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="172a3c7af4dbeed802c815efc0e13d6343bd8ad919961d180a2501358f79d1ed" group-title="Netherlands - General",BR6 TV [172a3c7a]
@@ -4321,6 +4427,8 @@ https://tc1-atunwadigital.streamguys1.com/silverbird/silverbirdtv/playlist.m3u8
 https://stream.intchoson.com/kctv/main_stream.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="5bd1a119ddfa2980c24f49609f48a876cfd8deaebc2b6489fc883752ad8f5862" group-title="North Korea - General",Korean Central Television [5bd1a119]
 https://stream.intchoson.com/kctv/index.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="7e630e1e068088eb4c57c89b48d21b09d856028f827648a60e34de696789ca84" group-title="North Korea - General",Ryongnamsan Television [7e630e1e]
+https://live.koryocdn.org/ryongnamsan/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="1cd9f8587dcec21f2493f84049a8ff77569e29ff06d96b45627911e2b93f91b5" group-title="North Macedonia - General",Kanal 5 [1cd9f858]
 https://teve.mk/tvstanici/2/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="59102defa3b0dc4085f6cc82b4a87c67bd1c2ca5c6fa6563eccbbe7204af7abd" group-title="North Macedonia - General",Kanal 8 [59102def]
@@ -4475,6 +4583,8 @@ https://live-evg8.tv360.bitel.com.pe/bitel/tvempresaSRT/playlist.m3u8
 https://live-evg11.tv360.bitel.com.pe/bitel/tevesurSRT/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="5bcf09861cef014aebeb2a3fbe626a424577ca8a76261a68a25cb018334d16ed" group-title="Peru - General",Trivu [5bcf0986]
 https://stream2.trivutv.com/memfs/1bc8358a-665e-4bc1-a580-e4fcb54b5103.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="82a3de41146777a99cefa3e42fc8579ed8e970ef11efceecbc79c5503583ea88" group-title="Peru - General",TV Norte Chiclayo [82a3de41]
+https://live-evg5.tv360.bitel.com.pe/bitel/tvnorte/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="5edb9a1972786c1535e088371e1077f51a46de031f7d353ac71f7b7869f5874b" group-title="Peru - General",Unicentro TV [5edb9a19]
 https://live-evg11.tv360.bitel.com.pe/bitel/unicentroSRT/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="51db3d6e4731e07b1e949823fd4f6865d721e9cdbce589231bbc022d5f689224" group-title="Peru - General",Uranio TV [51db3d6e]
@@ -4601,6 +4711,8 @@ https://w2.manasat.com/iglesia-online/smil:iglesia-online.smil/playlist.m3u8
 https://pull-live-156-1.global.ssl.fastly.net/pc5865dc25400thmb-ea6bf03b14fa318f7133/smil:pc1-jhrgyuoqe5865db-68tkgb14fa318f7133f03.smil/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="7a619a3104aff2844ba29bde92d6d2ea6736d84649c054a08e6f991a0d515cb8" group-title="Portugal - General",Radio Sines [7a619a31]
 https://load-balancer.azotosolutions.com/cdnedge19/smil:live19.smil/playlist.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="8068dfa80fed3353d88c246cec444f4c8b293fb1ceaa70d0c452c5497318aa5d" group-title="Portugal - General",TV Mana Brasil [8068dfa8]
+https://w1.manasat.com/tvmana-brasil/smil:tvmana-brasil.smil/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="d48cf1b1aadf1d1d0959f72e6d2fbf80677af6e03c4e9b1709a7ca3575fd3c35" group-title="Portugal - General",TV Mana English [d48cf1b1]
 https://w1.manasat.com/tvmana-english/smil:tvmana-english.smil/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="712e9272e0b557b392ba6ea4eb0a513c5f98175d3caca51d87ccdbc628544740" group-title="Portugal - General",TV Mana Espanhol [712e9272]
@@ -4621,6 +4733,8 @@ https://github.com/thomraider12/canaistvpt/raw/main/m3u8s/cnnpt.m3u8
 https://amg01074-fueltv-amg01074c1-stirr-us-4214.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="9b31f8475457c227a0609dacd90641a37cff82948299af988a96d23e9c408af8" group-title="Portugal - Sports",FUEL TV [9b31f847]
 https://amg01074-fueltv-amg01074c1-firetv-us-3150.playouts.now.amagi.tv/playlist.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="80cb1ee5a73b46cde0fbab452f6959093e19a3e7752ffe9f2b93a6f5b09f93ff" group-title="Puerto Rico - General",Boricua TV [80cb1ee5]
+https://2-fss-2.streamhoster.com/pl_138/amlst:201284-1347630/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="6133ae6cca93dc3c4754b5c6ef4b142279bfab66693c87d0b6eaf82136c19cd8" group-title="Puerto Rico - General",Candelita TV [6133ae6c]
 https://6110f70ea8d0e.streamlock.net/1689/1689/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="d25c308e84ff316b81cea4f69e3c58de5c7339458ff2c12694ce13b36252c62c" group-title="Puerto Rico - General",DeFiance Media [d25c308e]
@@ -4663,6 +4777,8 @@ https://live-hls-web-aja2-gcp.thehlive.com/AJA2/index.m3u8
 https://live-hls-apps-ajm-v3-fa.getaj.net/AJM/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="64461d8a8937986693b8352da2d12c107437e59b26aea52b695f95a40260fdef" group-title="Qatar - News",Al Jazeera Mubasher 24 [64461d8a]
 https://live-hls-apps-ajm24-fa.getaj.net/AJM24/index.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="8065e18064bcb9616020f4b048a12e5a5ec56797a9a8c61641f6cc4dd3baf363" group-title="Qatar - News",Al Jazeera Mubasher 24 [8065e180]
+https://live-hls-web-ajm24-fa.thehlive.com/AJM24/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="3ee13a1efe6ef7c632bf21785ac70cf5a9a94193207d1d655ac88e74ad384c94" group-title="Qatar - News",Al Jazeera Mubasher Broadcast 2 [3ee13a1e]
 https://live-hls-apps-ajm2-fa.getaj.net/AJM2/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="5344e6472a46f8296a7c2687e03b82ef84db33ce2500eff156ee80e0103769ee" group-title="Qatar - News",Al Jazeera Mubasher Broadcast 2 [5344e647]
@@ -4679,12 +4795,16 @@ https://live77cdn2.antenaplay.ro/live2_mireasadoi/live2_mireasadoi.m3u8
 https://twitch.n4ri.xyz/albacarolinatv/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="1c642d14ac337134750979b9b7e9e1f9413c01539dcb36550f1a28eacbd4c1cd" group-title="Romania - General",Aleph Business [1c642d14]
 https://streamw.m.ro/Aleph/ngrp:Alephbiz.stream_all/playlist.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="830dba89658062618161515d7b4f90e4a099aa371b3dbeb81824c0d786dea8e7" group-title="Romania - General",Angelus TV [830dba89]
+https://video.angelustv.ro/hls/angelustv.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="3ea3b8430bf864f6abd6c285963cde143fee02beef986fcb500ed96ae798f612" group-title="Romania - General",Antena Monden [3ea3b843]
 https://stream1.antenaplay.ro/live/AntenaMonden/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="36b8ffa0f3f766536201961fb146752837e8988904938bcf11edcc71eaa60c94" group-title="Romania - General",Ardeal TV [36b8ffa0]
 https://kick.n4ri.xyz/ardealtv/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="127a1fe05a04ba07237f8116c2bfc53690c8edbc9472bc83f229cf4a442c29f2" group-title="Romania - General",AS TV [127a1fe0]
 https://s2.netstreaming.eu/astv.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="7fa5e7863ed663dca4aa0367cd1d03cfb5fd6c44da3377a1984864dc70e2d32f" group-title="Romania - General",Bihor TV [7fa5e786]
+https://bihor-tv.ro/hls/bihortv.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="38f8b311799b599a4887e362a6003c5fba98a9b6597936d4636b0c86b7eb87a3" group-title="Romania - General",Bucovina TV [38f8b311]
 https://www.bucovinatv.ro/proxy/video/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="4e0ef81a24083e4995487810e38b76d27d9873eb6263e5953f4ceeddcccc1b01" group-title="Romania - General",Chefi.ro [4e0ef81a]
@@ -4841,6 +4961,10 @@ https://zabava-htlive.cdn.ngenix.net/hls/CH_TNT4/variant.m3u8
 https://zabava-htlive.cdn.ngenix.net/hls/CH_TV3/variant.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="4f0845fd1842583d699b3853c0bb2f71a68091038a38b11bd2101bfe29871c8c" group-title="Russia - General",3ABN Russia [4f0845fd]
 https://hls.tv.3angels.ru/stream.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="8350d98aca676a1cfbc241376300a9b973715b7556d5a49a0fe3258b7f930636" group-title="Russia - General",3ABN Russia [8350d98a]
+https://3abn.bozztv.com/3abn2/Rus_live/smil:Rus_live.smil/playlist.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="82df8379237200acbaaa34674428ff3f7544661cdc370b7c7e0bd980854de420" group-title="Russia - General",86 [82df8379]
+https://sitv.ru/hls/s86.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="5c6e0f81cf5381bef4ab49059d66c2aeef49021df230521502cab8795f7df426" group-title="Russia - General",Afontovo [5c6e0f81]
 https://stream.afontovo.ru/hd.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="5bf055a1e371cac607b78a7ec93173178cacf6ec1c3233ed88a18e92ef9896a5" group-title="Russia - General",ANTENNA 70s Movies [5bf055a1]
@@ -4889,6 +5013,8 @@ https://zabava-htlive.cdn.ngenix.net/hls/CH_MIR_7/variant.m3u8
 https://zabava-htlive.cdn.ngenix.net/hls/CH_MIR/variant.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="7262ae6d87f28d7a47f80b811af76abc501526fc40b0683171f7cf84501edb40" group-title="Russia - General",Moskva. Doveriye [7262ae6d]
 https://stream.smotrim.ru/hls2/doverie/playlist_3.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="7fb2438adca5e465b2d0de77fe480b346d7a7a7d727845a44895925eb71b0c0b" group-title="Russia - General",Nasha Tema [7fb2438a]
+https://fonbet.mediacdn.ru/live/nashatema/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="57de22b8632fdb1fa8388d4024b331015fbad2279be48fba82cc2c8606022f4c" group-title="Russia - General",Nika TV [57de22b8]
 https://live-nikatv.cdnvideo.ru/nikatv/nikatv.sdp/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="20c54394849ce3da4972bd88287a82b9c9cc81c98701ac96acd360f2959b4f38" group-title="Russia - General",NTK 21 [20c54394]
@@ -4997,10 +5123,20 @@ https://live-gtrk.smotrim.ru/vgtrk/kirov/russia1-hd/index.m3u8
 https://live-gtrk.smotrim.ru/vgtrk/saratov/russia1-hd/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="79bfc05dfd69d8dcfda2afc5afa6f48202b1b9f1a99d46641e50e3cb66a60bb1" group-title="Russia - General",Russia-1 [79bfc05d]
 https://live-gtrk.smotrim.ru/vgtrk/salehad/russia1-sd/index.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="7f83638790c16065ac712042cb03cfacf5dbfeeeb58bf161945bca283e98461f" group-title="Russia - General",Russia-1 [7f836387]
+https://live-gtrk.smotrim.ru/vgtrk/anadyr/russia1-sd/index.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="805657cc0f2aff4d7d859602898b31ec757788f9dbe652b9e8b366a4e260b528" group-title="Russia - General",Russia-1 [805657cc]
+https://live-gtrk.smotrim.ru/vgtrk/maykop/russia1-hd/index.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="821f8d8681bfe0526183dfc830f4b85bdaf4e550dca740e502611fc27e28e053" group-title="Russia - General",Russia-1 [821f8d86]
+https://live-gtrk.smotrim.ru/vgtrk/spb/russia1-hd/index.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="8221460682c03ec37131017488f65bc1610e1b9a6d854ecb4b72a114428efbe2" group-title="Russia - General",Russia-1 [82214606]
+https://live-gtrk.smotrim.ru/vgtrk/sochi/russia1-sd/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="227f436f5589921abcdf84d5d47ca1c3a51dec37a06bfcab63d420f3408448e0" group-title="Russia - General",Russia-K [227f436f]
 https://live-gtrk.smotrim.ru/vgtrk/7/kultura-hd/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="5f15974d83e5cdc286daf0a0252b7692778f5b6bc55f0275b994c328eaa89926" group-title="Russia - General",Russia-K [5f15974d]
 https://zabava-htlive.cdn.ngenix.net/hls/CH_RUSSIAK/variant.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="7ef392df5552eed9533d46beb6d1b218db110b4be8bfe5f218660306300a4c43" group-title="Russia - General",Russia-K [7ef392df]
+https://live-gtrk.smotrim.ru/vgtrk/4/kultura-hd/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="72e5c506c6bb7084cdd50c54e6848f5340b4d77c29fecab165ae1d87eb5c16a3" group-title="Russia - General",Samara 24 [72e5c506]
 https://live-gtrk.smotrim.ru/vgtrk/samara/samara24-hd/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="0552f59c01befa782e651079383ad75432b4ea0c365f512265e0d073f1aeb1ff" group-title="Russia - General",Sankt-Peterburg [0552f59c]
@@ -5027,8 +5163,12 @@ https://zabava-htlive.cdn.ngenix.net/hls/CH_STSLOVE/variant.m3u8
 https://live-tvkrasnodar.cdnvideo.ru/tvkrasnodar/tvkrasnodar.sdp/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="695c5f3b2756df45f39646a0452257881dbe95de5d6c775bea2c5b8d7890e58f" group-title="Russia - General",TNV-Tatarstan [695c5f3b]
 https://user91229.clients-cdnnow.ru/hls/user91229_1.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="7ec031a82ce4834571d7d21512fe1b975aac32e20feb6a406b755d391c431995" group-title="Russia - General",TV BRICS Russian [7ec031a8]
+https://rusbrics.mediacdn.ru/cdn/brics/russian/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="67b1b023662249737eda054b35ff1e0d47fd6d11e99b46f7bd7884b49943ee09" group-title="Russia - General",TV Centr [67b1b023]
 https://zabava-htlive.cdn.ngenix.net/hls/CH_TVC/variant.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="8079dfec7018f40274abe7d2df3a87f80a23482b83dd7e89391081171eba40c8" group-title="Russia - General",TV Centr [8079dfec]
+https://tvc-hls.cdnvideo.ru/tvc-res/smil:vd9221.smil/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="10cecbbc44f82de62da2aaa9d2e8a3d62901847221ee8ba5d6453284f6169c23" group-title="Russia - General",Ural 24 [10cecbbc]
 https://live-gtrk.smotrim.ru/vgtrk/chelyabinsk/ural24-hd/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="1d51686cfd5f6aef89286e5b8d2ba2eba74d1b51665cd460d56b72cedf2c64c4" group-title="Russia - General",Volgograd 24 [1d51686c]
@@ -5041,6 +5181,8 @@ https://live-gtrk.smotrim.ru/vgtrk/vladivostok/vostok24-hd/index.m3u8
 https://cdn.wfc.tv/cdn/stream-eng.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="23ac7277d38646ad8af661db51d15ac9b04db92d6f2e0a3c9e284f5dd79fd15b" group-title="Russia - General",Yuvelirochka [23ac7277]
 https://live-uvelirochka.cdnvideo.ru/uvelirochka/uvelirochka_720p3/playlist.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="7ffbf84a3145e805958a832d89cd7f2117b335511d213cfa8a8f036c3053c508" group-title="Russia - General",Zapad 24 [7ffbf84a]
+https://live-gtrk.smotrim.ru/vgtrk/kaliningrad/zapad24-hd/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="3c4b91404d81a427bccd23878fa8d2d0ae7d3dfd0f9a0d12ec53466846c886c7" group-title="Russia - General",Zvezda [3c4b9140]
 https://streaming.televizor-24-tochka.ru/live/748.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="5c5bef49017ff18a36b0f66e066459ad78b8ab5acb8fea4600db518ff9aebf47" group-title="Russia - General",Zvezda [5c5bef49]
@@ -5067,6 +5209,8 @@ https://live.antenna-tv.com/detektivy/index.m3u8
 https://live.antenna-tv.com/katastrofy/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="518621fc5ce80e171d8e08cc3a4b3c0903e92438d5ce5ae0adc9628aa1179e84" group-title="Russia - Movies",ANTENNA History Movies [518621fc]
 https://live.antenna-tv.com/istoriya/index.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="822016c0c587e898c8a0a6d7bfbe9e2ae59d93bbee1d58b62d98cf1c327eb3ca" group-title="Russia - Movies",ANTENNA Mafia & Gangsters [822016c0]
+https://live.antenna-tv.com/mafiya/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="08487755e3713336d272e9956da2d91a50df170d05456b6735066e407467eaea" group-title="Russia - Movies",City Eden KinoAsia [08487755]
 https://cityeden.catcast.tv/content/34393/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="1c152a4e82999e34a5adf14623f9307b217264d434685490c5f839c6b3f3b0cb" group-title="Russia - Movies",City Eden KinoFantastika [1c152a4e]
@@ -5167,6 +5311,12 @@ https://live-gtrk.smotrim.ru/vgtrk/orenburg/russia24-sd/index.m3u8
 https://live-gtrk.smotrim.ru/vgtrk/volgograd/russia24-sd/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="78875f629b518a43eae9531c4d49db1decbcfdfa7a0efcc508c13d71bd99dbe0" group-title="Russia - News",Russia-24 [78875f62]
 https://live-gtrk.smotrim.ru/vgtrk/saransk/russia24-sd/index.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="7e9714683dab0493784f9468f22b30bf964b1d9683b71dd099a058dd96a9af63" group-title="Russia - News",Russia-24 [7e971468]
+https://live-gtrk.smotrim.ru/vgtrk/barnaul/russia24-sd/index.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="80536c03175bc68eb9425f1c91399128a036e25c990204a10d52151ade0b51b7" group-title="Russia - News",Russia-24 [80536c03]
+https://live-gtrk.smotrim.ru/vgtrk/spb/russia24-sd/index.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="82a01c26387fc6ac3472636bb707a05d22211ad5b30d7836046a126034746d21" group-title="Russia - News",Russia-24 [82a01c26]
+https://live-gtrk.smotrim.ru/vgtrk/ryazan/russia24-sd/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="3b04bb4230bb7838c4cddb49e980338a39d197d964476978fa8278555616436a" group-title="Russia - Series",5 minut tishiny [3b04bb42]
 https://cdn-dvr.ntv.ru/5_minut_tishiny/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="792cbbadc8c00b1de65b10b2c46fd774b2418db07704d9eb83d4db298747dde7" group-title="Russia - Series",Balabol [792cbbad]
@@ -5195,6 +5345,8 @@ https://vids1.intacs.com/caribbeanhot7tv/ch7-1.stream/playlist.m3u8
 https://586a9edea75f1.streamlock.net/caribbeanhot7tv/ch7-1.stream/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="75dc5803baaf496cd93cac2ae7d7ed27d4fa5ad1e0e1bf0d2a1f911bd20245ec" group-title="Saudi Arabia - General",3.16 Channel [75dc5803]
 https://316hls.wns.live/hls/stream.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="04902d3dbba90c72319d2368bc62dde91c941e72dfb4fe7be4224e03e6a5341b" group-title="Saudi Arabia - General",Al Riyadh Radio [04902d3d]
+https://m3u8-byte.alwaysdata.net/live/12.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="6abef70665040e65df2bb413e553d90719ff08b79a8e670073ef0bacd0d95ead" group-title="Saudi Arabia - General",Alkhuzama Radio [6abef706]
 https://live.kwikmotion.com/sbrksakhuzamaradiolive/srpkhuzama/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="6db2cef869d9488409d9bb827a5389e45e0ac7073f89a8977ca25847073d4824" group-title="Saudi Arabia - General",Dr Pal TV [6db2cef8]
@@ -5223,6 +5375,8 @@ https://5d658d7e9f562.streamlock.net/atfal1.com/atfal2/playlist.m3u8
 https://shd-amg-fast.edgenextcdn.net/tx011/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="64314ec0d694314876cf2f3c5a16d53f486585c4cba498b8c114fbd7a683b68e" group-title="Saudi Arabia - Movies",Movies Thriller [64314ec0]
 https://shd-amg-fast.edgenextcdn.net/tx012/playlist.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="815d170e4e6076cdc1d68c3e5359fee8d6778395ada6e058305060c3fae80029" group-title="Saudi Arabia - Music",Fairuz [815d170e]
+https://shd-amg-fast.edgenextcdn.net/tx029/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="7221664303cdeec28705acfabed8f7e4c0ae6cc0831620bb15708c3844945979" group-title="Saudi Arabia - Music",Majid Al Mohandis [72216643]
 https://shd-amg-fast.edgenextcdn.net/tx019/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="2754f87d8b719e4e1e7a639f08f26fd80933a93e5229fb88c7ff4bd1daab1cc9" group-title="Saudi Arabia - Music",Nidae AlIslam Radio [2754f87d]
@@ -5237,6 +5391,14 @@ https://svs.itworkscdn.net/bloomberarlive/bloomberg.smil/playlist_dvr.m3u8
 https://live-news.asharq.com/asharq.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="23bd279e308ebdac3f466a5d979b854f781fb9ec8f20d20a059fbf5065d4079a" group-title="Saudi Arabia - Series",Maraya [23bd279e]
 https://shd-amg-fast.edgenextcdn.net/tx008/playlist.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="104711e9b407cf13bc6614115418a71274f9a887e379d9885d60622c4c193066" group-title="Saudi Arabia - Sports",KSA Sports 1 [104711e9]
+https://m3u8-byte.alwaysdata.net/live/9.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="0b094f2b41aacf886d2b4f56c36908d01ee28e808f40628fd0fc71dcfdc5b696" group-title="Saudi Arabia - Sports",KSA Sports 2 [0b094f2b]
+https://m3u8-byte.alwaysdata.net/live/10.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="3a200e85d13aa8d2602928c5b286c4286c5f8d0b732a388f5478b77fe57255b4" group-title="Saudi Arabia - Sports",KSA Sports 3 [3a200e85]
+https://m3u8-byte.alwaysdata.net/live/16.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="9164883ee52e268dcb906b81b5c8135c423cc0dc642ef2789a311902ee5dc9b8" group-title="Saudi Arabia - Sports",KSA Sports 4 [9164883e]
+https://m3u8-byte.alwaysdata.net/live/17.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="05bb60f0ad487119a89690e7f1f78f1eb4ffde7a1d5bca8ab3abac0a227ed1f8" group-title="Senegal - General",GMS TV [05bb60f0]
 https://acasmedia6.acangroup.org/gmstv/gmstv_output/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="514a5a2f861e2564a52a18561a74b39c1f205767a80a2c348b092a38f5b6686c" group-title="Senegal - General",Louga TV [514a5a2f]
@@ -5259,6 +5421,8 @@ https://edge-rs-01.maksnet.tv/tvpirot/uzivo/playlist.m3u8
 https://peer2.tdiradio.com/static/streaming-playlists/hls/7c3ea8d3-49dc-4e1b-8b1e-dc6fab71f5cf/0.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="23bbf991ea9684b1517e5af321d888a29b1ee05465183dda402e6af988493604" group-title="Serbia - Music",ZICO TV [23bbf991]
 https://gjirafa-video-live.gjirafa.net/gjvideo-live/j3a-n14-2pf-g3s/index.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="8160f9adb14b46419523875353a3d7cde858ea3034d2d22d1a5d34f834cea83c" group-title="Serbia - News",Kurir TV [8160f9ad]
+https://static.am.mediaoutcast.com/storage/nQJnjJkO/nQJnjJkO/stream/O68x4o8g/720p/720p.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="64625f94c7a5b785c0a5679e7aebb888520273588f2762a32a2a44151f40d659" group-title="Serbia - Sports",SOS Kanal Plus [64625f94]
 https://53be5ef2d13aa.streamlock.net/soskanalplus/soskanalplus.stream/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="32685ff60a9957d4dadfc63f9eaff97e0a0bd17f797d99e193ffdf796c6ce282" group-title="Sierra Leone - General",Mercy TV [32685ff6]
@@ -5403,6 +5567,8 @@ https://d2ymuyhevki1a1.cloudfront.net/wct-ddd2992e-86fc-4611-a491-7f392259e9ba/c
 https://cdnlive.codev8.net/rtvalive/smil:channel22.smil/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="3a463d51fca98f228d286e199e4c28b1bd403248e123e337838c8e1f3ab1b66e" group-title="Spain - General",Canal Sur Andalucia [3a463d51]
 https://dfk2a268yviz9.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-ddiii1m6jt6of/CanalSurAndaluciaES.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="80478c62846262761be598bc13721d4efcc932e0cacb5591b274fdd00b835f71" group-title="Spain - General",Canal Terrassa [80478c62]
+https://ingest2-video.streaming-pro.com/canalterrassa/stream/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="6235ae5b847534668bf441dfb99c5c5f34d2ce3a09bfe3749b7213508d79e12b" group-title="Spain - General",Distrito TV [6235ae5b]
 https://live.emitstream.com/hls/3mn7wpcv7hbmxmdzaxap/master.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="5a9d6968435c1f2e2fd8b97f3d3e04a6db640405eab854e83bd756abbeafdf91" group-title="Spain - General",Durangaldeko Telebista [5a9d6968]
@@ -5459,6 +5625,8 @@ https://tvdirecto.teleelx.es/stream/teleelx.m3u8
 https://video.telesafor.com/hls/video.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="67416e21df12a3645167667f798a44dad232998e09126c9664d18ef70ff99ca6" group-title="Spain - General",Telemotril [67416e21]
 https://video.telemotril.com/telemotril-channel-1/index.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="81d933609f7b55cf02800eb0cde8b0ecdec7d914a50bfc710ea5b5f0afd25dc4" group-title="Spain - General",TeleVigo [81d93360]
+https://cloud.fastchannel.es/mic/manifiest/hls/televigo/televigo.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="4d3a4e56da55676ff90e6409f0ff597850c4e9ec5569c16f0456bc4eb7f70997" group-title="Spain - General",Television Aranda de Duero [4d3a4e56]
 https://cloud.streamingconnect.tv/hls/telearanda/telearanda.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="385744eb27d27ec54c803f3555e4f2fac950c2cbb6740375a12666cab7e78286" group-title="Spain - General",Television Canaria [385744eb]
@@ -5525,6 +5693,8 @@ https://live.jayatv.lk/hls/stream.m3u8
 https://mumbai-edge.smartplaytv.in/ShakthiTV/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="763059709ba47e394984deedf17e94cceaf5b6fa51e050e3b18ab692ad4d2749" group-title="Sri Lanka - General",Siyatha TV [76305970]
 https://rtmp01.voaplus.com/hls/6x6ik312qk4grfxocfcv.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="7fceab123ae6917519dcf9e72f150895511cef6f66021e545dc41cc6de80c95d" group-title="Sudan - News",Dabanga TV [7fceab12]
+https://hls.dabangasudan.org/hls/stream.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="5832ef5c5e7009a9eba09c9bd3096e79f3b1cb03f00d77ce14c4f1779d426ab1" group-title="Suriname - General",Trishul Broadcasting Network [5832ef5c]
 https://live.suricloud.com/hls/tbntv/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="1199288ae9862d1046cb0d73567069500751eab09c5b2b2366efa20ee08c146f" group-title="Sweden - News",Di TV [1199288a]
@@ -5565,6 +5735,8 @@ https://cdn.bestream.io/prime/prime.m3u8
 https://5ddce30eb4b55.streamlock.net/bltvhd/bltv1/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="2a5dbad662ddbb36e412df9419132eb55763af71529ab972ec3811e0f71354bc" group-title="Taiwan - General",Supreme Master TV [2a5dbad6]
 https://lbs-us1.suprememastertv.com/720p.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="81f6ec18fcb06d8ab236550fe5943a4f7fd60a246a7f3fcec3256d6b9dda4366" group-title="Taiwan - General",WXTV [81f6ec18]
+https://mobile.ccdntech.com/transcoder/_definst_/vod164_Live/live/chunklist_w1177047531.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="45970c52f98de2e5c2547818bd6cdd80f26704424a6a119758ab3f6cd2717451" group-title="Test - Recheck",12tv Alicante [45970c52]
 https://cloud.fastchannel.es/mic/manifiest/hls/12tv/12tv.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="61db488f4f7cfebe51c7f65e1d722d4bb2c6165e0a42f1c528d67081b0015eea" group-title="Test - Recheck",12tv Alicante [61db488f]
@@ -5661,6 +5833,8 @@ https://dai.google.com/linear/hls/event/jKwfd4apQcuxQtyRI9Q6-Q/master.m3u8
 https://d2d98ykcmmhgd4.cloudfront.net/v1/bloomberg_bloombergtv_2/samsungheadend_us/latest/main/hls/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="0c19c5aff2db08cd8f0d4e9d624f448cd00aa219dcb4a5b6b0d2bf8f4e3f3aae" group-title="Test - Recheck",Bounce XL [0c19c5af]
 https://pb-xp0ozx9lyqeiv.akamaized.net/BounceXL_US.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="9077eef7721a7de98a31ab8ad55867d2091b4514c551a4836384fe50ff250e74" group-title="Test - Recheck",Brit Asia TV [9077eef7]
+https://hls.autopo.st/hls/britasiatv/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="22699521d51aa29d195f3a229c82e83980aa5c401e703482d3174caf1e38024d" group-title="Test - Recheck",BTB Info [22699521]
 https://panel.btb.j00r.us/memfs/928cfb64-fed7-4c27-9937-f5ad72d9d73c.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="157138d0e60f620de5943d25f00eb6240a735d53edfd751b50cce378505045c5" group-title="Test - Recheck",BUTV10 [157138d0]
@@ -5685,8 +5859,6 @@ https://amg01082-cna-amg01082c1-vidaa-gb-7580.playouts.now.amagi.tv/playlist.m3u
 https://amg01079-nbcuuk-amg01079c2-lg-gb-2030.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="0529572f3152b3029773b57e699a6cbbf1e712b39c545f070136b0c766b7d6c6" group-title="Test - Recheck",CNN Headlines [0529572f]
 https://jmp2.uk/plu-5421f71da6af422839419cb3.m3u8
-#EXTINF:-1 tvg-type="live" tvg-id="3e4e3387e8366e5c81d08dd824cfa21ddba13389542444d89ac1413d13e5c3d9" group-title="Test - Recheck",Conexion Positiva Television [3e4e3387]
-https://tvstream.conexionpositivaradio.com/memfs/69239c4d-4116-4f4f-b065-bf17e81b1411.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="1edc003dd68de59da4ae2cecc4f68660e10d2aad2c0783bd85f10ef5ce3788f1" group-title="Test - Recheck",Court TV [1edc003d]
 https://pb-2rv53xe17yzvq.akamaized.net/Court_TV_US.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="7600ea123c24e423a411b0f304e0955d3c981b471344da1642d79aa103712ce1" group-title="Test - Recheck",Cricket Gold [7600ea12]
@@ -5731,11 +5903,11 @@ https://ebsonair.ebs.co.kr/plus3familypc/familypc1m/playlist.m3u8
 https://eu.streamjo.com/eetlive/eettv.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="cbc223438b2d79d67b9109d9c4a10c800960d9b276d5d2cae3d937f9c7666fb2" group-title="Test - Recheck",Equidia [cbc22343]
 https://raw.githubusercontent.com/Paradise-91/ParaTV/main/streams/equidia/live2.m3u8
-#EXTINF:-1 tvg-type="live" tvg-id="c6cd888ceed6be566297408813d5fbe7b78486ad75c0bbc7ba4f7e2ff5b8a3ba" group-title="Test - Recheck",ESPN [c6cd888c]
+#EXTINF:-1 tvg-type="live" tvg-id="c6cd888ceed6be566297408813d5fbe7b78486ad75c0bbc7ba4f7e2ff5b8a3ba" group-title="Test - Recheck" x-iptv-recheck="true",ESPN [c6cd888c]
 https://streaming.sattvgo.com.br/ESPN_HD/playlist.m3u8
-#EXTINF:-1 tvg-type="live" tvg-id="8880022041ee03a5f6f7d17543c5e88c2dd9ca6424534c5389851ac1db5f5a9f" group-title="Test - Recheck",ESPN 3 [88800220]
+#EXTINF:-1 tvg-type="live" tvg-id="8880022041ee03a5f6f7d17543c5e88c2dd9ca6424534c5389851ac1db5f5a9f" group-title="Test - Recheck" x-iptv-recheck="true",ESPN 3 [88800220]
 https://streaming.sattvgo.com.br/ESPN3_HD/playlist.m3u8
-#EXTINF:-1 tvg-type="live" tvg-id="4dd3439134154204356f938df8990228bd35f6dbb2e6753686e9009e68128c72" group-title="Test - Recheck",ESPN 4 [4dd34391]
+#EXTINF:-1 tvg-type="live" tvg-id="4dd3439134154204356f938df8990228bd35f6dbb2e6753686e9009e68128c72" group-title="Test - Recheck" x-iptv-recheck="true",ESPN 4 [4dd34391]
 https://streaming.sattvgo.com.br/ESPN4_HD/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="74267ca89e2fb5b5d6b7c7e9e7cf1ca88f74f8ef5f9bd66f6afaf00ab38b9cc1" group-title="Test - Recheck",ESPN8: The Ocho [74267ca8]
 https://d3b6q2ou5kp8ke.cloudfront.net/ESPNTheOcho.m3u8
@@ -5769,7 +5941,7 @@ https://live.france24.com/hls/live/2037218/F24_EN_HI_HLS/master_5000.m3u8
 https://edge.fstv-live-linear-channel.top.comcast.net/Content/HLS_HLSv3/Live/channel(b168a609-19c1-2203-ae1d-6b9726f05e67)/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="35add3c24d4fbd52c52be871c5721edbb01232cb989e30ceb3793f4326157921" group-title="Test - Recheck",FTV [35add3c2]
 https://master.tucableip.com/ftvhd/index.m3u8
-#EXTINF:-1 tvg-type="live" tvg-id="43aa0398bbb7ac92fa0faaa1a9dba67a76268086ac93a3de87953628d925c05d" group-title="Test - Recheck",ge TV [43aa0398]
+#EXTINF:-1 tvg-type="live" tvg-id="43aa0398bbb7ac92fa0faaa1a9dba67a76268086ac93a3de87953628d925c05d" group-title="Test - Recheck" x-iptv-recheck="true",ge TV [43aa0398]
 https://dfr80qz435crc.cloudfront.net/EFGH/Amagi/Globo/GE_Fast_BR/GE_Fast.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="285b2f51b808a87aade4409f497eeedc912bb3683a6ce0a7efdf835d2016e056" group-title="Test - Recheck",Glory Kickboxing [285b2f51]
 https://6f972d29.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWV1X0dsb3J5S2lja2JveGluZ19ITFM/playlist.m3u8
@@ -5801,7 +5973,7 @@ https://cdn.pishow.tv/ott/live/269/master.m3u8
 https://livehub-voidnet.onrender.com/cluster/streamcore/in/INDIATODAY_StreamOrchestrator.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="3ca8bd209d9fc999a1f0257991694308788edd97de56a00a900eb944896307af" group-title="Test - Recheck",Info HD [3ca8bd20]
 https://netstreaming.eu/InfoHd.m3u8
-#EXTINF:-1 tvg-type="live" tvg-id="6839b39a79da9c36794a83ce31f39c1dd09f2d9ecacfbf8ca3a29a6308f1e543" group-title="Test - Recheck",Inter TV [6839b39a]
+#EXTINF:-1 tvg-type="live" tvg-id="6839b39a79da9c36794a83ce31f39c1dd09f2d9ecacfbf8ca3a29a6308f1e543" group-title="Test - Recheck" x-iptv-recheck="true",Inter TV [6839b39a]
 https://d3k8wzt41aflvx.cloudfront.net/INTERTV/Live.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="b7bdd7c68d68fd2f9348e77b939c2c7f81315bfb89f0e8fbc66b2a2e385a75c8" group-title="Test - Recheck",InTrouble [b7bdd7c6]
 https://amg00861-amg00861c6-rlaxx-uk-3951.playouts.now.amagi.tv/playlist.m3u8
@@ -5815,7 +5987,7 @@ https://a-cdn.klowdtv.com/live3/jltv_720p/playlist.m3u8
 https://stream.qazcdn.net/ex6r514/jjtv/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="5d2ce502d5b15af1e047895212379a0e130cf8792f6722ad054b048e6d212619" group-title="Test - Recheck",Jihoceska televize [5d2ce502]
 https://vysilani.zaktv.cz/broadcast/hls/jtv/index.m3u8
-#EXTINF:-1 tvg-type="live" tvg-id="4b437a3f9873095ce6e20a20e8b70aa9d0aec227e05969ce8b111784c1d95e08" group-title="Test - Recheck",Jordan Sport [4b437a3f]
+#EXTINF:-1 tvg-type="live" tvg-id="4b437a3f9873095ce6e20a20e8b70aa9d0aec227e05969ce8b111784c1d95e08" group-title="Test - Recheck" x-iptv-recheck="true",Jordan Sport [4b437a3f]
 https://jrtv-live.ercdn.net/jordansporthd/jordansporthd.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="07d8fe125ff7a22d45f77b81defa84e119fb9ceca133550193d5f78c57eca0ae" group-title="Test - Recheck",Just for Laughs Gags [07d8fe12]
 https://dzmydakq7xf9n.cloudfront.net/playlist.m3u8
@@ -5825,7 +5997,7 @@ https://samitaorigin.tangotv.in/KABADDI24X7/SAMITAORIGIN/index.m3u8
 https://channels.ad-ug.com/live/ch03/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="02e94492249e69c3c0b07ca38302be2822f3fc6448c07133d6c21b0e5e9734ed" group-title="Test - Recheck",KTV [02e94492]
 https://stream.kingdommediaug.com/ktv/video.m3u8
-#EXTINF:-1 tvg-type="live" tvg-id="2757b44360a35916a6509ba9bd1d24c28d76d385e61598520cdb59157812fc13" group-title="Test - Recheck",L'Equipe [2757b443]
+#EXTINF:-1 tvg-type="live" tvg-id="2757b44360a35916a6509ba9bd1d24c28d76d385e61598520cdb59157812fc13" group-title="Test - Recheck" x-iptv-recheck="true",L'Equipe [2757b443]
 https://dq37unyetkpcz.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-m04j89j7k5gtp/LEquipe_FR.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="0a6e118ca66eef99299f252e3d958354ab3a14d65dbd15e80b39849158a30dae" group-title="Test - Recheck",Lego Channel [0a6e118c]
 https://dh18i7whff86v.cloudfront.net/index.m3u8
@@ -5879,6 +6051,8 @@ https://mts1.iptv-playoutcenter.de/mts/mts-web/playlist.m3u8
 https://mrtvott.com/cache/MRTV-SPORT/master.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="0b0fafc4e2035f723e519849c8c9238def8d1bb476ff904f3a46f6639f5c42d8" group-title="Test - Recheck",Mythbusters [0b0fafc4]
 https://i.mjh.nz/.r/sky-ptmb.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="829ffee13614fb181aebd28247feb01d0e10a569e219a4c7061ccca1d34ef30b" group-title="Test - Recheck",Namdhari TV [829ffee1]
+https://namdhari.tv/live/sbs1.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="fcd05d598f6c0fd888458f2d63cac6e413eca158ff04474da5c681510a6c6bcf" group-title="Test - Recheck",NASCAR Channel [fcd05d59]
 https://dzz957bqk62e8.cloudfront.net/NASCAR.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="621ed3720d7086430aec69461358a1668132175b286359bca439b4a3834bc922" group-title="Test - Recheck",Nautical Channel [621ed372]
@@ -5991,7 +6165,7 @@ https://watch.sardius.media/channels/Ea867F3e1F56B06/site_c5402f016A/live.m3u8
 https://wurlrainbowmedia.global.transmit.live/hls/68c49e4709574e8405506cb3/v1/amc_scaresbyshudder_1/lg_us/latest/main/hls/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="26921221e79de5445e6290d65b0c9355a041aba50829c8c4c450045aad551316" group-title="Test - Recheck",Scientology Network [26921221]
 https://stream-tampa.scientology.org/master.m3u8
-#EXTINF:-1 tvg-type="live" tvg-id="af3f76d347fea794ec2490c55767135c3e733a7036dc7ce98de34d0af1267851" group-title="Test - Recheck",Sharjah Sports [af3f76d3]
+#EXTINF:-1 tvg-type="live" tvg-id="af3f76d347fea794ec2490c55767135c3e733a7036dc7ce98de34d0af1267851" group-title="Test - Recheck" x-iptv-recheck="true",Sharjah Sports [af3f76d3]
 https://svs.itworkscdn.net/alwoustalive/alwoustatv.smil/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="4f5b515a4c7e355c3b2e3794446e319a20932f00b32acd03c9eb0c3c636dd6f9" group-title="Test - Recheck",Siscom TV [4f5b515a]
 https://video2.lhdserver.es/siscomtv/live.m3u8
@@ -7023,6 +7197,32 @@ https://d7i20u8nlyf1b.cloudfront.net/VevoHipHopRB_GB.m3u8
 https://cdn-sinematv.yayin.com.tr/sinematv/sinematv/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="87c0af2968f849caa506eb2e9e176bc6245fa23806d663db0c4808c1911fd1ab" group-title="Test - Unidentified",Unknown 87c0af2968 [87c0af29]
 https://cdn.cubws.com/live/globus.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="88967017846972091586c4ba24db588e9ea84389e3a72fec240144269dda2672" group-title="Test - Unidentified",Unknown 8896701784 [88967017]
+https://amg00436-osg-amg00436c7-vizio-us-8353.playouts.now.amagi.tv/playlist.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="88bca59ceb811cbc91d46fcb40729d25978e9cf6d4ff77ef26d9fc152a61f98a" group-title="Test - Unidentified",Unknown 88bca59ceb [88bca59c]
+https://streaming004.gestec-video.com/hls/7TVALMERIA.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="88de7effc69e06f85dcd960cbf13703670751a08f9428bc4841a01748f8cb6d5" group-title="Test - Unidentified",Unknown 88de7effc6 [88de7eff]
+https://oj7lnw79lg82-hls-live.mariatvcdn.it/mariatvcdn/70564e1c6884c007c76f0c128d679eed.sdp/playlist.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="896fe784779eb5cba69783ebb39f9ad450e0dd6d709c66b9151aa838da8caf21" group-title="Test - Unidentified",Unknown 896fe78477 [896fe784]
+https://streams2.sofast.tv/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/9800ea5c-2183-4160-9f01-70e5d6428a50/manifest.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="897051f7a429717b42c26225f69be0195914ffc57d3c8c72321925b8c0f3e18e" group-title="Test - Unidentified",Unknown 897051f7a4 [897051f7]
+https://d3453fcf.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWV1X0NlbGViUmVhbGl0eUlOVExfSExT/playlist.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="8b0a4c7a2dd7bf61ec7dd531f5aecb643f608c0fa2694a815eb72423cbd6794a" group-title="Test - Unidentified",Unknown 8b0a4c7a2d [8b0a4c7a]
+https://pb-7zbm16kmdn8iw.akamaized.net/v1/aenetworks_forgedinfire_1/samsungheadend_us/latest/main/hls/playlist.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="8b4a2606efd9dc9525dde9f588a33c1d095ff79d7ffb6e97182f900ca5a1fe57" group-title="Test - Unidentified",Unknown 8b4a2606ef [8b4a2606]
+https://lotus.stingray.com/manifest/ose-144ads-montreal/samsungtvplus/master.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="8b9d1c910fa4f3ebbe788d55e3df43bcabdfdf87613233ffec663e41b5615c06" group-title="Test - Unidentified",Unknown 8b9d1c910f [8b9d1c91]
+https://all3media-gardening-with-monty-don-us.vizio.wurl.tv/playlist.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="8ba661c03c40ceba1f61009a4b5f061e15083b51ec36ce3e30b1793c163a85b4" group-title="Test - Unidentified",Unknown 8ba661c03c [8ba661c0]
+https://streams2.sofast.tv/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/2cafac16-f982-4563-9951-ccd6ab0c2c6b/manifest.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="8bce04a6adf678f29b36e096a634243965551f66ed030220ce98648f77c5e4f7" group-title="Test - Unidentified",Unknown 8bce04a6ad [8bce04a6]
+https://d1kqz1q7knpsue.cloudfront.net/MotoGP.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="8c3ac143aaee9804f84372d2e94948fc53adcc468d41fe63b0b81343336f897c" group-title="Test - Unidentified",Unknown 8c3ac143aa [8c3ac143]
+https://pb-yu0ylzo7vk8v4.akamaized.net/Cheaters_SONO39.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="8c83611c716d7b6c7fd0509da00893886cfd538b2a7f4265ef7d8e191ade0c7f" group-title="Test - Unidentified",Unknown 8c83611c71 [8c83611c]
+https://d50a1g0nh14ou.cloudfront.net/e91c6419_2e45_4f6c_a646_b912658d73b8/hls/playlist.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="8c92972554746e8bd4aef5026ff6d7b3ee743817181799e08e94b71d69134016" group-title="Test - Unidentified",Unknown 8c92972554 [8c929725]
+https://streams2.sofast.tv/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/20a0ac30-d157-4400-8f64-3c52b37c645c/manifest.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="8d7f5ca5f31a395ee13133735a73bd78b478a164852136bf02998a632289d9e7" group-title="Test - Unidentified",Unknown 8d7f5ca5f3 [8d7f5ca5]
 https://lotus.stingray.com/manifest/ose-347ads-montreal/samsungtvplus/master.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="991e76384a3c412d78f409818b811b13aca5b01f5a6ffee49b5bfdfcc8ffb0f1" group-title="Test - Unidentified",Unknown 991e76384a [991e7638]
@@ -7085,10 +7285,14 @@ https://live-us1.thaimomo.com/live-as/chthairathhd-3/playlist.m3u8
 https://live-us1.thaimomo.com/live-as/chtnn24-2/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="143a0d22329383f81e62fe6335bb762e1480b91230aa04b15de83ad858cfc48b" group-title="Thailand - General",True4U [143a0d22]
 https://live-us1.thaimomo.com/live-as/chTrue4u-2/playlist.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="83469b0fa031ecb2bc611a258df16c949242c62ff75cc59dcfca2e77ae05dda4" group-title="Thailand - General",Umm TV [83469b0f]
+https://live-us1.thaimomo.com/live-as/chtvb-2/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="0f82901d3e879862330e1b7f04ace6b65f54b6229309db1e37aecfa830f3010b" group-title="Thailand - General",Workpoint TV [0f82901d]
 https://rumble.com/live-hls-dvr/QK6l2_u7Kds/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="1dac9e1ebbe84b2e486d293eb9e1dac76aef695f1c65c4e1818212812cb4d584" group-title="Thailand - General",Workpoint TV [1dac9e1e]
 https://live-us1.thaimomo.com/live-as/chworkpointt-3/playlist.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="83900a17dc2dd20030cfec29ec329055cdcc5571b8c60eee96569c82a97dcada" group-title="Thailand - News",Nation TV [83900a17]
+https://live-us1.thaimomo.com/live-as/chNation-3/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="6f776862704568a063dc10484a28711ade73500e329f0d694294404d689390d3" group-title="Thailand - News",News1 [6f776862]
 https://live-us1.thaimomo.com/live-as/chnews1-2/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="78d8fb6a86178a65d4fc113a90fd3373d5087e68831f8ee32c35bed8f45fbcf1" group-title="Togo - General",RT JVA [78d8fb6a]
@@ -7107,6 +7311,8 @@ https://w6oy7x7jlxrg-hls-live.5centscdn.com/MandETV/955ad3298db330b5ee880c2c9e6f
 https://nginx.smashradiott.com/hls/program/master.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="17a16f0d84286fa440d62c0a0eed497a97381a2d98c502322c0bbbdcdcb2374c" group-title="Turkey - Entertainment",Edessa TV [17a16f0d]
 https://canli.edessatv.com/hls/stream.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="8f019a25af76e953ad73682dd570d9ef6aaf72a562e13ad95949c6b2b0a3e152" group-title="Turkey - Entertainment",NOW [8f019a25]
+https://uycyyuuzyh.turknet.ercdn.net/nphindgytw/nowtv/nowtv.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="7de36c60e7209de5900cde880224ff6af0a93c06d6ca6e38d04f527fbc9ede1c" group-title="Turkey - General",A2TV [7de36c60]
 https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/a2tv/a2tv.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="4a09d98c22851c3c21a4c29ed110996c7b9cbc2d4a50de7d120e134689d7642a" group-title="Turkey - General",Afroturk TV [4a09d98c]
@@ -7117,12 +7323,16 @@ https://edge.taksimbilisim.com/naturaltv/bant1/playlist.m3u8
 https://live.artidijitalmedya.com/artidijital_aksutv/aksutv/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="6be17d44f769fc057c045c875e3ff3b63a842e58df893842c74356771147e89b" group-title="Turkey - General",Al-Zahra TV Turkic [6be17d44]
 https://live.al-zahratv.com/live/playlist.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="080b41957ca2861f01cab54a85f4eff3f78ee8a01408b3c79db58edbd3a1abf5" group-title="Turkey - General",Altas TV [080b4195]
+https://edge.taksimbilisim.com/altastv/bant1/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="1fd65e7900608ab536c796f47d3a2f2c0b8ff21765f9add7114a6d57061821b4" group-title="Turkey - General",Anadolu Net TV [1fd65e79]
 https://live.artidijitalmedya.com/artidijital_anadolunet/anadolunet/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="6ca6d3ffaa509bd646439a97e95165b1285f7527a48ee1013877031e152a809b" group-title="Turkey - General",ATV Alanya [6ca6d3ff]
 https://cdn-alanyatv.yayin.com.tr/alanyatv/alanyatv/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="14ae66260f734928017ca1127b85f682edcc87e12e041219773b686ccb8cffc4" group-title="Turkey - General",BRTV [14ae6626]
 https://live.artidijitalmedya.com/artidijital_brtv/brtv/playlist.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="487afe06985a9c8e3d5fe47241a8a78665c2b95dda2fef174b3747ddcfbec88f" group-title="Turkey - General",Cay TV [487afe06]
+https://edge.taksimbilisim.com/caytv/bant1/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="7ae8c3bc75172c51680325f5d9bf8e341222e883d847dd5b2149ac7ae1d63e32" group-title="Turkey - General",Cine 1 [7ae8c3bc]
 https://canliyayin.cine1.com.tr/memfs/cbaef080-a742-4644-9e9e-2b9f6a5103c3.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="725e6880edf0ef66b6a4abf4402a125583e5bb1952a39744f12ad128ebea704f" group-title="Turkey - General",Diyanet TV [725e6880]
@@ -7161,6 +7371,8 @@ https://live.artidijitalmedya.com/artidijital_kanalfirat/kanalfirat/playlist.m3u
 https://live.artidijitalmedya.com/artidijital_kanalv/kanalv/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="234aac696b5254440aff3e9b2c1e7d94e7f291c1b1787faf09e86db0e16649a1" group-title="Turkey - General",Konya Olay TV [234aac69]
 https://live.artidijitalmedya.com/artidijital_konyaolaytv/konyaolaytv/playlist.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="81e07e2bd0aa4f9fcaa339abf7b89a24687e8c019233b2cc66ff1d94e0d18a07" group-title="Turkey - General",Line TV [81e07e2b]
+https://edge1.socialsmart.tv/linetv/bant1/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="31314a1d12879fc4ef363a276ddef2f0c0d8cd0836dd4d4788d42e9903c5ed17" group-title="Turkey - General",MaviKaradeniz TV [31314a1d]
 https://live.artidijitalmedya.com/artidijital_mavikaradeniz/mavikaradeniz/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="57e465abe9b6b88abc95924268611d7a8fd7b77a79bad10327d34124bcda008e" group-title="Turkey - General",Meltem TV [57e465ab]
@@ -7647,6 +7859,8 @@ https://ef79b15c8c7c46c7a9de9d33001dbd07.mediatailor.us-west-2.amazonaws.com/v1/
 https://d1kx9y4yhe8h6h.cloudfront.net/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="f8b26ac072aa9bd0f3b4330c83c409aac2f465aaee5729f79e178852d3b70342" group-title="United States - Documentary",Get.factual [f8b26ac0]
 https://d1nhni5l2n8hjt.cloudfront.net/gf.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="46dd678a972d62957bbd2fa94278292e4429455d2bc30356c35fd695602fcff3" group-title="United States - Documentary",History 2 Latin America [46dd678a]
+https://cdn-6.nxplay.com.br/HISTORY_2/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="be235af35364434321484714fa64e548be8cb2eb3a422d6726cd71cca128a991" group-title="United States - Documentary",Law & Crime [be235af3]
 https://a-cdn.klowdtv.com/live3/law_720p/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="e39729713db35b2f33d52e9638b11a26b7f7f26cd36d041851f73c0cc4dc17e8" group-title="United States - Documentary",Law & Crime [e3972971]
@@ -8313,6 +8527,8 @@ https://yuppmedtaorire.akamaized.net/v1/master/a0d007312bfd99c47f76b77ae26b1ccda
 https://castus-vod-dev.s3.amazonaws.com/vod_clients/kvcr/live/ch1/video.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="b42198e9e385583903cd82222a1f53413f07bcfe3bbc6c1a522ef4cb34b367e6" group-title="United States - General",FNX [b42198e9]
 https://fnx.lls.pbs.org/index.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="7f9d528a5666fcb0d2429f702d993b3db887672168bdecdf36431531ba3d23ca" group-title="United States - General",Food Network Latin America [7f9d528a]
+https://cdnbarinas.tvzamora.com/food_network/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="5745ab7f0820f80b6bb2630b5f8bfad5a1b96d3ad150d11339fe485ac17e9b75" group-title="United States - General",Fox [5745ab7f]
 https://amg01438-amg01438c37-vizio-us-10912.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="61971f890ec4437b94d37c65401097d106c145a415926ead7814b63d3daea021" group-title="United States - General",Fox [61971f89]
@@ -9049,6 +9265,8 @@ https://d18fcxaqfnwjhj.cloudfront.net/CDN_Ingest/MCN6_MUSIC.smil/Playlist.m3u8
 https://sr-live-weigel1.akamaized.net/out/v1/0d1dbf29e64e47bc991796cc24fbeb97/index_2.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="6cf6a6d24931573c8aabdd9c8f51cd42408bc9a175661a36bef177921808e318" group-title="United States - Kids",Nick Jr. Latin America [6cf6a6d2]
 https://cdnbarinas.tvzamora.com/nickjr/index.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="8375bcc9ba3fe160113b7991484ced043a56ef5895e19b5c6893a410760e3a1c" group-title="United States - Kids",Nick Jr. Latin America [8375bcc9]
+https://streaming.onnethn.com/NICK_JR/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="5b19f1023e975e64b29cdde06df6d42b0628e5bdaf896cbd17bf2ea6ddfa5064" group-title="United States - Kids",Ninja Kidz TV [5b19f102]
 https://playworksdigital-ninjakidztv-1-us.xumo.wurl.tv/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="a5596c824e9f2936f461389a197a02f2fe957c9b1d0700a4b8f5a4761c653ac5" group-title="United States - Kids",Ninja Kidz TV [a5596c82]
@@ -9279,6 +9497,8 @@ https://estrellanews-roku.amagi.tv/playlist.m3u8
 https://estrellanews-samsung-us.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="4f02044028e0c9e0ca926208806b097be9efcc997b286e8577c2f2408c6e6f71" group-title="United States - News",Estrella News [4f020440]
 https://estrellanews-glewed.amagi.tv/playlist.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="8141a8ce9e7041db8dec8a546b584a42e36acddd28966bf60534af6cd06893a7" group-title="United States - News",Estrella News [8141a8ce]
+https://estrellanews-xumo.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="ae17a5c3c0cb0ada4cc3e98976673c51461c7a53ea683131ad50cf870f55416c" group-title="United States - News",Free Speech TV [ae17a5c3]
 https://na.linear.zype.com/f2f02a72-71d0-45f3-829f-4ae51f721102/86ef0177-697d-41c4-be57-c4d1a2b83cad-hls4/live.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="32f0879be5c0e8bd65de629a55490ae0b749df347756babda352ad89155270f3" group-title="United States - News",HollyWire [32f0879b]
@@ -9731,6 +9951,10 @@ https://mblesmain01.telesur.ultrabase.net/mbliveMain/480p/playlist.m3u8
 https://mblenmain01.telesur.ultrabase.net/mblivev3/480p/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="a38bb167af5044b07aecffc136ecd1ead0327a829f6d23b0906597e58338ba64" group-title="Venezuela - News",Telesur [a38bb167]
 https://mblenmain01.telesur.ultrabase.net/mblivev3/hd/playlist.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="7e3e9c5a7bd8826016f061dc9a91fcfdd2a51559b2c885a941482c11ad0d1018" group-title="Vietnam - General",Can Tho TV 2 [7e3e9c5a]
+https://live.canthotv.vn/cs2/live.stream/playlist.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="7ed3168de58f7dee823d7d449348e40865ff2b2c977844b209a04d49932495f8" group-title="Vietnam - General",Cao Bang TV [7ed3168d]
+https://stream.thingnet.vn/live/smil:CRTV.smil/chunklist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="0774254f8d8a0439b087dc91d32bc09774e18cd311fd71d7f350bde81a0dcfda" group-title="Vietnam - General",Dak Lak TV [0774254f]
 https://cdn.drt.vn/live/285a27750861b964c27af22091662a74f2f/chunklist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="0b040dcf6ff290ad5d3cea0f0cf61568c1ce5494b7821cb495706925f2026a87" group-title="Vietnam - General",Ha Giang TV [0b040dcf]
@@ -9761,6 +9985,12 @@ https://live-hq.evgcdn.net/live/2851dc2c9af68834814a89e61db0faee561/chunklist.m3
 https://livefta.malimarcdn.com/ftaedge00/uniquely.sdp/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="c1b2a398d10477c8e4b6d3b1ae2bfb179ca758e25f5356a63082a98096da3eb3" group-title="Vietnam - General",Vietnam Today [c1b2a398]
 https://amagi-live.ondemandkorea.com/amgplt0456.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="818c5d0da610ca79d16a63c1da272e63725355e1107184b1b3036ceac346f471" group-title="Vietnam - General",VTV7 [818c5d0d]
+https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vtv7/master.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="826acf8c687c863a3d6481ef0c08b0d462a562a2f16c811b80f21fa9f0200335" group-title="Vietnam - General",VTV9 [826acf8c]
+https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vtv9/master.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="81f1421dfe1e40adcd1942e82fff1177e8f8218c91f04d4be9ad24445c561b97" group-title="Vietnam - News",Dong Nai TV 1 [81f1421d]
+https://vtvgolive-ott3.vtvdigital.vn/live/dongnai1tv/chunklist_2.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="5c4c778182bda3395f710dd629fdbc4c2ea2c787cdfddaaa5d5e6bee4f87b8fc" group-title="Vietnam - Sports",Dong Nai TV 2 [5c4c7781]
 https://vtvgolive-ott3.vtvdigital.vn/live/dongnai2tv/chunklist_2.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="00b7b8e6b0c180940991a9386470ae2a6e981d072c8276ef366c0d93ef85fc77" group-title="Western Sahara - General",RASD TV [00b7b8e6]

@@ -2,7 +2,7 @@
   "version": 1,
   "source": "global-test.m3u",
   "method": "Exact normalized labels and explicit aliases; not playback or rights proof",
-  "entries": 4880,
+  "entries": 5000,
   "targets": [
     {
       "target": "OXIR",
@@ -216,7 +216,7 @@
         "AVA Series"
       ],
       "entries": 2,
-      "recheck_entries": 0,
+      "recheck_entries": 1,
       "inventory_labels": [
         "AVA",
         "AVA Family",
@@ -229,11 +229,11 @@
         "untested": 0,
         "latest_passed": 2,
         "latest_failed": 0,
-        "attempts": 9,
-        "successes": 3,
+        "attempts": 10,
+        "successes": 4,
         "failure_reasons": {},
-        "stable_latest_passed": 2,
-        "last_checked_at": "2026-12-16T17:54:45.578940+00:00",
+        "stable_latest_passed": 1,
+        "last_checked_at": "2026-12-16T23:55:07.349328+00:00",
         "stable_latest_tested": 2,
         "latest_failure_diagnostics": {
           "error_classes": {},
@@ -462,7 +462,7 @@
         "IRIB 1"
       ],
       "entries": 2,
-      "recheck_entries": 0,
+      "recheck_entries": 1,
       "inventory_labels": [
         "IRIB 1"
       ],
@@ -471,21 +471,27 @@
       "eligible_history": {
         "tested": 2,
         "untested": 0,
-        "latest_passed": 2,
-        "latest_failed": 0,
-        "attempts": 14,
-        "successes": 13,
-        "failure_reasons": {},
+        "latest_passed": 1,
+        "latest_failed": 1,
+        "attempts": 16,
+        "successes": 14,
+        "failure_reasons": {
+          "timeout": 1
+        },
         "stable_latest_passed": 2,
-        "last_checked_at": "2026-12-15T23:55:23.172859+00:00",
+        "last_checked_at": "2026-12-17T01:52:38.364486+00:00",
         "stable_latest_tested": 2,
         "latest_failure_diagnostics": {
           "error_classes": {},
-          "decoded_av": {},
-          "exit_status": {},
-          "class_evidence_missing": 0,
+          "decoded_av": {
+            "unknown": 1
+          },
+          "exit_status": {
+            "unknown": 1
+          },
+          "class_evidence_missing": 1,
           "error_details": {},
-          "detail_evidence_missing": 0,
+          "detail_evidence_missing": 1,
           "zero_exit_both_av_with_stderr": 0,
           "zero_exit_both_av_stderr_unknown": 0
         }
@@ -587,11 +593,11 @@
         "untested": 0,
         "latest_passed": 2,
         "latest_failed": 0,
-        "attempts": 14,
-        "successes": 14,
+        "attempts": 15,
+        "successes": 15,
         "failure_reasons": {},
         "stable_latest_passed": 2,
-        "last_checked_at": "2026-12-16T13:55:08.074014+00:00",
+        "last_checked_at": "2026-12-17T01:52:29.501491+00:00",
         "stable_latest_tested": 2,
         "latest_failure_diagnostics": {
           "error_classes": {},
@@ -967,14 +973,14 @@
         "untested": 3,
         "latest_passed": 9,
         "latest_failed": 4,
-        "attempts": 25,
-        "successes": 14,
+        "attempts": 26,
+        "successes": 15,
         "failure_reasons": {
           "metadata_failed": 3,
           "decode_failed": 1
         },
         "stable_latest_passed": 0,
-        "last_checked_at": "2026-12-16T15:57:42.546691+00:00",
+        "last_checked_at": "2026-12-17T01:53:49.352782+00:00",
         "stable_latest_tested": 1,
         "latest_failure_diagnostics": {
           "error_classes": {
@@ -2301,8 +2307,8 @@
       "matches": [
         "Inter TV"
       ],
-      "entries": 1,
-      "recheck_entries": 1,
+      "entries": 2,
+      "recheck_entries": 2,
       "inventory_labels": [
         "Inter TV"
       ],
@@ -2347,13 +2353,13 @@
         "untested": 0,
         "latest_passed": 0,
         "latest_failed": 1,
-        "attempts": 3,
+        "attempts": 4,
         "successes": 0,
         "failure_reasons": {
           "decode_failed": 1
         },
         "stable_latest_passed": 0,
-        "last_checked_at": "2026-12-14T23:17:45.861075+00:00",
+        "last_checked_at": "2026-12-16T23:56:28.120721+00:00",
         "stable_latest_tested": 0,
         "latest_failure_diagnostics": {
           "error_classes": {
@@ -2544,13 +2550,13 @@
         "untested": 0,
         "latest_passed": 0,
         "latest_failed": 1,
-        "attempts": 3,
+        "attempts": 4,
         "successes": 0,
         "failure_reasons": {
           "metadata_failed": 1
         },
         "stable_latest_passed": 0,
-        "last_checked_at": "2026-12-14T23:17:45.861250+00:00",
+        "last_checked_at": "2026-12-16T23:56:28.120897+00:00",
         "stable_latest_tested": 0,
         "latest_failure_diagnostics": {
           "error_classes": {
@@ -2588,13 +2594,13 @@
         "untested": 0,
         "latest_passed": 0,
         "latest_failed": 1,
-        "attempts": 3,
+        "attempts": 4,
         "successes": 0,
         "failure_reasons": {
           "metadata_failed": 1
         },
         "stable_latest_passed": 0,
-        "last_checked_at": "2026-12-14T23:17:45.861281+00:00",
+        "last_checked_at": "2026-12-17T01:54:20.236138+00:00",
         "stable_latest_tested": 0,
         "latest_failure_diagnostics": {
           "error_classes": {
@@ -2874,8 +2880,8 @@
       "matches": [
         "L'Equipe"
       ],
-      "entries": 1,
-      "recheck_entries": 1,
+      "entries": 2,
+      "recheck_entries": 2,
       "inventory_labels": [
         "L'Equipe"
       ],
@@ -3399,7 +3405,7 @@
       "inventory_labels": [
         "ITV1"
       ],
-      "inventory_stream_count": 1,
+      "inventory_stream_count": 2,
       "eligible_stream_count": 0,
       "eligible_history": {
         "tested": 0,
@@ -3633,10 +3639,202 @@
           "zero_exit_both_av_stderr_unknown": 0
         }
       }
+    },
+    {
+      "target": "SuperSport Albania 1",
+      "priority": "P1",
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0,
+      "inventory_labels": [],
+      "inventory_stream_count": 0,
+      "eligible_stream_count": 0,
+      "eligible_history": {
+        "tested": 0,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 0,
+        "attempts": 0,
+        "successes": 0,
+        "failure_reasons": {},
+        "stable_latest_passed": 0,
+        "last_checked_at": null,
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
+          "class_evidence_missing": 0,
+          "error_details": {},
+          "detail_evidence_missing": 0,
+          "zero_exit_both_av_with_stderr": 0,
+          "zero_exit_both_av_stderr_unknown": 0
+        }
+      }
+    },
+    {
+      "target": "SuperSport Albania 2",
+      "priority": "P1",
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0,
+      "inventory_labels": [],
+      "inventory_stream_count": 0,
+      "eligible_stream_count": 0,
+      "eligible_history": {
+        "tested": 0,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 0,
+        "attempts": 0,
+        "successes": 0,
+        "failure_reasons": {},
+        "stable_latest_passed": 0,
+        "last_checked_at": null,
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
+          "class_evidence_missing": 0,
+          "error_details": {},
+          "detail_evidence_missing": 0,
+          "zero_exit_both_av_with_stderr": 0,
+          "zero_exit_both_av_stderr_unknown": 0
+        }
+      }
+    },
+    {
+      "target": "SuperSport Albania 3",
+      "priority": "P1",
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0,
+      "inventory_labels": [],
+      "inventory_stream_count": 0,
+      "eligible_stream_count": 0,
+      "eligible_history": {
+        "tested": 0,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 0,
+        "attempts": 0,
+        "successes": 0,
+        "failure_reasons": {},
+        "stable_latest_passed": 0,
+        "last_checked_at": null,
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
+          "class_evidence_missing": 0,
+          "error_details": {},
+          "detail_evidence_missing": 0,
+          "zero_exit_both_av_with_stderr": 0,
+          "zero_exit_both_av_stderr_unknown": 0
+        }
+      }
+    },
+    {
+      "target": "SuperSport Albania 4",
+      "priority": "P1",
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0,
+      "inventory_labels": [],
+      "inventory_stream_count": 0,
+      "eligible_stream_count": 0,
+      "eligible_history": {
+        "tested": 0,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 0,
+        "attempts": 0,
+        "successes": 0,
+        "failure_reasons": {},
+        "stable_latest_passed": 0,
+        "last_checked_at": null,
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
+          "class_evidence_missing": 0,
+          "error_details": {},
+          "detail_evidence_missing": 0,
+          "zero_exit_both_av_with_stderr": 0,
+          "zero_exit_both_av_stderr_unknown": 0
+        }
+      }
+    },
+    {
+      "target": "SuperSport Albania 5",
+      "priority": "P1",
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0,
+      "inventory_labels": [],
+      "inventory_stream_count": 0,
+      "eligible_stream_count": 0,
+      "eligible_history": {
+        "tested": 0,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 0,
+        "attempts": 0,
+        "successes": 0,
+        "failure_reasons": {},
+        "stable_latest_passed": 0,
+        "last_checked_at": null,
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
+          "class_evidence_missing": 0,
+          "error_details": {},
+          "detail_evidence_missing": 0,
+          "zero_exit_both_av_with_stderr": 0,
+          "zero_exit_both_av_stderr_unknown": 0
+        }
+      }
+    },
+    {
+      "target": "SuperSport Albania 6",
+      "priority": "P1",
+      "matches": [],
+      "entries": 0,
+      "recheck_entries": 0,
+      "inventory_labels": [],
+      "inventory_stream_count": 0,
+      "eligible_stream_count": 0,
+      "eligible_history": {
+        "tested": 0,
+        "untested": 0,
+        "latest_passed": 0,
+        "latest_failed": 0,
+        "attempts": 0,
+        "successes": 0,
+        "failure_reasons": {},
+        "stable_latest_passed": 0,
+        "last_checked_at": null,
+        "stable_latest_tested": 0,
+        "latest_failure_diagnostics": {
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
+          "class_evidence_missing": 0,
+          "error_details": {},
+          "detail_evidence_missing": 0,
+          "zero_exit_both_av_with_stderr": 0,
+          "zero_exit_both_av_stderr_unknown": 0
+        }
+      }
     }
   ],
   "matched_targets": 46,
   "history_note": "Historical exact-hash checks for currently eligible sources only; latest outcomes are not live playback or retry schedule proof. Diagnostic classes can overlap; missing evidence is not a clean decode.",
   "inventory_note": "Exact display label matches among resolved identities; eligibility is technical screening, not approval or playback.",
-  "checked_at": "2026-12-16T22:14:14.595799+00:00"
+  "checked_at": "2026-12-17T02:15:55.903970+00:00"
 }
