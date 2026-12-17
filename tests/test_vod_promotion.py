@@ -63,10 +63,10 @@ class PromotionTests(unittest.TestCase):
             rows,report=select({self.key:self.record},{self.key:self.approval},self.now)
             self.assertEqual(rows,[])
             self.assertEqual(report[self.key],"release_year_review_required")
-        self.approval["year"]=2000
+        self.approval["year"]=2020
         rows,_=select({self.key:self.record},{self.key:self.approval},self.now)
-        self.assertEqual(rows[0]["year"],2000)
-        self.record["candidate"]["year"]=2001
+        self.assertEqual(rows[0]["year"],2020)
+        self.record["candidate"]["year"]=2021
         rows,report=select({self.key:self.record},{self.key:self.approval},self.now)
         self.assertEqual(rows,[])
         self.assertEqual(report[self.key],"release_year_mismatch")
