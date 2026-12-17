@@ -12256,12 +12256,478 @@
           ]
         }
       ]
+    },
+    "72d289fcb2dbd9b27d5fe25a664e9859395c852c4fa7b9e82715f07538e948b3": {
+      "candidate": {
+        "id": "72d289fcb2dbd9b27d5fe25a664e9859395c852c4fa7b9e82715f07538e948b3",
+        "archive_id": "ia:arthur-season-2-episode-4-arthur-makes-a-movie-go-to-your-room-d.-w.",
+        "title": "Arthur Season 2 Episode 4 Arthur Makes A Movie Go To Your Room, D. W.",
+        "kind": "series_review",
+        "url": "https://archive.org/download/arthur-season-2-episode-4-arthur-makes-a-movie-go-to-your-room-d.-w./Arthur%20Season%202%20Episode%204%20Arthur%20Makes%20a%20Movie%20%20Go%20to%20Your%20Room%2C%20D.W..mp4",
+        "year": 2026,
+        "feature_hint": false,
+        "duration_hint": 1586.78,
+        "source": "https://archive.org/details/arthur-season-2-episode-4-arthur-makes-a-movie-go-to-your-room-d.-w.",
+        "license_claim": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "approved": false,
+        "episode_hint": {
+          "season": 2,
+          "episode": 4
+        }
+      },
+      "checked_at": "2026-12-17T22:35:34.713101+00:00",
+      "success": true,
+      "start_ok": true,
+      "midpoint_ok": true,
+      "duration": 1586.781383,
+      "width": 480,
+      "height": 360,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "checks": [
+        {
+          "position": 0,
+          "video_frames": 149,
+          "audio_frames": 215,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        },
+        {
+          "position": 793,
+          "video_frames": 150,
+          "audio_frames": 217,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        }
+      ]
+    },
+    "a302fa83d35148ac65d13c9f9beaf6e2292243f1828460f3a9a554fc67441b57": {
+      "candidate": {
+        "id": "a302fa83d35148ac65d13c9f9beaf6e2292243f1828460f3a9a554fc67441b57",
+        "archive_id": "ia:arthur-season-9-episode-4-busters-green-thumb-my-fair-tommy",
+        "title": "Arthur Season 9 Episode 4 Buster’s Green Thumb My Fair Tommy",
+        "kind": "series_review",
+        "url": "https://archive.org/download/arthur-season-9-episode-4-busters-green-thumb-my-fair-tommy/Arthur%20Season%209%20Episode%204%20Buster%E2%80%99s%20Green%20Thumb%20%20My%20Fair%20Tommy.mp4",
+        "year": 2026,
+        "feature_hint": false,
+        "duration_hint": 1464.78,
+        "source": "https://archive.org/details/arthur-season-9-episode-4-busters-green-thumb-my-fair-tommy",
+        "license_claim": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "approved": false,
+        "episode_hint": {
+          "season": 9,
+          "episode": 4
+        }
+      },
+      "checked_at": "2026-12-17T22:35:41.254395+00:00",
+      "success": true,
+      "start_ok": true,
+      "midpoint_ok": true,
+      "duration": 1464.783741,
+      "width": 480,
+      "height": 360,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "checks": [
+        {
+          "position": 0,
+          "video_frames": 124,
+          "audio_frames": 215,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        },
+        {
+          "position": 732,
+          "video_frames": 125,
+          "audio_frames": 216,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        }
+      ]
+    },
+    "c442401d4b9a7e2e756633cfd6bf374f26e7dc631184ecdaae9a85299e99b8db": {
+      "candidate": {
+        "id": "c442401d4b9a7e2e756633cfd6bf374f26e7dc631184ecdaae9a85299e99b8db",
+        "archive_id": "ia:arthur-season-2-episode-18-arthur-vs.-the-very-mean-crossing-guard-d.-w.s-very-bad-mood",
+        "title": "Arthur Season 2 Episode 18 Arthur Vs. The Very Mean Crossing Guard D. W.’s Very Bad Mood",
+        "kind": "series_review",
+        "url": "https://archive.org/download/arthur-season-2-episode-18-arthur-vs.-the-very-mean-crossing-guard-d.-w.s-very-bad-mood/Arthur%20Season%202%20Episode%2018%20Arthur%20vs.%20the%20Very%20Mean%20Crossing%20Guard%20%20D.W.%E2%80%99s%20Very%20Bad%20Mood.mp4",
+        "year": 2026,
+        "feature_hint": false,
+        "duration_hint": 1585.32,
+        "source": "https://archive.org/details/arthur-season-2-episode-18-arthur-vs.-the-very-mean-crossing-guard-d.-w.s-very-bad-mood",
+        "license_claim": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "approved": false,
+        "episode_hint": {
+          "season": 2,
+          "episode": 18
+        }
+      },
+      "checked_at": "2026-12-17T22:35:48.286993+00:00",
+      "success": true,
+      "start_ok": true,
+      "midpoint_ok": true,
+      "duration": 1585.318526,
+      "width": 480,
+      "height": 360,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "checks": [
+        {
+          "position": 0,
+          "video_frames": 149,
+          "audio_frames": 215,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        },
+        {
+          "position": 792,
+          "video_frames": 150,
+          "audio_frames": 216,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        }
+      ]
+    },
+    "e17dff63706f6342d2ce36f6b33559f2d0f2efe30c3f5db070a219915c431c95": {
+      "candidate": {
+        "id": "e17dff63706f6342d2ce36f6b33559f2d0f2efe30c3f5db070a219915c431c95",
+        "archive_id": "ia:arthur-season-3-episode-7-arthur-rides-the-bandwagon-dads-dessert-dilemma",
+        "title": "Arthur Season 3 Episode 7 Arthur Rides The Bandwagon Dad’s Dessert Dilemma",
+        "kind": "series_review",
+        "url": "https://archive.org/download/arthur-season-3-episode-7-arthur-rides-the-bandwagon-dads-dessert-dilemma/Arthur%20Season%203%20Episode%207%20Arthur%20Rides%20the%20Bandwagon%20%20Dad%E2%80%99s%20Dessert%20Dilemma.mp4",
+        "year": 2026,
+        "feature_hint": false,
+        "duration_hint": 1585.06,
+        "source": "https://archive.org/details/arthur-season-3-episode-7-arthur-rides-the-bandwagon-dads-dessert-dilemma",
+        "license_claim": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "approved": false,
+        "episode_hint": {
+          "season": 3,
+          "episode": 7
+        }
+      },
+      "checked_at": "2026-12-17T22:35:54.852411+00:00",
+      "success": true,
+      "start_ok": true,
+      "midpoint_ok": true,
+      "duration": 1585.063107,
+      "width": 480,
+      "height": 360,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "checks": [
+        {
+          "position": 0,
+          "video_frames": 149,
+          "audio_frames": 215,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        },
+        {
+          "position": 792,
+          "video_frames": 150,
+          "audio_frames": 216,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        }
+      ]
+    },
+    "141b38f1de30320bb599845c8b4e0ac12ab5136b88b5f8e7d6b2774c3f83f133": {
+      "candidate": {
+        "id": "141b38f1de30320bb599845c8b4e0ac12ab5136b88b5f8e7d6b2774c3f83f133",
+        "archive_id": "ia:lilo-stitch-the-series-episode-4-mr.-stenchy",
+        "title": "Lilo & Stitch The Series Episode 4 Mr. Stenchy",
+        "kind": "series_review",
+        "url": "https://archive.org/download/lilo-stitch-the-series-episode-4-mr.-stenchy/Lilo%20%26%20Stitch%20%20The%20Series%20Episode%204%20Mr.%20Stenchy.mp4",
+        "year": 2026,
+        "feature_hint": false,
+        "duration_hint": 1456.94,
+        "source": "https://archive.org/details/lilo-stitch-the-series-episode-4-mr.-stenchy",
+        "license_claim": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "approved": false,
+        "episode_hint": null
+      },
+      "checked_at": "2026-12-17T22:36:01.843974+00:00",
+      "success": true,
+      "start_ok": true,
+      "midpoint_ok": true,
+      "duration": 1456.938,
+      "width": 852,
+      "height": 480,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "checks": [
+        {
+          "position": 0,
+          "video_frames": 120,
+          "audio_frames": 235,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        },
+        {
+          "position": 728,
+          "video_frames": 120,
+          "audio_frames": 235,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        }
+      ]
+    },
+    "3afd15e3378494e0d4db589579d7095034ac5b3cf7ec3945393fcb97e6c66a68": {
+      "candidate": {
+        "id": "3afd15e3378494e0d4db589579d7095034ac5b3cf7ec3945393fcb97e6c66a68",
+        "archive_id": "ia:till-death-2021_202409",
+        "title": "Till Death (2021)",
+        "kind": "movie",
+        "url": "https://archive.org/download/till-death-2021_202409/Till%20Death%20%282021.mp4",
+        "year": 2021,
+        "feature_hint": true,
+        "duration_hint": 5331.63,
+        "source": "https://archive.org/details/till-death-2021_202409",
+        "license_claim": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "approved": false,
+        "episode_hint": null
+      },
+      "checked_at": "2026-12-17T22:36:13.746920+00:00",
+      "success": true,
+      "start_ok": true,
+      "midpoint_ok": true,
+      "duration": 5331.625833,
+      "width": 1280,
+      "height": 534,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "checks": [
+        {
+          "position": 0,
+          "video_frames": 120,
+          "audio_frames": 235,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        },
+        {
+          "position": 2665,
+          "video_frames": 119,
+          "audio_frames": 236,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        }
+      ]
+    },
+    "b51c4c8e7a628907d889ecb8f73efb93b586ecd40390b146ddb7d3db1fed498d": {
+      "candidate": {
+        "id": "b51c4c8e7a628907d889ecb8f73efb93b586ecd40390b146ddb7d3db1fed498d",
+        "archive_id": "ia:numbers-web.mp-4",
+        "title": "Numbers WEB (The Book of Numbers Visual Bible) Full Movie | Numbers Bible Movie in World English Bible Version",
+        "kind": "movie",
+        "url": "https://archive.org/download/numbers-web.mp-4/Numbers%20WEB.mp4.mp4",
+        "year": 2021,
+        "feature_hint": true,
+        "duration_hint": 10085.29,
+        "source": "https://archive.org/details/numbers-web.mp-4",
+        "license_claim": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "approved": false,
+        "episode_hint": null
+      },
+      "checked_at": "2026-12-17T22:36:23.211753+00:00",
+      "success": true,
+      "start_ok": true,
+      "midpoint_ok": true,
+      "duration": 10085.29,
+      "width": 640,
+      "height": 360,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "checks": [
+        {
+          "position": 0,
+          "video_frames": 150,
+          "audio_frames": 235,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        },
+        {
+          "position": 5042,
+          "video_frames": 150,
+          "audio_frames": 236,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        }
+      ]
+    },
+    "d34f44510cfc0aa4ab5228ccdbcf2a832620b1e9c62443d728635e6fe7f779fa": {
+      "candidate": {
+        "id": "d34f44510cfc0aa4ab5228ccdbcf2a832620b1e9c62443d728635e6fe7f779fa",
+        "archive_id": "ia:judges-web",
+        "title": "Judges WEB (The Book of Judges Visual Bible) Full Movie | Judges Bible Movie in the Web English Bible Version",
+        "kind": "movie",
+        "url": "https://archive.org/download/judges-web/Judges%20WEB.mp4",
+        "year": 2021,
+        "feature_hint": true,
+        "duration_hint": 5739.97,
+        "source": "https://archive.org/details/judges-web",
+        "license_claim": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "approved": false,
+        "episode_hint": null
+      },
+      "checked_at": "2026-12-17T22:36:30.870030+00:00",
+      "success": true,
+      "start_ok": true,
+      "midpoint_ok": true,
+      "duration": 5739.966667,
+      "width": 640,
+      "height": 360,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "checks": [
+        {
+          "position": 0,
+          "video_frames": 125,
+          "audio_frames": 235,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        },
+        {
+          "position": 2869,
+          "video_frames": 125,
+          "audio_frames": 235,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        }
+      ]
+    },
+    "e44130fb4316d830d13956e49dfa6372d46a381fbecc035abbef195a2589a6b6": {
+      "candidate": {
+        "id": "e44130fb4316d830d13956e49dfa6372d46a381fbecc035abbef195a2589a6b6",
+        "archive_id": "ia:king-of-kings",
+        "title": "King of Kings 1961 Full Movie",
+        "kind": "movie",
+        "url": "https://archive.org/download/king-of-kings/King%20of%20Kings.mp4",
+        "year": 2021,
+        "feature_hint": true,
+        "duration_hint": 10258.63,
+        "source": "https://archive.org/details/king-of-kings",
+        "license_claim": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "approved": false,
+        "episode_hint": null
+      },
+      "checked_at": "2026-12-17T22:36:45.934474+00:00",
+      "success": true,
+      "start_ok": true,
+      "midpoint_ok": true,
+      "duration": 10258.670226,
+      "width": 704,
+      "height": 304,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "checks": [
+        {
+          "position": 0,
+          "video_frames": 120,
+          "audio_frames": 214,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        },
+        {
+          "position": 5129,
+          "video_frames": 120,
+          "audio_frames": 216,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        }
+      ]
+    },
+    "f01a33e8a94c6ff50c010745e888f032cbdaf59b7aef473ff4f1b4b34ab5a072": {
+      "candidate": {
+        "id": "f01a33e8a94c6ff50c010745e888f032cbdaf59b7aef473ff4f1b4b34ab5a072",
+        "archive_id": "ia:393187297",
+        "title": "Deuteronomy WEB (The Book of Deuteronomy Visual Bible) Full Movie | Deuteronomy Bible Movie in the World English Bible Version",
+        "kind": "movie",
+        "url": "https://archive.org/download/393187297/393187297.mp4",
+        "year": 2021,
+        "feature_hint": true,
+        "duration_hint": 9731.11,
+        "source": "https://archive.org/details/393187297",
+        "license_claim": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "approved": false,
+        "episode_hint": null
+      },
+      "checked_at": "2026-12-17T22:36:55.192673+00:00",
+      "success": false,
+      "start_ok": true,
+      "midpoint_ok": false,
+      "duration": 9731.113333,
+      "width": 640,
+      "height": 360,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "checks": [
+        {
+          "position": 0,
+          "video_frames": 150,
+          "audio_frames": 235,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        },
+        {
+          "position": 4865,
+          "video_frames": 0,
+          "audio_frames": 0,
+          "exit_code": 0,
+          "error_lines": 2,
+          "signatures": [
+            "range"
+          ],
+          "classes": [
+            "decode"
+          ]
+        }
+      ]
     }
   },
   "last_report": {
     "tested": 10,
     "passed": 9,
-    "total": 286,
+    "total": 296,
     "approved_rechecks": 0,
     "series_review": 5,
     "published": 0,
