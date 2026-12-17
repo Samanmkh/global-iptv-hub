@@ -1,5 +1,9 @@
 # Global IPTV Hub — Current state
 
+## 18 December 2026 — Rolling movie discovery
+
+Owner scope supersedes the earlier 2024–2026 restriction: live-action US/UK feature films including co-productions, IMDb strictly above 7, 2020 through current year, newest first. OMDb control verified in run 50173895716. Title-first seed and rotating Wikidata catalog implemented; metadata is not playback or publication approval. Catalog network execution, review integration, authorized source matching and missing GEM feeds remain unverified. Existing independent monitoring continues.
+
 ## 17 December 2026 — Owner priority: US/UK feature films and GEM
 
 Current discovery focus: live-action US or UK feature films (including co-productions), release years 2026, 2025, 2024 only, IMDb strictly above 7.0. Verify country, exact identity, rating and authorized playable source before publication. Prefer 1080p, allow 720p. Pause other expansion work, retain existing unrelated entries pending explicit removal instruction. Initial IMDb research targets (not playback approvals): tt12042730, tt33764258 (ratings pending), tt30144839 (7.6), tt31193180 (7.5), tt15239678 (8.4), tt20215234 (7.4), tt8999762 (7.2). GEM: compare official catalogue with current exact labels, prioritize missing variants. Official catalogue https://gemgroup.tv/en/channels and live player https://gemgroup.tv/en/live/gem/gemtv; direct playback not confirmed. Owner states publication permission; use authorized delivery endpoints. No new playable source verified in this pass. Scope is documented, not yet enforced in automation.
