@@ -1,6 +1,16 @@
 # Global IPTV Hub — Project Blueprint
 **Design checkpoint · 16 December 2026 · Experimental**
 
+## Episode dates and remaining relay results · 17 December 2026 · Istanbul
+
+[Five distinct GEM attempts](https://github.com/Samanmkh/global-iptv-hub/actions/runs/50010512615) returned HTTP 403 for Mifa Plus, Onyx, River Plus, Rubix Plus and Series Plus. No alternate credentials or playback claim. The manual review retains those entries. No playlist edits.
+
+[Last production VOD refresh](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49993493469) predates the documentary filter. Nine technical passes from ten series candidates did not establish 2026 releases. Seven file IDs now have original broadcast dates and references in config/episode_airdates.json, with title and archive ID checks. Two Arthur episodes fall below the 2000 floor. The two After Hours discussions and game recordings are outside the viewing preference. Air dates are not file identity or permission evidence.
+
+53626faa introduced separate movie and episode allocations with unused capacity returned to either format, plus a fiction search. c2546b44 fixed a duplicate workflow condition. [Saved catalog preview](https://github.com/Samanmkh/global-iptv-hub/actions/runs/50011227691) selected 7 movie and 33 series metadata records out of 40, with ten series files and no eligible movie in the existing cache. No new network discovery or publication in this preview. Check production movie_review and episode_passes after the next scheduled refresh.
+
+[Project checks](https://github.com/Samanmkh/global-iptv-hub/actions/runs/50011228261) passed 308 tests and synthetic playback. Local subset passed 69 tests.
+
 ## Viewing scope and public relay review · 17 December 2026 · Istanbul
 
 The owner confirms publication permission for the project channels and titles and accepts intermediaries. Existing public relays may be reviewed. No new proxy, credentials or account URLs. A relay alone is not a rejection reason. Only exact listed URL and channel pairs with explicit source and successful decode records may enter the manual export. No relay entry added in this change.
