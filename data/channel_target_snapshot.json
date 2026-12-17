@@ -2,7 +2,7 @@
   "version": 1,
   "source": "global-test.m3u",
   "method": "Exact normalized labels and explicit aliases; not playback or rights proof",
-  "entries": 5382,
+  "entries": 5453,
   "targets": [
     {
       "target": "OXIR",
@@ -337,11 +337,11 @@
         "untested": 0,
         "latest_passed": 1,
         "latest_failed": 0,
-        "attempts": 7,
-        "successes": 7,
+        "attempts": 8,
+        "successes": 8,
         "failure_reasons": {},
         "stable_latest_passed": 1,
-        "last_checked_at": "2026-12-16T15:55:55.818013+00:00",
+        "last_checked_at": "2026-12-17T17:17:40.577482+00:00",
         "stable_latest_tested": 1,
         "latest_failure_diagnostics": {
           "error_classes": {},
@@ -2025,9 +2025,10 @@
       "target": "GEM TV",
       "priority": "P0",
       "matches": [
-        "GEM TV"
+        "GEM TV",
+        "Gem TV"
       ],
-      "entries": 1,
+      "entries": 2,
       "recheck_entries": 0,
       "inventory_labels": [
         "Gem TV"
@@ -2035,15 +2036,15 @@
       "inventory_stream_count": 1,
       "eligible_stream_count": 1,
       "eligible_history": {
-        "tested": 0,
-        "untested": 1,
-        "latest_passed": 0,
+        "tested": 1,
+        "untested": 0,
+        "latest_passed": 1,
         "latest_failed": 0,
-        "attempts": 0,
-        "successes": 0,
+        "attempts": 1,
+        "successes": 1,
         "failure_reasons": {},
         "stable_latest_passed": 0,
-        "last_checked_at": null,
+        "last_checked_at": "2026-12-17T17:21:13.828465+00:00",
         "stable_latest_tested": 0,
         "latest_failure_diagnostics": {
           "error_classes": {},
@@ -3818,5 +3819,5 @@
   "matched_targets": 46,
   "history_note": "Historical exact-hash checks for currently eligible sources only; latest outcomes are not live playback or retry schedule proof. Diagnostic classes can overlap; missing evidence is not a clean decode.",
   "inventory_note": "Exact display label matches among resolved identities; eligibility is technical screening, not approval or playback.",
-  "checked_at": "2026-12-17T16:15:48.037513+00:00"
+  "checked_at": "2026-12-17T17:40:17.671394+00:00"
 }
