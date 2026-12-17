@@ -13,7 +13,7 @@ class VODTests(unittest.TestCase):
     def test_unapproved_excluded(self):
         self.assertEqual(render([{"kind":"movie","approved":False}],"movie"),"#EXTM3U\n")
     def test_movie_tag(self):
-        row=dict(kind="movie",approved=True,id="m1",title="Movie",rights_basis="test fixture",year=2025,year_reference="fixture",source="fixture",url="https://example.org/movie.mp4")
+        row=dict(imdb_id="tt1234567",imdb_rating=7.5,imdb_reference="https://www.imdb.com/title/tt1234567/",production_countries=["GB"],country_reference="fixture",kind="movie",approved=True,id="m1",title="Movie",rights_basis="test fixture",year=2025,year_reference="fixture",source="fixture",url="https://example.org/movie.mp4")
         self.assertIn('tvg-type="movie"',render([row],"movie"))
     def test_episode_tags(self):
         row=dict(kind="serie",approved=True,id="e1",title="Pilot",rights_basis="test fixture",year=2025,year_reference="fixture",source="fixture",url="https://example.org/ep.mp4",series_id="s1",series_title="Series",season=1,episode=2)
@@ -53,9 +53,11 @@ class VODTests(unittest.TestCase):
             self.assertIsNone(release_year(value,2026))
         self.assertEqual(release_year("2020",2026),2020)
         self.assertEqual(release_year(2026,2026),2026)
+        self.assertEqual(release_year(2027,2027),2027)
+        self.assertIsNone(release_year(2019,2027))
 
     def test_render_rejects_unknown_old_and_clips(self):
-        row=dict(kind="movie",approved=True,id="m1",title="Movie",rights_basis="fixture",source="fixture",url="https://example.org/movie.mp4",year=2025,year_reference="fixture")
+        row=dict(imdb_id="tt1234567",imdb_rating=7.5,imdb_reference="https://www.imdb.com/title/tt1234567/",production_countries=["GB"],country_reference="fixture",kind="movie",approved=True,id="m1",title="Movie",rights_basis="fixture",source="fixture",url="https://example.org/movie.mp4",year=2025,year_reference="fixture")
         for changes in ({"year":1999},{"year":None},{"year_reference":None},{"test_clip":True}):
             self.assertEqual(render([dict(row,**changes)],"movie"),"#EXTM3U\n")
         self.assertIn('tvg-year="2025"',render([row],"movie"))
