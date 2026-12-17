@@ -25,6 +25,9 @@ def parse_items(docs, category='movie_candidate'):
             year=d.get("year"),language=d.get("language"))
     return result
 QUERIES={
+    "independent_movie_candidate":'mediatype:movies AND licenseurl:[* TO *] AND (title:"feature film" OR subject:"independent film" OR subject:"indie film") AND NOT title:(short OR trailer OR clips OR teaser)',
+    "long_documentary_candidate":'mediatype:movies AND licenseurl:[* TO *] AND title:documentary AND NOT title:(short OR trailer OR clips OR teaser)',
+    "web_series_candidate":'mediatype:movies AND licenseurl:[* TO *] AND (subject:"web series" OR subject:webseries) AND NOT title:(short OR trailer OR clips OR teaser)',
     "long_movie_candidate":'mediatype:movies AND licenseurl:[* TO *] AND (subject:"feature film" OR subject:"full movie" OR subject:"feature length") AND NOT title:(trailer OR teaser OR clip OR short)',
     "long_series_candidate":'mediatype:movies AND licenseurl:[* TO *] AND (title:episode OR title:season OR subject:"television series") AND NOT title:(trailer OR teaser OR clip OR short)',
     "movie_candidate":"mediatype:movies AND collection:feature_films",

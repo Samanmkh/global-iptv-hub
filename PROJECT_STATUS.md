@@ -1,12 +1,20 @@
 # Global IPTV Hub — Project status
 
+## International source checks and long-form intake · 17 December 2026 · Istanbul
+
+[First review](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49937472192) exposed misleading paired uploads among the 2026 film results. [Second review](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49937681539) and [repeat](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49937949580) each decoded three segments from Sport1 (Germany), 960x540 H.264/AAC, 150 video frames. Catalog source and reviewed URL in config/manual_tv_test.json. Add d3045cf5 to Football and match only German SPORT1 listings. Expect 54 Football URLs and 4,885 live rows. Sustained playback, commentary and LG check pending.
+
+GEM Onyx failed DNS and the three other entries on that host were skipped. No proxy or subscription URL added. Alkass One returned 403, later same-host entries skipped. New Dubai and Abu Dhabi candidates failed DNS or TLS. RFEF returned 404. No access controls changed.
+
+Independent film, web series and documentary queries sampled 100 results each, including 5, 14 and 18 eligible license hints labeled 2026 respectively. No release or rights decision follows from those labels. Geert Maas documentary metadata succeeded on retry after TLS timeout, with an item date but no explicit year or independent rights confirmation. Keep unpublished. Filter movie compilations before metadata and probes. Revisit transient timeouts after six hours. Record review years and episode-length passes in the next production VOD report. Local suite passed 61 checks.
+
 ## International football and long-form viewing · 17 December 2026 · Istanbul
 
 Owner preference: prioritize the international football shortlist over further Turkish additions. Football now has 53 distinct URLs (41 plus 12 exact existing cross-listings). Inter TV, L'Equipe, ESPN, ESPN 3, ESPN 4, Jordan Sport, Sharjah Sports and one ge TV retain recheck flags. The other ge TV, KTV Sport Plus and both TVR Sport rows retain existing status. This changes navigation only. ESPN variants are not evidence for Premium or Deportes. Expanded the P1 target list with six Albanian labels. Resolved name and stream matches get first consideration for up to half the sports discovery allocation, preserving cooldowns and host limits.
 
 VOD discovery now also searches licensed metadata for feature and episodic titles. Check the latest eligible release year first from 2026 down to the existing 2000 floor. Within a year prefer known long durations and interleave formats. Operational minimums are 40 minutes per film and 20 per episode. Missing lengths can enter technical measurement only. Publication still requires measured runtime, release evidence, rights and identity. All 13 short pilots are inactive with metadata retained, leaving header-only VOD exports until qualifying entries pass. The two test clips remain internal. The SS IPTV address is unchanged.
 
-Local checks: 59 tests passed. Parsed 4,884 live rows and 53 unique Football URLs. Re-merging the empty VOD list changes nothing. Existing metadata alone yielded two 2022 episode leads before new discovery. [Checks](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49936643044) for db0f30db including 958210ed passed 298 tests and synthetic playback after the earlier run was cancelled. [Delivery audit](https://github.com/Samanmkh/global-iptv-hub/actions/runs/49936642796) found 4,884 of 4,884 matching rows, all live. Football had 53 rows, 25 flagged for recheck (eight of the twelve additions). No fresh live playback or LG confirmation. The next scheduled Probe and VOD refresh have yet to demonstrate selection on new data.
+Local checks: 59 tests passed. Parsed 4,884 live rows and 53 unique Football URLs. Re-merging the empty VOD list changes nothing. Existing metadata alone yielded two 2022 episode leads before new discovery. Check CI, delivery, the next Probe and VOD refresh before claiming playback.
 
 ## Fixture listings and VOD date checks · 17 December 2026 · Istanbul
 

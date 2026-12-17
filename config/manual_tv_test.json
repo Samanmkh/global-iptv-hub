@@ -641,6 +641,16 @@
       "football": true,
       "short_check": "decoded",
       "check_run": 49798979036
+    },
+    {
+      "name": "Sport1 (Germany)",
+      "url": "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/sport1/live.livx/playlist.m3u8",
+      "source": "https://github.com/iptv-org/iptv/blob/master/streams/de.m3u",
+      "manifest_check": "public_media_playlist",
+      "football": true,
+      "short_check": "decoded",
+      "check_run": 49937949580,
+      "prior_check_run": 49937681539
     }
   ]
 }

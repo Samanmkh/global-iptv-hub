@@ -17,6 +17,8 @@ ALIASES = {
     "Primeira Liga":{"Sport Lisboa e Benfica":"Benfica","SL Benfica":"Benfica","SC Braga":"Braga","Sporting Clube de Braga":"Braga"}
 }
 FEEDS = {
+    ("DE","SPORT1"): ("Football", {"Sport1 (Germany)"}),
+    ("DE","Sport1"): ("Football", {"Sport1 (Germany)"}),
     ("TR","TRT 1"): ("Football", {"TRT 1"}),
     ("BH","Bahrain Sports 1"): ("Football", {"Bahrain Sports 1"}),
     ("BH","Bahrain Sports 2"): ("Football", {"Bahrain Sports 2"}),

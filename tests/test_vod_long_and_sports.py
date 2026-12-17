@@ -32,3 +32,24 @@ class Preferences(unittest.TestCase):
         for kind,seconds in (("movie",2399),("serie",1199)):
             row=dict(kind=kind,duration=seconds,year=2026,approved=True,year_reference="fixture")
             self.assertEqual(render([row],kind),"#EXTM3U\n")
+
+    def test_mixed_movie_listings_are_deferred(self):
+        from vod_review_queue import compilation_hint
+        self.assertTrue(compilation_hint("Another Top 19 Full Movies", "ia:example"))
+        self.assertTrue(compilation_hint("A and B", "ia:one-and-two-full-movie_20261201"))
+        self.assertFalse(compilation_hint("A and B", "ia:a-and-b"))
+        self.assertFalse(compilation_hint("Top Gun", "ia:top-gun"))
+
+    def test_timeout_does_not_hide_title_for_a_week(self):
+        from vod_metadata import refresh
+        from urllib.error import URLError
+        from datetime import timedelta
+        def fail(_):
+            raise URLError(TimeoutError())
+        candidates={"ia:sample":{"year":2026}}
+        prior=refresh(candidates,{},fail)
+        row=prior["items"]["ia:sample"]
+        self.assertTrue(row["transient_timeout"])
+        self.assertEqual(refresh(candidates,prior,fail)["last_report"]["attempted"],0)
+        row["checked_at"]=(datetime.now(timezone.utc)-timedelta(hours=7)).isoformat()
+        self.assertEqual(refresh(candidates,prior,lambda _: {"files":[]})["last_report"]["successful"],1)

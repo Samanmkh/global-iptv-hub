@@ -26,6 +26,14 @@ EPISODE_HINT=re.compile(r"(?i)(?:\bS\d{1,2}[ ._-]*E\d{1,3}\b|\bseason\s*\d{1,2}\
 TITLE_YEAR = re.compile(r"[(\[]\s*((?:18|19|20)\d{2})(?=\s*[,;)\]])")
 
 
+def compilation_hint(title, key):
+    """Flag multi-film listings, including date-suffixed paired upload IDs."""
+    name = re.sub(r"[_-]+", " ", str(key or "").casefold())
+    label = str(title or "").casefold()
+    return bool(re.search(r"\bshort\s*film\b",label) or re.search(r"\b(?:top\s*\d+\s+(?:full\s+)?movies|double feature|movie compilation|full movies)\b", label)
+                or re.search(r"\band\b.+\bfull movie(?: \d+)*$", name))
+
+
 def title_year_conflict(title, year):
     """Defer explicit conflicting dates without inferring a release year."""
     return any(int(value) != year for value in TITLE_YEAR.findall(title))
@@ -55,11 +63,11 @@ def choose(candidates,items,history,now,limit=LIMIT):
         year=release_year(item.get("year"),min(now.year,2026))
         if year is None or (candidate.get("year") is not None and release_year(candidate.get("year"),now.year)!=year):
             continue
-        is_series=bool({"series_candidate","open_series_candidate","long_series_candidate"} & set(candidate.get("discovered_categories",[]) + [candidate.get("kind")]))
+        is_series=bool({"series_candidate","open_series_candidate","long_series_candidate","web_series_candidate"} & set(candidate.get("discovered_categories",[]) + [candidate.get("kind")]))
         title=item.get("title") or candidate.get("title")
         if not isinstance(title,str) or not title.strip():
             continue
-        if title_year_conflict(title, year):
+        if title_year_conflict(title, year) or compilation_hint(title, key):
             continue
         if SERIES_EXCLUDE.search((title+" "+key).replace("_"," ")):
             continue
@@ -155,6 +163,10 @@ def main():
     state["last_report"]["feature_passes"]=sum(
         r["kind"]=="movie" and bool(history[r["id"]].get("success"))
         and 2400<=(duration_hint(history[r["id"]].get("duration")) or 0)<=18000 for r in queue)
+    state["last_report"]["episode_passes"]=sum(
+        r["kind"]=="series_review" and bool(history[r["id"]].get("success"))
+        and 1200<=(duration_hint(history[r["id"]].get("duration")) or 0)<=10800 for r in queue)
+    state["last_report"]["review_years"]=[r.get("year") for r in queue]
     atomic_write(path,json.dumps(state,ensure_ascii=False,indent=2)+"\n")
     print(json.dumps({"vod_review":state["last_report"]}))
 

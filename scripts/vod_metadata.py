@@ -57,12 +57,15 @@ def refresh(candidates,prior,fetcher=fetch,limit=LIMIT):
         old=items.get(key)
         if not old:
             return True
-        return (now-datetime.fromisoformat(old["checked_at"])).total_seconds()>=7*86400
-    from vod_review_queue import license_hint
+        interval=6*3600 if old.get("transient_timeout") else 7*86400
+        return (now-datetime.fromisoformat(old["checked_at"])).total_seconds()>=interval
+    from vod_review_queue import license_hint, compilation_hint, title_year_conflict
     from vod_year_policy import release_year
-    eligible=[k for k in candidates if k.startswith("ia:") and due(k) and release_year(candidates[k].get("year"),min(now.year,2026)) is not None]
+    eligible=[k for k in candidates if k.startswith("ia:") and due(k) and not compilation_hint(candidates[k].get("title"),k)
+              and not title_year_conflict(str(candidates[k].get("title") or ""),release_year(candidates[k].get("year")))
+              and release_year(candidates[k].get("year"),min(now.year,2026)) is not None]
     def rank(k):
-        return (-release_year(candidates[k]["year"],now.year),not license_hint(candidates[k].get("source_license")),not bool({"long_movie_candidate","long_series_candidate"} & set(candidates[k].get("discovered_categories",[]))),k in items,items.get(k,{}).get("checked_at",""),k)
+        return (-release_year(candidates[k]["year"],now.year),not license_hint(candidates[k].get("source_license")),not bool({"long_movie_candidate","long_series_candidate","independent_movie_candidate","long_documentary_candidate","web_series_candidate"} & set(candidates[k].get("discovered_categories",[]))),k in items,items.get(k,{}).get("checked_at",""),k)
     # Reserve general discovery slots only among candidates from the same year.
     keys=[]
     for year in sorted({rank(k)[0] for k in eligible}):
@@ -83,7 +86,8 @@ def refresh(candidates,prior,fetcher=fetch,limit=LIMIT):
             ok+=1
         except (OSError,ValueError,TypeError,KeyError) as e:
             old=items.get(key,{})
-            items[key]=dict(old,checked_at=now.isoformat(),status="metadata_error",error=type(e).__name__)
+            items[key]=dict(old,checked_at=now.isoformat(),status="metadata_error",error=type(e).__name__,
+                            transient_timeout=isinstance(getattr(e,"reason",e),TimeoutError))
     prior["last_report"]=dict(attempted=len(keys),successful=ok,total=len(items),
         date_and_index=sum(items[k].get("year_basis")=="date_and_index" for k in keys),
         with_video_files=sum(bool(r.get("file_count")) for r in items.values()))

@@ -93,6 +93,7 @@ jobs:
                           labels=[x.rsplit(",",1)[-1].rsplit(" [",1)[0] for x in sports]
                           hits=sorted({n for n in labels if n.casefold() in wanted})
                           print("Football exact shortlist labels",hits)
+                          print("Football Germany Sport1",sum(",Sport1 (Germany) [d3045cf5]" in line for line in sports))
                           print("Football rechecks",sum('x-iptv-recheck="true"' in x for x in sports))
                           for kind in ("movie","serie"):
                               years=[int(x.split('tvg-year="',1)[1].split('"',1)[0]) for x in live
