@@ -1,5 +1,9 @@
 # Global IPTV Hub — Current state
 
+## 17 December 2026 — Owner priority: US/UK feature films and GEM
+
+Current discovery focus: live-action US or UK feature films (including co-productions), release years 2026, 2025, 2024 only, IMDb strictly above 7.0. Verify country, exact identity, rating and authorized playable source before publication. Prefer 1080p, allow 720p. Pause other expansion work, retain existing unrelated entries pending explicit removal instruction. Initial IMDb research targets (not playback approvals): tt12042730, tt33764258 (ratings pending), tt30144839 (7.6), tt31193180 (7.5), tt15239678 (8.4), tt20215234 (7.4), tt8999762 (7.2). GEM: compare official catalogue with current exact labels, prioritize missing variants. Official catalogue https://gemgroup.tv/en/channels and live player https://gemgroup.tv/en/live/gem/gemtv; direct playback not confirmed. Owner states publication permission; use authorized delivery endpoints. No new playable source verified in this pass. Scope is documented, not yet enforced in automation.
+
 ## 17 December 2026 — Owner correction: live-action VOD only
 
 Exclude all animation, anime and cartoons from VOD discovery, review, renewal, promotion and delivery, including feature-length animation. Withdraw Hilda and Heat Guy J from active VOD while retaining historical evidence. Keep live TV unchanged. Retain live-action fiction films (40+ minutes) and series episodes (20+ minutes), newest release year first from 2026. Implementation and delivery audit pending; this entry records policy only.
