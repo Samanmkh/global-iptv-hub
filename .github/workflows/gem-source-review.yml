@@ -165,6 +165,26 @@ jobs:
           queue=choose(candidates,items,history,datetime.now(timezone.utc))
           print("INTAKE cached files",Counter(row["kind"] for row in queue))
           PY
+  episodes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: bash scripts/ensure_ffmpeg.sh
+      - name: Sample series from saved metadata and check for missing adjacent listings
+        run: |
+          PYTHONPATH=scripts python3 - <<'PY'
+          import json,time,re
+          from datetime import datetime,timezone
+          from pathlib import Path
+          from discover_vod import fetch_page,parse_items
+          from vod_metadata import fetch,extract
+          from vod_review_queue import choose
+          from probe_vod import probe
+          candidates=json.loads(Path("data/vod_discovery.json").read_text())["candidates"]
+          items=json.loads(Path("data/vod_metadata.json").read_text())["items"]
           docs,_=fetch_page('mediatype:movies AND (title:"Amour Océan" OR title:"Amour Ocean" OR title:"Hilda Season" OR title:"Hilda Episode" OR title:"Heat Guy J") AND licenseurl:[* TO *]',1,'year desc')
           fresh=parse_items(docs,"series_candidate")
           options=[]
