@@ -1,6 +1,6 @@
 """Build separate VOD M3U files from explicitly reviewed direct media entries."""
 import json
-from vod_scope import documentary, animation, excluded_vod
+from vod_scope import film_preference, documentary, animation, excluded_vod
 from pathlib import Path
 from urllib.parse import urlsplit
 ROOT=Path(__file__).resolve().parents[1]
@@ -15,6 +15,8 @@ def render(rows,kind):
     seen=set()
     for r in rows:
         if excluded_vod(r) or r.get("kind")!=kind or r.get("approved") is not True:
+            continue
+        if kind=="movie" and not film_preference(r):
             continue
         if release_year(r.get("year")) is None or r.get("test_clip") or not r.get("year_reference"):
             continue
