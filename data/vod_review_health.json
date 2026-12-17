@@ -7431,18 +7431,437 @@
           "classes": []
         }
       ]
+    },
+    "313928f29fb57cd30621776b5605ef72a90e55038a3c4c37dc83af78e7cebf07": {
+      "candidate": {
+        "id": "313928f29fb57cd30621776b5605ef72a90e55038a3c4c37dc83af78e7cebf07",
+        "archive_id": "ia:the-anastasia-of-doctor-strange-full-movie",
+        "title": "The Anastasia Of Doctor Strange",
+        "kind": "movie",
+        "url": "https://archive.org/download/the-anastasia-of-doctor-strange-full-movie/The%20Anastasia%20Of%20Doctor%20Strange%20Full%20Movie.mp4",
+        "year": 2026,
+        "feature_hint": true,
+        "duration_hint": 5607.68,
+        "source": "https://archive.org/details/the-anastasia-of-doctor-strange-full-movie",
+        "license_claim": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "approved": false,
+        "episode_hint": null
+      },
+      "checked_at": "2026-12-17T10:39:36.561939+00:00",
+      "success": false,
+      "reason": "probe_exception",
+      "error_type": "TimeoutExpired"
+    },
+    "987339e36e1ca45214676e9ed38057ef4b662e594f0be0a771f711c2cd6530e0": {
+      "candidate": {
+        "id": "987339e36e1ca45214676e9ed38057ef4b662e594f0be0a771f711c2cd6530e0",
+        "archive_id": "ia:nilanjona-2026-full-film-directed-by-hussain-mohammad-starring-sumaiya-ferdous-mitu",
+        "title": "Nilanjona 2026 Full Film Directed By Hussain Mohammad Starring Sumaiya Ferdous Mitu",
+        "kind": "movie",
+        "url": "https://archive.org/download/nilanjona-2026-full-film-directed-by-hussain-mohammad-starring-sumaiya-ferdous-mitu/Nilanjona%202026%20Full%20Film%20_%20Directed%20By%20Hussain%20Mohammad%20_%20Starring%20Sumaiya%20Ferdous%20Mitu.mp4",
+        "year": 2026,
+        "feature_hint": true,
+        "duration_hint": 3301.18,
+        "source": "https://archive.org/details/nilanjona-2026-full-film-directed-by-hussain-mohammad-starring-sumaiya-ferdous-mitu",
+        "license_claim": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "approved": false,
+        "episode_hint": null
+      },
+      "checked_at": "2026-12-17T10:39:53.684515+00:00",
+      "success": true,
+      "start_ok": true,
+      "midpoint_ok": true,
+      "duration": 3301.180952,
+      "width": 1280,
+      "height": 720,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "checks": [
+        {
+          "position": 0,
+          "video_frames": 120,
+          "audio_frames": 216,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        },
+        {
+          "position": 1650,
+          "video_frames": 120,
+          "audio_frames": 216,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        }
+      ]
+    },
+    "cb7167cf811148e86d308b5a421efaf810c59b79717960212c1ec7d84a341f11": {
+      "candidate": {
+        "id": "cb7167cf811148e86d308b5a421efaf810c59b79717960212c1ec7d84a341f11",
+        "archive_id": "ia:the-magic-sword-widescreen-quality-upgrade",
+        "title": "The Magic Sword Widescreen Quality Upgrade",
+        "kind": "movie",
+        "url": "https://archive.org/download/the-magic-sword-widescreen-quality-upgrade/TheMagicSwordWidescreenQualityUpgrade.mp4",
+        "year": 2026,
+        "feature_hint": true,
+        "duration_hint": 4830.49,
+        "source": "https://archive.org/details/the-magic-sword-widescreen-quality-upgrade",
+        "license_claim": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "approved": false,
+        "episode_hint": null
+      },
+      "checked_at": "2026-12-17T10:40:42.358027+00:00",
+      "success": true,
+      "start_ok": true,
+      "midpoint_ok": true,
+      "duration": 4830.492333,
+      "width": 852,
+      "height": 480,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "checks": [
+        {
+          "position": 0,
+          "video_frames": 150,
+          "audio_frames": 234,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        },
+        {
+          "position": 2415,
+          "video_frames": 150,
+          "audio_frames": 235,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        }
+      ]
+    },
+    "e40b05af1051913a76c25cdf27f9a8669ae054837e1909264e0e4bd8b2cf1e9d": {
+      "candidate": {
+        "id": "e40b05af1051913a76c25cdf27f9a8669ae054837e1909264e0e4bd8b2cf1e9d",
+        "archive_id": "ia:the-rush-hour-new-home-full-movie",
+        "title": "The Rush Hour New Home",
+        "kind": "movie",
+        "url": "https://archive.org/download/the-rush-hour-new-home-full-movie/The%20Rush%20Hour%20New%20Home%20Full%20Movie.mp4",
+        "year": 2026,
+        "feature_hint": true,
+        "duration_hint": 5262.29,
+        "source": "https://archive.org/details/the-rush-hour-new-home-full-movie",
+        "license_claim": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "approved": false,
+        "episode_hint": null
+      },
+      "checked_at": "2026-12-17T10:41:20.368175+00:00",
+      "success": false,
+      "reason": "probe_exception",
+      "error_type": "TimeoutExpired"
+    },
+    "379d6b53c21772b297048b672d36c4a7be24e7bfbd870b81217ca70ce18c800d": {
+      "candidate": {
+        "id": "379d6b53c21772b297048b672d36c4a7be24e7bfbd870b81217ca70ce18c800d",
+        "archive_id": "ia:gummi-bears-s-01-e-09-a-gummi-by-any-other-name_202602",
+        "title": "Disney's Adventures of the Gummi Bears Season 1 to 3",
+        "kind": "series_review",
+        "url": "https://archive.org/download/gummi-bears-s-01-e-09-a-gummi-by-any-other-name_202602/Gummi%20Bears%20S01E09%20-%20A%20Gummi%20By%20Any%20Other%20Name.mp4",
+        "year": 2026,
+        "feature_hint": false,
+        "duration_hint": 1321.17,
+        "source": "https://archive.org/details/gummi-bears-s-01-e-09-a-gummi-by-any-other-name_202602",
+        "license_claim": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "approved": false,
+        "episode_hint": {
+          "season": 1,
+          "episode": 9
+        }
+      },
+      "checked_at": "2026-12-17T10:41:33.928743+00:00",
+      "success": true,
+      "start_ok": true,
+      "midpoint_ok": true,
+      "duration": 1321.16898,
+      "width": 640,
+      "height": 480,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "checks": [
+        {
+          "position": 0,
+          "video_frames": 150,
+          "audio_frames": 216,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        },
+        {
+          "position": 660,
+          "video_frames": 150,
+          "audio_frames": 217,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        }
+      ]
+    },
+    "539efd62b74d894c4449edfa13581182ff3a24962f28073276a537407abbafdc": {
+      "candidate": {
+        "id": "539efd62b74d894c4449edfa13581182ff3a24962f28073276a537407abbafdc",
+        "archive_id": "ia:arthur-season-7-episode-6-pick-a-car-any-car-jennas-bedtime-blues",
+        "title": "Arthur Season 7 Episode 6 Pick A Car, Any Car Jenna’s Bedtime Blues",
+        "kind": "series_review",
+        "url": "https://archive.org/download/arthur-season-7-episode-6-pick-a-car-any-car-jennas-bedtime-blues/Elinor%20Wonders%20Why%20Episode%2028%20%E2%80%93%20The%20Unsinkable%20Lynx%20%20Rocky%20the%20Rock.mp4",
+        "year": 2026,
+        "feature_hint": false,
+        "duration_hint": 1510.31,
+        "source": "https://archive.org/details/arthur-season-7-episode-6-pick-a-car-any-car-jennas-bedtime-blues",
+        "license_claim": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "approved": false,
+        "episode_hint": {
+          "season": 7,
+          "episode": 6
+        }
+      },
+      "checked_at": "2026-12-17T10:41:43.484926+00:00",
+      "success": true,
+      "start_ok": true,
+      "midpoint_ok": true,
+      "duration": 1510.3088,
+      "width": 852,
+      "height": 480,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "checks": [
+        {
+          "position": 0,
+          "video_frames": 150,
+          "audio_frames": 235,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        },
+        {
+          "position": 755,
+          "video_frames": 149,
+          "audio_frames": 236,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        }
+      ]
+    },
+    "5603f37b3ddd4ffb423945b7f77bd3b58baccac01655464aca71365459f8d8a2": {
+      "candidate": {
+        "id": "5603f37b3ddd4ffb423945b7f77bd3b58baccac01655464aca71365459f8d8a2",
+        "archive_id": "ia:elinor-wonders-why-season-2-episode-9-the-fright-stuff-doug-the-mold",
+        "title": "Elinor Wonders Why Season 2 Episode 9 The Fright Stuff Doug The Mold",
+        "kind": "series_review",
+        "url": "https://archive.org/download/elinor-wonders-why-season-2-episode-9-the-fright-stuff-doug-the-mold/Elinor%20Wonders%20Why%20Season%202%20Episode%209%20The%20Fright%20Stuff%20Doug%20the%20Mold.mp4",
+        "year": 2026,
+        "feature_hint": false,
+        "duration_hint": 1405.95,
+        "source": "https://archive.org/details/elinor-wonders-why-season-2-episode-9-the-fright-stuff-doug-the-mold",
+        "license_claim": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "approved": false,
+        "episode_hint": {
+          "season": 2,
+          "episode": 9
+        }
+      },
+      "checked_at": "2026-12-17T10:42:10.965522+00:00",
+      "success": true,
+      "start_ok": true,
+      "midpoint_ok": true,
+      "duration": 1405.948005,
+      "width": 852,
+      "height": 480,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "checks": [
+        {
+          "position": 0,
+          "video_frames": 150,
+          "audio_frames": 216,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        },
+        {
+          "position": 702,
+          "video_frames": 150,
+          "audio_frames": 216,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        }
+      ]
+    },
+    "bcb910368eec0bbd544ae4438b866e5e3b6d311a162a2a40a95e30a590d48e79": {
+      "candidate": {
+        "id": "bcb910368eec0bbd544ae4438b866e5e3b6d311a162a2a40a95e30a590d48e79",
+        "archive_id": "ia:heat.-guy.-j.-s-01-e-08.-multi.-dvdrip.x-264-enthalpy",
+        "title": "Heat Guy J (Episode 08) (VF)",
+        "kind": "series_review",
+        "url": "https://archive.org/download/heat.-guy.-j.-s-01-e-08.-multi.-dvdrip.x-264-enthalpy/Heat.Guy.J.S01E08.MULTi.DVDRip.x264-ENTHALPY.mp4",
+        "year": 2026,
+        "feature_hint": false,
+        "duration_hint": 1450.31,
+        "source": "https://archive.org/details/heat.-guy.-j.-s-01-e-08.-multi.-dvdrip.x-264-enthalpy",
+        "license_claim": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "approved": false,
+        "episode_hint": {
+          "season": 1,
+          "episode": 8
+        }
+      },
+      "checked_at": "2026-12-17T10:42:37.692848+00:00",
+      "success": true,
+      "start_ok": true,
+      "midpoint_ok": true,
+      "duration": 1450.309093,
+      "width": 720,
+      "height": 480,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "checks": [
+        {
+          "position": 0,
+          "video_frames": 125,
+          "audio_frames": 203,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        },
+        {
+          "position": 725,
+          "video_frames": 125,
+          "audio_frames": 216,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        }
+      ]
+    },
+    "cb41b48e0ca065ae21a586668d036207ae6d191c730c24512fa295982aa73b3f": {
+      "candidate": {
+        "id": "cb41b48e0ca065ae21a586668d036207ae6d191c730c24512fa295982aa73b3f",
+        "archive_id": "ia:arthur-season-3-episode-9-arthurs-treasure-hunt-the-return-of-the-king",
+        "title": "Arthur Season 3 Episode 9 Arthur’s Treasure Hunt The Return Of The King",
+        "kind": "series_review",
+        "url": "https://archive.org/download/arthur-season-3-episode-9-arthurs-treasure-hunt-the-return-of-the-king/Arthur%20Season%203%20Episode%209%20Arthur%E2%80%99s%20Treasure%20Hunt%20The%20Return%20of%20the%20King.mp4",
+        "year": 2026,
+        "feature_hint": false,
+        "duration_hint": 1586.48,
+        "source": "https://archive.org/details/arthur-season-3-episode-9-arthurs-treasure-hunt-the-return-of-the-king",
+        "license_claim": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "approved": false,
+        "episode_hint": {
+          "season": 3,
+          "episode": 9
+        }
+      },
+      "checked_at": "2026-12-17T10:43:14.119689+00:00",
+      "success": true,
+      "start_ok": true,
+      "midpoint_ok": true,
+      "duration": 1586.479524,
+      "width": 480,
+      "height": 360,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "checks": [
+        {
+          "position": 0,
+          "video_frames": 149,
+          "audio_frames": 215,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        },
+        {
+          "position": 793,
+          "video_frames": 150,
+          "audio_frames": 217,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        }
+      ]
+    },
+    "e403a47f23e975ba707053bc1058e40762a215b23d98dad9966fb8e458757c81": {
+      "candidate": {
+        "id": "e403a47f23e975ba707053bc1058e40762a215b23d98dad9966fb8e458757c81",
+        "archive_id": "ia:elinor-wonders-why-season-2-episode-26-27-circus-tricks-stuck-in-the-mud",
+        "title": "Elinor Wonders Why Season 2 Episode 26 27 Circus Tricks Stuck In The Mud",
+        "kind": "series_review",
+        "url": "https://archive.org/download/elinor-wonders-why-season-2-episode-26-27-circus-tricks-stuck-in-the-mud/Elinor%20Wonders%20Why%20Season%202%20Episode%2026-27%20Circus%20Tricks%20%20%20Stuck%20in%20the%20Mud.mp4",
+        "year": 2026,
+        "feature_hint": false,
+        "duration_hint": 1405.91,
+        "source": "https://archive.org/details/elinor-wonders-why-season-2-episode-26-27-circus-tricks-stuck-in-the-mud",
+        "license_claim": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "approved": false,
+        "episode_hint": {
+          "season": 2,
+          "episode": 26
+        }
+      },
+      "checked_at": "2026-12-17T10:43:42.503293+00:00",
+      "success": true,
+      "start_ok": true,
+      "midpoint_ok": true,
+      "duration": 1405.9045,
+      "width": 852,
+      "height": 480,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "checks": [
+        {
+          "position": 0,
+          "video_frames": 120,
+          "audio_frames": 235,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        },
+        {
+          "position": 702,
+          "video_frames": 119,
+          "audio_frames": 235,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        }
+      ]
     }
   },
   "last_report": {
     "tested": 10,
-    "passed": 9,
-    "total": 181,
+    "passed": 8,
+    "total": 191,
     "approved_rechecks": 0,
-    "series_review": 10,
+    "series_review": 6,
     "published": 0,
-    "feature_hints": 0,
-    "feature_passes": 0,
-    "episode_passes": 9,
+    "feature_hints": 4,
+    "feature_passes": 2,
+    "episode_passes": 6,
+    "movie_review": 4,
     "review_years": [
       2026,
       2026,
