@@ -16,7 +16,7 @@ def render(rows,kind):
     for r in rows:
         if excluded_vod(r) or r.get("kind")!=kind or r.get("approved") is not True:
             continue
-        if (release_year(r.get("year")) or 9999)>2026 or r.get("test_clip") or not r.get("year_reference"):
+        if release_year(r.get("year")) is None or r.get("test_clip") or not r.get("year_reference"):
             continue
         if "duration" in r:
             low,high=(1200,10800) if kind=="serie" else (2400,18000)
