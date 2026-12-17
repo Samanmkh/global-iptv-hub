@@ -2,7 +2,7 @@
   "version": 1,
   "source": "global-test.m3u",
   "method": "Exact normalized labels and explicit aliases; not playback or rights proof",
-  "entries": 5453,
+  "entries": 5496,
   "targets": [
     {
       "target": "OXIR",
@@ -229,11 +229,11 @@
         "untested": 0,
         "latest_passed": 2,
         "latest_failed": 0,
-        "attempts": 10,
-        "successes": 4,
+        "attempts": 11,
+        "successes": 5,
         "failure_reasons": {},
         "stable_latest_passed": 1,
-        "last_checked_at": "2026-12-16T23:55:07.349328+00:00",
+        "last_checked_at": "2026-12-17T19:12:22.119483+00:00",
         "stable_latest_tested": 2,
         "latest_failure_diagnostics": {
           "error_classes": {},
@@ -963,18 +963,18 @@
       "inventory_stream_count": 16,
       "eligible_stream_count": 15,
       "eligible_history": {
-        "tested": 12,
-        "untested": 3,
-        "latest_passed": 9,
+        "tested": 13,
+        "untested": 2,
+        "latest_passed": 10,
         "latest_failed": 3,
-        "attempts": 22,
-        "successes": 15,
+        "attempts": 23,
+        "successes": 16,
         "failure_reasons": {
           "metadata_failed": 2,
           "decode_failed": 1
         },
         "stable_latest_passed": 0,
-        "last_checked_at": "2026-12-17T01:53:49.352782+00:00",
+        "last_checked_at": "2026-12-17T19:14:27.761284+00:00",
         "stable_latest_tested": 1,
         "latest_failure_diagnostics": {
           "error_classes": {
@@ -3819,5 +3819,5 @@
   "matched_targets": 46,
   "history_note": "Historical exact-hash checks for currently eligible sources only; latest outcomes are not live playback or retry schedule proof. Diagnostic classes can overlap; missing evidence is not a clean decode.",
   "inventory_note": "Exact display label matches among resolved identities; eligibility is technical screening, not approval or playback.",
-  "checked_at": "2026-12-17T17:40:17.671394+00:00"
+  "checked_at": "2026-12-17T19:30:30.293136+00:00"
 }

@@ -1,43 +1,43 @@
 {
-  "eligible": 14478,
-  "tested_this_run": 200,
-  "successful_this_run": 110,
-  "new_this_run": 120,
-  "retries_this_run": 80,
-  "unseen_remaining": 5610,
-  "historical_tested": 8935,
-  "historical_ever_successful": 5372,
+  "eligible": 14480,
+  "tested_this_run": 100,
+  "successful_this_run": 64,
+  "new_this_run": 60,
+  "retries_this_run": 40,
+  "unseen_remaining": 5551,
+  "historical_tested": 8995,
+  "historical_ever_successful": 5416,
   "queue_by_priority": {
     "P0": {
       "eligible": 312,
       "unseen": 0,
-      "due": 40,
-      "deferred": 272,
-      "selected": 34,
-      "host_blocked": 6
+      "due": 26,
+      "deferred": 286,
+      "selected": 21,
+      "host_blocked": 5
     },
     "P1": {
       "eligible": 529,
       "unseen": 0,
-      "due": 275,
-      "deferred": 254,
-      "selected": 13,
-      "host_blocked": 5
+      "due": 263,
+      "deferred": 266,
+      "selected": 5,
+      "host_blocked": 0
     },
     "P2": {
       "eligible": 3575,
       "unseen": 835,
-      "due": 2520,
-      "deferred": 220,
-      "selected": 28,
+      "due": 2494,
+      "deferred": 246,
+      "selected": 14,
       "host_blocked": 838
     },
     "P3": {
-      "eligible": 10062,
-      "unseen": 4895,
-      "due": 3945,
-      "deferred": 1222,
-      "selected": 125,
+      "eligible": 10064,
+      "unseen": 4776,
+      "due": 3984,
+      "deferred": 1304,
+      "selected": 60,
       "host_blocked": 664
     }
   },
@@ -45,42 +45,42 @@
     "P0": 312,
     "P1": 523,
     "P2": 3575,
-    "P3": 10062
+    "P3": 10064
   },
-  "successful_rechecks": 40,
+  "successful_rechecks": 20,
   "by_priority": {
     "P0": {
-      "tested": 34,
-      "passed": 32
+      "tested": 21,
+      "passed": 20
     },
     "P1": {
-      "tested": 13,
-      "passed": 0
+      "tested": 5,
+      "passed": 1
     },
     "P2": {
-      "tested": 28,
-      "passed": 8
+      "tested": 14,
+      "passed": 1
     },
     "P3": {
-      "tested": 125,
-      "passed": 70
+      "tested": 60,
+      "passed": 42
     }
   },
   "failures": {
-    "timeout": 11,
-    "metadata_failed": 56,
-    "decode_failed": 9,
-    "missing_av_stream": 14
+    "timeout": 8,
+    "metadata_failed": 18,
+    "missing_av_stream": 8,
+    "decode_failed": 2
   },
   "probe_lg_comparison": {
-    "decoded_av_with_h264_buffering_warning": 18,
-    "lg_played_at_previous_test": 4,
+    "decoded_av_with_h264_buffering_warning": 4,
+    "lg_played_at_previous_test": 2,
     "lg_played_but_strict_failed": 0,
     "lg_no_playback_at_previous_test": 0
   },
   "source_documents": 27,
   "source_errors": 1,
-  "unique_url_hashes": 22235,
+  "unique_url_hashes": 22237,
   "published": false,
   "playlist_selected": 0,
   "iran_stability": {
@@ -89,7 +89,7 @@
     "iran_passed": 4,
     "iran_paired_targets_tested": 0,
     "diagnostics": {
-      "unpaced_only_realtime_rate": 4
+      "both_passed": 4
     }
   },
   "core_identity_coverage": {
@@ -1994,8 +1994,8 @@
     "ZW - Religious": 1
   },
   "backup_preview_summary": {
-    "identities_tested": 5237,
-    "with_primary": 1064,
+    "identities_tested": 5271,
+    "with_primary": 1102,
     "with_two_backup_hosts": 6,
     "core": {
       "iFilmPersian.ir": {
@@ -2138,20 +2138,20 @@
     "note": "Host diversity is not proof of independent origin or identical feed; preview only."
   },
   "quality_preview_summary": {
-    "feeds": 5237,
-    "with_options": 1080,
+    "feeds": 5271,
+    "with_options": 1118,
     "with_three_distinct_host_options": 6,
     "independent_origins_verified": false,
     "publication_approved": false
   },
   "media_recency_summary": {
-    "checked_at": "2026-12-17T17:40:11.823658+00:00",
+    "checked_at": "2026-12-17T19:30:24.503346+00:00",
     "feeds": 0,
     "recent_candidates": 0,
     "reserved_selected": 0,
     "playback_verified": false
   },
-  "trigger": "schedule",
-  "run_id": "50111476589",
-  "checked_at": "2026-12-17T17:16:46.255973+00:00"
+  "trigger": "workflow_dispatch",
+  "run_id": "50135047884",
+  "checked_at": "2026-12-17T19:12:12.531265+00:00"
 }
