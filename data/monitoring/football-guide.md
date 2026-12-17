@@ -1,6 +1,6 @@
 # Football on TV
 
-Fixture snapshot 2026-12-17 16:00 Istanbul
+Fixture snapshot 2026-12-17 17:42 Istanbul
 
 Click a listing for evidence. Times follow the fixture feed. Leads and provider listings are provisional. Folder labels identify candidates only. Access, commentary and actual match playback are unverified. A dash means no reviewed mapping.
 
@@ -10,7 +10,6 @@ Timezone Football status: stale. Fresh ESPN broadcast leads: 25. Unspecified mea
 
 | Istanbul | Competition | Fixture | Territory and broadcaster | Playlist candidates |
 |---|---|---|---|---|
-| 17 Dec 16:30 | Iran Persian Gulf Pro League | Sepahan – Aluminium Arak | — | — |
 | 17 Dec 17:45 | Saudi Pro League | Al Riyadh – Al Ittihad | — | — |
 | 17 Dec 19:00 | Saudi Pro League | Al Hilal – Abha | — | — |
 | 17 Dec 21:00 | Copa del Rey | Cádiz – Sporting Gijón | [ES · Movistar (official schedule)](https://rfef.es/es/noticias/fechas-horarios-y-televisiones-de-los-dieciseisavos-de-copa)<br>[Unspecified · ESPN+ (provider)](https://www.espn.com/soccer/match/_/gameId/401938068) | — |
@@ -36,6 +35,7 @@ Timezone Football status: stale. Fresh ESPN broadcast leads: 25. Unspecified mea
 | 17 Dec 23:00 | Carabao Cup | Fleetwood Town – Everton | [Unspecified · Paramount+ (provider)](https://www.espn.com/soccer/match/_/gameId/401932186) | — |
 | 17 Dec 23:00 | Copa del Rey | Granada – Athletic Club | [ES · Movistar (official schedule)](https://rfef.es/es/noticias/fechas-horarios-y-televisiones-de-los-dieciseisavos-de-copa)<br>[Unspecified · ESPN+ (provider)](https://www.espn.com/soccer/match/_/gameId/401938070) | — |
 | 17 Dec 23:00 | Copa del Rey | Real Ávila – Real Madrid | [ES · Movistar (official schedule)](https://rfef.es/es/noticias/fechas-horarios-y-televisiones-de-los-dieciseisavos-de-copa)<br>[US · ESPN Deportes (provider)](https://www.espn.com/soccer/match/_/gameId/401938083)<br>[Unspecified · ESPN+ (provider)](https://www.espn.com/soccer/match/_/gameId/401938083) | — |
+| 18 Dec 14:30 | Iran Persian Gulf Pro League | Kheybar Khorramabad – Malavan | — | — |
 | 18 Dec 16:00 | Saudi Pro League | Al Khaleej – Al Diriyah | — | — |
 | 18 Dec 17:45 | Saudi Pro League | Al Taawoun – Al Faisaly | — | — |
 | 18 Dec 20:00 | Super Lig | Kasimpasa – Fenerbahce | — | — |
