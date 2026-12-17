@@ -8,7 +8,6 @@ permissions:
   contents: read
 jobs:
   review:
-    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 9
     steps:
@@ -112,6 +111,9 @@ jobs:
           import datetime
           shift=datetime.date.today().toordinal()%len(targets)
           targets=targets[shift:]+targets[:shift]
+          # A push only checks the five previously untested catalog entries.
+          if "${{ github.event_name }}" == "push":
+              targets=[pair for pair in targets if pair[0] in {"GEM Onyx","GEM Mifa Plus","GEM Series Plus","GEM River Plus","GEM Rubix Plus"}]
           stopped=set()
           for i,t in enumerate(targets):
               host=urlsplit(t[1]).netloc
@@ -120,8 +122,8 @@ jobs:
                   continue
               result=check(i)
               print("CHECK",host,t[0],result)
-              if result.split()[0] in ("401","403","429","URLError","TimeoutError"): stopped.add(host)
-              time.sleep(.8)
+              if result.split()[0] in ("401","429","URLError","TimeoutError"): stopped.add(host)
+              time.sleep(3)
           print("CHECK unique short samples",len(set(frozenset(v) for v in video_sets.values())),"out of",len(video_sets))
           for a,v in video_sets.items():
               for b,w in video_sets.items():
