@@ -1,10 +1,10 @@
 # Football on TV
 
-Fixture snapshot 2026-12-17 02:42 Istanbul
+Fixture snapshot 2026-12-17 03:03 Istanbul
 
 Click a listing for evidence. Times follow the fixture feed. Leads and provider listings are provisional. Folder labels identify candidates only. Access, commentary and actual match playback are unverified. A dash means no reviewed mapping.
 
-Timezone Football status: stale. Fresh ESPN broadcast leads: 35. Unspecified means no territory was supplied.
+Timezone Football status: stale. Fresh ESPN broadcast leads: 25. Unspecified means no territory was supplied.
 
 ## Upcoming and ongoing
 
@@ -36,26 +36,39 @@ Timezone Football status: stale. Fresh ESPN broadcast leads: 35. Unspecified mea
 | 17 Dec 23:00 | Carabao Cup | Fleetwood Town – Everton | [Unspecified · Paramount+ (provider)](https://www.espn.com/soccer/match/_/gameId/401932186) | — |
 | 17 Dec 23:00 | Copa del Rey | Granada – Athletic Club | [ES · Movistar (official schedule)](https://rfef.es/es/noticias/fechas-horarios-y-televisiones-de-los-dieciseisavos-de-copa)<br>[Unspecified · ESPN+ (provider)](https://www.espn.com/soccer/match/_/gameId/401938070) | — |
 | 17 Dec 23:00 | Copa del Rey | Real Ávila – Real Madrid | [ES · Movistar (official schedule)](https://rfef.es/es/noticias/fechas-horarios-y-televisiones-de-los-dieciseisavos-de-copa)<br>[US · ESPN Deportes (provider)](https://www.espn.com/soccer/match/_/gameId/401938083)<br>[Unspecified · ESPN+ (provider)](https://www.espn.com/soccer/match/_/gameId/401938083) | — |
-| 18 Dec 20:00 | Super Lig | Kasımpaşa – Fenerbahçe | [TR · beIN SPORTS (guide, feed unspecified)](https://www.kanalda.com.tr/lig/super-lig) | — |
+| 18 Dec 16:00 | Saudi Pro League | Al Khaleej – Al Diriyah | — | — |
+| 18 Dec 17:45 | Saudi Pro League | Al Taawoun – Al Faisaly | — | — |
+| 18 Dec 20:00 | Super Lig | Kasimpasa – Fenerbahce | — | — |
+| 18 Dec 20:00 | Super Lig | Amed SFK – Goztepe | — | — |
 | 18 Dec 20:30 | Serie A | Frosinone Calcio – SS Lazio | — | — |
 | 18 Dec 22:00 | Eredivisie | Telstar 1963 – Willem II Tilburg | — | — |
 | 18 Dec 22:30 | Bundesliga | FC Bayern München – SV Werder Bremen | — | — |
 | 18 Dec 22:45 | Serie A | US Lecce – FC Internazionale Milano | — | — |
+| 19 Dec 05:00 | MLS | Vancouver Whitecaps – New England Revolution | — | — |
+| 19 Dec 15:30 | Premier League | Brentford FC – Newcastle United FC | — | — |
+| 19 Dec 16:00 | La Liga | Sevilla FC – Real Racing Club de Santander | — | — |
+| 19 Dec 17:00 | Serie A | US Sassuolo Calcio – Parma Calcio 1913 | — | — |
+| 19 Dec 17:30 | Bundesliga | SV 07 Elversberg – Hamburger SV | — | — |
+| 19 Dec 17:30 | Bundesliga | Bayer 04 Leverkusen – Eintracht Frankfurt | — | — |
+| 19 Dec 17:30 | Bundesliga | 1. FSV Mainz 05 – 1. FC Köln | — | — |
+| 19 Dec 17:30 | Bundesliga | FC Augsburg – SC Paderborn 07 | — | — |
+| 19 Dec 18:00 | Premier League | Leeds United FC – Fulham FC | — | — |
+| 19 Dec 18:00 | Premier League | Manchester City FC – Hull City AFC | — | — |
+| 19 Dec 18:00 | Premier League | AFC Bournemouth – Coventry City FC | — | — |
+| 19 Dec 18:15 | La Liga | Valencia CF – RCD Espanyol de Barcelona | — | — |
+| 19 Dec 18:30 | Eredivisie | SBV Excelsior – AZ | — | — |
+| 19 Dec 20:00 | Serie A | AC Milan – Como 1907 | — | — |
+| 19 Dec 20:30 | Premier League | Liverpool FC – Tottenham Hotspur FC | — | — |
+| 19 Dec 20:30 | La Liga | CA Osasuna – Villarreal CF | — | — |
+| 19 Dec 20:30 | Bundesliga | RB Leipzig – Borussia Dortmund | — | — |
+| 19 Dec 20:45 | Eredivisie | Fortuna Sittard – Sparta Rotterdam | — | — |
+| 19 Dec 21:00 | Primeira Liga | FC Alverca – Gil Vicente FC | — | — |
+| 19 Dec 22:45 | Serie A | AS Roma – Juventus FC | — | — |
+| 19 Dec 23:00 | Eredivisie | FC Utrecht – SC Heerenveen | — | — |
+| 19 Dec 23:00 | La Liga | FC Barcelona – Real Sociedad de Fútbol | — | — |
+| 19 Dec 23:30 | Primeira Liga | FC Arouca – Casa Pia AC | — | — |
 
 ## Finished
 
 | Istanbul | Competition | Fixture | Territory and broadcaster | Playlist candidates |
 |---|---|---|---|---|
-| 16 Dec 17:30 | Saudi Pro League | Al Fateh – Al Kholood | [MENA · SSC Sports (lead)](https://m.dongqiudi.com/en/tv-guide/mena)<br>[MENA · Shahid VIP (lead)](https://m.dongqiudi.com/en/tv-guide/mena) | — |
-| 16 Dec 17:45 | Saudi Pro League | Al Shabab – Neom SC | [MENA · SSC Sports (lead)](https://m.dongqiudi.com/en/tv-guide/mena)<br>[MENA · Shahid VIP (lead)](https://m.dongqiudi.com/en/tv-guide/mena) | — |
-| 16 Dec 19:00 | Saudi Pro League | Al Fayha – Al Nassr | [TR · HT Spor (guide, verify time)](https://whichchannel.tv/football/saudi-professional-league/al-fayha-vs-al-nassr-2026-12-16/)<br>[TR · S Sport Plus (guide, verify time)](https://whichchannel.tv/football/saudi-professional-league/al-fayha-vs-al-nassr-2026-12-16/)<br>[SA · Thmanyah (guide, verify time)](https://whichchannel.tv/football/saudi-professional-league/al-fayha-vs-al-nassr-2026-12-16/) | Football / HT Spor [7e516907] (recheck) |
-| 16 Dec 21:00 | Copa del Rey | Reus FC Reddis – Real Sociedad | [ES · Movistar (reviewed)](https://rfef.es/es/noticias/fechas-horarios-y-televisiones-de-los-dieciseisavos-de-copa)<br>[GB · Premier Player (lead)](https://goalsignal.com/int/tv-guide?date=2026-12-16)<br>[Unspecified · ESPN+ (provider)](https://www.espn.com/soccer/match/_/gameId/401938082) | — |
-| 16 Dec 21:00 | Copa del Rey | Girona – Alavés | [ES · Movistar (reviewed)](https://rfef.es/es/noticias/fechas-horarios-y-televisiones-de-los-dieciseisavos-de-copa)<br>[GB · Premier Player (lead)](https://goalsignal.com/int/tv-guide?date=2026-12-16)<br>[Unspecified · ESPN+ (provider)](https://www.espn.com/soccer/match/_/gameId/401938085) | — |
-| 16 Dec 21:00 | Copa del Rey | Castellón – Albacete | [ES · Movistar (reviewed)](https://rfef.es/es/noticias/fechas-horarios-y-televisiones-de-los-dieciseisavos-de-copa)<br>[Unspecified · ESPN+ (provider)](https://www.espn.com/soccer/match/_/gameId/401938088) | — |
-| 16 Dec 22:30 | Carabao Cup | Crystal Palace – Sunderland | [TR · S Sport Plus (guide)](https://www.sporekrani.com/home/match/501411/2026/12/16/crystal-palace-sunderland-ingiltere-lig-kupasi-ceyrek-final-hangi-kanalda)<br>[GB · NOW (reviewed)](https://www.efl.com/news/2026/december/15/how-to-watch-every-carabao-cup-quarter-final-game-on-sky-sports-this-week/)<br>[GB · Sky Sports App (reviewed)](https://www.efl.com/news/2026/december/15/how-to-watch-every-carabao-cup-quarter-final-game-on-sky-sports-this-week/)<br>[GB · Sky Sports+ (reviewed)](https://www.efl.com/news/2026/december/15/how-to-watch-every-carabao-cup-quarter-final-game-on-sky-sports-this-week/)<br>[PT · Sport TV6 (lead)](https://quemjoga.pt/jogos/2026-12-16)<br>[US · Paramount+ (reviewed)](https://www.efl.com/news/2026/december/15/how-to-watch-every-carabao-cup-quarter-final-game-on-sky-sports-this-week/)<br>[Unspecified · Paramount+ (provider)](https://www.espn.com/soccer/match/_/gameId/401932163) | — |
-| 16 Dec 23:00 | Coppa Italia | Napoli – Fiorentina | [TR · TRT Spor (guide)](https://www.sporekrani.com/home/match/501859/2026/12/16/napoli-fiorentina-italya-kupasi-hangi-kanalda)<br>[TR · TRT Spor (reviewed)](https://www.trthaber.com/yayin-akisi/trt-spor/16-12-2026)<br>[GB · Premier Sports 2 (lead)](https://goalsignal.com/int/tv-guide?date=2026-12-16)<br>[IT · Italia 1 (official)](https://mediasetinfinity.mediaset.it/news/mediasetinfinity/coppaitalia/coppa-italia-ottavi-come-vedere-napoli-fiorentina_SE000000001529_t6Apu0jkUFql5GqGJ0mtrfH)<br>[IT · Mediaset Infinity (official)](https://mediasetinfinity.mediaset.it/news/mediasetinfinity/coppaitalia/coppa-italia-ottavi-come-vedere-napoli-fiorentina_SE000000001529_t6Apu0jkUFql5GqGJ0mtrfH)<br>[IT · SportMediaset (official)](https://mediasetinfinity.mediaset.it/news/mediasetinfinity/coppaitalia/coppa-italia-ottavi-come-vedere-napoli-fiorentina_SE000000001529_t6Apu0jkUFql5GqGJ0mtrfH)<br>[PT · Sport TV4 (lead)](https://quemjoga.pt/jogos/2026-12-16)<br>[Unspecified · Paramount+ (provider)](https://www.espn.com/soccer/match/_/gameId/401912251) | Football / TRT Spor (fixed variant) [e28ce300]<br>Football / TRT Spor [4f46a19d] |
-| 16 Dec 23:00 | Carabao Cup | Liverpool – AFC Bournemouth | [TR · S Sport Plus (guide)](https://www.sporekrani.com/home/match/501412/2026/12/16/liverpool-bournemouth-ingiltere-lig-kupasi-ceyrek-final-hangi-kanalda)<br>[TR · S Sport Plus (lead)](https://www.sporekrani.com/home/match/501412/2026/12/16/liverpool-bournemouth-ingiltere-lig-kupasi-ceyrek-final-hangi-kanalda)<br>[GB · ITV1 (reviewed)](https://www.efl.com/news/2026/december/15/how-to-watch-every-carabao-cup-quarter-final-game-on-sky-sports-this-week/)<br>[GB · ITVX (reviewed)](https://www.efl.com/news/2026/december/15/how-to-watch-every-carabao-cup-quarter-final-game-on-sky-sports-this-week/)<br>[GB · NOW (reviewed)](https://www.efl.com/news/2026/december/15/how-to-watch-every-carabao-cup-quarter-final-game-on-sky-sports-this-week/)<br>[GB · STV (lead)](https://goalsignal.com/int/tv-guide?date=2026-12-16)<br>[GB · STV Player (lead)](https://goalsignal.com/int/tv-guide?date=2026-12-16)<br>[GB · Sky Sports App (reviewed)](https://www.efl.com/news/2026/december/15/how-to-watch-every-carabao-cup-quarter-final-game-on-sky-sports-this-week/)<br>[GB · Sky Sports Football (reviewed)](https://www.efl.com/news/2026/december/15/how-to-watch-every-carabao-cup-quarter-final-game-on-sky-sports-this-week/)<br>[PT · Sport TV3 (lead)](https://quemjoga.pt/jogos/2026-12-16)<br>[US · Paramount+ (reviewed)](https://www.efl.com/news/2026/december/15/how-to-watch-every-carabao-cup-quarter-final-game-on-sky-sports-this-week/)<br>[Unspecified · Paramount+ (provider)](https://www.espn.com/soccer/match/_/gameId/401932187) | — |
-| 16 Dec 23:00 | Copa del Rey | Rayo Majadahonda – Osasuna | [ES · Movistar (reviewed)](https://rfef.es/es/noticias/fechas-horarios-y-televisiones-de-los-dieciseisavos-de-copa)<br>[Unspecified · ESPN+ (provider)](https://www.espn.com/soccer/match/_/gameId/401938067) | — |
-| 16 Dec 23:00 | Copa del Rey | Sant Andreu – Valencia | [ES · Movistar (reviewed)](https://rfef.es/es/noticias/fechas-horarios-y-televisiones-de-los-dieciseisavos-de-copa)<br>[Unspecified · ESPN+ (provider)](https://www.espn.com/soccer/match/_/gameId/401938069) | — |
-| 16 Dec 23:00 | Copa del Rey | Arosa – Atlético Madrid | [ES · Movistar (reviewed)](https://rfef.es/es/noticias/fechas-horarios-y-televisiones-de-los-dieciseisavos-de-copa)<br>[Unspecified · ESPN+ (provider)](https://www.espn.com/soccer/match/_/gameId/401938081) | — |
-| 16 Dec 23:00 | Copa del Rey | Mirandés – Deportivo | [ES · Movistar (reviewed)](https://rfef.es/es/noticias/fechas-horarios-y-televisiones-de-los-dieciseisavos-de-copa)<br>[Unspecified · ESPN+ (provider)](https://www.espn.com/soccer/match/_/gameId/401938084) | — |
