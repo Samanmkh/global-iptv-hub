@@ -8,6 +8,7 @@ permissions:
   contents: read
 jobs:
   review:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 9
     steps:
@@ -108,9 +109,6 @@ jobs:
                   if getattr(exc,"code",0) in (301,302,307,308): return "redirect "+str(urlsplit(exc.headers.get("Location","")).hostname)
                   return str(getattr(exc,"code",type(exc).__name__)) + (" "+type(exc.reason).__name__ if hasattr(exc,"reason") else "")
           
-          if "${{ github.event_name }}" == "push":
-              targets=[["CBS Sports Golazo Network [28b86585]","https://dai.google.com/linear/hls/event/7f3Wv6f7QEKfQna22jHqLQ/master.m3u8"],["ESPN [c6cd888c]","https://streaming.sattvgo.com.br/ESPN_HD/playlist.m3u8"],["ESPN 3 [88800220]","https://streaming.sattvgo.com.br/ESPN3_HD/playlist.m3u8"],["ESPN 4 [4dd34391]","https://streaming.sattvgo.com.br/ESPN4_HD/playlist.m3u8"],["FIFA+ (English FAST) [5cfdc2e4]","https://a62dad94.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWV1X0ZJRkFQbHVzRW5nbGlzaF9ITFM/playlist.m3u8"],["HT Spor [7e516907]","https://ciner-live.ercdn.net/htspor/htspor.m3u8"],["Inter TV [6839b39a]","https://d3k8wzt41aflvx.cloudfront.net/INTERTV/Live.m3u8"],["L'Equipe [2757b443]","https://dq37unyetkpcz.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-m04j89j7k5gtp/LEquipe_FR.m3u8"],["Sportitalia (main feed) [d0471037]","https://sportsitalia-samsungitaly.amagi.tv/playlist.m3u8"],["Sportitalia SoloCalcio [dcd29bc0]","https://italiansport-solocalcio-samsung.amagi.tv/playlist.m3u8"],["TRT 1 [2dfdb9c7]","https://tv-trt1.medya.trt.com.tr/master.m3u8"]]
-              allowed=["dai.google.com","streaming.sattvgo.com.br","a62dad94.wurl.com","ciner-live.ercdn.net","d3k8wzt41aflvx.cloudfront.net","dq37unyetkpcz.cloudfront.net","sportsitalia-samsungitaly.amagi.tv","italiansport-solocalcio-samsung.amagi.tv","tv-trt1.medya.trt.com.tr"]
           import datetime
           shift=datetime.date.today().toordinal()%len(targets)
           targets=targets[shift:]+targets[:shift]
@@ -167,41 +165,26 @@ jobs:
           queue=choose(candidates,items,history,datetime.now(timezone.utc))
           print("INTAKE cached files",Counter(row["kind"] for row in queue))
           PY
-
-  episodes:
-    runs-on: ubuntu-latest
-    timeout-minutes: 12
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - run: bash scripts/ensure_ffmpeg.sh
-      - name: Sample series from saved metadata and check for missing adjacent listings
-        run: |
-          PYTHONPATH=scripts python3 - <<'PY'
-          import json,time,re
-          from datetime import datetime,timezone
-          from pathlib import Path
-          from discover_vod import fetch_page,parse_items
-          from vod_metadata import fetch,extract
-          from vod_review_queue import choose
-          from probe_vod import probe
-          candidates=json.loads(Path("data/vod_discovery.json").read_text())["candidates"]
-          items=json.loads(Path("data/vod_metadata.json").read_text())["items"]
-          wanted={f"ia:amour-ocean-episode-{n}-vf" for n in (55,103,105,106)}
-          try:
-              docs,_=fetch_page('mediatype:movies AND (title:"Amour Océan" OR title:"Hilda Season" OR title:"Heat Guy J") AND licenseurl:[* TO *]',1,'year desc')
-              fresh=parse_items(docs,"series_candidate")
-              print("ADJACENT listings",len(fresh),"outside existing catalog",len(set(fresh)-set(candidates)))
-              for key in sorted(wanted & (set(fresh)-set(items))):
-                  candidates[key]=fresh[key]
-                  items[key]=dict(extract(fetch(key[3:]),fresh[key].get("year")),status="metadata_ok")
-                  time.sleep(2)
-          except Exception as exc:
-              print("ADJACENT catalog error",type(exc).__name__)
-          pool={k:v for k,v in items.items() if k in wanted}
-          for row in choose(candidates,pool,{},datetime.now(timezone.utc)):
-              result=probe(row)
-              print("EPISODE",json.dumps(dict(candidate=row,checked_at=datetime.now(timezone.utc).isoformat(),**result)))
+          docs,_=fetch_page('mediatype:movies AND (title:"Amour Océan" OR title:"Amour Ocean" OR title:"Hilda Season" OR title:"Hilda Episode" OR title:"Heat Guy J") AND licenseurl:[* TO *]',1,'year desc')
+          fresh=parse_items(docs,"series_candidate")
+          options=[]
+          for key in sorted(set(fresh)-set(candidates)):
+              title=fresh[key]["title"]
+              match=re.match(r"(?i)^(Heat Guy J|Amour Océan|Hilda)\s*(?:Season\s*(\d+)\s*)?\(?\s*Episode\s*(\d+)\b",title)
+              if not match: continue
+              show,season,number=match.groups()
+              number=int(number)
+              priority=0 if show.lower()=="amour océan" and number in (105,106,102,109) else 1 if show.lower()=="hilda" and season else 2 if show.lower()=="heat guy j" and number<=13 else 3
+              options.append((priority,number,key))
+              print("LABEL",json.dumps([key,title[:90]]))
+          for _,_,key in sorted(options)[:8]:
+              try:
+                  row=fresh[key]
+                  item=dict(extract(fetch(key[3:]),row.get("year")),status="metadata_ok")
+                  for entry in choose({key:row},{key:item},{},datetime.now(timezone.utc)):
+                      result=probe(entry)
+                      print("EPISODE",json.dumps(dict(candidate=entry,checked_at=datetime.now(timezone.utc).isoformat(),**result)))
+              except Exception as exc:
+                  print("SKIP",key,type(exc).__name__)
               time.sleep(3)
           PY
