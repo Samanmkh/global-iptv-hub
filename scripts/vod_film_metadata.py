@@ -105,7 +105,7 @@ def refresh(candidates, prior, fetcher, now, limit=LIMIT):
             row = evidence(title, -negyear, fetcher(normalized_query(title), -negyear))
             items[ident] = dict(row or {}, status="matched" if row else "unconfirmed_or_outside_scope", checked_at=now.isoformat(), scope_version=2)
         except (OSError, ValueError, TypeError, KeyError) as exc:
-            items[ident] = dict(items.get(ident,{}), status="error", error_code="HTTP_"+str(exc.code) if isinstance(exc, HTTPError) else type(exc).__name__, checked_at=now.isoformat())
+            items[ident] = dict(items.get(ident,{}), status="error", error_code="HTTP_"+str(exc.code) if isinstance(exc, HTTPError) else type(exc).__name__, checked_at=now.isoformat(), scope_version=2)
     prior["last_report"] = dict(attempted=min(limit,len(eligible)), matched=sum(x.get("status")=="matched" for x in items.values()), errors=sum(x.get("status")=="error" for x in items.values()), catalog_titles=len(prior.get("catalog_targets", {})))
     return prior
 

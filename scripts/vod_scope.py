@@ -31,15 +31,19 @@ ANIMATION = re.compile(
     re.IGNORECASE,
 )
 
+KNOWN_ANIMATED = re.compile(r"(?:^|\b)(?:all out|meitantei prettycure|gakuen heaven|arthur|kid cosmic|lucky star|max et compagnie|elinor wonders why)\s*(?:\(|s\d|season\b|episode\b|$)", re.I)
+
 def animation(*rows):
     for row in rows:
         if not row:
             continue
+        if any(KNOWN_ANIMATED.search(str(row.get(k, ""))) for k in ("title", "series_title")):
+            return True
         if row.get("is_animation") is True:
             return True
         for field in ("title", "series_title", "series_id", "kind", "archive_id", "identifier",
                       "subject", "collection", "genre", "genres", "category", "categories",
-                      "discovered_categories", "name", "url"):
+                      "discovered_categories", "description", "name", "url"):
             value = row.get(field)
             if value and ANIMATION.search(unquote(str(value)).replace("_", " ").replace("-", " ")):
                 return True

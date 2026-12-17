@@ -54,3 +54,8 @@ class ScopeTests(unittest.TestCase):
         self.assertTrue(extract({"metadata":row})["is_animation"])
         now=datetime(2026,12,17,tzinfo=timezone.utc)
         self.assertEqual(select({"old":{"candidate":{"series_title":"Hilda"}}},{},now)[1]["old"],"animation_excluded")
+
+    def test_known_animated_titles_without_genre(self):
+        for title in ("All Out (Episode 15) (VF)", "Meitantei PrettyCure Episode 39", "Gakuen Heaven (Episode 08)", "Arthur Episode 23 Bully For Binky", "Kid Cosmic Episode 2", "Lucky Star (Episode 01)", "Max et Compagnie (Episode 03)", "Elinor Wonders Why Season 2 Episode 3"):
+            self.assertTrue(animation({"title":title}), title)
+        self.assertFalse(animation({"title":"Arthur the King"}))

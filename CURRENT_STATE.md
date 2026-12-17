@@ -1,5 +1,9 @@
 # Global IPTV Hub — Current state
 
+## 18 December 2026 — Animation review correction
+
+Run 50182182495 tested ten episodes from eight animated series whose archive labels did not identify animation. None were published. Known series identities now excluded upstream, with regression tests and description-based screening. This is not a comprehensive genre classifier; unknown titles still require identity and genre review before publication. OMDb old errors are historical; current control and Wikidata catalog (200 titles) passed. No new playable movie or series was established.
+
 ## 18 December 2026 — Expanded movie language scope
 
 Owner accepts feature films produced in US/UK OR originally English-language from any country. Other criteria unchanged: IMDb strictly above 7, 2020 through current year, live action, full length, uncut preference, authorized external playback. Paid IPTV provider excluded from sourcing for now. OMDb language evidence and Wikidata original-language union added; cached metadata will be re-evaluated under expanded scope. No new playback source verified by this change.

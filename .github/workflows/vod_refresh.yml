@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'scripts/vod_film_metadata.py'
+      - 'scripts/vod_scope.py'
       - 'scripts/vod_review_queue.py'
       - 'scripts/probe_vod.py'
       - 'scripts/promote_vod.py'
