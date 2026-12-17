@@ -2,7 +2,7 @@
 Keep technical success separate from identity and publication approval.
 """
 import json
-from vod_scope import documentary, animation, excluded_vod, non_fiction_program, airdate_record, effective_year
+from vod_scope import film_preference, documentary, animation, excluded_vod, non_fiction_program, airdate_record, effective_year
 import re
 import hashlib
 import math
@@ -73,6 +73,8 @@ def select(history, approvals, now):
             year=release_year(approval.get("year"),now.year)
             if year is None or not approval.get("year_reference"):
                 status="release_year_review_required"
+            elif not episode_mode and not film_preference(approval):
+                status="film_country_or_imdb_review_required"
             elif guide and (not episode_mode or any(approval.get(k)!=guide[k] for k in ("season","episode"))):
                 status="episode_mapping_mismatch"
             elif effective_year(c) is not None and release_year(effective_year(c),now.year)!=year:
@@ -99,6 +101,8 @@ def select(history, approvals, now):
                 row=dict(id=key,kind="serie" if episode_mode else "movie",title=approval["title"],url=url,source=c["source"],rights_basis=approval["rights_basis"],year=year,year_reference=approval["year_reference"],group="Series" if episode_mode else "Movies",approved=True,duration=record["duration"])
                 if episode_mode:
                     row.update({k:approval[k] for k in ("series_id","series_title","season","episode")})
+                else:
+                    row.update({k:approval[k] for k in ("imdb_id","imdb_rating","imdb_reference","production_countries","country_reference")})
                 selected.append(row)
                 status="selected"
         report[key]=status
