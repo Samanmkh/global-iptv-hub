@@ -3010,6 +3010,20 @@
           "workflow": "Review football events"
         }
       ],
+      "football-event-review:50098643642": [
+        {
+          "conclusion": "success",
+          "created_at": "2026-12-17T16:16:23Z",
+          "event": "workflow_dispatch",
+          "html_url": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/50098643642",
+          "id": 50098643642,
+          "key": "football-event-review:50098643642",
+          "name": "Review football events",
+          "status": "completed",
+          "updated_at": "2026-12-17T16:16:43Z",
+          "workflow": "Review football events"
+        }
+      ],
       "football-fixtures:49735892766": [
         {
           "conclusion": "success",
@@ -3522,6 +3536,20 @@
           "name": "Refresh football fixtures",
           "status": "completed",
           "updated_at": "2026-12-17T15:42:37Z",
+          "workflow": "Refresh football fixtures"
+        }
+      ],
+      "football-fixtures:50104261391": [
+        {
+          "conclusion": "success",
+          "created_at": "2026-12-17T16:42:08Z",
+          "event": "workflow_dispatch",
+          "html_url": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/50104261391",
+          "id": 50104261391,
+          "key": "football-fixtures:50104261391",
+          "name": "Refresh football fixtures",
+          "status": "completed",
+          "updated_at": "2026-12-17T16:42:37Z",
           "workflow": "Refresh football fixtures"
         }
       ],
@@ -4636,6 +4664,19 @@
           "status": "completed",
           "updated_at": "2026-12-17T13:51:39Z",
           "workflow": "Independent IPTV monitoring"
+        },
+        {
+          "conclusion": "success",
+          "created_at": "2026-12-17T13:51:04Z",
+          "event": "schedule",
+          "html_url": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/50068369622",
+          "id": 50068369622,
+          "key": "independent-iptv-monitoring:50068369622",
+          "name": "Independent IPTV monitoring",
+          "native_late": true,
+          "status": "completed",
+          "updated_at": "2026-12-17T13:51:39Z",
+          "workflow": "Independent IPTV monitoring"
         }
       ],
       "independent-iptv-monitoring:50078946291": [
@@ -4727,6 +4768,32 @@
           "name": "Independent IPTV monitoring",
           "status": "in_progress",
           "updated_at": "2026-12-17T15:42:43Z",
+          "workflow": "Independent IPTV monitoring"
+        },
+        {
+          "conclusion": "success",
+          "created_at": "2026-12-17T15:42:40Z",
+          "event": "workflow_run",
+          "html_url": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/50091810686",
+          "id": 50091810686,
+          "key": "independent-iptv-monitoring:50091810686",
+          "name": "Independent IPTV monitoring",
+          "status": "completed",
+          "updated_at": "2026-12-17T15:43:20Z",
+          "workflow": "Independent IPTV monitoring"
+        }
+      ],
+      "independent-iptv-monitoring:50104370936": [
+        {
+          "conclusion": null,
+          "created_at": "2026-12-17T16:42:40Z",
+          "event": "workflow_run",
+          "html_url": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/50104370936",
+          "id": 50104370936,
+          "key": "independent-iptv-monitoring:50104370936",
+          "name": "Independent IPTV monitoring",
+          "status": "in_progress",
+          "updated_at": "2026-12-17T16:42:45Z",
           "workflow": "Independent IPTV monitoring"
         }
       ],
@@ -5191,6 +5258,20 @@
           "name": "Probe streams",
           "status": "completed",
           "updated_at": "2026-12-17T14:15:39Z",
+          "workflow": "Probe streams"
+        }
+      ],
+      "probe_streams:50094188084": [
+        {
+          "conclusion": "success",
+          "created_at": "2026-12-17T15:53:46Z",
+          "event": "workflow_dispatch",
+          "html_url": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/50094188084",
+          "id": 50094188084,
+          "key": "probe_streams:50094188084",
+          "name": "Probe streams",
+          "status": "completed",
+          "updated_at": "2026-12-17T16:16:02Z",
           "workflow": "Probe streams"
         }
       ],
@@ -6145,6 +6226,19 @@
           "status": "completed",
           "updated_at": "2026-12-17T14:41:06Z",
           "workflow": "Recover overdue IPTV jobs"
+        },
+        {
+          "conclusion": "success",
+          "created_at": "2026-12-17T14:40:43Z",
+          "event": "schedule",
+          "html_url": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/50078535022",
+          "id": 50078535022,
+          "key": "schedule-recovery:50078535022",
+          "name": "Recover overdue IPTV jobs",
+          "native_late": true,
+          "status": "completed",
+          "updated_at": "2026-12-17T14:41:06Z",
+          "workflow": "Recover overdue IPTV jobs"
         }
       ],
       "schedule-recovery:50078946126": [
@@ -6212,6 +6306,34 @@
           "name": "Recover overdue IPTV jobs",
           "status": "in_progress",
           "updated_at": "2026-12-17T15:42:43Z",
+          "workflow": "Recover overdue IPTV jobs"
+        }
+      ],
+      "schedule-recovery:50098578156": [
+        {
+          "conclusion": "success",
+          "created_at": "2026-12-17T16:16:06Z",
+          "event": "workflow_run",
+          "html_url": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/50098578156",
+          "id": 50098578156,
+          "key": "schedule-recovery:50098578156",
+          "name": "Recover overdue IPTV jobs",
+          "status": "completed",
+          "updated_at": "2026-12-17T16:16:29Z",
+          "workflow": "Recover overdue IPTV jobs"
+        }
+      ],
+      "schedule-recovery:50104370668": [
+        {
+          "conclusion": null,
+          "created_at": "2026-12-17T16:42:40Z",
+          "event": "workflow_run",
+          "html_url": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/50104370668",
+          "id": 50104370668,
+          "key": "schedule-recovery:50104370668",
+          "name": "Recover overdue IPTV jobs",
+          "status": "in_progress",
+          "updated_at": "2026-12-17T16:42:43Z",
           "workflow": "Recover overdue IPTV jobs"
         }
       ],
@@ -16340,6 +16462,137 @@
         "status": "available",
         "usable_sources": {
           "curated_schedule": 33,
+          "espn_broadcast_lead": 23,
+          "espn_tv_lead": 2
+        }
+      }
+    },
+    "50104370936:1": {
+      "football": {
+        "as_of": "2026-12-17T16:43:03.025952+00:00",
+        "by_source": {
+          "curated_schedule": 30,
+          "espn_broadcast_lead": 23,
+          "espn_tv_lead": 2
+        },
+        "fallback_generated": "2026-12-15T02:00:47.367Z",
+        "fallback_status": "stale",
+        "findings": {
+          "curated:2026-12-16t18:00:00z|castellón|albacete|movistar|es|rfef.es": 0,
+          "curated:2026-12-16t18:00:00z|girona|deportivo alavés|movistar|es|rfef.es": 0,
+          "curated:2026-12-16t18:00:00z|reus fc reddis|real sociedad|movistar|es|rfef.es": 0,
+          "curated:2026-12-16t19:30:00z|crystal palace|sunderland|now|gb|www.efl.com": 0,
+          "curated:2026-12-16t19:30:00z|crystal palace|sunderland|paramount+|us|www.efl.com": 0,
+          "curated:2026-12-16t19:30:00z|crystal palace|sunderland|sky sports app|gb|www.efl.com": 0,
+          "curated:2026-12-16t19:30:00z|crystal palace|sunderland|sky sports+|gb|www.efl.com": 0,
+          "curated:2026-12-16t20:00:00z|arosa|atlético madrid|movistar|es|rfef.es": 0,
+          "curated:2026-12-16t20:00:00z|bayern munich|barcelona|espn deportes|us|wheretowatch.uefa.com": 0,
+          "curated:2026-12-16t20:00:00z|bayern munich|barcelona|paramount+|us|www.cbssports.com": 0,
+          "curated:2026-12-16t20:00:00z|hb køge|benfica|paramount+|us|www.cbssports.com": 0,
+          "curated:2026-12-16t20:00:00z|inter|arsenal|paramount+|us|www.cbssports.com": 0,
+          "curated:2026-12-16t20:00:00z|liverpool|bournemouth|itv1|gb|www.efl.com": 0,
+          "curated:2026-12-16t20:00:00z|liverpool|bournemouth|itvx|gb|www.efl.com": 0,
+          "curated:2026-12-16t20:00:00z|liverpool|bournemouth|now|gb|www.efl.com": 0,
+          "curated:2026-12-16t20:00:00z|liverpool|bournemouth|paramount+|us|www.efl.com": 0,
+          "curated:2026-12-16t20:00:00z|liverpool|bournemouth|sky sports app|gb|www.efl.com": 0,
+          "curated:2026-12-16t20:00:00z|liverpool|bournemouth|sky sports football|gb|www.efl.com": 0,
+          "curated:2026-12-16t20:00:00z|manchester city|austria wien|paramount+|us|www.cbssports.com": 0,
+          "curated:2026-12-16t20:00:00z|mirandés|deportivo la coruña|movistar|es|rfef.es": 0,
+          "curated:2026-12-16t20:00:00z|napoli|fiorentina|trt spor|tr|trthaber.com": 0,
+          "curated:2026-12-16t20:00:00z|oh leuven|chelsea|paramount+|us|www.cbssports.com": 0,
+          "curated:2026-12-16t20:00:00z|ol lyonnes|häcken|espn deportes|us|wheretowatch.uefa.com": 0,
+          "curated:2026-12-16t20:00:00z|ol lyonnes|häcken|paramount+|us|www.cbssports.com": 0,
+          "curated:2026-12-16t20:00:00z|psg|juventus|espn deportes|us|wheretowatch.uefa.com": 0,
+          "curated:2026-12-16t20:00:00z|psg|juventus|paramount+|us|www.cbssports.com": 0,
+          "curated:2026-12-16t20:00:00z|rayo majadahonda|osasuna|movistar|es|rfef.es": 0,
+          "curated:2026-12-16t20:00:00z|roma|real madrid|paramount+|us|www.cbssports.com": 0,
+          "curated:2026-12-16t20:00:00z|sant andreu|valencia|movistar|es|rfef.es": 0,
+          "curated:2026-12-16t20:00:00z|servette|paris fc|paramount+|us|www.cbssports.com": 0,
+          "espn-tv:ESPN:401915613:Unspecified:Paramount+": 0,
+          "espn-tv:ESPN:401915614:Unspecified:Paramount+": 0,
+          "espn-tv:ESPN:401915615:Unspecified:Paramount+": 0,
+          "espn-tv:ESPN:401915616:US:CBSSN": 0,
+          "espn-tv:ESPN:401915616:Unspecified:Paramount+": 0,
+          "espn-tv:ESPN:401915617:Unspecified:Paramount+": 0,
+          "espn-tv:ESPN:401915618:Unspecified:Paramount+": 0,
+          "espn-tv:ESPN:401915619:Unspecified:Paramount+": 0,
+          "espn-tv:ESPN:401915620:Unspecified:Paramount+": 0,
+          "espn-tv:ESPN:401915621:Unspecified:Paramount+": 0,
+          "espn-tv:ESPN:401915622:Unspecified:Paramount+": 0,
+          "espn-tv:ESPN:401915623:Unspecified:Paramount+": 0,
+          "espn-tv:ESPN:401915624:Unspecified:Paramount+": 0,
+          "espn-tv:ESPN:401915625:Unspecified:Paramount+": 0,
+          "espn-tv:ESPN:401915626:Unspecified:Paramount+": 0,
+          "espn-tv:ESPN:401915627:Unspecified:Paramount+": 0,
+          "espn-tv:ESPN:401915729:Unspecified:Paramount+": 0,
+          "espn-tv:ESPN:401915730:Unspecified:Paramount+": 0,
+          "espn-tv:ESPN:401915731:Unspecified:Paramount+": 0,
+          "espn-tv:ESPN:401932186:Unspecified:Paramount+": 0,
+          "espn-tv:ESPN:401938068:Unspecified:ESPN+": 0,
+          "espn-tv:ESPN:401938070:Unspecified:ESPN+": 0,
+          "espn-tv:ESPN:401938073:Unspecified:ESPN+": 0,
+          "espn-tv:ESPN:401938083:US:ESPN Deportes": 0,
+          "espn-tv:ESPN:401938083:Unspecified:ESPN+": 0
+        },
+        "fixture_cache": {
+          "checked_at": "2026-12-17T16:42:21.107852+00:00",
+          "supplemental_status": "ok",
+          "total": 57,
+          "within_24h": 28
+        },
+        "guide_status": "unavailable_or_stale",
+        "guide_summary": {
+          "fixtures": 57,
+          "with_listings": 24,
+          "with_playlist_labels": 3
+        },
+        "matched_count": 0,
+        "monitor": "football",
+        "provider_generated": null,
+        "status": "has_listings",
+        "version": 1
+      },
+      "iptv-execution": {
+        "alerts": {
+          "gem-source-review-failure-50083883731": 0
+        },
+        "as_of": "2026-12-17T16:43:03.025952+00:00",
+        "findings": {
+          "broadcast-provider-trial:50033367957": 1,
+          "broadcast-provider-trial:50087309869": 0,
+          "football-event-review:50085213961": 0,
+          "football-event-review:50098643642": 0,
+          "football-fixtures:50058584053": 1,
+          "football-fixtures:50104261391": 0,
+          "gem-source-review:50083883731": 0,
+          "independent-iptv-monitoring:50033382320": 1,
+          "independent-iptv-monitoring:50068369622": 2,
+          "independent-iptv-monitoring:50085180287": 1,
+          "independent-iptv-monitoring:50091810686": 1,
+          "independent-iptv-monitoring:50104370936": 0,
+          "probe_streams:50028996218": 1,
+          "probe_streams:50094188084": 0,
+          "schedule-recovery:50078535022": 1,
+          "schedule-recovery:50098578156": 0,
+          "schedule-recovery:50104370668": 0,
+          "vod_refresh:50034578841": 0,
+          "vod_refresh:50060102893": 0,
+          "vod_refresh:50067675217": 1
+        },
+        "monitor": "iptv-execution",
+        "version": 1
+      },
+      "review": {
+        "comparison": "provider_timestamp_missing_or_stale",
+        "fixture_run_id": "50104261391",
+        "inline_review": "ok",
+        "live_provider": "stale",
+        "provider_time": "2026-12-15T02:00:47.367Z",
+        "selected": "fixture_and_curated",
+        "source_run_id": "50098643642",
+        "status": "available",
+        "usable_sources": {
+          "curated_schedule": 30,
           "espn_broadcast_lead": 23,
           "espn_tv_lead": 2
         }
