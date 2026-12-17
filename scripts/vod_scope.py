@@ -75,3 +75,18 @@ def non_fiction_program(row):
     return discussion(row) or bool(re.search(
         r"\b(?:gameplay|let['’]s play|madden(?: nfl)?|all.pro football 2k8|apf 2k8|sports simulation|full game replay)\b",
         text,re.I))
+
+
+def film_preference(row):
+    """Require recorded IMDb identity, rating and production-country evidence."""
+    from math import isfinite
+    rating = row.get("imdb_rating")
+    countries = row.get("production_countries")
+    imdb_id = row.get("imdb_id")
+    if not isinstance(countries, list) or not isinstance(imdb_id, str):
+        return False
+    if not re.fullmatch(r"tt[0-9]{7,}", imdb_id):
+        return False
+    if not isinstance(rating, (int, float)) or isinstance(rating, bool) or not isfinite(rating) or not 7 < rating <= 10:
+        return False
+    return bool(set(str(c).strip().upper() for c in countries) & {"US", "GB", "UK", "UNITED STATES", "UNITED KINGDOM"}) and row.get("imdb_reference") == f"https://www.imdb.com/title/{imdb_id}/" and bool(row.get("country_reference"))
