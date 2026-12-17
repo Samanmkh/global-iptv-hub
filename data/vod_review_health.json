@@ -294,11 +294,15 @@
         "title": "05 Flying Wild",
         "kind": "movie",
         "url": "https://archive.org/download/05FlyingWild/05-Flying%20Wild.mp4",
+        "year": 2015,
+        "feature_hint": true,
+        "duration_hint": 3782.2,
         "source": "https://archive.org/details/05FlyingWild",
         "license_claim": "http://creativecommons.org/publicdomain/mark/1.0/",
-        "approved": false
+        "approved": false,
+        "episode_hint": null
       },
-      "checked_at": "2026-12-10T14:16:44.773957+00:00",
+      "checked_at": "2026-12-17T19:10:56.037680+00:00",
       "success": true,
       "start_ok": true,
       "midpoint_ok": true,
@@ -10453,30 +10457,463 @@
           "classes": []
         }
       ]
+    },
+    "15a408c0cc7fc917798cd6ef8681d403960e50da7d8fda12ad65fc4180d5bae4": {
+      "candidate": {
+        "id": "15a408c0cc7fc917798cd6ef8681d403960e50da7d8fda12ad65fc4180d5bae4",
+        "archive_id": "ia:heat.-guy.-j.-s-01-e-26.-multi.-dvdrip.x-264-enthalpy",
+        "title": "Heat Guy J (Episode 26) (Fin)",
+        "kind": "series_review",
+        "url": "https://archive.org/download/heat.-guy.-j.-s-01-e-26.-multi.-dvdrip.x-264-enthalpy/Heat.Guy.J.S01E26.MULTi.DVDRip.x264-ENTHALPY.mp4",
+        "year": 2026,
+        "feature_hint": false,
+        "duration_hint": 1543.0,
+        "source": "https://archive.org/details/heat.-guy.-j.-s-01-e-26.-multi.-dvdrip.x-264-enthalpy",
+        "license_claim": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "approved": false,
+        "episode_hint": {
+          "season": 1,
+          "episode": 26
+        }
+      },
+      "checked_at": "2026-12-17T19:09:49.507478+00:00",
+      "success": true,
+      "start_ok": true,
+      "midpoint_ok": true,
+      "duration": 1542.999,
+      "width": 720,
+      "height": 480,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "checks": [
+        {
+          "position": 0,
+          "video_frames": 120,
+          "audio_frames": 235,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        },
+        {
+          "position": 771,
+          "video_frames": 120,
+          "audio_frames": 235,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        }
+      ]
+    },
+    "cefb509497101d2c2fea644a6cf1733b9a157321f6f95be8eeee03cf0fb2eebb": {
+      "candidate": {
+        "id": "cefb509497101d2c2fea644a6cf1733b9a157321f6f95be8eeee03cf0fb2eebb",
+        "archive_id": "ia:amour-ocean-episode-161-vf",
+        "title": "Amour Océan ( Episode 161) ( VF)",
+        "kind": "series_review",
+        "url": "https://archive.org/download/amour-ocean-episode-161-vf/Amour%20Oc%C3%A9an%20%28Episode%20161%29%20%28VF%29.mp4",
+        "year": 2026,
+        "feature_hint": false,
+        "duration_hint": 2536.16,
+        "source": "https://archive.org/details/amour-ocean-episode-161-vf",
+        "license_claim": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "approved": false,
+        "episode_hint": null
+      },
+      "checked_at": "2026-12-17T19:09:55.058967+00:00",
+      "success": true,
+      "start_ok": true,
+      "midpoint_ok": true,
+      "duration": 2536.16,
+      "width": 634,
+      "height": 360,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "checks": [
+        {
+          "position": 0,
+          "video_frames": 125,
+          "audio_frames": 216,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        },
+        {
+          "position": 1268,
+          "video_frames": 125,
+          "audio_frames": 216,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        }
+      ]
+    },
+    "0222789c0192b3b78b68ed47d81e250f52bf270e676a7ce968899ac0aa9f01fd": {
+      "candidate": {
+        "id": "0222789c0192b3b78b68ed47d81e250f52bf270e676a7ce968899ac0aa9f01fd",
+        "archive_id": "ia:arthur-season-6-episode-5-the-boy-who-cried-comet-arthur-and-los-vecinos",
+        "title": "Arthur Season 6 Episode 5 The Boy Who Cried Comet! Arthur And Los Vecinos",
+        "kind": "series_review",
+        "url": "https://archive.org/download/arthur-season-6-episode-5-the-boy-who-cried-comet-arthur-and-los-vecinos/Arthur%20Season%206%20Episode%205%20The%20Boy%20Who%20Cried%20Comet%21%20%20Arthur%20and%20Los%20Vecinos.mp4",
+        "year": 2026,
+        "feature_hint": false,
+        "duration_hint": 1587.69,
+        "source": "https://archive.org/details/arthur-season-6-episode-5-the-boy-who-cried-comet-arthur-and-los-vecinos",
+        "license_claim": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "approved": false,
+        "episode_hint": {
+          "season": 6,
+          "episode": 5
+        }
+      },
+      "checked_at": "2026-12-17T19:10:00.828483+00:00",
+      "success": true,
+      "start_ok": true,
+      "midpoint_ok": true,
+      "duration": 1587.686961,
+      "width": 480,
+      "height": 360,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "checks": [
+        {
+          "position": 0,
+          "video_frames": 119,
+          "audio_frames": 215,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        },
+        {
+          "position": 793,
+          "video_frames": 120,
+          "audio_frames": 217,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        }
+      ]
+    },
+    "325fcdff365c1d8205db58b7b4298787a81a74e449effd3f4882859704c0dbc9": {
+      "candidate": {
+        "id": "325fcdff365c1d8205db58b7b4298787a81a74e449effd3f4882859704c0dbc9",
+        "archive_id": "ia:arthur-season-2-episode-2-binky-barnes-art-expert-arthurs-lucky-pencil",
+        "title": "Arthur Season 2 Episode 2 Binky Barnes, Art Expert Arthur’s Lucky Pencil",
+        "kind": "series_review",
+        "url": "https://archive.org/download/arthur-season-2-episode-2-binky-barnes-art-expert-arthurs-lucky-pencil/Arthur%20Season%202%20Episode%202%20Binky%20Barnes%2C%20Art%20Expert%20%20Arthur%E2%80%99s%20Lucky%20Pencil.mp4",
+        "year": 2026,
+        "feature_hint": false,
+        "duration_hint": 1476.84,
+        "source": "https://archive.org/details/arthur-season-2-episode-2-binky-barnes-art-expert-arthurs-lucky-pencil",
+        "license_claim": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "approved": false,
+        "episode_hint": {
+          "season": 2,
+          "episode": 2
+        }
+      },
+      "checked_at": "2026-12-17T19:10:06.561214+00:00",
+      "success": true,
+      "start_ok": true,
+      "midpoint_ok": true,
+      "duration": 1476.834898,
+      "width": 480,
+      "height": 360,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "checks": [
+        {
+          "position": 0,
+          "video_frames": 149,
+          "audio_frames": 215,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        },
+        {
+          "position": 738,
+          "video_frames": 149,
+          "audio_frames": 216,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        }
+      ]
+    },
+    "49790bb11f7368c03b48c028c140c13b748b3e080e73341fe8b8b0403d9b76eb": {
+      "candidate": {
+        "id": "49790bb11f7368c03b48c028c140c13b748b3e080e73341fe8b8b0403d9b76eb",
+        "archive_id": "ia:between-the-lions-season-2-episode-21-rats",
+        "title": "Between The Lions Season 2 Episode 21 Rats",
+        "kind": "series_review",
+        "url": "https://archive.org/download/between-the-lions-season-2-episode-21-rats/Between%20the%20Lions%20Season%202%20Episode%2021%20Rats.mp4",
+        "year": 2026,
+        "feature_hint": false,
+        "duration_hint": 1603.59,
+        "source": "https://archive.org/details/between-the-lions-season-2-episode-21-rats",
+        "license_claim": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "approved": false,
+        "episode_hint": {
+          "season": 2,
+          "episode": 21
+        }
+      },
+      "checked_at": "2026-12-17T19:10:13.030330+00:00",
+      "success": true,
+      "start_ok": true,
+      "midpoint_ok": true,
+      "duration": 1603.59263,
+      "width": 542,
+      "height": 360,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "checks": [
+        {
+          "position": 0,
+          "video_frames": 149,
+          "audio_frames": 215,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        },
+        {
+          "position": 801,
+          "video_frames": 150,
+          "audio_frames": 216,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        }
+      ]
+    },
+    "82ed522801ee6dc0f6de6e96fda9ed0f05ab5414fe1ed11b62e9a6b234f7a199": {
+      "candidate": {
+        "id": "82ed522801ee6dc0f6de6e96fda9ed0f05ab5414fe1ed11b62e9a6b234f7a199",
+        "archive_id": "ia:untitled_ftheodoreelliott",
+        "title": "untitled (2025) - Full Feature Film",
+        "kind": "movie",
+        "url": "https://archive.org/download/untitled_ftheodoreelliott/untitle_ftheodoreelliott.mp4",
+        "year": 2025,
+        "feature_hint": true,
+        "duration_hint": 4216.41,
+        "source": "https://archive.org/details/untitled_ftheodoreelliott",
+        "license_claim": "https://creativecommons.org/licenses/by/4.0/",
+        "approved": false,
+        "episode_hint": null
+      },
+      "checked_at": "2026-12-17T19:10:29.447073+00:00",
+      "success": true,
+      "start_ok": true,
+      "midpoint_ok": true,
+      "duration": 4216.375,
+      "width": 854,
+      "height": 480,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "checks": [
+        {
+          "position": 0,
+          "video_frames": 120,
+          "audio_frames": 235,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        },
+        {
+          "position": 2108,
+          "video_frames": 120,
+          "audio_frames": 235,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        }
+      ]
+    },
+    "9c0d632d4728ebe99490c73aad89a521927cedd468030bacce2ee112d7dd5008": {
+      "candidate": {
+        "id": "9c0d632d4728ebe99490c73aad89a521927cedd468030bacce2ee112d7dd5008",
+        "archive_id": "ia:bubbles-a-2026-space-pussy-odyssey-videodrome-the-litter-box-of-destiny-overflow",
+        "title": "Wood Cock Spock Rocks, The Litter Box Of Destiny Overflows, Black Doors Science Fiction Cosmic Body-Horror: By: Daniel Fx Staal, Contains Nudity and Extreme Gore ( 4K)",
+        "kind": "movie",
+        "url": "https://archive.org/download/bubbles-a-2026-space-pussy-odyssey-videodrome-the-litter-box-of-destiny-overflow/walter_trueman_faust_versus_the_tv_god_of_static.mp4",
+        "year": 2025,
+        "feature_hint": true,
+        "duration_hint": 6490.26,
+        "source": "https://archive.org/details/bubbles-a-2026-space-pussy-odyssey-videodrome-the-litter-box-of-destiny-overflow",
+        "license_claim": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "approved": false,
+        "episode_hint": null
+      },
+      "checked_at": "2026-12-17T19:10:36.765352+00:00",
+      "success": true,
+      "start_ok": true,
+      "midpoint_ok": true,
+      "duration": 6490.26,
+      "width": 1280,
+      "height": 720,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "checks": [
+        {
+          "position": 0,
+          "video_frames": 150,
+          "audio_frames": 235,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        },
+        {
+          "position": 3245,
+          "video_frames": 150,
+          "audio_frames": 235,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        }
+      ]
+    },
+    "ec658963f51ba17f8b94ccb622fabc1fbcda1f6d90785d11b770b7329e7fa0e8": {
+      "candidate": {
+        "id": "ec658963f51ba17f8b94ccb622fabc1fbcda1f6d90785d11b770b7329e7fa0e8",
+        "archive_id": "ia:dreamtext-film",
+        "title": "dreamtext דברי חלום — Israeli dance feature film (2025)",
+        "kind": "movie",
+        "url": "https://archive.org/download/dreamtext-film/dreamtext_20251117_FINAL_1080p_Archive.mp4",
+        "year": 2025,
+        "feature_hint": true,
+        "duration_hint": 4924.89,
+        "source": "https://archive.org/details/dreamtext-film",
+        "license_claim": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "approved": false,
+        "episode_hint": null
+      },
+      "checked_at": "2026-12-17T19:10:42.890218+00:00",
+      "success": false,
+      "start_ok": false,
+      "midpoint_ok": false,
+      "duration": 4924.843,
+      "width": 854,
+      "height": 480,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "checks": [
+        {
+          "position": 0,
+          "video_frames": 125,
+          "audio_frames": 235,
+          "exit_code": 0,
+          "error_lines": 1,
+          "signatures": [
+            "http_404"
+          ],
+          "classes": [
+            "other"
+          ]
+        },
+        {
+          "position": 2462,
+          "video_frames": 125,
+          "audio_frames": 235,
+          "exit_code": 0,
+          "error_lines": 1,
+          "signatures": [
+            "http_404"
+          ],
+          "classes": [
+            "other"
+          ]
+        }
+      ]
+    },
+    "71378f68870046183e9134a61a2a0d308cc2308b85e932b1d921e4b14a092b81": {
+      "candidate": {
+        "id": "71378f68870046183e9134a61a2a0d308cc2308b85e932b1d921e4b14a092b81",
+        "archive_id": "ia:deadpoolandwolfie4k",
+        "title": "Deadpool And Wolverine 2024 2160p",
+        "kind": "movie",
+        "url": "https://archive.org/download/deadpoolandwolfie4k/Deadpool%20and%20Wolverine%202024%202160p.mp4",
+        "year": 2024,
+        "feature_hint": true,
+        "duration_hint": 7667.21,
+        "source": "https://archive.org/details/deadpoolandwolfie4k",
+        "license_claim": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "approved": false,
+        "episode_hint": null
+      },
+      "checked_at": "2026-12-17T19:10:48.897236+00:00",
+      "success": false,
+      "start_ok": false,
+      "midpoint_ok": false,
+      "duration": 7667.208333,
+      "width": 1146,
+      "height": 480,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "checks": [
+        {
+          "position": 0,
+          "video_frames": 120,
+          "audio_frames": 236,
+          "exit_code": 0,
+          "error_lines": 1,
+          "signatures": [
+            "http_404"
+          ],
+          "classes": [
+            "other"
+          ]
+        },
+        {
+          "position": 3833,
+          "video_frames": 120,
+          "audio_frames": 236,
+          "exit_code": 0,
+          "error_lines": 1,
+          "signatures": [
+            "http_404"
+          ],
+          "classes": [
+            "other"
+          ]
+        }
+      ]
     }
   },
   "last_report": {
     "tested": 10,
-    "passed": 10,
-    "total": 247,
+    "passed": 8,
+    "total": 256,
     "approved_rechecks": 0,
-    "series_review": 10,
+    "series_review": 5,
     "published": 0,
-    "feature_hints": 0,
-    "feature_passes": 0,
-    "episode_passes": 10,
-    "movie_review": 0,
+    "feature_hints": 5,
+    "feature_passes": 3,
+    "episode_passes": 5,
+    "movie_review": 5,
     "review_years": [
       2026,
       2026,
       2026,
       2026,
       2026,
-      2026,
-      2026,
-      2026,
-      2026,
-      2026
+      2025,
+      2025,
+      2025,
+      2024,
+      2015
     ]
   }
 }
