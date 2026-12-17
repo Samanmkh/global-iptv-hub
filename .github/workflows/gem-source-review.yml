@@ -9,7 +9,7 @@ permissions:
 jobs:
   review:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 9
     steps:
       - uses: actions/checkout@v4
         with:
@@ -29,11 +29,9 @@ jobs:
               with http.build_opener(NoRedirect).open(http.Request(url,headers={"User-Agent":"Global-IPTV-Hub-Channel-Review/1.0"}),timeout=9) as r:
                   return r.read(limit)
           import re,html
-          # Sources: https://github.com/mahvareh-online/mahvareh-online/blob/ba9cfd8b6458c1eb7aa55260f7120d464a73ee17/web/darknama-alt.m3u
-          # Read public catalog entries at a pinned revision. Never log opaque media IDs.
-          # Plus labels from https://github.com/madmaxmehdi44/momsat/blob/928e14473da09d4b3fa3fc3d6e499d31e6fba67f/prisma/seed-data/seed-data.csv
-          targets=[["TyC Sports","https://amg26268-amg26268c14-freelivesports-emea-10267.playouts.now.amagi.tv/ts-us-e2-n2/playlist/amg26268-sportsstudio-tycsports-freelivesportsemea/playlist.m3u8"],["TR Sport","https://livetr.teleromagna.it/mia/live/playlist.m3u8"],["Bahrain Sports 1","https://5c7b683162943.streamlock.net/live/ngrp:sportsone_all/playlist.m3u8"],["Bahrain Sports 2","https://5c7b683162943.streamlock.net/live/ngrp:bahrainsportstwo_all/playlist.m3u8"],["Oman Sports TV","https://partneta.cdn.mgmlcdn.com/omsport/smil:omsport.stream.smil/chunklist.m3u8"],["TRT 1","https://tv-trt1.medya.trt.com.tr/master.m3u8"]]
-          allowed=["amg26268-amg26268c14-freelivesports-emea-10267.playouts.now.amagi.tv","livetr.teleromagna.it","5c7b683162943.streamlock.net","partneta.cdn.mgmlcdn.com","tv-trt1.medya.trt.com.tr"]
+          # Public listings from iptv-org/iptv streams and Free-TV/IPTV UAE.
+          targets=[["0 N Sports","https://ogc-nsprt-tcl-roku-syndication.otteravision.com/ogc/nsprt/nsprt.m3u8"],["1 Esport3","https://directes-tv-int.3catdirectes.cat/live-content/esport3-hls/master.m3u8"],["2 Esport3","https://directes-tv-int.3catdirectes.cat/live-origin/esport3-hls/master.m3u8"],["3 Sportitalia","https://edge-001.streamup.eu/sportitalia/sihd_abr/playlist.m3u8"],["4 Sportitalia Solocalcio","https://distribution.sportitalialive.it/sportitalia/sisolocalcio_abr/playlist.m3u8"],["5 Sportitalia Solocalcio","https://edge-001.streamup.eu/sportitalia/sisolocalcio_abr/playlist.m3u8"],["6 Sport1","https://r.eu.cdn-redge.media/livehls/oeu/mt/live/sport1/live.livx/playlist.m3u8"],["7 Azteca Deportes Network","https://live-manifest.production-public.tubi.io/live/6bf131c3-d664-424c-93c9-49188a788980/playlist.m3u8"],["8 TyC Sports","https://amg26268-amg26268c14-freelivesports-emea-10267.playouts.now.amagi.tv/ts-us-e2-n2/playlist/amg26268-sportsstudio-tycsports-freelivesportsemea/playlist.m3u8"],["9 Abu Dhabi Sports 1","https://vo-live.cdb.cdn.orange.com/Content/Channel/AbuDhabiSportsChannel1/HLS/index.m3u8"],["10 Abu Dhabi Sports 2","https://vo-live.cdb.cdn.orange.com/Content/Channel/AbuDhabiSportsChannel2/HLS/index.m3u8"],["11 Dubai Sports 1","https://dmitnthfr.cdn.mgmlcdn.com/dubaisports/smil:dubaisports.stream.smil/chunklist.m3u8"],["12 Dubai Sports 2","https://dmitwlvvll.cdn.mangomolo.com/dubaisportshd/smil:dubaisportshd.smil/index.m3u8"],["13 Dubai Sports 3","https://dmitwlvvll.cdn.mangomolo.com/dubaisportshd5/smil:dubaisportshd5.smil/index.m3u8"]]
+          allowed=["ogc-nsprt-tcl-roku-syndication.otteravision.com","directes-tv-int.3catdirectes.cat","edge-001.streamup.eu","distribution.sportitalialive.it","r.eu.cdn-redge.media","live-manifest.production-public.tubi.io","amg26268-amg26268c14-freelivesports-emea-10267.playouts.now.amagi.tv","vo-live.cdb.cdn.orange.com","dmitnthfr.cdn.mgmlcdn.com","dmitwlvvll.cdn.mangomolo.com"]
           # Follow the exact public manifest as a normal client would. Same HTTPS host only.
           # Never store or print child URLs. Require clear media and a fixed query-free entry.
           video_sets={}
@@ -51,6 +49,7 @@ jobs:
                       rows=[x.strip() for x in body.splitlines() if x and not x.startswith("#")]
                       if not rows: return "empty"
                       master="#EXT-X-STREAM-INF" in body
+                      base_url=url
                       child=urljoin(url,rows[len(rows)//2] if master else rows[max(0,len(rows)-3)])
                       p=urlsplit(child)
                       if p.scheme!="https" or p.netloc!=origin or p.fragment: return "external_or_dynamic "+str((p.hostname,bool(p.query)))
@@ -58,9 +57,10 @@ jobs:
                       if not master:
                           if "#EXTINF:" not in body: return "no_media"
                           if len(rows)<2: return "too_few_segments"
+                          manifest=base_url
                           parts=[]
                           for row in rows[-3:]:
-                              segment=urlsplit(urljoin(url,row))
+                              segment=urlsplit(urljoin(manifest,row))
                               if segment.scheme!="https" or segment.netloc!=origin or segment.fragment:
                                   return "external_or_dynamic"
                               chunk=get(segment.geturl(),8000001)
@@ -97,4 +97,42 @@ jobs:
           for a,v in video_sets.items():
               for b,w in video_sets.items():
                   if a<b and len(v&w)>2: print("CHECK shared frames",a,b,len(v&w))
+          PY
+
+  long-form:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check production long-format queries and durations without publication
+        run: |
+          PYTHONPATH=scripts python3 - <<'PY'
+          from discover_vod import QUERIES, fetch_page, parse_items
+          from vod_review_queue import license_hint, choose
+          from vod_metadata import extract, fetch
+          from datetime import datetime, timezone
+          from collections import Counter
+          import time, json
+          now=datetime.now(timezone.utc)
+          for category in ("long_movie_candidate","long_series_candidate"):
+              try:
+                  docs,total=fetch_page(QUERIES[category]+" AND year:[2000 TO 2026]",1,"year desc")
+              except Exception as e:
+                  print("CATALOG_ERROR",category,type(e).__name__,getattr(e,"code",None))
+                  continue
+              matches=parse_items(docs,category)
+              eligible={k:v for k,v in matches.items() if license_hint(v["source_license"])}
+              print("CATALOG",category,total,len(matches),len(eligible),Counter(str(v["year"]) for v in eligible.values()))
+              items={}
+              for key,item in list(eligible.items())[:9]:
+                  try:
+                      items[key]=dict(extract(fetch(key[3:]),item["year"]),status="metadata_ok")
+                  except Exception as e:
+                      print("DETAIL_ERROR",type(e).__name__,getattr(e,"code",None))
+                  time.sleep(1)
+              print("CATALOG details",len(items),Counter(str(v["year"]) for v in items.values()))
+              for r in choose(eligible,items,{},now):
+                  print("REVIEW",json.dumps([r["archive_id"],r["year"],r["duration_hint"],r["title"][:90]],ensure_ascii=True))
           PY
