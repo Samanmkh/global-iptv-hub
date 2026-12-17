@@ -2,7 +2,7 @@
   "version": 1,
   "source": "global-test.m3u",
   "method": "Exact normalized labels and explicit aliases; not playback or rights proof",
-  "entries": 5482,
+  "entries": 5565,
   "targets": [
     {
       "target": "OXIR",
@@ -60,11 +60,11 @@
         "untested": 0,
         "latest_passed": 1,
         "latest_failed": 0,
-        "attempts": 5,
-        "successes": 2,
+        "attempts": 6,
+        "successes": 3,
         "failure_reasons": {},
         "stable_latest_passed": 1,
-        "last_checked_at": "2026-12-16T19:35:02.935332+00:00",
+        "last_checked_at": "2026-12-17T21:25:32.481345+00:00",
         "stable_latest_tested": 1,
         "latest_failure_diagnostics": {
           "error_classes": {},
@@ -96,13 +96,13 @@
         "untested": 0,
         "latest_passed": 1,
         "latest_failed": 1,
-        "attempts": 9,
-        "successes": 2,
+        "attempts": 10,
+        "successes": 3,
         "failure_reasons": {
           "metadata_failed": 1
         },
         "stable_latest_passed": 1,
-        "last_checked_at": "2026-12-16T19:35:02.935152+00:00",
+        "last_checked_at": "2026-12-17T21:25:32.481027+00:00",
         "stable_latest_tested": 1,
         "latest_failure_diagnostics": {
           "error_classes": {
@@ -948,7 +948,7 @@
         "TRT World"
       ],
       "entries": 14,
-      "recheck_entries": 1,
+      "recheck_entries": 2,
       "inventory_labels": [
         "TRT",
         "TRT 1",
@@ -965,34 +965,36 @@
       "eligible_history": {
         "tested": 13,
         "untested": 2,
-        "latest_passed": 10,
-        "latest_failed": 3,
-        "attempts": 23,
+        "latest_passed": 9,
+        "latest_failed": 4,
+        "attempts": 24,
         "successes": 16,
         "failure_reasons": {
           "metadata_failed": 2,
-          "decode_failed": 1
+          "decode_failed": 2
         },
         "stable_latest_passed": 0,
-        "last_checked_at": "2026-12-17T19:14:27.761284+00:00",
+        "last_checked_at": "2026-12-17T21:26:17.750782+00:00",
         "stable_latest_tested": 1,
         "latest_failure_diagnostics": {
           "error_classes": {
-            "other": 3
+            "other": 4
           },
           "decoded_av": {
             "unknown": 2,
-            "neither": 1
+            "neither": 1,
+            "both": 1
           },
           "exit_status": {
-            "nonzero": 3
+            "nonzero": 3,
+            "zero": 1
           },
           "class_evidence_missing": 0,
           "error_details": {
-            "unclassified_line": 2
+            "unclassified_line": 3
           },
           "detail_evidence_missing": 1,
-          "zero_exit_both_av_with_stderr": 0,
+          "zero_exit_both_av_with_stderr": 1,
           "zero_exit_both_av_stderr_unknown": 0
         }
       }
@@ -3819,5 +3821,5 @@
   "matched_targets": 46,
   "history_note": "Historical exact-hash checks for currently eligible sources only; latest outcomes are not live playback or retry schedule proof. Diagnostic classes can overlap; missing evidence is not a clean decode.",
   "inventory_note": "Exact display label matches among resolved identities; eligibility is technical screening, not approval or playback.",
-  "checked_at": "2026-12-17T21:14:58.006468+00:00"
+  "checked_at": "2026-12-17T21:48:14.432826+00:00"
 }
