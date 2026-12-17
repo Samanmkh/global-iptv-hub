@@ -13156,19 +13156,456 @@
           "classes": []
         }
       ]
+    },
+    "1b8cc80748ea779203c317582fa1d992175a7bcf08e8f7e7e0b6e6ed7e2052f6": {
+      "candidate": {
+        "id": "1b8cc80748ea779203c317582fa1d992175a7bcf08e8f7e7e0b6e6ed7e2052f6",
+        "archive_id": "ia:arthur-season-2-episode-18-arthur-vs.-the-very-mean-crossing-guard-d.-w.s-very-bad-mood_202611",
+        "title": "Arthur Season 2 Episode 18 Arthur Vs. The Very Mean Crossing Guard D. W.’s Very Bad Mood",
+        "kind": "series_review",
+        "url": "https://archive.org/download/arthur-season-2-episode-18-arthur-vs.-the-very-mean-crossing-guard-d.-w.s-very-bad-mood_202611/Arthur%20Season%202%20Episode%2018%20Arthur%20vs.%20the%20Very%20Mean%20Crossing%20Guard%20%20D.W.%E2%80%99s%20Very%20Bad%20Mood.mp4",
+        "year": 2026,
+        "feature_hint": false,
+        "duration_hint": 1585.32,
+        "source": "https://archive.org/details/arthur-season-2-episode-18-arthur-vs.-the-very-mean-crossing-guard-d.-w.s-very-bad-mood_202611",
+        "license_claim": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "approved": false,
+        "episode_hint": {
+          "season": 2,
+          "episode": 18
+        }
+      },
+      "checked_at": "2026-12-17T22:55:34.503082+00:00",
+      "success": true,
+      "start_ok": true,
+      "midpoint_ok": true,
+      "duration": 1585.318526,
+      "width": 480,
+      "height": 360,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "checks": [
+        {
+          "position": 0,
+          "video_frames": 149,
+          "audio_frames": 215,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        },
+        {
+          "position": 792,
+          "video_frames": 150,
+          "audio_frames": 216,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        }
+      ]
+    },
+    "235fa73ee53f1c18bdd84b9c738c5808e9653224ad4bf9d3fd553695c75316ac": {
+      "candidate": {
+        "id": "235fa73ee53f1c18bdd84b9c738c5808e9653224ad4bf9d3fd553695c75316ac",
+        "archive_id": "ia:getvid_202607",
+        "title": "Baby Shark's Big Show! Season 3 Episode 16 Meet the Wub Wubs / Invinci-Bubble",
+        "kind": "series_review",
+        "url": "https://archive.org/download/getvid_202607/getvid.mp4",
+        "year": 2026,
+        "feature_hint": false,
+        "duration_hint": 1369.63,
+        "source": "https://archive.org/details/getvid_202607",
+        "license_claim": "https://creativecommons.org/licenses/by/4.0/",
+        "approved": false,
+        "episode_hint": {
+          "season": 3,
+          "episode": 16
+        }
+      },
+      "checked_at": "2026-12-17T22:55:39.549505+00:00",
+      "success": true,
+      "start_ok": true,
+      "midpoint_ok": true,
+      "duration": 1369.632,
+      "width": 852,
+      "height": 480,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "checks": [
+        {
+          "position": 0,
+          "video_frames": 120,
+          "audio_frames": 235,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        },
+        {
+          "position": 684,
+          "video_frames": 120,
+          "audio_frames": 235,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        }
+      ]
+    },
+    "2b3d6667a773a16fec7fc5d3fdc94a89004bfa3b9230f3dc120a74149087c83f": {
+      "candidate": {
+        "id": "2b3d6667a773a16fec7fc5d3fdc94a89004bfa3b9230f3dc120a74149087c83f",
+        "archive_id": "ia:arthur-season-2-episode-20-how-the-cookie-crumbles-sue-ellens-little-sister",
+        "title": "Arthur Season 2 Episode 20 How The Cookie Crumbles Sue Ellen’s Little Sister",
+        "kind": "series_review",
+        "url": "https://archive.org/download/arthur-season-2-episode-20-how-the-cookie-crumbles-sue-ellens-little-sister/Arthur%20Season%202%20Episode%2020%20How%20the%20Cookie%20Crumbles%20%20Sue%20Ellen%E2%80%99s%20Little%20Sister.mp4",
+        "year": 2026,
+        "feature_hint": false,
+        "duration_hint": 1580.81,
+        "source": "https://archive.org/details/arthur-season-2-episode-20-how-the-cookie-crumbles-sue-ellens-little-sister",
+        "license_claim": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "approved": false,
+        "episode_hint": {
+          "season": 2,
+          "episode": 20
+        }
+      },
+      "checked_at": "2026-12-17T22:55:52.748646+00:00",
+      "success": false,
+      "reason": "metadata_failed",
+      "diagnostics": {
+        "exit_code": 1,
+        "error_lines": 3,
+        "signatures": [
+          "tls"
+        ],
+        "classes": [
+          "network"
+        ]
+      }
+    },
+    "b1b88d6780855a87febc4e2fee78f9fa60ba5643781c8d10c95acebed0c34b55": {
+      "candidate": {
+        "id": "b1b88d6780855a87febc4e2fee78f9fa60ba5643781c8d10c95acebed0c34b55",
+        "archive_id": "ia:arthur-season-2-episode-1-arthur-meets-mister-rogers-draw",
+        "title": "Arthur Season 2 Episode 1 Arthur Meets Mister Rogers Draw!",
+        "kind": "series_review",
+        "url": "https://archive.org/download/arthur-season-2-episode-1-arthur-meets-mister-rogers-draw/Arthur%20Season%202%20Episode%201%20Arthur%20Meets%20Mister%20Rogers%20%20Draw%21.mp4",
+        "year": 2026,
+        "feature_hint": false,
+        "duration_hint": 1584.3,
+        "source": "https://archive.org/details/arthur-season-2-episode-1-arthur-meets-mister-rogers-draw",
+        "license_claim": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "approved": false,
+        "episode_hint": {
+          "season": 2,
+          "episode": 1
+        }
+      },
+      "checked_at": "2026-12-17T22:56:11.074770+00:00",
+      "success": false,
+      "start_ok": true,
+      "midpoint_ok": false,
+      "duration": 1584.296848,
+      "width": 480,
+      "height": 360,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "checks": [
+        {
+          "position": 0,
+          "video_frames": 149,
+          "audio_frames": 215,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        },
+        {
+          "position": 792,
+          "video_frames": 0,
+          "audio_frames": 0,
+          "exit_code": 0,
+          "error_lines": 9,
+          "signatures": [
+            "tls",
+            "range"
+          ],
+          "classes": [
+            "network",
+            "decode"
+          ]
+        }
+      ]
+    },
+    "225e0ff6f09ad05a4d1dc22188994c6d6e05224c2615971e544619df4a1a6a03": {
+      "candidate": {
+        "id": "225e0ff6f09ad05a4d1dc22188994c6d6e05224c2615971e544619df4a1a6a03",
+        "archive_id": "ia:dbz-4-k-60fps-episode-95-transformed-at-last-test-video",
+        "title": "DBZ 4K 60fps Episode 95 Transformed At Last Test Video from DBOX",
+        "kind": "series_review",
+        "url": "https://archive.org/download/dbz-4-k-60fps-episode-95-transformed-at-last-test-video/DBZ%204K%2060fps%20Episode%2095%20Transformed%20at%20Last%20Test%20Video.ia.mp4",
+        "year": 2026,
+        "feature_hint": false,
+        "duration_hint": 1479.53,
+        "source": "https://archive.org/details/dbz-4-k-60fps-episode-95-transformed-at-last-test-video",
+        "license_claim": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "approved": false,
+        "episode_hint": null
+      },
+      "checked_at": "2026-12-17T22:56:59.426966+00:00",
+      "success": false,
+      "reason": "probe_exception",
+      "error_type": "TimeoutExpired"
+    },
+    "28060844a9b2ff9430830edd0ae55a070c459dc654b86352fd3299c6e979cbbc": {
+      "candidate": {
+        "id": "28060844a9b2ff9430830edd0ae55a070c459dc654b86352fd3299c6e979cbbc",
+        "archive_id": "ia:max.et.-compagnie.-e-04.-french.-dvdrip.x-264-ulrich-le-chiendeguerre",
+        "title": "Max et Compagnie (Episode 04) (VF)",
+        "kind": "series_review",
+        "url": "https://archive.org/download/max.et.-compagnie.-e-04.-french.-dvdrip.x-264-ulrich-le-chiendeguerre/Max.et.Compagnie.E04.FRENCH.DVDRip.x264-ULRICH-le%20chiendeguerre.mp4",
+        "year": 2026,
+        "feature_hint": false,
+        "duration_hint": 1231.04,
+        "source": "https://archive.org/details/max.et.-compagnie.-e-04.-french.-dvdrip.x-264-ulrich-le-chiendeguerre",
+        "license_claim": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "approved": false,
+        "episode_hint": null
+      },
+      "checked_at": "2026-12-17T22:57:23.380261+00:00",
+      "success": false,
+      "start_ok": true,
+      "midpoint_ok": false,
+      "duration": 1231.04,
+      "width": 720,
+      "height": 596,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "checks": [
+        {
+          "position": 0,
+          "video_frames": 125,
+          "audio_frames": 216,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        },
+        {
+          "position": 615,
+          "video_frames": 125,
+          "audio_frames": 217,
+          "exit_code": 0,
+          "error_lines": 3,
+          "signatures": [
+            "http_404",
+            "tls"
+          ],
+          "classes": [
+            "network"
+          ]
+        }
+      ]
+    },
+    "3aa3d671df07c30dad6f14e1b64c6dec1b4d064254e4a813a4f004ebc4273906": {
+      "candidate": {
+        "id": "3aa3d671df07c30dad6f14e1b64c6dec1b4d064254e4a813a4f004ebc4273906",
+        "archive_id": "ia:arthur-episode-26-my-dad-the-garbage-man-poor-muffy",
+        "title": "Arthur Episode 26 My Dad, The Garbage Man Poor Muffy!",
+        "kind": "series_review",
+        "url": "https://archive.org/download/arthur-episode-26-my-dad-the-garbage-man-poor-muffy/Arthur%20Episode%2026%20My%20Dad%2C%20the%20Garbage%20Man%20%20Poor%20Muffy%21.mp4",
+        "year": 2026,
+        "feature_hint": false,
+        "duration_hint": 1585.64,
+        "source": "https://archive.org/details/arthur-episode-26-my-dad-the-garbage-man-poor-muffy",
+        "license_claim": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "approved": false,
+        "episode_hint": null
+      },
+      "checked_at": "2026-12-17T22:58:06.289316+00:00",
+      "success": false,
+      "start_ok": false,
+      "midpoint_ok": true,
+      "duration": 1585.643605,
+      "width": 480,
+      "height": 360,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "checks": [
+        {
+          "position": 0,
+          "video_frames": 0,
+          "audio_frames": 0,
+          "exit_code": 187,
+          "error_lines": 6,
+          "signatures": [
+            "tls",
+            "eof"
+          ],
+          "classes": [
+            "network"
+          ]
+        },
+        {
+          "position": 792,
+          "video_frames": 150,
+          "audio_frames": 216,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        }
+      ]
+    },
+    "451287568439f64e6ddf14807816acd2b5a16b880e7caeaec9b6edc18e303ec4": {
+      "candidate": {
+        "id": "451287568439f64e6ddf14807816acd2b5a16b880e7caeaec9b6edc18e303ec4",
+        "archive_id": "ia:endride-episode-18-vf",
+        "title": "Endride ( Episode 18) ( VF)",
+        "kind": "series_review",
+        "url": "https://archive.org/download/endride-episode-18-vf/Endride%20%28Episode%2018%29%20%28VF%29.mp4",
+        "year": 2026,
+        "feature_hint": false,
+        "duration_hint": 1360.61,
+        "source": "https://archive.org/details/endride-episode-18-vf",
+        "license_claim": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "approved": false,
+        "episode_hint": null
+      },
+      "checked_at": "2026-12-17T22:58:15.159698+00:00",
+      "success": true,
+      "start_ok": true,
+      "midpoint_ok": true,
+      "duration": 1360.610611,
+      "width": 1280,
+      "height": 720,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "checks": [
+        {
+          "position": 0,
+          "video_frames": 120,
+          "audio_frames": 216,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        },
+        {
+          "position": 680,
+          "video_frames": 120,
+          "audio_frames": 216,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        }
+      ]
+    },
+    "4cc20808f41b81ced5a22ccaaee6d5cbcad6ac7cc1feb94c9989bafb456a630e": {
+      "candidate": {
+        "id": "4cc20808f41b81ced5a22ccaaee6d5cbcad6ac7cc1feb94c9989bafb456a630e",
+        "archive_id": "ia:after-hours-with-shane-chris-season-1-ep-9",
+        "title": "After Hours With Shane & Chris, Season 1, EP # 9",
+        "kind": "series_review",
+        "url": "https://archive.org/download/after-hours-with-shane-chris-season-1-ep-9/After%20Hours%20with%20Shane%20%26%20Chris%2C%20Season%201%2C%20EP%20%23%209.ia.mp4",
+        "year": 2026,
+        "feature_hint": false,
+        "duration_hint": 2596.72,
+        "source": "https://archive.org/details/after-hours-with-shane-chris-season-1-ep-9",
+        "license_claim": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "approved": false,
+        "episode_hint": null
+      },
+      "checked_at": "2026-12-17T22:58:22.282965+00:00",
+      "success": true,
+      "start_ok": true,
+      "midpoint_ok": true,
+      "duration": 2596.715,
+      "width": 854,
+      "height": 480,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "checks": [
+        {
+          "position": 0,
+          "video_frames": 150,
+          "audio_frames": 235,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        },
+        {
+          "position": 1298,
+          "video_frames": 150,
+          "audio_frames": 236,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        }
+      ]
+    },
+    "59c86e69a211d06b15d11815cbdc74df714f3a7e3e233d2693c0d68af7cf94b0": {
+      "candidate": {
+        "id": "59c86e69a211d06b15d11815cbdc74df714f3a7e3e233d2693c0d68af7cf94b0",
+        "archive_id": "ia:arthur-episode-11-arthurs-baby-d.-w.s-baby",
+        "title": "Arthur Episode 11 Arthur’s Baby D. W.’s Baby",
+        "kind": "series_review",
+        "url": "https://archive.org/download/arthur-episode-11-arthurs-baby-d.-w.s-baby/Arthur%20Episode%2011%20Arthur%E2%80%99s%20Baby%20%20D.W.%E2%80%99s%20Baby.mp4",
+        "year": 2026,
+        "feature_hint": false,
+        "duration_hint": 1587.92,
+        "source": "https://archive.org/details/arthur-episode-11-arthurs-baby-d.-w.s-baby",
+        "license_claim": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "approved": false,
+        "episode_hint": null
+      },
+      "checked_at": "2026-12-17T22:58:26.663079+00:00",
+      "success": true,
+      "start_ok": true,
+      "midpoint_ok": true,
+      "duration": 1587.919161,
+      "width": 480,
+      "height": 360,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "checks": [
+        {
+          "position": 0,
+          "video_frames": 149,
+          "audio_frames": 215,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        },
+        {
+          "position": 793,
+          "video_frames": 150,
+          "audio_frames": 217,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        }
+      ]
     }
   },
   "last_report": {
     "tested": 10,
-    "passed": 9,
-    "total": 306,
+    "passed": 5,
+    "total": 316,
     "approved_rechecks": 0,
-    "series_review": 5,
+    "series_review": 10,
     "published": 0,
-    "feature_hints": 5,
-    "feature_passes": 5,
-    "episode_passes": 4,
-    "movie_review": 5,
+    "feature_hints": 0,
+    "feature_passes": 0,
+    "episode_passes": 5,
+    "movie_review": 0,
     "metadata_matched_movies": 0,
     "review_years": [
       2026,
@@ -13176,11 +13613,11 @@
       2026,
       2026,
       2026,
-      2021,
-      2020,
-      2020,
-      2020,
-      2020
+      2026,
+      2026,
+      2026,
+      2026,
+      2026
     ]
   }
 }
