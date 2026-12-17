@@ -2179,6 +2179,14 @@
           "workflow": "Review football events"
         }
       ],
+      "football-event-review-late-after-50141942294": [
+        {
+          "key": "football-event-review-late-after-50141942294",
+          "message": "No recent successful completion across primary and backup triggers.",
+          "url": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/50141942294",
+          "workflow": "Review football events"
+        }
+      ],
       "gem-source-review-failure-50011143877": [
         {
           "key": "gem-source-review-failure-50011143877",
@@ -2209,6 +2217,46 @@
           "message": "Latest visible scheduled run is past the configured interval plus 90 minutes.",
           "url": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/49550237129",
           "workflow": "Probe streams"
+        }
+      ],
+      "project-checks-failure-50150127788": [
+        {
+          "key": "project-checks-failure-50150127788",
+          "message": "push ended with failure.",
+          "url": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/50150127788",
+          "workflow": "Project checks"
+        }
+      ],
+      "project-checks-failure-50151026368": [
+        {
+          "key": "project-checks-failure-50151026368",
+          "message": "push ended with failure.",
+          "url": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/50151026368",
+          "workflow": "Project checks"
+        }
+      ],
+      "project-checks-failure-50151361166": [
+        {
+          "key": "project-checks-failure-50151361166",
+          "message": "push ended with failure.",
+          "url": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/50151361166",
+          "workflow": "Project checks"
+        }
+      ],
+      "project-checks-failure-50151550036": [
+        {
+          "key": "project-checks-failure-50151550036",
+          "message": "push ended with failure.",
+          "url": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/50151550036",
+          "workflow": "Project checks"
+        }
+      ],
+      "project-checks-failure-50151988615": [
+        {
+          "key": "project-checks-failure-50151988615",
+          "message": "push ended with failure.",
+          "url": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/50151988615",
+          "workflow": "Project checks"
         }
       ],
       "vod_refresh-late-after-49517122339": [
@@ -3127,6 +3175,34 @@
           "workflow": "Review football events"
         }
       ],
+      "football-event-review:50141362817": [
+        {
+          "conclusion": "success",
+          "created_at": "2026-12-17T19:42:55Z",
+          "event": "workflow_dispatch",
+          "html_url": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/50141362817",
+          "id": 50141362817,
+          "key": "football-event-review:50141362817",
+          "name": "Review football events",
+          "status": "completed",
+          "updated_at": "2026-12-17T19:43:14Z",
+          "workflow": "Review football events"
+        }
+      ],
+      "football-event-review:50141942294": [
+        {
+          "conclusion": "success",
+          "created_at": "2026-12-17T19:45:47Z",
+          "event": "schedule",
+          "html_url": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/50141942294",
+          "id": 50141942294,
+          "key": "football-event-review:50141942294",
+          "name": "Review football events",
+          "status": "completed",
+          "updated_at": "2026-12-17T19:46:04Z",
+          "workflow": "Review football events"
+        }
+      ],
       "football-fixtures:49735892766": [
         {
           "conclusion": "success",
@@ -3695,6 +3771,20 @@
           "name": "Refresh football fixtures",
           "status": "completed",
           "updated_at": "2026-12-17T19:42:39Z",
+          "workflow": "Refresh football fixtures"
+        }
+      ],
+      "football-fixtures:50152982703": [
+        {
+          "conclusion": "success",
+          "created_at": "2026-12-17T20:42:08Z",
+          "event": "workflow_dispatch",
+          "html_url": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/50152982703",
+          "id": 50152982703,
+          "key": "football-fixtures:50152982703",
+          "name": "Refresh football fixtures",
+          "status": "completed",
+          "updated_at": "2026-12-17T20:42:55Z",
           "workflow": "Refresh football fixtures"
         }
       ],
@@ -5070,6 +5160,32 @@
           "status": "in_progress",
           "updated_at": "2026-12-17T19:42:45Z",
           "workflow": "Independent IPTV monitoring"
+        },
+        {
+          "conclusion": "success",
+          "created_at": "2026-12-17T19:42:42Z",
+          "event": "workflow_run",
+          "html_url": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/50141318823",
+          "id": 50141318823,
+          "key": "independent-iptv-monitoring:50141318823",
+          "name": "Independent IPTV monitoring",
+          "status": "completed",
+          "updated_at": "2026-12-17T19:43:28Z",
+          "workflow": "Independent IPTV monitoring"
+        }
+      ],
+      "independent-iptv-monitoring:50153140339": [
+        {
+          "conclusion": null,
+          "created_at": "2026-12-17T20:42:57Z",
+          "event": "workflow_run",
+          "html_url": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/50153140339",
+          "id": 50153140339,
+          "key": "independent-iptv-monitoring:50153140339",
+          "name": "Independent IPTV monitoring",
+          "status": "in_progress",
+          "updated_at": "2026-12-17T20:43:05Z",
+          "workflow": "Independent IPTV monitoring"
         }
       ],
       "probe_streams:49550237129": [
@@ -5605,6 +5721,441 @@
           "path": ".github/workflows/project-checks.yml",
           "status": "completed",
           "updated_at": "2026-12-17T08:33:21Z",
+          "workflow": "Project checks"
+        }
+      ],
+      "project-checks:50149515507": [
+        {
+          "conclusion": "cancelled",
+          "created_at": "2026-12-17T20:24:12Z",
+          "event": "push",
+          "html_url": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/50149515507",
+          "id": 50149515507,
+          "key": "project-checks:50149515507",
+          "name": "Project checks",
+          "path": ".github/workflows/project-checks.yml",
+          "status": "completed",
+          "updated_at": "2026-12-17T20:24:23Z",
+          "workflow": "Project checks"
+        }
+      ],
+      "project-checks:50149541107": [
+        {
+          "conclusion": "cancelled",
+          "created_at": "2026-12-17T20:24:20Z",
+          "event": "push",
+          "html_url": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/50149541107",
+          "id": 50149541107,
+          "key": "project-checks:50149541107",
+          "name": "Project checks",
+          "path": ".github/workflows/project-checks.yml",
+          "status": "completed",
+          "updated_at": "2026-12-17T20:24:24Z",
+          "workflow": "Project checks"
+        }
+      ],
+      "project-checks:50149547858": [
+        {
+          "conclusion": "cancelled",
+          "created_at": "2026-12-17T20:24:22Z",
+          "event": "push",
+          "html_url": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/50149547858",
+          "id": 50149547858,
+          "key": "project-checks:50149547858",
+          "name": "Project checks",
+          "path": ".github/workflows/project-checks.yml",
+          "status": "completed",
+          "updated_at": "2026-12-17T20:24:26Z",
+          "workflow": "Project checks"
+        }
+      ],
+      "project-checks:50149555215": [
+        {
+          "conclusion": "cancelled",
+          "created_at": "2026-12-17T20:24:25Z",
+          "event": "push",
+          "html_url": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/50149555215",
+          "id": 50149555215,
+          "key": "project-checks:50149555215",
+          "name": "Project checks",
+          "path": ".github/workflows/project-checks.yml",
+          "status": "completed",
+          "updated_at": "2026-12-17T20:24:30Z",
+          "workflow": "Project checks"
+        }
+      ],
+      "project-checks:50149563245": [
+        {
+          "conclusion": "cancelled",
+          "created_at": "2026-12-17T20:24:27Z",
+          "event": "push",
+          "html_url": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/50149563245",
+          "id": 50149563245,
+          "key": "project-checks:50149563245",
+          "name": "Project checks",
+          "path": ".github/workflows/project-checks.yml",
+          "status": "completed",
+          "updated_at": "2026-12-17T20:24:30Z",
+          "workflow": "Project checks"
+        }
+      ],
+      "project-checks:50149569737": [
+        {
+          "conclusion": "cancelled",
+          "created_at": "2026-12-17T20:24:29Z",
+          "event": "push",
+          "html_url": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/50149569737",
+          "id": 50149569737,
+          "key": "project-checks:50149569737",
+          "name": "Project checks",
+          "path": ".github/workflows/project-checks.yml",
+          "status": "completed",
+          "updated_at": "2026-12-17T20:29:33Z",
+          "workflow": "Project checks"
+        }
+      ],
+      "project-checks:50149575296": [
+        {
+          "conclusion": "cancelled",
+          "created_at": "2026-12-17T20:24:32Z",
+          "event": "push",
+          "html_url": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/50149575296",
+          "id": 50149575296,
+          "key": "project-checks:50149575296",
+          "name": "Project checks",
+          "path": ".github/workflows/project-checks.yml",
+          "status": "completed",
+          "updated_at": "2026-12-17T20:24:49Z",
+          "workflow": "Project checks"
+        }
+      ],
+      "project-checks:50149628852": [
+        {
+          "conclusion": "cancelled",
+          "created_at": "2026-12-17T20:24:48Z",
+          "event": "push",
+          "html_url": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/50149628852",
+          "id": 50149628852,
+          "key": "project-checks:50149628852",
+          "name": "Project checks",
+          "path": ".github/workflows/project-checks.yml",
+          "status": "completed",
+          "updated_at": "2026-12-17T20:25:03Z",
+          "workflow": "Project checks"
+        }
+      ],
+      "project-checks:50149672275": [
+        {
+          "conclusion": "cancelled",
+          "created_at": "2026-12-17T20:25:02Z",
+          "event": "push",
+          "html_url": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/50149672275",
+          "id": 50149672275,
+          "key": "project-checks:50149672275",
+          "name": "Project checks",
+          "path": ".github/workflows/project-checks.yml",
+          "status": "completed",
+          "updated_at": "2026-12-17T20:27:27Z",
+          "workflow": "Project checks"
+        }
+      ],
+      "project-checks:50150127788": [
+        {
+          "conclusion": "failure",
+          "created_at": "2026-12-17T20:27:26Z",
+          "event": "push",
+          "html_url": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/50150127788",
+          "id": 50150127788,
+          "key": "project-checks:50150127788",
+          "name": "Project checks",
+          "path": ".github/workflows/project-checks.yml",
+          "status": "completed",
+          "updated_at": "2026-12-17T20:29:56Z",
+          "workflow": "Project checks"
+        }
+      ],
+      "project-checks:50150954692": [
+        {
+          "conclusion": "cancelled",
+          "created_at": "2026-12-17T20:31:40Z",
+          "event": "push",
+          "html_url": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/50150954692",
+          "id": 50150954692,
+          "key": "project-checks:50150954692",
+          "name": "Project checks",
+          "path": ".github/workflows/project-checks.yml",
+          "status": "completed",
+          "updated_at": "2026-12-17T20:31:44Z",
+          "workflow": "Project checks"
+        }
+      ],
+      "project-checks:50150963146": [
+        {
+          "conclusion": "cancelled",
+          "created_at": "2026-12-17T20:31:43Z",
+          "event": "push",
+          "html_url": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/50150963146",
+          "id": 50150963146,
+          "key": "project-checks:50150963146",
+          "name": "Project checks",
+          "path": ".github/workflows/project-checks.yml",
+          "status": "completed",
+          "updated_at": "2026-12-17T20:31:49Z",
+          "workflow": "Project checks"
+        }
+      ],
+      "project-checks:50150972683": [
+        {
+          "conclusion": "cancelled",
+          "created_at": "2026-12-17T20:31:46Z",
+          "event": "push",
+          "html_url": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/50150972683",
+          "id": 50150972683,
+          "key": "project-checks:50150972683",
+          "name": "Project checks",
+          "path": ".github/workflows/project-checks.yml",
+          "status": "completed",
+          "updated_at": "2026-12-17T20:31:50Z",
+          "workflow": "Project checks"
+        }
+      ],
+      "project-checks:50150981707": [
+        {
+          "conclusion": "cancelled",
+          "created_at": "2026-12-17T20:31:49Z",
+          "event": "push",
+          "html_url": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/50150981707",
+          "id": 50150981707,
+          "key": "project-checks:50150981707",
+          "name": "Project checks",
+          "path": ".github/workflows/project-checks.yml",
+          "status": "completed",
+          "updated_at": "2026-12-17T20:31:55Z",
+          "workflow": "Project checks"
+        }
+      ],
+      "project-checks:50150991490": [
+        {
+          "conclusion": "cancelled",
+          "created_at": "2026-12-17T20:31:51Z",
+          "event": "push",
+          "html_url": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/50150991490",
+          "id": 50150991490,
+          "key": "project-checks:50150991490",
+          "name": "Project checks",
+          "path": ".github/workflows/project-checks.yml",
+          "status": "completed",
+          "updated_at": "2026-12-17T20:31:55Z",
+          "workflow": "Project checks"
+        }
+      ],
+      "project-checks:50151001030": [
+        {
+          "conclusion": "cancelled",
+          "created_at": "2026-12-17T20:31:54Z",
+          "event": "push",
+          "html_url": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/50151001030",
+          "id": 50151001030,
+          "key": "project-checks:50151001030",
+          "name": "Project checks",
+          "path": ".github/workflows/project-checks.yml",
+          "status": "completed",
+          "updated_at": "2026-12-17T20:31:58Z",
+          "workflow": "Project checks"
+        }
+      ],
+      "project-checks:50151009542": [
+        {
+          "conclusion": "cancelled",
+          "created_at": "2026-12-17T20:31:57Z",
+          "event": "push",
+          "html_url": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/50151009542",
+          "id": 50151009542,
+          "key": "project-checks:50151009542",
+          "name": "Project checks",
+          "path": ".github/workflows/project-checks.yml",
+          "status": "completed",
+          "updated_at": "2026-12-17T20:32:03Z",
+          "workflow": "Project checks"
+        }
+      ],
+      "project-checks:50151019118": [
+        {
+          "conclusion": "cancelled",
+          "created_at": "2026-12-17T20:32:00Z",
+          "event": "push",
+          "html_url": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/50151019118",
+          "id": 50151019118,
+          "key": "project-checks:50151019118",
+          "name": "Project checks",
+          "path": ".github/workflows/project-checks.yml",
+          "status": "completed",
+          "updated_at": "2026-12-17T20:32:03Z",
+          "workflow": "Project checks"
+        }
+      ],
+      "project-checks:50151026368": [
+        {
+          "conclusion": "failure",
+          "created_at": "2026-12-17T20:32:02Z",
+          "event": "push",
+          "html_url": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/50151026368",
+          "id": 50151026368,
+          "key": "project-checks:50151026368",
+          "name": "Project checks",
+          "path": ".github/workflows/project-checks.yml",
+          "status": "completed",
+          "updated_at": "2026-12-17T20:32:26Z",
+          "workflow": "Project checks"
+        }
+      ],
+      "project-checks:50151304437": [
+        {
+          "conclusion": "cancelled",
+          "created_at": "2026-12-17T20:33:28Z",
+          "event": "push",
+          "html_url": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/50151304437",
+          "id": 50151304437,
+          "key": "project-checks:50151304437",
+          "name": "Project checks",
+          "path": ".github/workflows/project-checks.yml",
+          "status": "completed",
+          "updated_at": "2026-12-17T20:33:44Z",
+          "workflow": "Project checks"
+        }
+      ],
+      "project-checks:50151345157": [
+        {
+          "conclusion": "cancelled",
+          "created_at": "2026-12-17T20:33:40Z",
+          "event": "push",
+          "html_url": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/50151345157",
+          "id": 50151345157,
+          "key": "project-checks:50151345157",
+          "name": "Project checks",
+          "path": ".github/workflows/project-checks.yml",
+          "status": "completed",
+          "updated_at": "2026-12-17T20:33:45Z",
+          "workflow": "Project checks"
+        }
+      ],
+      "project-checks:50151353078": [
+        {
+          "conclusion": "cancelled",
+          "created_at": "2026-12-17T20:33:43Z",
+          "event": "push",
+          "html_url": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/50151353078",
+          "id": 50151353078,
+          "key": "project-checks:50151353078",
+          "name": "Project checks",
+          "path": ".github/workflows/project-checks.yml",
+          "status": "completed",
+          "updated_at": "2026-12-17T20:33:47Z",
+          "workflow": "Project checks"
+        }
+      ],
+      "project-checks:50151361166": [
+        {
+          "conclusion": "failure",
+          "created_at": "2026-12-17T20:33:45Z",
+          "event": "push",
+          "html_url": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/50151361166",
+          "id": 50151361166,
+          "key": "project-checks:50151361166",
+          "name": "Project checks",
+          "path": ".github/workflows/project-checks.yml",
+          "status": "completed",
+          "updated_at": "2026-12-17T20:34:12Z",
+          "workflow": "Project checks"
+        }
+      ],
+      "project-checks:50151541235": [
+        {
+          "conclusion": "cancelled",
+          "created_at": "2026-12-17T20:34:41Z",
+          "event": "push",
+          "html_url": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/50151541235",
+          "id": 50151541235,
+          "key": "project-checks:50151541235",
+          "name": "Project checks",
+          "path": ".github/workflows/project-checks.yml",
+          "status": "completed",
+          "updated_at": "2026-12-17T20:34:47Z",
+          "workflow": "Project checks"
+        }
+      ],
+      "project-checks:50151550036": [
+        {
+          "conclusion": "failure",
+          "created_at": "2026-12-17T20:34:44Z",
+          "event": "push",
+          "html_url": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/50151550036",
+          "id": 50151550036,
+          "key": "project-checks:50151550036",
+          "name": "Project checks",
+          "path": ".github/workflows/project-checks.yml",
+          "status": "completed",
+          "updated_at": "2026-12-17T20:35:05Z",
+          "workflow": "Project checks"
+        }
+      ],
+      "project-checks:50151671155": [
+        {
+          "conclusion": "cancelled",
+          "created_at": "2026-12-17T20:35:20Z",
+          "event": "push",
+          "html_url": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/50151671155",
+          "id": 50151671155,
+          "key": "project-checks:50151671155",
+          "name": "Project checks",
+          "path": ".github/workflows/project-checks.yml",
+          "status": "completed",
+          "updated_at": "2026-12-17T20:35:59Z",
+          "workflow": "Project checks"
+        }
+      ],
+      "project-checks:50151776000": [
+        {
+          "conclusion": "cancelled",
+          "created_at": "2026-12-17T20:35:52Z",
+          "event": "push",
+          "html_url": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/50151776000",
+          "id": 50151776000,
+          "key": "project-checks:50151776000",
+          "name": "Project checks",
+          "path": ".github/workflows/project-checks.yml",
+          "status": "completed",
+          "updated_at": "2026-12-17T20:36:56Z",
+          "workflow": "Project checks"
+        }
+      ],
+      "project-checks:50151952303": [
+        {
+          "conclusion": "cancelled",
+          "created_at": "2026-12-17T20:36:46Z",
+          "event": "push",
+          "html_url": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/50151952303",
+          "id": 50151952303,
+          "key": "project-checks:50151952303",
+          "name": "Project checks",
+          "path": ".github/workflows/project-checks.yml",
+          "status": "completed",
+          "updated_at": "2026-12-17T20:36:58Z",
+          "workflow": "Project checks"
+        }
+      ],
+      "project-checks:50151988615": [
+        {
+          "conclusion": "failure",
+          "created_at": "2026-12-17T20:36:57Z",
+          "event": "push",
+          "html_url": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/50151988615",
+          "id": 50151988615,
+          "key": "project-checks:50151988615",
+          "name": "Project checks",
+          "path": ".github/workflows/project-checks.yml",
+          "status": "completed",
+          "updated_at": "2026-12-17T20:37:48Z",
           "workflow": "Project checks"
         }
       ],
@@ -6732,6 +7283,32 @@
           "status": "in_progress",
           "updated_at": "2026-12-17T19:42:44Z",
           "workflow": "Recover overdue IPTV jobs"
+        },
+        {
+          "conclusion": "success",
+          "created_at": "2026-12-17T19:42:42Z",
+          "event": "workflow_run",
+          "html_url": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/50141318636",
+          "id": 50141318636,
+          "key": "schedule-recovery:50141318636",
+          "name": "Recover overdue IPTV jobs",
+          "status": "completed",
+          "updated_at": "2026-12-17T19:42:59Z",
+          "workflow": "Recover overdue IPTV jobs"
+        }
+      ],
+      "schedule-recovery:50153140217": [
+        {
+          "conclusion": null,
+          "created_at": "2026-12-17T20:42:57Z",
+          "event": "workflow_run",
+          "html_url": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/50153140217",
+          "id": 50153140217,
+          "key": "schedule-recovery:50153140217",
+          "name": "Recover overdue IPTV jobs",
+          "status": "in_progress",
+          "updated_at": "2026-12-17T20:43:00Z",
+          "workflow": "Recover overdue IPTV jobs"
         }
       ],
       "vod_refresh:49517122339": [
@@ -7065,6 +7642,20 @@
           "name": "Refresh VOD catalog",
           "status": "completed",
           "updated_at": "2026-12-17T19:11:05Z",
+          "workflow": "Refresh VOD catalog"
+        }
+      ],
+      "vod_refresh:50153032910": [
+        {
+          "conclusion": null,
+          "created_at": "2026-12-17T20:42:24Z",
+          "event": "workflow_dispatch",
+          "html_url": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/50153032910",
+          "id": 50153032910,
+          "key": "vod_refresh:50153032910",
+          "name": "Refresh VOD catalog",
+          "status": "in_progress",
+          "updated_at": "2026-12-17T20:42:28Z",
           "workflow": "Refresh VOD catalog"
         }
       ]
@@ -17628,6 +18219,138 @@
         "usable_sources": {
           "curated_schedule": 23,
           "espn_broadcast_lead": 23,
+          "espn_tv_lead": 2
+        }
+      }
+    },
+    "50153140339:1": {
+      "football": {
+        "as_of": "2026-12-17T20:43:21.481355+00:00",
+        "by_source": {
+          "espn_broadcast_lead": 22,
+          "espn_tv_lead": 2
+        },
+        "fallback_generated": "2026-12-15T02:00:47.367Z",
+        "fallback_status": "stale",
+        "findings": {
+          "espn-tv:ESPN:401915613:Unspecified:Paramount+": 0,
+          "espn-tv:ESPN:401915614:Unspecified:Paramount+": 0,
+          "espn-tv:ESPN:401915615:Unspecified:Paramount+": 0,
+          "espn-tv:ESPN:401915616:US:CBSSN": 0,
+          "espn-tv:ESPN:401915616:Unspecified:Paramount+": 0,
+          "espn-tv:ESPN:401915617:Unspecified:Paramount+": 0,
+          "espn-tv:ESPN:401915618:Unspecified:Paramount+": 0,
+          "espn-tv:ESPN:401915619:Unspecified:Paramount+": 0,
+          "espn-tv:ESPN:401915620:Unspecified:Paramount+": 0,
+          "espn-tv:ESPN:401915621:Unspecified:Paramount+": 0,
+          "espn-tv:ESPN:401915622:Unspecified:Paramount+": 0,
+          "espn-tv:ESPN:401915623:Unspecified:Paramount+": 0,
+          "espn-tv:ESPN:401915624:Unspecified:Paramount+": 0,
+          "espn-tv:ESPN:401915625:Unspecified:Paramount+": 0,
+          "espn-tv:ESPN:401915626:Unspecified:Paramount+": 0,
+          "espn-tv:ESPN:401915627:Unspecified:Paramount+": 0,
+          "espn-tv:ESPN:401915729:Unspecified:Paramount+": 0,
+          "espn-tv:ESPN:401915730:Unspecified:Paramount+": 0,
+          "espn-tv:ESPN:401915731:Unspecified:Paramount+": 0,
+          "espn-tv:ESPN:401932186:Unspecified:Paramount+": 0,
+          "espn-tv:ESPN:401938068:Unspecified:ESPN+": 0,
+          "espn-tv:ESPN:401938070:Unspecified:ESPN+": 0,
+          "espn-tv:ESPN:401938083:US:ESPN Deportes": 0,
+          "espn-tv:ESPN:401938083:Unspecified:ESPN+": 0
+        },
+        "fixture_cache": {
+          "checked_at": "2026-12-17T20:42:39.773932+00:00",
+          "supplemental_status": "partial_or_error",
+          "total": 56,
+          "within_24h": 33
+        },
+        "guide_status": "unavailable_or_stale",
+        "guide_summary": {
+          "fixtures": 56,
+          "with_listings": 23,
+          "with_playlist_labels": 3
+        },
+        "matched_count": 0,
+        "monitor": "football",
+        "provider_generated": null,
+        "status": "has_listings",
+        "version": 1
+      },
+      "iptv-execution": {
+        "alerts": {
+          "football-event-review-late-after-50141942294": 0,
+          "project-checks-failure-50150127788": 0,
+          "project-checks-failure-50151026368": 0,
+          "project-checks-failure-50151361166": 0,
+          "project-checks-failure-50151550036": 0,
+          "project-checks-failure-50151988615": 0
+        },
+        "as_of": "2026-12-17T20:43:21.481355+00:00",
+        "findings": {
+          "broadcast-provider-trial:50087309869": 0,
+          "broadcast-provider-trial:50137910402": 0,
+          "football-event-review:50141362817": 0,
+          "football-event-review:50141942294": 0,
+          "football-fixtures:50125890490": 0,
+          "football-fixtures:50152982703": 0,
+          "independent-iptv-monitoring:50085180287": 1,
+          "independent-iptv-monitoring:50116703000": 1,
+          "independent-iptv-monitoring:50130085819": 1,
+          "independent-iptv-monitoring:50141318823": 1,
+          "independent-iptv-monitoring:50153140339": 0,
+          "probe_streams:50111476589": 0,
+          "probe_streams:50135047884": 0,
+          "project-checks:50149515507": 0,
+          "project-checks:50149541107": 0,
+          "project-checks:50149547858": 0,
+          "project-checks:50149555215": 0,
+          "project-checks:50149563245": 0,
+          "project-checks:50149569737": 0,
+          "project-checks:50149575296": 0,
+          "project-checks:50149628852": 0,
+          "project-checks:50149672275": 0,
+          "project-checks:50150127788": 0,
+          "project-checks:50150954692": 0,
+          "project-checks:50150963146": 0,
+          "project-checks:50150972683": 0,
+          "project-checks:50150981707": 0,
+          "project-checks:50150991490": 0,
+          "project-checks:50151001030": 0,
+          "project-checks:50151009542": 0,
+          "project-checks:50151019118": 0,
+          "project-checks:50151026368": 0,
+          "project-checks:50151304437": 0,
+          "project-checks:50151345157": 0,
+          "project-checks:50151353078": 0,
+          "project-checks:50151361166": 0,
+          "project-checks:50151541235": 0,
+          "project-checks:50151550036": 0,
+          "project-checks:50151671155": 0,
+          "project-checks:50151776000": 0,
+          "project-checks:50151952303": 0,
+          "project-checks:50151988615": 0,
+          "schedule-recovery:50137862909": 0,
+          "schedule-recovery:50141318636": 1,
+          "schedule-recovery:50153140217": 0,
+          "vod_refresh:50034578841": 0,
+          "vod_refresh:50067675217": 1,
+          "vod_refresh:50134320141": 0,
+          "vod_refresh:50153032910": 0
+        },
+        "monitor": "iptv-execution",
+        "version": 1
+      },
+      "review": {
+        "comparison": "provider_timestamp_missing_or_stale",
+        "fixture_run_id": "50152982703",
+        "inline_review": "ok",
+        "live_provider": "stale",
+        "provider_time": "2026-12-15T02:00:47.367Z",
+        "selected": "fixture_and_curated",
+        "source_run_id": "50141942294",
+        "status": "available",
+        "usable_sources": {
+          "espn_broadcast_lead": 22,
           "espn_tv_lead": 2
         }
       }
