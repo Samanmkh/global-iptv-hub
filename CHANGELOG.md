@@ -1,5 +1,9 @@
 # Changelog
 
+## 18 December 2026 — Independent episode identity and stage reporting
+
+Separate episode identity from playlist publication approval. A bounded OMDb metadata-only lookup (up to ten episode candidates, at most twenty requests per run) verifies explicit series/season/episode, original airdate and fiction genre. The review queue accepts fresh matching identity metadata independently of publication approval, while preserving exact filename checks, public-access safeguards, duration and scope rules. Metadata is not proof of file contents or rights. The existing final promotion and rendering checks remain unchanged. The VOD workflow persists the separate series metadata cache and reports technical successes without publication approval separately from selected films/episodes. Local synthetic/regression subset: 21 tests passed; production network execution and TV playback not yet verified. No media or approval entries were added. Previous VOD run 50189814935 completed successfully; the preceding persisted readiness report counted 33 matched movie metadata identities and zero selected movies.
+
 ## 17 December 2026 · Series continuity and football checks · Istanbul
 
 [65806282](https://github.com/Samanmkh/global-iptv-hub/commit/6580628259655ba371440a8544f8325b0d1d0fff) withdrew a file labeled Hilda S03E07 that actually pointed to Word World. File size had won over identity in a mixed archive. The replacement Strange Frequencies file measured 1,505 seconds and passed [direct file checks](https://github.com/Samanmkh/global-iptv-hub/actions/runs/50084835831). Check filenames before ranking and at promotion. Retain the old hash only as withdrawn history.

@@ -55,7 +55,7 @@ def duration_hint(value):
     return seconds if 0 < seconds <= 86400 else None
 
 
-def choose(candidates,items,history,now,limit=LIMIT,film_metadata=None,identity_gate=False,approvals=None):
+def choose(candidates,items,history,now,limit=LIMIT,film_metadata=None,identity_gate=False,approvals=None,series_metadata=None):
     verified={}
     for row in (film_metadata or {}).values():
         if row.get("status")=="matched" and film_preference(row) and (not identity_gate or verified_fiction(row)):
@@ -123,7 +123,21 @@ def choose(candidates,items,history,now,limit=LIMIT,film_metadata=None,identity_
         if identity_gate:
             if is_series:
                 approval=(approvals or {}).get(ident,{})
-                if not (approval.get("url")==url and approval.get("kind")=="serie" and approval.get("identity_reference") and approval.get("year_reference") and release_year(approval.get("year"),now.year)==year and verified_fiction(approval)):
+                # Identity evidence can come from independent metadata without publication approval.
+                from vod_series_metadata import target
+                evidence=(series_metadata or {}).get(key,{})
+                query=target(candidate,item,now)
+                try:
+                    fresh=timedelta(0)<=now-datetime.fromisoformat(evidence["checked_at"])<=timedelta(days=14)
+                except (KeyError,ValueError,TypeError):
+                    fresh=False
+                independent=bool(query and fresh and evidence.get("status")=="matched"
+                    and evidence.get("query")==query and verified_fiction(evidence)
+                    and evidence.get("identity_reference") and evidence.get("year")==year
+                    and episode_hint(name)=={"season":query["season"],"episode":query["episode"]}
+                    and compatible_file(title,name,multiple=True))
+                reviewed=bool(approval.get("url")==url and approval.get("kind")=="serie" and approval.get("identity_reference") and approval.get("year_reference") and release_year(approval.get("year"),now.year)==year and verified_fiction(approval))
+                if not (independent or reviewed):
                     continue
             elif (normalized(title),year) not in verified:
                 continue
@@ -199,9 +213,11 @@ def main():
     approvals=json.loads((ROOT/"config/vod_publication_approvals.json").read_text())["entries"]
     film_path=ROOT/"data/vod_film_metadata.json"
     film_metadata=json.loads(film_path.read_text()).get("items",{}) if film_path.exists() else {}
+    series_path=ROOT/"data/vod_series_metadata.json"
+    series_metadata=json.loads(series_path.read_text()).get("items",{}) if series_path.exists() else {}
     renew=approved_due(history,approvals,now)
     renewal_ids={r["id"] for r in renew}
-    queue=renew+[r for r in choose(candidates,items,history,now,limit=LIMIT-len(renew),film_metadata=film_metadata,identity_gate=True,approvals=approvals) if r["id"] not in renewal_ids]
+    queue=renew+[r for r in choose(candidates,items,history,now,limit=LIMIT-len(renew),film_metadata=film_metadata,identity_gate=True,approvals=approvals,series_metadata=series_metadata) if r["id"] not in renewal_ids]
     queue.sort(key=lambda r:-int(effective_year(r) or approvals.get(r["id"],{}).get("year") or 0))
     passed=0
     for row in queue:

@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'scripts/vod_film_metadata.py'
+      - 'scripts/vod_series_metadata.py'
       - 'scripts/vod_scope.py'
       - 'scripts/discover_vod.py'
       - 'scripts/vod_metadata.py'
@@ -44,6 +45,10 @@ jobs:
         env:
           OMDB_API_KEY: ${{ secrets.OMDB_API_KEY }}
         run: python scripts/vod_film_metadata.py
+      - name: Enrich series metadata
+        env:
+          OMDB_API_KEY: ${{ secrets.OMDB_API_KEY }}
+        run: python scripts/vod_series_metadata.py
       - name: Ensure FFmpeg and FFprobe are installed
         run: |
           bash scripts/ensure_ffmpeg.sh
@@ -75,5 +80,6 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -f data/vod_discovery.json data/vod_metadata.json data/vod_pilot_health.json data/vod_last_good.json data/vod_review_health.json data/vod_promotion_report.json movies-test.m3u series-test.m3u vod-test.m3u global-test.m3u
           if [ -f data/vod_film_metadata.json ]; then git add -f data/vod_film_metadata.json; fi
+          if [ -f data/vod_series_metadata.json ]; then git add -f data/vod_series_metadata.json; fi
           git add -f data/vod_readiness.json
           bash scripts/persist_outputs.sh vod
