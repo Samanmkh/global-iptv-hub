@@ -1,6 +1,6 @@
 # Football on TV
 
-Fixture snapshot 2026-12-18 15:42 Istanbul
+Fixture snapshot 2026-12-18 16:42 Istanbul
 
 Click a listing for evidence. Times follow the fixture feed. Leads and provider listings are provisional. Folder labels identify candidates only. Access, commentary and actual match playback are unverified. A dash means no reviewed mapping.
 
@@ -10,7 +10,6 @@ Timezone Football status: stale. Fresh ESPN broadcast leads: 2. Unspecified mean
 
 | Istanbul | Competition | Fixture | Territory and broadcaster | Playlist candidates |
 |---|---|---|---|---|
-| 18 Dec 15:45 | Iran Persian Gulf Pro League | Esteghlal – Fajr Sepasi Shiraz | — | — |
 | 18 Dec 16:00 | Saudi Pro League | Al Khaleej – Al Diriyah | — | — |
 | 18 Dec 17:45 | Saudi Pro League | Al Taawoun – Al Faisaly | — | — |
 | 18 Dec 20:00 | Super Lig | Kasimpasa – Fenerbahce | — | — |
@@ -21,6 +20,7 @@ Timezone Football status: stale. Fresh ESPN broadcast leads: 2. Unspecified mean
 | 18 Dec 22:45 | Serie A | US Lecce – FC Internazionale Milano | — | — |
 | 19 Dec 05:00 | MLS | Vancouver Whitecaps – New England Revolution | [US · Fox (provider)](https://www.espn.com/soccer/match/_/gameId/401938809)<br>[Unspecified · Apple TV (provider)](https://www.espn.com/soccer/match/_/gameId/401938809) | — |
 | 19 Dec 13:30 | Super Lig | Konyaspor – Eyupspor | — | — |
+| 19 Dec 15:00 | Iran Persian Gulf Pro League | Sanat Naft – Zob Ahan | — | — |
 | 19 Dec 15:30 | Premier League | Brentford FC – Newcastle United FC | — | — |
 | 19 Dec 16:00 | La Liga | Sevilla FC – Real Racing Club de Santander | — | — |
 | 19 Dec 16:00 | Super Lig | Istanbul Basaksehir – Erzurum BB | — | — |
