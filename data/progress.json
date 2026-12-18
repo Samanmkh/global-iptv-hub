@@ -1,44 +1,44 @@
 {
   "eligible": 14423,
   "tested_this_run": 100,
-  "successful_this_run": 54,
+  "successful_this_run": 60,
   "new_this_run": 60,
   "retries_this_run": 40,
-  "unseen_remaining": 4449,
-  "historical_tested": 10109,
-  "historical_ever_successful": 6111,
+  "unseen_remaining": 4389,
+  "historical_tested": 10169,
+  "historical_ever_successful": 6151,
   "queue_by_priority": {
     "P0": {
       "eligible": 312,
       "unseen": 0,
-      "due": 32,
-      "deferred": 280,
-      "selected": 20,
+      "due": 37,
+      "deferred": 275,
+      "selected": 25,
       "host_blocked": 0
     },
     "P1": {
       "eligible": 528,
-      "unseen": 1,
-      "due": 267,
+      "unseen": 0,
+      "due": 268,
       "deferred": 260,
-      "selected": 1,
+      "selected": 0,
       "host_blocked": 0
     },
     "P2": {
       "eligible": 3562,
       "unseen": 837,
-      "due": 2341,
-      "deferred": 384,
-      "selected": 14,
+      "due": 2360,
+      "deferred": 365,
+      "selected": 15,
       "host_blocked": 837
     },
     "P3": {
       "eligible": 10021,
-      "unseen": 3671,
-      "due": 4757,
-      "deferred": 1593,
-      "selected": 65,
-      "host_blocked": 813
+      "unseen": 3612,
+      "due": 4865,
+      "deferred": 1544,
+      "selected": 60,
+      "host_blocked": 816
     }
   },
   "source_candidate_priorities": {
@@ -50,31 +50,31 @@
   "successful_rechecks": 20,
   "by_priority": {
     "P0": {
-      "tested": 20,
+      "tested": 25,
       "passed": 20
     },
     "P1": {
-      "tested": 1,
-      "passed": 1
+      "tested": 0,
+      "passed": 0
     },
     "P2": {
-      "tested": 14,
+      "tested": 15,
       "passed": 0
     },
     "P3": {
-      "tested": 65,
-      "passed": 33
+      "tested": 60,
+      "passed": 40
     }
   },
   "failures": {
-    "metadata_failed": 26,
+    "metadata_failed": 17,
     "missing_av_stream": 12,
-    "timeout": 6,
-    "decode_failed": 2
+    "timeout": 8,
+    "decode_failed": 3
   },
   "probe_lg_comparison": {
-    "decoded_av_with_h264_buffering_warning": 8,
-    "lg_played_at_previous_test": 2,
+    "decoded_av_with_h264_buffering_warning": 12,
+    "lg_played_at_previous_test": 3,
     "lg_played_but_strict_failed": 0,
     "lg_no_playback_at_previous_test": 0
   },
@@ -86,10 +86,10 @@
   "live_review_stages": {
     "technical_test_only_candidates": 14423,
     "technical_test_only_this_run": 100,
-    "technical_test_only_passed": 54,
-    "technical_review_count": 6073,
+    "technical_test_only_passed": 60,
+    "technical_review_count": 6113,
     "publication_withheld": false,
-    "automatic_selected": 6073,
+    "automatic_selected": 6113,
     "manual_selected": 97
   },
   "iran_stability": {
@@ -98,7 +98,7 @@
     "iran_passed": 4,
     "iran_paired_targets_tested": 0,
     "diagnostics": {
-      "unpaced_only_realtime_rate": 4
+      "both_passed": 4
     }
   },
   "core_identity_coverage": {
@@ -2000,9 +2000,9 @@
     "ZW - Religious": 1
   },
   "backup_preview_summary": {
-    "identities_tested": 5777,
-    "with_primary": 1388,
-    "with_two_backup_hosts": 19,
+    "identities_tested": 5800,
+    "with_primary": 1340,
+    "with_two_backup_hosts": 17,
     "core": {
       "IRIBMostanad.ir": {
         "tested_variants": 2,
@@ -2141,20 +2141,20 @@
     "note": "Host diversity is not proof of independent origin or identical feed; preview only."
   },
   "quality_preview_summary": {
-    "feeds": 5777,
-    "with_options": 1397,
-    "with_three_distinct_host_options": 19,
+    "feeds": 5800,
+    "with_options": 1349,
+    "with_three_distinct_host_options": 17,
     "independent_origins_verified": false,
     "publication_approved": false
   },
   "media_recency_summary": {
-    "checked_at": "2026-12-18T18:15:48.250648+00:00",
+    "checked_at": "2026-12-18T20:13:51.020546+00:00",
     "feeds": 0,
     "recent_candidates": 0,
     "reserved_selected": 0,
     "playback_verified": false
   },
   "trigger": "workflow_dispatch",
-  "run_id": "50354399037",
-  "checked_at": "2026-12-18T17:55:08.683576+00:00"
+  "run_id": "50376152389",
+  "checked_at": "2026-12-18T19:55:16.896835+00:00"
 }
