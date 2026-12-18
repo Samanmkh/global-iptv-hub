@@ -1,6 +1,6 @@
 # Football on TV
 
-Fixture snapshot 2026-12-18 19:14 Istanbul
+Fixture snapshot 2026-12-18 20:42 Istanbul
 
 Click a listing for evidence. Times follow the fixture feed. Leads and provider listings are provisional. Folder labels identify candidates only. Access, commentary and actual match playback are unverified. A dash means no reviewed mapping.
 
@@ -10,7 +10,6 @@ Timezone Football status: stale. Fresh ESPN broadcast leads: 2. Unspecified mean
 
 | Istanbul | Competition | Fixture | Territory and broadcaster | Playlist candidates |
 |---|---|---|---|---|
-| 18 Dec 17:45 | Saudi Pro League | Al Taawoun – Al Faisaly | — | — |
 | 18 Dec 20:00 | Super Lig | Kasimpasa – Fenerbahce | — | — |
 | 18 Dec 20:00 | Super Lig | Amed SFK – Goztepe | — | — |
 | 18 Dec 20:30 | Serie A | Frosinone Calcio – SS Lazio | — | — |
@@ -75,3 +74,4 @@ Timezone Football status: stale. Fresh ESPN broadcast leads: 2. Unspecified mean
 | Istanbul | Competition | Fixture | Territory and broadcaster | Playlist candidates |
 |---|---|---|---|---|
 | 18 Dec 16:00 | Saudi Pro League | Al Khaleej – Al Diriyah | — | — |
+| 18 Dec 17:45 | Saudi Pro League | Al Taawoun – Al Faisaly | — | — |
