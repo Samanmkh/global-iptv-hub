@@ -1,81 +1,81 @@
 {
-  "eligible": 14482,
+  "eligible": 14471,
   "tested_this_run": 100,
-  "successful_this_run": 49,
-  "new_this_run": 56,
-  "retries_this_run": 44,
-  "unseen_remaining": 5323,
-  "historical_tested": 9226,
-  "historical_ever_successful": 5565,
+  "successful_this_run": 53,
+  "new_this_run": 54,
+  "retries_this_run": 46,
+  "unseen_remaining": 5285,
+  "historical_tested": 9280,
+  "historical_ever_successful": 5598,
   "queue_by_priority": {
     "P0": {
       "eligible": 312,
       "unseen": 0,
-      "due": 27,
-      "deferred": 285,
-      "selected": 22,
-      "host_blocked": 5
+      "due": 40,
+      "deferred": 272,
+      "selected": 23,
+      "host_blocked": 10
     },
     "P1": {
-      "eligible": 529,
-      "unseen": 0,
-      "due": 274,
-      "deferred": 255,
-      "selected": 16,
+      "eligible": 530,
+      "unseen": 2,
+      "due": 285,
+      "deferred": 243,
+      "selected": 25,
       "host_blocked": 0
     },
     "P2": {
-      "eligible": 3575,
-      "unseen": 835,
-      "due": 2439,
-      "deferred": 301,
-      "selected": 6,
+      "eligible": 3567,
+      "unseen": 837,
+      "due": 2450,
+      "deferred": 280,
+      "selected": 2,
       "host_blocked": 835
     },
     "P3": {
-      "eligible": 10066,
-      "unseen": 4544,
-      "due": 4143,
-      "deferred": 1379,
-      "selected": 56,
-      "host_blocked": 693
+      "eligible": 10062,
+      "unseen": 4500,
+      "due": 4184,
+      "deferred": 1378,
+      "selected": 50,
+      "host_blocked": 696
     }
   },
   "source_candidate_priorities": {
     "P0": 312,
-    "P1": 523,
-    "P2": 3575,
-    "P3": 10066
+    "P1": 524,
+    "P2": 3567,
+    "P3": 10062
   },
   "successful_rechecks": 20,
   "by_priority": {
     "P0": {
-      "tested": 22,
-      "passed": 14
+      "tested": 23,
+      "passed": 20
     },
     "P1": {
-      "tested": 16,
+      "tested": 25,
       "passed": 0
     },
     "P2": {
-      "tested": 6,
-      "passed": 6
+      "tested": 2,
+      "passed": 1
     },
     "P3": {
-      "tested": 56,
-      "passed": 29
+      "tested": 50,
+      "passed": 32
     }
   },
   "failures": {
-    "metadata_failed": 22,
-    "timeout": 11,
-    "missing_av_stream": 10,
-    "decode_failed": 8
+    "metadata_failed": 31,
+    "timeout": 7,
+    "decode_failed": 3,
+    "missing_av_stream": 6
   },
   "probe_lg_comparison": {
-    "decoded_av_with_h264_buffering_warning": 8,
+    "decoded_av_with_h264_buffering_warning": 3,
     "lg_played_at_previous_test": 4,
-    "lg_played_but_strict_failed": 1,
+    "lg_played_but_strict_failed": 3,
     "lg_no_playback_at_previous_test": 0
   },
   "source_documents": 27,
@@ -83,14 +83,22 @@
   "unique_url_hashes": 22240,
   "published": false,
   "playlist_selected": 0,
+  "live_review_stages": {
+    "technical_test_only_candidates": 14471,
+    "technical_test_only_this_run": 100,
+    "technical_test_only_passed": 53,
+    "technical_review_count": 5563,
+    "publication_withheld": false,
+    "automatic_selected": 5563,
+    "manual_selected": 97
+  },
   "iran_stability": {
     "iran_duration": 300,
     "iran_tested": 4,
-    "iran_passed": 3,
+    "iran_passed": 4,
     "iran_paired_targets_tested": 0,
     "diagnostics": {
-      "both_passed": 2,
-      "unpaced_only_realtime_rate": 2
+      "both_passed": 4
     }
   },
   "core_identity_coverage": {
@@ -143,7 +151,7 @@
     "AE - Documentary": 2,
     "AE - Entertainment": 4,
     "AE - General": 10,
-    "AE - Kids": 5,
+    "AE - Kids": 6,
     "AE - Movies": 1,
     "AE - Music": 3,
     "AE - National Geographic Group": 1,
@@ -396,7 +404,7 @@
     "CA - Kids": 3,
     "CA - Lifestyle": 2,
     "CA - Movies": 1,
-    "CA - Music": 42,
+    "CA - Music": 43,
     "CA - News": 6,
     "CA - PTC Group": 1,
     "CA - Religious": 11,
@@ -654,7 +662,7 @@
     "EN - Kids": 144,
     "EN - Lifestyle": 58,
     "EN - Movies": 179,
-    "EN - Music": 184,
+    "EN - Music": 185,
     "EN - News": 202,
     "EN - Religious": 209,
     "EN - Science": 6,
@@ -674,15 +682,15 @@
     "ES - Documentary": 4,
     "ES - EWTN Group": 1,
     "ES - Education": 1,
-    "ES - Entertainment": 12,
-    "ES - General": 155,
+    "ES - Entertainment": 13,
+    "ES - General": 156,
     "ES - Kids": 9,
     "ES - Lifestyle": 4,
     "ES - Love Crime & History Group": 2,
     "ES - Love TV Group": 1,
     "ES - Love The Planet Group": 1,
     "ES - Love Travel & Taste Group": 1,
-    "ES - Movies": 12,
+    "ES - Movies": 13,
     "ES - Music": 16,
     "ES - News": 24,
     "ES - News 360 Group": 1,
@@ -691,7 +699,7 @@
     "ES - Rakuten TV Group": 5,
     "ES - Religious": 10,
     "ES - Series": 9,
-    "ES - Sports": 6,
+    "ES - Sports": 7,
     "ES - TVE Group": 18,
     "ES - Travel": 1,
     "ES - Unclassified": 15,
@@ -807,7 +815,7 @@
     "GT - Radio Maya TGBA Group": 1,
     "GT - Religious": 25,
     "GT - Sports": 1,
-    "GT - Unclassified": 8,
+    "GT - Unclassified": 9,
     "GU - Music": 1,
     "GU - News": 1,
     "GY - General": 4,
@@ -867,7 +875,7 @@
     "HU - Series": 2,
     "HU - Sports": 8,
     "HU - Travel": 1,
-    "HU - Unclassified": 33,
+    "HU - Unclassified": 34,
     "ID - Business": 1,
     "ID - Cooking": 1,
     "ID - Culture": 3,
@@ -1926,7 +1934,7 @@
     "VN - VTVcab Group": 4,
     "VN - Vinh Long TV Group": 5,
     "WORLD - Football": 6,
-    "WORLD - Sports": 460,
+    "WORLD - Sports": 461,
     "WORLD - Sports - A21 Network": 1,
     "WORLD - Sports - Antena Group": 1,
     "WORLD - Sports - Antena TV Group": 1,
@@ -1995,8 +2003,8 @@
     "ZW - Religious": 1
   },
   "backup_preview_summary": {
-    "identities_tested": 5388,
-    "with_primary": 1160,
+    "identities_tested": 5409,
+    "with_primary": 1173,
     "with_two_backup_hosts": 10,
     "core": {
       "iFilmPersian.ir": {
@@ -2007,6 +2015,15 @@
         "backup_candidates": [
           "discovered-aa0d99e4a2f55c10501126e926ddd21fb9785c29a491fd1ec5d45c5146f899b8",
           "discovered-b2769cbab725cb18a3a81fd506cefe7a6307e3250effb035f2ecec8bcbbcceac"
+        ]
+      },
+      "Tamasha.ir": {
+        "tested_variants": 2,
+        "latest_success_variants": 2,
+        "distinct_success_hosts": 2,
+        "primary_candidate": "discovered-1d063343944b8a4c7a809beaac2ecd777c3de523854d52915d67135f3e959dbc",
+        "backup_candidates": [
+          "discovered-34f566b3fdf0db5080897627076873afc476120dd79345a604b222ecf24995fa"
         ]
       },
       "Nasim.ir": {
@@ -2045,15 +2062,6 @@
           "discovered-3edaf21f8e49a1cf1a7636a359e031310b747b8d29816218f8fa14180e88701f"
         ]
       },
-      "Tamasha.ir": {
-        "tested_variants": 2,
-        "latest_success_variants": 2,
-        "distinct_success_hosts": 2,
-        "primary_candidate": "discovered-1d063343944b8a4c7a809beaac2ecd777c3de523854d52915d67135f3e959dbc",
-        "backup_candidates": [
-          "discovered-34f566b3fdf0db5080897627076873afc476120dd79345a604b222ecf24995fa"
-        ]
-      },
       "IRIBMostanad.ir": {
         "tested_variants": 2,
         "latest_success_variants": 2,
@@ -2074,10 +2082,10 @@
         "tested_variants": 4,
         "latest_success_variants": 4,
         "distinct_success_hosts": 3,
-        "primary_candidate": "discovered-fb5aa95d2026cd12c78f66611c7091eaf144edc0f55538f8808ae7d6645a1fbc",
+        "primary_candidate": "discovered-07879d7a0b3d5e553a0c772c6a5a23b69128103f833f91d67783dbfe59c4f133",
         "backup_candidates": [
           "discovered-1f72eff4eef6eabebf88af006f2bdb0627d91bbfe2c2d7878d85c9a566fc6a6b",
-          "discovered-07879d7a0b3d5e553a0c772c6a5a23b69128103f833f91d67783dbfe59c4f133"
+          "discovered-fb5aa95d2026cd12c78f66611c7091eaf144edc0f55538f8808ae7d6645a1fbc"
         ]
       },
       "TVITN.ir": {
@@ -2102,7 +2110,7 @@
         "distinct_success_hosts": 2,
         "primary_candidate": "discovered-11b681ffe1af2cb36f509eb85bc2a9cfad55cfac72b6de454337f2bc2556eee2",
         "backup_candidates": [
-          "discovered-36476898bb966c82e40a8eeef223129e0e0e203cdb5e3f1095820f2f67f52537"
+          "discovered-7b1c9579832b2d33c2bdb5f253a9cdc232c513f0df56db9f193d82e64c9ad880"
         ]
       },
       "VOAPersian.us": {
@@ -2131,28 +2139,28 @@
       "AVAFamily.ir": {
         "tested_variants": 1,
         "latest_success_variants": 1,
-        "distinct_success_hosts": 0,
-        "primary_candidate": null,
+        "distinct_success_hosts": 1,
+        "primary_candidate": "discovered-556ce4c1d459750b2eb4b85a214d92be6ea8fcd7064cfd27c786992034c9f392",
         "backup_candidates": []
       }
     },
     "note": "Host diversity is not proof of independent origin or identical feed; preview only."
   },
   "quality_preview_summary": {
-    "feeds": 5388,
-    "with_options": 1168,
+    "feeds": 5409,
+    "with_options": 1181,
     "with_three_distinct_host_options": 10,
     "independent_origins_verified": false,
     "publication_approved": false
   },
   "media_recency_summary": {
-    "checked_at": "2026-12-18T00:16:06.596325+00:00",
+    "checked_at": "2026-12-18T02:13:47.580062+00:00",
     "feeds": 0,
     "recent_candidates": 0,
     "reserved_selected": 0,
     "playback_verified": false
   },
   "trigger": "workflow_dispatch",
-  "run_id": "50187324323",
-  "checked_at": "2026-12-17T23:55:10.904735+00:00"
+  "run_id": "50204926696",
+  "checked_at": "2026-12-18T01:54:52.535605+00:00"
 }

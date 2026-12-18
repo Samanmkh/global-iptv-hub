@@ -2,7 +2,7 @@
   "version": 1,
   "source": "global-test.m3u",
   "method": "Exact normalized labels and explicit aliases; not playback or rights proof",
-  "entries": 5565,
+  "entries": 5626,
   "targets": [
     {
       "target": "OXIR",
@@ -96,13 +96,13 @@
         "untested": 0,
         "latest_passed": 1,
         "latest_failed": 1,
-        "attempts": 10,
+        "attempts": 11,
         "successes": 3,
         "failure_reasons": {
           "metadata_failed": 1
         },
         "stable_latest_passed": 1,
-        "last_checked_at": "2026-12-17T21:25:32.481027+00:00",
+        "last_checked_at": "2026-12-18T01:56:13.128435+00:00",
         "stable_latest_tested": 1,
         "latest_failure_diagnostics": {
           "error_classes": {
@@ -216,7 +216,7 @@
         "AVA Series"
       ],
       "entries": 2,
-      "recheck_entries": 1,
+      "recheck_entries": 0,
       "inventory_labels": [
         "AVA",
         "AVA Family",
@@ -229,11 +229,11 @@
         "untested": 0,
         "latest_passed": 2,
         "latest_failed": 0,
-        "attempts": 11,
-        "successes": 5,
+        "attempts": 12,
+        "successes": 6,
         "failure_reasons": {},
-        "stable_latest_passed": 1,
-        "last_checked_at": "2026-12-17T19:12:22.119483+00:00",
+        "stable_latest_passed": 2,
+        "last_checked_at": "2026-12-17T23:55:29.898538+00:00",
         "stable_latest_tested": 2,
         "latest_failure_diagnostics": {
           "error_classes": {},
@@ -473,11 +473,11 @@
         "untested": 0,
         "latest_passed": 2,
         "latest_failed": 0,
-        "attempts": 17,
-        "successes": 15,
+        "attempts": 18,
+        "successes": 16,
         "failure_reasons": {},
         "stable_latest_passed": 2,
-        "last_checked_at": "2026-12-17T09:55:41.928077+00:00",
+        "last_checked_at": "2026-12-18T01:55:57.334902+00:00",
         "stable_latest_tested": 2,
         "latest_failure_diagnostics": {
           "error_classes": {},
@@ -587,11 +587,11 @@
         "untested": 0,
         "latest_passed": 2,
         "latest_failed": 0,
-        "attempts": 16,
-        "successes": 16,
+        "attempts": 17,
+        "successes": 17,
         "failure_reasons": {},
         "stable_latest_passed": 2,
-        "last_checked_at": "2026-12-17T15:55:04.229117+00:00",
+        "last_checked_at": "2026-12-18T01:55:35.793542+00:00",
         "stable_latest_tested": 2,
         "latest_failure_diagnostics": {
           "error_classes": {},
@@ -963,35 +963,35 @@
       "inventory_stream_count": 16,
       "eligible_stream_count": 15,
       "eligible_history": {
-        "tested": 13,
-        "untested": 2,
+        "tested": 14,
+        "untested": 1,
         "latest_passed": 9,
-        "latest_failed": 4,
-        "attempts": 24,
+        "latest_failed": 5,
+        "attempts": 25,
         "successes": 16,
         "failure_reasons": {
           "metadata_failed": 2,
-          "decode_failed": 2
+          "decode_failed": 3
         },
         "stable_latest_passed": 0,
-        "last_checked_at": "2026-12-17T21:26:17.750782+00:00",
+        "last_checked_at": "2026-12-17T23:57:33.672115+00:00",
         "stable_latest_tested": 1,
         "latest_failure_diagnostics": {
           "error_classes": {
-            "other": 4
+            "other": 5
           },
           "decoded_av": {
             "unknown": 2,
-            "neither": 1,
+            "neither": 2,
             "both": 1
           },
           "exit_status": {
-            "nonzero": 3,
+            "nonzero": 4,
             "zero": 1
           },
           "class_evidence_missing": 0,
           "error_details": {
-            "unclassified_line": 3
+            "unclassified_line": 4
           },
           "detail_evidence_missing": 1,
           "zero_exit_both_av_with_stderr": 1,
@@ -2255,7 +2255,7 @@
         "untested": 0,
         "latest_passed": 1,
         "latest_failed": 6,
-        "attempts": 25,
+        "attempts": 27,
         "successes": 2,
         "failure_reasons": {
           "timeout": 3,
@@ -2263,7 +2263,7 @@
           "missing_av_stream": 2
         },
         "stable_latest_passed": 1,
-        "last_checked_at": "2026-12-17T11:55:49.666757+00:00",
+        "last_checked_at": "2026-12-17T23:56:59.241142+00:00",
         "stable_latest_tested": 1,
         "latest_failure_diagnostics": {
           "error_classes": {
@@ -2831,13 +2831,13 @@
         "untested": 0,
         "latest_passed": 0,
         "latest_failed": 2,
-        "attempts": 8,
+        "attempts": 9,
         "successes": 0,
         "failure_reasons": {
           "metadata_failed": 2
         },
         "stable_latest_passed": 0,
-        "last_checked_at": "2026-12-16T13:55:52.322018+00:00",
+        "last_checked_at": "2026-12-17T23:56:59.241180+00:00",
         "stable_latest_tested": 0,
         "latest_failure_diagnostics": {
           "error_classes": {
@@ -3821,5 +3821,5 @@
   "matched_targets": 46,
   "history_note": "Historical exact-hash checks for currently eligible sources only; latest outcomes are not live playback or retry schedule proof. Diagnostic classes can overlap; missing evidence is not a clean decode.",
   "inventory_note": "Exact display label matches among resolved identities; eligibility is technical screening, not approval or playback.",
-  "checked_at": "2026-12-17T21:48:14.432826+00:00"
+  "checked_at": "2026-12-18T02:13:52.315481+00:00"
 }
