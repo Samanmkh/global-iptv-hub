@@ -1,10 +1,10 @@
 {
-  "checked_at": "2026-12-18T00:47:05.476505+00:00",
-  "metadata_confirmed": 41,
+  "checked_at": "2026-12-18T05:53:33.713787+00:00",
+  "metadata_confirmed": 43,
   "episode_metadata_matches": 0,
   "technical_review": {
-    "stale": 57,
-    "other_review_required": 148,
+    "stale": 67,
+    "other_review_required": 138,
     "technical_failed": 26,
     "outside_scope": 102,
     "fresh_technical_pass": 13,
@@ -257,6 +257,18 @@
       "title": "Joy",
       "year": 2024,
       "rating": 7.1,
+      "status": "authorized_source_required"
+    },
+    "tt13097932": {
+      "title": "One Life",
+      "year": 2024,
+      "rating": 7.5,
+      "status": "authorized_source_required"
+    },
+    "tt13321244": {
+      "title": "Origin",
+      "year": 2024,
+      "rating": 7.2,
       "status": "authorized_source_required"
     }
   },
