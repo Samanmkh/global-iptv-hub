@@ -1,5 +1,9 @@
 # Global IPTV Hub — Current state
 
+## 18 December 2026 — Discovery and publication separation
+
+General archival metadata discovery no longer requires an item to declare a license; explicit open-license search lanes remain. Metadata discovery does not authorize playback or publication. Existing source-claim and explicit publication approval gates remain unchanged. A future source-level authorization must specify verified publisher, catalog scope, external playback/publication terms and revocation conditions; no blanket authorization is inferred from hosting domain or public availability. No source-level authorization has yet been established or activated. OMDb failed lookups now use the current scope version for retry cooldown.
+
 ## 18 December 2026 — Positive fiction identity gate
 
 Production review now requires positive independently recorded fictional genre and title/year metadata for films, or exact reviewed episode approval with genre evidence for series. Unknown titles are deferred rather than consuming playback probes. Publication additionally requires genre evidence and three-point samples for both formats. Existing OMDb metadata will refresh with genre fields. This intentionally may leave the queue empty until matching sources are established; it does not create playable sources or certify all live-action content.
