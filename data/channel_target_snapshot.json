@@ -2,7 +2,7 @@
   "version": 1,
   "source": "global-test.m3u",
   "method": "Exact normalized labels and explicit aliases; not playback or rights proof",
-  "entries": 5695,
+  "entries": 5737,
   "targets": [
     {
       "target": "OXIR",
@@ -961,34 +961,34 @@
         "untested": 1,
         "latest_passed": 9,
         "latest_failed": 5,
-        "attempts": 26,
+        "attempts": 27,
         "successes": 16,
         "failure_reasons": {
           "metadata_failed": 2,
-          "decode_failed": 3
+          "decode_failed": 2,
+          "timeout": 1
         },
         "stable_latest_passed": 0,
-        "last_checked_at": "2026-12-18T02:34:42.334985+00:00",
+        "last_checked_at": "2026-12-18T03:56:30.257233+00:00",
         "stable_latest_tested": 1,
         "latest_failure_diagnostics": {
           "error_classes": {
-            "other": 5
+            "other": 4
           },
           "decoded_av": {
-            "unknown": 2,
-            "neither": 2,
-            "both": 1
+            "unknown": 3,
+            "neither": 2
           },
           "exit_status": {
             "nonzero": 4,
-            "zero": 1
+            "unknown": 1
           },
-          "class_evidence_missing": 0,
+          "class_evidence_missing": 1,
           "error_details": {
-            "unclassified_line": 4
+            "unclassified_line": 3
           },
-          "detail_evidence_missing": 1,
-          "zero_exit_both_av_with_stderr": 1,
+          "detail_evidence_missing": 2,
+          "zero_exit_both_av_with_stderr": 0,
           "zero_exit_both_av_stderr_unknown": 0
         }
       }
@@ -3815,5 +3815,5 @@
   "matched_targets": 46,
   "history_note": "Historical exact-hash checks for currently eligible sources only; latest outcomes are not live playback or retry schedule proof. Diagnostic classes can overlap; missing evidence is not a clean decode.",
   "inventory_note": "Exact display label matches among resolved identities; eligibility is technical screening, not approval or playback.",
-  "checked_at": "2026-12-18T02:55:15.406396+00:00"
+  "checked_at": "2026-12-18T04:17:06.860892+00:00"
 }
