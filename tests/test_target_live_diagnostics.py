@@ -9,13 +9,20 @@ class TargetLiveTests(unittest.TestCase):
         return dict(id="fixture",url="https://example.invalid/live",status="approved",
                     public_access=True,unencrypted=True,review_evidence="fixture",
                     diagnostic_test_authorized=True)
-    def test_explicit_gate(self):
+    def test_reviewed_public_candidate_gate(self):
         r=self.row()
         self.assertEqual(select([r],["fixture"]),[r])
         self.assertEqual(select([r],[]),[])
         self.assertEqual(select([dict(r,diagnostic_test_authorized=False)],["fixture"]),[])
         self.assertEqual(select([dict(r,status="test_only")],["fixture"]),[dict(r,status="test_only")])
         self.assertEqual(select([dict(r,status="test_only",public_access=False)],["fixture"]),[])
+    def test_no_duplicate_opt_in(self):
+        r=self.row()
+        r.pop("diagnostic_test_authorized")
+        r["status"]="test_only"
+        self.assertEqual(select([r],["fixture"]),[r])
+        for invalid in (dict(r,diagnostic_test_authorized=False),dict(r,diagnostic_test_authorized=None),dict(r,public_access=False),dict(r,unencrypted=False),dict(r,review_evidence=""),dict(r,url="https://example.invalid/live?token=fixture")):
+            self.assertEqual(select([invalid],["fixture"]),[])
     def test_failed_short_with_av(self):
         r=self.row()
         result=diagnose(r,lambda url:dict(success=False,video=True,audio=True,exit_code=0,error_details=["unclassified_line"]),

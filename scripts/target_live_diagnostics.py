@@ -1,4 +1,4 @@
-"""Independent diagnostics for explicitly test-authorized public streams."""
+"""Independent diagnostics for reviewed public streams."""
 import json
 import hashlib
 from pathlib import Path
@@ -13,14 +13,14 @@ LIMIT=4
 DURATION=300
 
 def select(candidates, requested):
-    """Exact reviewed IDs and diagnostic access only; publication status is independent."""
+    """Exact reviewed public IDs; no duplicate opt-in, explicit denials remain binding."""
     ids=set(requested)
     out=[]
     seen=set()
     for row in candidates:
         if row.get("id") not in ids:
             continue
-        if row.get("diagnostic_test_authorized") is not True or not eligible(row):
+        if row.get("diagnostic_test_authorized", True) is not True or not eligible(row):
             continue
         url=row["url"]
         if url in seen:
@@ -51,7 +51,7 @@ def main():
         results=list(pool.map(diagnose,rows))
     report={"version":1,"checked_at":datetime.now(timezone.utc).isoformat(),
             "selected":len(rows),"requested":len(set(requested)),
-            "status":"completed" if rows else "no_test_authorized_candidates",
+            "status":"completed" if rows else "no_eligible_requested_candidates",
             "duration":DURATION,"results":results,"publication_changed":False}
     path=ROOT/"reports/target_live_diagnostics.json"
     path.parent.mkdir(exist_ok=True)
