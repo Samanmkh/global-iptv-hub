@@ -53,3 +53,7 @@ class VODMetadataTests(unittest.TestCase):
         out=refresh(candidates,{},lambda key:{"metadata":{"date":"2023-06-03"}},limit=4)
         self.assertNotIn("ia:open",out["items"])
         self.assertEqual(out["last_report"]["attempted"],4)
+
+    def test_metadata_does_not_store_license_claim(self):
+        result=extract({"metadata":{"title":"Example","licenseurl":"fixture"},"files":[]})
+        self.assertNotIn("license_claim",result)

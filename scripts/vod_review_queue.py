@@ -16,13 +16,6 @@ ROOT=Path(__file__).resolve().parents[1]
 LIMIT=10
 RECHECK_LIMIT=5
 
-def license_hint(value):
-    # A source claim is evidence for review, not proof of authorization.
-    if not isinstance(value,str):
-        return False
-    p=urlsplit(value.strip())
-    return p.scheme in ("https","http") and p.hostname=="creativecommons.org" and bool(re.fullmatch(r"/(?:licenses/by(?:-sa)?/(?:2\.0|2\.5|3\.0|4\.0)|publicdomain/(?:zero|mark)/1\.0)/?",p.path)) and not p.query and not p.fragment
-
 SERIES_EXCLUDE=re.compile(r"(?i)\b(?:commercials?|promos?|trailers?|teasers?|clips?|excerpts?|roller[ -]derby|advertisements?)\b")
 EPISODE_HINT=re.compile(r"(?i)(?:\bS\d{1,2}[ ._-]*E\d{1,3}\b|\bseason\s*\d{1,2}\b|\bepisode\s*\d{1,3}\b|\b\d{1,2}x\d{1,3}\b)")
 
@@ -55,7 +48,7 @@ def duration_hint(value):
     return seconds if 0 < seconds <= 86400 else None
 
 
-def choose(candidates,items,history,now,limit=LIMIT,film_metadata=None,identity_gate=False,approvals=None,series_metadata=None):
+def choose(candidates,items,history,now,limit=LIMIT,film_metadata=None,identity_gate=False,identity_reviews=None,series_metadata=None):
     verified={}
     for row in (film_metadata or {}).values():
         if row.get("status")=="matched" and film_preference(row) and (not identity_gate or verified_fiction(row)):
@@ -122,7 +115,7 @@ def choose(candidates,items,history,now,limit=LIMIT,film_metadata=None,identity_
             feature=False
         if identity_gate:
             if is_series:
-                approval=(approvals or {}).get(ident,{})
+                review=(identity_reviews or {}).get(ident,{})
                 # Identity evidence can come from independent metadata without publication approval.
                 from vod_series_metadata import target
                 evidence=(series_metadata or {}).get(key,{})
@@ -136,7 +129,7 @@ def choose(candidates,items,history,now,limit=LIMIT,film_metadata=None,identity_
                     and evidence.get("identity_reference") and evidence.get("year")==year
                     and episode_hint(name)=={"season":query["season"],"episode":query["episode"]}
                     and compatible_file(title,name,multiple=True))
-                reviewed=bool(approval.get("url")==url and approval.get("kind")=="serie" and approval.get("identity_reference") and approval.get("year_reference") and release_year(approval.get("year"),now.year)==year and verified_fiction(approval))
+                reviewed=bool(review.get("url")==url and review.get("kind")=="serie" and review.get("identity_reference") and review.get("year_reference") and release_year(review.get("year"),now.year)==year and verified_fiction(review))
                 if not (independent or reviewed):
                     continue
             elif (normalized(title),year) not in verified:
@@ -151,7 +144,7 @@ def choose(candidates,items,history,now,limit=LIMIT,film_metadata=None,identity_
                 pass
         out.append(dict(id=ident,archive_id=key,title=title[:300],kind="series_review" if is_series else "movie",url=url,
                         year=year,feature_hint=feature,duration_hint=seconds or None,
-                        source=candidate.get("source"),license_claim=item.get("license_claim"),approved=False,
+                        source=candidate.get("source"),approved=False,
                         episode_hint=({k:guide[k] for k in ("season","episode")} if guide else episode_hint(title,key,name) if is_series else None)))
     out.sort(key=lambda r:(-r["year"],r["id"] in history,history.get(r["id"],{}).get("checked_at",""),r["id"]))
     cap=max(0,min(limit,LIMIT))
@@ -177,17 +170,17 @@ def choose(candidates,items,history,now,limit=LIMIT,film_metadata=None,identity_
     chosen.extend([r for r in ranked if r["id"] not in used][:cap-len(chosen)])
     return sorted(chosen,key=lambda r:-r["year"])
 
-def reviewed_due(history, approvals, now, limit=RECHECK_LIMIT):
+def reviewed_due(history, identity_reviews, now, limit=RECHECK_LIMIT):
     """Renew exact identity-reviewed candidates independently of their publication flag."""
     eligible=[]
-    for key, approval in approvals.items():
+    for key, review in identity_reviews.items():
         record=history.get(key,{})
         row=record.get("candidate",{})
-        if excluded_vod(row,approval) or (airdate_record(row) and effective_year(row)!=release_year(approval.get("year"),now.year)):
+        if excluded_vod(row,review) or (airdate_record(row) and effective_year(row)!=release_year(review.get("year"),now.year)):
             continue
-        if not verified_fiction(approval):
+        if not verified_fiction(review):
             continue
-        if release_year(approval.get("year"),now.year) is None or approval.get("diagnostic_test_authorized") is False or not row.get("url") or approval.get("url")!=row["url"] or hashlib.sha256(row["url"].encode()).hexdigest()!=key:
+        if release_year(review.get("year"),now.year) is None or review.get("diagnostic_test_authorized") is False or not row.get("url") or review.get("url")!=row["url"] or hashlib.sha256(row["url"].encode()).hexdigest()!=key:
             continue
         try:
             parsed=urlsplit(row["url"])
@@ -219,22 +212,23 @@ def main():
     state=json.loads(path.read_text()) if path.exists() else {"history":{}}
     history=state["history"]
     now=datetime.now(timezone.utc)
-    approvals=json.loads((ROOT/"config/vod_publication_approvals.json").read_text())["entries"]
+    identity_reviews=json.loads((ROOT/"config/vod_identity_reviews.json").read_text())["entries"]
     film_path=ROOT/"data/vod_film_metadata.json"
     film_metadata=json.loads(film_path.read_text()).get("items",{}) if film_path.exists() else {}
     series_path=ROOT/"data/vod_series_metadata.json"
     series_metadata=json.loads(series_path.read_text()).get("items",{}) if series_path.exists() else {}
-    renew=reviewed_due(history,approvals,now)
+    renew=reviewed_due(history,identity_reviews,now)
     renewal_ids={r["id"] for r in renew}
-    queue=renew+[r for r in choose(candidates,items,history,now,limit=LIMIT-len(renew),film_metadata=film_metadata,identity_gate=True,approvals=approvals,series_metadata=series_metadata) if r["id"] not in renewal_ids]
-    queue.sort(key=lambda r:-int(effective_year(r) or approvals.get(r["id"],{}).get("year") or 0))
+    queue=renew+[r for r in choose(candidates,items,history,now,limit=LIMIT-len(renew),film_metadata=film_metadata,identity_gate=True,identity_reviews=identity_reviews,series_metadata=series_metadata) if r["id"] not in renewal_ids]
+    queue.sort(key=lambda r:-int(effective_year(r) or identity_reviews.get(r["id"],{}).get("year") or 0))
     passed=0
-    for row in queue:
+    for original in queue:
+        row={k:v for k,v in original.items() if k!="license_claim"}
         result=probe(row)
         passed+=bool(result.get("success"))
         history[row["id"]]=dict(candidate=row,checked_at=datetime.now(timezone.utc).isoformat(),**result)
         time.sleep(3)
-    state["last_report"]=dict(tested=len(queue),passed=passed,total=len(history),identity_rechecks=len(renew),approved_rechecks=sum(approvals.get(r["id"],{}).get("approved") is True for r in renew),series_review=sum(r.get("kind")=="series_review" for r in queue),published=0)
+    state["last_report"]=dict(tested=len(queue),passed=passed,total=len(history),identity_rechecks=len(renew),series_review=sum(r.get("kind")=="series_review" for r in queue),published=0)
     state["last_report"]["feature_hints"]=sum(bool(r.get("feature_hint")) for r in queue)
     state["last_report"]["feature_passes"]=sum(
         r["kind"]=="movie" and bool(history[r["id"]].get("success"))

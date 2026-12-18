@@ -61,3 +61,8 @@ class VODTests(unittest.TestCase):
         for changes in ({"year":1999},{"year":None},{"year_reference":None},{"test_clip":True}):
             self.assertEqual(render([dict(row,**changes)],"movie"),"#EXTM3U\n")
         self.assertIn('tvg-year="2025"',render([row],"movie"))
+
+    def test_discovery_has_no_license_lanes_or_fields(self):
+        self.assertTrue(all("licenseurl" not in query for query in QUERIES.values()))
+        row=parse_items([dict(identifier="example",title="Example",year=2025,licenseurl="fixture")])["ia:example"]
+        self.assertNotIn("source_license",row)

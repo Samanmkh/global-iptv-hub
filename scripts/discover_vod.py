@@ -1,5 +1,5 @@
 """Discover archival video metadata via Internet Archive.
-Labels are source claims; candidates never become published entries automatically.
+Discovery is metadata-only; candidates never become published entries automatically.
 """
 import json
 from vod_scope import documentary, animation, excluded_vod
@@ -24,7 +24,7 @@ def parse_items(docs, category='movie_candidate'):
         if not isinstance(title,str) or not title.strip():
             continue
         result["ia:"+ident]=dict(id="ia:"+ident,title=title[:300],source="https://archive.org/details/"+ident,
-            kind=category,source_license=d.get("licenseurl"),approved=False,
+            kind=category,approved=False,
             year=d.get("year"),language=d.get("language"))
     return result
 QUERIES={
@@ -36,14 +36,12 @@ QUERIES={
     "long_series_candidate":'mediatype:movies AND (title:episode OR title:season OR subject:"television series") AND NOT title:(trailer OR teaser OR clip OR short)',
     "movie_candidate":"mediatype:movies AND collection:feature_films",
     "series_candidate":"mediatype:movies AND collection:classic_tv",
-    "open_series_candidate":'mediatype:movies AND collection:classic_tv AND licenseurl:[* TO *]',
-    "open_movie_candidate":'mediatype:movies AND collection:feature_films AND licenseurl:[* TO *]',
 }
 PAGE_SIZE=100
 
 def fetch_page(query,page,sort):
     params=[("q",query),("rows",str(PAGE_SIZE)),("page",str(page)),("sort[]",sort),("output","json")]
-    params += [("fl[]",x) for x in ("identifier","title","year","language","licenseurl","subject","collection")]
+    params += [("fl[]",x) for x in ("identifier","title","year","language","subject","collection")]
     with urlopen(API+"?"+urlencode(params),timeout=25) as response:
         body=response.read(4_000_001)
         if len(body)>4_000_000:

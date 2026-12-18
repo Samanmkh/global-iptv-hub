@@ -39,7 +39,7 @@ def extract(payload,indexed_year=None):
             continue
         files.append({k:f.get(k) for k in ("name","format","size","length","width","height","source")})
     return dict(is_documentary=documentary(meta),is_animation=animation(meta),title=meta.get("title"),description=str(meta.get("description",""))[:1500],
-                license_claim=meta.get("licenseurl"),language=meta.get("language"),
+                language=meta.get("language"),
                 year=year,year_basis=basis,files=files[:50],file_count=len(files),approved=False)
 
 def fetch(ident):

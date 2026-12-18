@@ -4,7 +4,8 @@ from pathlib import Path
 from datetime import datetime, timezone, timedelta
 import hashlib
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
-from vod_review_queue import choose, license_hint, approved_due
+from vod_review_queue import choose, approved_due
+from promote_vod import license_hint
 
 class ReviewQueueTests(unittest.TestCase):
     def test_license(self):
@@ -87,5 +88,12 @@ class ReviewQueueTests(unittest.TestCase):
         item=dict(status="metadata_ok",year=2025,title="Example",files=[dict(name="film.mp4",size=5000000,length=4000)])
         rows=choose({"ia:example":{"kind":"movie_candidate"}},{"ia:example":item},{},now)
         self.assertEqual(len(rows),1)
-        self.assertIsNone(rows[0]["license_claim"])
+        self.assertNotIn("license_claim",rows[0])
         self.assertFalse(rows[0]["approved"])
+
+    def test_identity_registry_has_no_publication_fields(self):
+        import json
+        path=Path(__file__).resolve().parents[1]/"config/vod_identity_reviews.json"
+        entries=json.loads(path.read_text())["entries"]
+        self.assertTrue(entries)
+        self.assertTrue(all(not {"approved","rights_basis","license_claim","source_license"} & set(row) for row in entries.values()))

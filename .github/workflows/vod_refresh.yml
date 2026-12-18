@@ -15,6 +15,7 @@ on:
       - 'scripts/probe_vod.py'
       - 'scripts/promote_vod.py'
       - 'scripts/vod_readiness.py'
+      - 'config/vod_identity_reviews.json'
       - 'config/vod_publication_approvals.json'
       - '.github/workflows/vod_refresh.yml'
   schedule:

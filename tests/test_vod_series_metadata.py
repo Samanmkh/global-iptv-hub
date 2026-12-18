@@ -23,7 +23,7 @@ class IndependentSeriesTests(unittest.TestCase):
         rows=choose(self.c,self.m,{},self.now,identity_gate=True,series_metadata=metadata)
         self.assertEqual(len(rows),1)
         self.assertFalse(rows[0]["approved"])
-        self.assertIsNone(rows[0]["license_claim"])
+        self.assertNotIn("license_claim",rows[0])
         record=dict(candidate=rows[0],success=True,end_ok=True,duration=1800,codec="h264",audio_codec="aac",checked_at=self.now.isoformat())
         self.assertEqual(select({rows[0]["id"]:record},{},self.now)[0],[])
     def test_wrong_episode_or_genre_rejected(self):

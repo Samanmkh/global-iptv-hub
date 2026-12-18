@@ -4,7 +4,10 @@ import hashlib
 from pathlib import Path
 from datetime import datetime, timezone, timedelta
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
-from promote_vod import classify, select
+from promote_vod import classify, select as final_select
+
+def select(history, approvals, now):
+    return final_select(history, approvals, now, claim_lookup=lambda c:c.get("license_claim"))
 
 class PromotionTests(unittest.TestCase):
     def setUp(self):
@@ -84,3 +87,33 @@ class PromotionTests(unittest.TestCase):
         rows,report=select({self.key:self.record},{self.key:self.approval},self.now)
         self.assertEqual(rows,[])
         self.assertEqual(report[self.key],"three_point_probe_required")
+
+    def test_final_lookup_only_after_explicit_approval_and_health(self):
+        from unittest.mock import Mock
+        self.record["candidate"].pop("license_claim")
+        history={self.key:self.record}
+        lookup=Mock(return_value="https://creativecommons.org/licenses/by/4.0/")
+        self.assertEqual(final_select(history,{},self.now,claim_lookup=lookup)[0],[])
+        lookup.assert_not_called()
+        self.record["end_ok"]=False
+        self.assertEqual(final_select(history,{self.key:self.approval},self.now,claim_lookup=lookup)[0],[])
+        lookup.assert_not_called()
+        self.record["end_ok"]=True
+        self.assertEqual(len(final_select(history,{self.key:self.approval},self.now,claim_lookup=lookup)[0]),1)
+        lookup.assert_called_once()
+        lookup.return_value=None
+        rows,report=final_select(history,{self.key:self.approval},self.now,claim_lookup=lookup)
+        self.assertEqual(rows,[])
+        self.assertEqual(report[self.key],"publication_license_evidence_required")
+
+    def test_archive_final_claim_checks_exact_public_file(self):
+        from promote_vod import archive_publication_claim
+        from unittest.mock import patch
+        candidate=dict(url=self.url,archive_id="ia:film")
+        data=dict(metadata={"licenseurl":"https://creativecommons.org/licenses/by/4.0/"},files=[dict(name="film.mp4",private=True)])
+        with patch("vod_metadata.fetch",return_value=data) as fetch:
+            self.assertIsNone(archive_publication_claim(candidate))
+            data["files"][0]["private"]=False
+            self.assertEqual(archive_publication_claim(candidate),data["metadata"]["licenseurl"])
+            self.assertIsNone(archive_publication_claim(dict(candidate,archive_id="ia:other")))
+            self.assertEqual(fetch.call_count,2)

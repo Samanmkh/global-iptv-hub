@@ -8,15 +8,44 @@ import hashlib
 import math
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit, unquote
 from playlist_guard import atomic_write
 from build_vod import render
 from episode_identity import compatible_file
-from vod_review_queue import license_hint
 from vod_year_policy import release_year
 
 ROOT=Path(__file__).resolve().parents[1]
 CLIP=re.compile(r"(?i)(?:^|[^a-z])(?:trailer|teaser|preview|sample|excerpt|clip)(?:[^a-z]|$)")
+
+def license_hint(value):
+    # A source claim is evidence for review, not proof of authorization.
+    if not isinstance(value,str):
+        return False
+    p=urlsplit(value.strip())
+    return p.scheme in ("https","http") and p.hostname=="creativecommons.org" and bool(re.fullmatch(r"/(?:licenses/by(?:-sa)?/(?:2\.0|2\.5|3\.0|4\.0)|publicdomain/(?:zero|mark)/1\.0)/?",p.path)) and not p.query and not p.fragment
+
+def archive_publication_claim(candidate):
+    """Read source claim only during final publication review; never grant rights."""
+    from vod_metadata import fetch
+    parsed=urlsplit(candidate["url"])
+    if parsed.scheme!="https" or parsed.hostname!="archive.org" or parsed.port not in (None,443) or any((parsed.username,parsed.password,parsed.query,parsed.fragment)):
+        return None
+    parts=parsed.path.split("/",3)
+    if len(parts)!=4 or parts[1]!="download" or not parts[2] or not parts[3]:
+        return None
+    ident,name=unquote(parts[2]),unquote(parts[3])
+    if candidate.get("archive_id") not in (None,"ia:"+ident):
+        return None
+    payload=fetch(ident)
+    if not any(f.get("name")==name and f.get("private") not in (True,"true","1") for f in payload.get("files",[])):
+        return None
+    return payload.get("metadata",{}).get("licenseurl")
+
+def final_claim_ok(candidate, lookup):
+    try:
+        return license_hint(lookup(candidate))
+    except (OSError,ValueError,KeyError,TypeError):
+        return False
 
 def classify(record):
     c=record.get("candidate",{})
@@ -37,7 +66,7 @@ def classify(record):
         return "codec_review"
     return "feature_length_candidate"
 
-def select(history, approvals, now):
+def select(history, approvals, now, claim_lookup=archive_publication_claim):
     selected=[]
     report={}
     seen=set()
@@ -83,7 +112,7 @@ def select(history, approvals, now):
                 status="episode_mapping_mismatch"
             elif effective_year(c) is not None and release_year(effective_year(c),now.year)!=year:
                 status="release_year_mismatch"
-            elif not (fresh and p.scheme=="https" and p.hostname=="archive.org" and p.path.startswith("/download/") and not any((p.query,p.fragment,p.username,p.password)) and hashlib.sha256(url.encode()).hexdigest()==key and approval.get("url")==url and approval.get("title") and approval.get("rights_basis") and approval.get("identity_reference") and license_hint(c.get("license_claim"))):
+            elif not (fresh and p.scheme=="https" and p.hostname=="archive.org" and p.path.startswith("/download/") and not any((p.query,p.fragment,p.username,p.password)) and hashlib.sha256(url.encode()).hexdigest()==key and approval.get("url")==url and approval.get("title") and approval.get("rights_basis") and approval.get("identity_reference")):
                 status="approval_or_freshness_mismatch"
             elif episode_mode and not compatible_file(c.get("title",""),p.path):
                 status="episode_filename_mismatch"
@@ -99,6 +128,8 @@ def select(history, approvals, now):
                 status="approval_kind_mismatch"
             elif (("serie",approval["series_id"],approval["season"],approval["episode"]) if episode_mode else ("movie",approval.get("work_id"))) in seen or not approval.get("work_id"):
                 status="duplicate_or_missing_identity"
+            elif not final_claim_ok(c,claim_lookup):
+                status="publication_license_evidence_required"
             else:
                 identity=("serie",approval["series_id"],approval["season"],approval["episode"]) if episode_mode else ("movie",approval["work_id"])
                 seen.add(identity)
