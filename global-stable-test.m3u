@@ -43,8 +43,6 @@ https://a-cdn.klowdtv.com/live2/fntsy_720p/playlist.m3u8
 https://d3uyzhwvmemdyf.cloudfront.net/v1/master/9d062541f2ff39b5c0f48b743c6411d25f62fc25/HardKnocks-PLEX/121.m3u8
 #EXTINF:-1 tvg-id="61aaba474f62c3c63b8aad37c06bf038b3cb389fcf6630a929c768b5a7165122" group-title="Caribbean Netherlands - General",Energia TV [61aaba47]
 https://sincerecloud.stream/loadbalancer/public/actMdyoE.m3u8
-#EXTINF:-1 tvg-id="8ea173475bf34a7aba9570fd188864dfa9144c01934c177523b91c44c0871063" group-title="Chile - Music",Radio Edelweiss [8ea17347]
-https://stmv5.voxtvhd.com.br/edelweisstv/edelweisstv/playlist.m3u8
 #EXTINF:-1 tvg-id="00c102f0e971aeebc1fbe64e847858fce394c54ce78c0351358b149cddb44e61" group-title="China - Documentary",CGTN Documentary [00c102f0]
 https://english-livebkali.cgtn.com/live/doccgtn.m3u8
 #EXTINF:-1 tvg-id="7eb475a5ed8bf06bcb9d17c5dff5bbb3a7cd181bca4c5475a1c24e771c16110d" group-title="China - Documentary",CGTN Documentary [7eb475a5]
@@ -109,8 +107,6 @@ https://live2.tensila.com/knut-v-1.choice/hls/master.m3u8
 https://tv.webmedialive.com/jmrtv/live/playlist.m3u8
 #EXTINF:-1 tvg-id="1f0ce2572d81af7d4e2e275b8bf7b4d7ae53e5706af62ac00d916be01926f1a8" group-title="India - Entertainment",Star Vijay [1f0ce257]
 https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starvijayuk.smil/playlist.m3u8
-#EXTINF:-1 tvg-id="95052202609275cf20dac2a5a5ff0edc629793fb9968133ea614af86717ea9fc" group-title="India - News",Prudent Media [95052202]
-https://prudentmcdn.rixcast.com/prudentm.m3u8
 #EXTINF:-1 tvg-id="4cef34067f5efd1ce369f684af3bde2d0cd97013a3a6f791f49f7bc17f5c347b" group-title="India - Sports",DD Sports [4cef3406]
 https://mumbai-edge.smartplaytv.in/DDSportsHD/index.m3u8
 #EXTINF:-1 tvg-id="03275cb260784ade57c93bcefbbe57a7e8e977e42d94e8c605eb73f3ffdffdd5" group-title="Iran - All",Arvan TV [03275cb2]
@@ -147,6 +143,8 @@ https://live-aburayhan1113.telewebion.ir/ek/alborz/live/576p/index.m3u8
 https://ncdn.telewebion.ir/amouzesh/live/playlist.m3u8
 #EXTINF:-1 tvg-id="c195b7c902c15c9de9bdeb5ef2adf94181120cde7ead550f6f420dff8546508d" group-title="Iran - IRIB",Amouzesh TV [c195b7c9]
 https://live-aburayhan1103.telewebion.ir/ek/amouzesh/live/576p/index.m3u8
+#EXTINF:-1 tvg-id="298d5d3f755da2618151fbc5babf8a8490c7567ea5b274d8a49de7b893134831" group-title="Iran - IRIB",Ara TV [298d5d3f]
+https://ncdn.telewebion.ir/ara/live/playlist.m3u8
 #EXTINF:-1 tvg-id="6699b47cc221c1fa330e501a323e7a2599a5fbf5abe8bf18d475ca105fc30737" group-title="Iran - IRIB",Atrak TV [6699b47c]
 https://live-aburayhan1104.telewebion.ir/ek/atrak/live/576p/index.m3u8
 #EXTINF:-1 tvg-id="abede7a481b04b2e5227826cb456b889c3b9d01cccc2961ff9609717be28e94a" group-title="Iran - IRIB",Atrak TV [abede7a4]
@@ -645,6 +643,8 @@ https://wisewatchoott.wiseplayout.com/RT/master.m3u8
 https://streams2.sofast.tv/vglive-sk-462904/playlist.m3u8
 #EXTINF:-1 tvg-id="75dc5803baaf496cd93cac2ae7d7ed27d4fa5ad1e0e1bf0d2a1f911bd20245ec" group-title="Saudi Arabia - General",3.16 Channel [75dc5803]
 https://316hls.wns.live/hls/stream.m3u8
+#EXTINF:-1 tvg-id="b49a4c9c92f36637a8ce58bd503fe99878c039a3f276f5d52518d7333a0fb746" group-title="Serbia - Music",Radio Hit FM TV [b49a4c9c]
+https://peer2.tdiradio.com/static/streaming-playlists/hls/bab99862-ec1c-474f-9a02-4f8c8677d565/0.m3u8
 #EXTINF:-1 tvg-id="64625f94c7a5b785c0a5679e7aebb888520273588f2762a32a2a44151f40d659" group-title="Serbia - Sports",SOS Kanal Plus [64625f94]
 https://53be5ef2d13aa.streamlock.net/soskanalplus/soskanalplus.stream/playlist.m3u8
 #EXTINF:-1 tvg-id="620be6d8943891ac9c223f7ae6e2cb50c0926fbd4e1e59955911afb6b393fc00" group-title="Slovakia - General",TV Central [620be6d8]
@@ -711,6 +711,8 @@ https://lotus.stingray.com/manifest/ose-347ads-montreal/samsungtvplus/master.m3u
 https://pulsehls.wns.live/hls/stream.m3u8
 #EXTINF:-1 tvg-id="9b4db1bcdde360c0782f1b06feec3a4ec3ebb79543b3a43a5ae8610d22d3d268" group-title="Test - Unidentified",Unknown 9b4db1bcdd [9b4db1bc]
 https://gatvhls.wns.live/hls/stream.m3u8
+#EXTINF:-1 tvg-id="a529c89478e835d0df3529811fb6540d97b84f3490dc31157b2f096e7f8f26c0" group-title="Test - Unidentified",Unknown a529c89478 [a529c894]
+https://i.mjh.nz/.r/mood-1290.m3u8
 #EXTINF:-1 tvg-id="b9e742b8fe50f65d19b5a671ccf14f4d72823e69d180b95934f2e7a938ad1b00" group-title="Test - Unidentified",Unknown b9e742b8fe [b9e742b8]
 https://live-aburayhan1107.telewebion.ir/ek/makran/live/1080p/index.m3u8
 #EXTINF:-1 tvg-id="c3ed93a64d28790f1f66e51f6606248128e173c18297c9c2340adb7feda864a9" group-title="Test - Unidentified",Unknown c3ed93a64d [c3ed93a6]
