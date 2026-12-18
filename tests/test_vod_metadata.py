@@ -24,12 +24,13 @@ class VODMetadataTests(unittest.TestCase):
         self.assertEqual(result["last_report"]["successful"],0)
         self.assertEqual(result["items"]["ia:film"]["status"],"metadata_error")
 
-    def test_prioritize_license_hint_and_general_slot(self):
+    def test_license_metadata_does_not_change_selection(self):
         candidates={f"ia:a{i}":{"year":2025} for i in range(8)}
         candidates.update({f"ia:z{i}":{"year":2025,"source_license":"https://creativecommons.org/licenses/by/4.0/"} for i in range(8)})
         result=refresh(candidates,{},lambda key:{"files":[]},limit=4)
-        self.assertEqual(sum(k.startswith("ia:z") for k in result["items"]),3)
-        self.assertEqual(sum(k.startswith("ia:a") for k in result["items"]),1)
+        without={k:{**v,"source_license":None} for k,v in candidates.items()}
+        other=refresh(without,{},lambda key:{"files":[]},limit=4)
+        self.assertEqual(list(result["items"]),list(other["items"]))
 
     def test_newest_first(self):
         candidates={"ia:old":{"year":1999},"ia:earlier":{"year":2020},"ia:new":{"year":2026},"ia:unknown":{}}

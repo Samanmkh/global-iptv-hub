@@ -60,13 +60,13 @@ def refresh(candidates,prior,fetcher=fetch,limit=LIMIT):
             return True
         interval=6*3600 if old.get("transient_timeout") else 7*86400
         return (now-datetime.fromisoformat(old["checked_at"])).total_seconds()>=interval
-    from vod_review_queue import license_hint, compilation_hint, title_year_conflict
+    from vod_review_queue import compilation_hint, title_year_conflict
     from vod_year_policy import release_year
     eligible=[k for k in candidates if k.startswith("ia:") and due(k) and not non_fiction_program(candidates[k]) and not excluded_vod(candidates[k],items.get(k)) and not compilation_hint(candidates[k].get("title"),k)
               and not title_year_conflict(str(candidates[k].get("title") or ""),release_year(candidates[k].get("year")))
               and release_year(candidates[k].get("year"),now.year) is not None]
     def rank(k):
-        return (-release_year(candidates[k]["year"],now.year),not license_hint(candidates[k].get("source_license")),"continuing_series_candidate" not in candidates[k].get("discovered_categories",[]),not bool({"long_movie_candidate","long_series_candidate","fiction_movie_candidate","independent_movie_candidate","web_series_candidate"} & set(candidates[k].get("discovered_categories",[]))),k in items,items.get(k,{}).get("checked_at",""),k)
+        return (-release_year(candidates[k]["year"],now.year),"continuing_series_candidate" not in candidates[k].get("discovered_categories",[]),not bool({"long_movie_candidate","long_series_candidate","fiction_movie_candidate","independent_movie_candidate","web_series_candidate"} & set(candidates[k].get("discovered_categories",[]))),k in items,items.get(k,{}).get("checked_at",""),k)
     def format_group(key):
         entry=candidates[key]
         tags=set(entry.get("discovered_categories",[]))|{entry.get("kind")}
@@ -90,16 +90,12 @@ def refresh(candidates,prior,fetcher=fetch,limit=LIMIT):
         if room<=0:
             break
         pool=sorted((k for k in eligible if rank(k)[0]==year),key=rank)
-        preferred=balanced([k for k in pool if not rank(k)[1]],room-room//4)
-        picked=set(preferred)
-        rest=sorted((k for k in pool if k not in picked),key=lambda k:not rank(k)[1])
-        keys.extend(preferred+rest[:room-len(preferred)])
+        keys.extend(balanced(pool,room))
     # Keep the newest independent movie lane moving when a newer series
     # fills all remaining seats. Only replace surplus series slots.
     needed=max(0,limit//4-sum(format_group(k)=="movie" for k in keys))
     if needed:
-        movies=sorted((k for k in eligible if k not in keys and format_group(k)=="movie"
-                       and license_hint(candidates[k].get("source_license"))),key=rank)
+        movies=sorted((k for k in eligible if k not in keys and format_group(k)=="movie"),key=rank)
         replace=[i for i,k in enumerate(keys) if format_group(k)=="series"][limit//2:]
         for i,k in zip(reversed(replace),movies[:needed]):
             keys[i]=k

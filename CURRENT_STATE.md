@@ -539,3 +539,8 @@ fb4be3d routes Arvan TV, Datis TV, Payam Javan TV and Persiana Travel to Iran - 
 ## 18 December 2026 — Technical review separation
 
 Missing license metadata alone no longer excludes a public archive candidate from the technical review queue. Positive identity, scope, URL and technical checks remain. Technical review never grants publication approval; publication rights checks in promotion remain unchanged.
+
+
+## Discovery scheduling independent of publication rights
+
+VOD metadata scheduling now ranks by year, format, continuity and review history, not license labels. Existing episode identity records can support technical review without requiring the publication-approved flag. Final promotion and revocation checks are unchanged. Dedicated open-media metadata lanes, explicit public-access and diagnostic request safeguards, provider terms, and authentication are retained. No additional publication permissions or sources were inferred from the owner's request.

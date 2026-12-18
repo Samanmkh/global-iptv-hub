@@ -123,7 +123,7 @@ def choose(candidates,items,history,now,limit=LIMIT,film_metadata=None,identity_
         if identity_gate:
             if is_series:
                 approval=(approvals or {}).get(ident,{})
-                if not (approval.get("approved") is True and approval.get("url")==url and approval.get("kind")=="serie" and approval.get("identity_reference") and approval.get("year_reference") and release_year(approval.get("year"),now.year)==year and verified_fiction(approval)):
+                if not (approval.get("url")==url and approval.get("kind")=="serie" and approval.get("identity_reference") and approval.get("year_reference") and release_year(approval.get("year"),now.year)==year and verified_fiction(approval)):
                     continue
             elif (normalized(title),year) not in verified:
                 continue
