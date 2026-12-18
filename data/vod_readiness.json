@@ -1,10 +1,10 @@
 {
-  "checked_at": "2026-12-18T13:10:34.856845+00:00",
-  "metadata_confirmed": 47,
+  "checked_at": "2026-12-18T13:20:55.312126+00:00",
+  "metadata_confirmed": 49,
   "episode_metadata_matches": 0,
   "technical_review": {
-    "stale": 91,
-    "other_review_required": 114,
+    "stale": 97,
+    "other_review_required": 108,
     "technical_failed": 26,
     "outside_scope": 102,
     "fresh_technical_pass": 13,
@@ -293,6 +293,18 @@
       "title": "Bugonia",
       "year": 2025,
       "rating": 7.4,
+      "status": "authorized_source_required"
+    },
+    "tt1312221": {
+      "title": "Frankenstein",
+      "year": 2025,
+      "rating": 7.4,
+      "status": "authorized_source_required"
+    },
+    "tt11891850": {
+      "title": "Hard Truths",
+      "year": 2025,
+      "rating": 7.1,
       "status": "authorized_source_required"
     }
   },
