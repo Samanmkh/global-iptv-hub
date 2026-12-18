@@ -534,3 +534,8 @@ Read `data/monitoring/football.json` and `data/monitoring/iptv-execution.json` f
 fb4be3d routes Arvan TV, Datis TV, Payam Javan TV and Persiana Travel to Iran - All, preserving recheck flags. 3a554ce moved four entries, retaining existing variants. Main verified, 50 Iran - All entries. Six isolated grouping checks passed. Full CI and TV refresh pending. Next: independent monitoring handoff.
 
 </details>
+
+
+## 18 December 2026 — Technical review separation
+
+Missing license metadata alone no longer excludes a public archive candidate from the technical review queue. Positive identity, scope, URL and technical checks remain. Technical review never grants publication approval; publication rights checks in promotion remain unchanged.

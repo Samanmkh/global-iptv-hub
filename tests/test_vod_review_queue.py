@@ -79,3 +79,11 @@ class ReviewQueueTests(unittest.TestCase):
         with patch("probe_vod.probe",return_value=failure) as probe:
             self.assertEqual(checked_pilot(row,False),failure)
             self.assertEqual(probe.call_count,1)
+
+    def test_missing_license_does_not_block_technical_review(self):
+        now=datetime.now(timezone.utc)
+        item=dict(status="metadata_ok",year=2025,title="Example",files=[dict(name="film.mp4",size=5000000,length=4000)])
+        rows=choose({"ia:example":{"kind":"movie_candidate"}},{"ia:example":item},{},now)
+        self.assertEqual(len(rows),1)
+        self.assertIsNone(rows[0]["license_claim"])
+        self.assertFalse(rows[0]["approved"])

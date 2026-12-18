@@ -69,8 +69,6 @@ def choose(candidates,items,history,now,limit=LIMIT,film_metadata=None,identity_
     for key,item in items.items():
         if not re.fullmatch(r"ia:[A-Za-z0-9_.-]{1,160}",key) or item.get("status")!="metadata_ok":
             continue
-        if not license_hint(item.get("license_claim")):
-            continue
         candidate=candidates.get(key,{})
         if non_fiction_program(item) or non_fiction_program(candidate) or excluded_vod(candidate,item,{"archive_id":key}):
             continue
@@ -139,7 +137,7 @@ def choose(candidates,items,history,now,limit=LIMIT,film_metadata=None,identity_
                 pass
         out.append(dict(id=ident,archive_id=key,title=title[:300],kind="series_review" if is_series else "movie",url=url,
                         year=year,feature_hint=feature,duration_hint=seconds or None,
-                        source=candidate.get("source"),license_claim=item["license_claim"],approved=False,
+                        source=candidate.get("source"),license_claim=item.get("license_claim"),approved=False,
                         episode_hint=({k:guide[k] for k in ("season","episode")} if guide else episode_hint(title,key,name) if is_series else None)))
     out.sort(key=lambda r:(-r["year"],r["id"] in history,history.get(r["id"],{}).get("checked_at",""),r["id"]))
     cap=max(0,min(limit,LIMIT))
