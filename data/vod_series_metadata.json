@@ -249,16 +249,26 @@
       },
       "status": "unconfirmed",
       "checked_at": "2026-12-18T08:33:36.789049+00:00"
+    },
+    "ia:LADMB2-110": {
+      "query": {
+        "show": "las aventuras del mario bros 2",
+        "year": 2026,
+        "season": 1,
+        "episode": 10
+      },
+      "status": "unconfirmed",
+      "checked_at": "2026-12-18T13:09:37.340369+00:00"
     }
   },
   "last_report": {
-    "eligible": 25,
-    "cooldown": 24,
+    "eligible": 26,
+    "cooldown": 25,
     "due": 1,
     "attempted": 1,
     "remaining_due": 0,
     "matched": 0,
-    "unconfirmed": 25,
+    "unconfirmed": 26,
     "errors": 0
   }
 }
