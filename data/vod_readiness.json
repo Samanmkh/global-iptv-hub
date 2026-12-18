@@ -1,10 +1,10 @@
 {
-  "checked_at": "2026-12-18T07:09:06.498930+00:00",
-  "metadata_confirmed": 43,
+  "checked_at": "2026-12-18T08:34:12.881558+00:00",
+  "metadata_confirmed": 45,
   "episode_metadata_matches": 0,
   "technical_review": {
-    "stale": 67,
-    "other_review_required": 138,
+    "stale": 77,
+    "other_review_required": 128,
     "technical_failed": 26,
     "outside_scope": 102,
     "fresh_technical_pass": 13,
@@ -269,6 +269,18 @@
       "title": "Origin",
       "year": 2024,
       "rating": 7.2,
+      "status": "authorized_source_required"
+    },
+    "tt1262426": {
+      "title": "Wicked",
+      "year": 2024,
+      "rating": 7.3,
+      "status": "authorized_source_required"
+    },
+    "tt12591654": {
+      "title": "Brutal Season",
+      "year": 2023,
+      "rating": 8.4,
       "status": "authorized_source_required"
     }
   },

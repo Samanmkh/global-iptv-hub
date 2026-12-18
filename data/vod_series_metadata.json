@@ -239,10 +239,26 @@
       },
       "status": "unconfirmed",
       "checked_at": "2026-12-18T05:52:51.958917+00:00"
+    },
+    "ia:Lethan_s_Art_Season_5_Episode_6": {
+      "query": {
+        "show": "lethan s art",
+        "year": 2026,
+        "season": 5,
+        "episode": 6
+      },
+      "status": "unconfirmed",
+      "checked_at": "2026-12-18T08:33:36.789049+00:00"
     }
   },
   "last_report": {
-    "attempted": 0,
-    "matched": 0
+    "eligible": 25,
+    "cooldown": 24,
+    "due": 1,
+    "attempted": 1,
+    "remaining_due": 0,
+    "matched": 0,
+    "unconfirmed": 25,
+    "errors": 0
   }
 }
