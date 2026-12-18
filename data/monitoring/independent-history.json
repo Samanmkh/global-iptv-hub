@@ -3554,6 +3554,20 @@
           "workflow": "Review football events"
         }
       ],
+      "football-event-review:50245779411": [
+        {
+          "conclusion": "success",
+          "created_at": "2026-12-18T07:09:33Z",
+          "event": "workflow_dispatch",
+          "html_url": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/50245779411",
+          "id": 50245779411,
+          "key": "football-event-review:50245779411",
+          "name": "Review football events",
+          "status": "completed",
+          "updated_at": "2026-12-18T07:10:00Z",
+          "workflow": "Review football events"
+        }
+      ],
       "football-fixtures:49735892766": [
         {
           "conclusion": "success",
@@ -6172,6 +6186,32 @@
           "name": "Independent IPTV monitoring",
           "status": "in_progress",
           "updated_at": "2026-12-18T06:43:03Z",
+          "workflow": "Independent IPTV monitoring"
+        },
+        {
+          "conclusion": "success",
+          "created_at": "2026-12-18T06:42:43Z",
+          "event": "workflow_run",
+          "html_url": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/50242166099",
+          "id": 50242166099,
+          "key": "independent-iptv-monitoring:50242166099",
+          "name": "Independent IPTV monitoring",
+          "status": "completed",
+          "updated_at": "2026-12-18T06:43:51Z",
+          "workflow": "Independent IPTV monitoring"
+        }
+      ],
+      "independent-iptv-monitoring:50248512893": [
+        {
+          "conclusion": null,
+          "created_at": "2026-12-18T07:29:27Z",
+          "event": "schedule",
+          "html_url": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/50248512893",
+          "id": 50248512893,
+          "key": "independent-iptv-monitoring:50248512893",
+          "name": "Independent IPTV monitoring",
+          "status": "in_progress",
+          "updated_at": "2026-12-18T07:29:35Z",
           "workflow": "Independent IPTV monitoring"
         }
       ],
@@ -8853,6 +8893,20 @@
           "workflow": "Recover overdue IPTV jobs"
         }
       ],
+      "schedule-recovery:50245734324": [
+        {
+          "conclusion": "success",
+          "created_at": "2026-12-18T07:09:13Z",
+          "event": "workflow_run",
+          "html_url": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/50245734324",
+          "id": 50245734324,
+          "key": "schedule-recovery:50245734324",
+          "name": "Recover overdue IPTV jobs",
+          "status": "completed",
+          "updated_at": "2026-12-18T07:09:38Z",
+          "workflow": "Recover overdue IPTV jobs"
+        }
+      ],
       "vod_refresh:49517122339": [
         {
           "conclusion": "success",
@@ -9347,6 +9401,20 @@
           "name": "Refresh VOD catalog",
           "status": "completed",
           "updated_at": "2026-12-18T05:53:40Z",
+          "workflow": "Refresh VOD catalog"
+        }
+      ],
+      "vod_refresh:50245548758": [
+        {
+          "conclusion": "success",
+          "created_at": "2026-12-18T07:07:52Z",
+          "event": "workflow_dispatch",
+          "html_url": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/50245548758",
+          "id": 50245548758,
+          "key": "vod_refresh:50245548758",
+          "name": "Refresh VOD catalog",
+          "status": "completed",
+          "updated_at": "2026-12-18T07:09:12Z",
           "workflow": "Refresh VOD catalog"
         }
       ]
@@ -21314,6 +21382,76 @@
         "provider_time": "2026-12-15T02:00:47.367Z",
         "selected": "fixture_and_curated",
         "source_run_id": "50238556115",
+        "status": "available",
+        "usable_sources": {
+          "espn_broadcast_lead": 1,
+          "espn_tv_lead": 1
+        }
+      }
+    },
+    "50248512893:1": {
+      "football": {
+        "as_of": "2026-12-18T07:29:51.615799+00:00",
+        "by_source": {
+          "espn_broadcast_lead": 1,
+          "espn_tv_lead": 1
+        },
+        "fallback_generated": "2026-12-15T02:00:47.367Z",
+        "fallback_status": "stale",
+        "findings": {
+          "espn-tv:ESPN:401938809:US:Fox": 0,
+          "espn-tv:ESPN:401938809:Unspecified:Apple TV": 0
+        },
+        "fixture_cache": {
+          "checked_at": "2026-12-18T06:42:24.002558+00:00",
+          "supplemental_status": "ok",
+          "total": 60,
+          "within_24h": 10
+        },
+        "guide_status": "unavailable_or_stale",
+        "guide_summary": {
+          "fixtures": 60,
+          "with_listings": 1,
+          "with_playlist_labels": 0
+        },
+        "matched_count": 0,
+        "monitor": "football",
+        "provider_generated": null,
+        "status": "has_listings",
+        "version": 1
+      },
+      "iptv-execution": {
+        "alerts": {},
+        "as_of": "2026-12-18T07:29:51.615799+00:00",
+        "findings": {
+          "broadcast-provider-trial:50203458471": 0,
+          "broadcast-provider-trial:50235695502": 0,
+          "football-event-review:50209073459": 1,
+          "football-event-review:50245779411": 0,
+          "football-fixtures:50208291484": 1,
+          "football-fixtures:50242083614": 0,
+          "independent-iptv-monitoring:50194367437": 1,
+          "independent-iptv-monitoring:50242166099": 1,
+          "independent-iptv-monitoring:50248512893": 0,
+          "probe_streams:50210130609": 1,
+          "probe_streams:50235690045": 0,
+          "schedule-recovery:50207359378": 1,
+          "schedule-recovery:50245734324": 0,
+          "vod_refresh:50195191810": 0,
+          "vod_refresh:50235452507": 0,
+          "vod_refresh:50245548758": 0
+        },
+        "monitor": "iptv-execution",
+        "version": 1
+      },
+      "review": {
+        "comparison": "provider_timestamp_missing_or_stale",
+        "fixture_run_id": "50242083614",
+        "inline_review": "ok",
+        "live_provider": "stale",
+        "provider_time": "2026-12-15T02:00:47.367Z",
+        "selected": "fixture_and_curated",
+        "source_run_id": "50245779411",
         "status": "available",
         "usable_sources": {
           "espn_broadcast_lead": 1,
