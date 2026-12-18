@@ -1,10 +1,10 @@
 # Football on TV
 
-Fixture snapshot 2026-12-18 04:42 Istanbul
+Fixture snapshot 2026-12-18 05:18 Istanbul
 
 Click a listing for evidence. Times follow the fixture feed. Leads and provider listings are provisional. Folder labels identify candidates only. Access, commentary and actual match playback are unverified. A dash means no reviewed mapping.
 
-Timezone Football status: stale. Fresh ESPN broadcast leads: 0. Unspecified means no territory was supplied.
+Timezone Football status: stale. Fresh ESPN broadcast leads: 2. Unspecified means no territory was supplied.
 
 ## Upcoming and ongoing
 
@@ -19,7 +19,7 @@ Timezone Football status: stale. Fresh ESPN broadcast leads: 0. Unspecified mean
 | 18 Dec 22:00 | Eredivisie | Telstar 1963 – Willem II Tilburg | — | — |
 | 18 Dec 22:30 | Bundesliga | FC Bayern München – SV Werder Bremen | — | — |
 | 18 Dec 22:45 | Serie A | US Lecce – FC Internazionale Milano | — | — |
-| 19 Dec 05:00 | MLS | Vancouver Whitecaps – New England Revolution | — | — |
+| 19 Dec 05:00 | MLS | Vancouver Whitecaps – New England Revolution | [US · Fox (provider)](https://www.espn.com/soccer/match/_/gameId/401938809)<br>[Unspecified · Apple TV (provider)](https://www.espn.com/soccer/match/_/gameId/401938809) | — |
 | 19 Dec 13:30 | Super Lig | Konyaspor – Eyupspor | — | — |
 | 19 Dec 15:30 | Premier League | Brentford FC – Newcastle United FC | — | — |
 | 19 Dec 16:00 | La Liga | Sevilla FC – Real Racing Club de Santander | — | — |
