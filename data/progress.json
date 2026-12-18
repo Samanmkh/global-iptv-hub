@@ -1,105 +1,104 @@
 {
-  "eligible": 14424,
-  "tested_this_run": 200,
-  "successful_this_run": 106,
-  "new_this_run": 120,
-  "retries_this_run": 80,
-  "unseen_remaining": 4509,
-  "historical_tested": 10049,
-  "historical_ever_successful": 6077,
+  "eligible": 14423,
+  "tested_this_run": 100,
+  "successful_this_run": 54,
+  "new_this_run": 60,
+  "retries_this_run": 40,
+  "unseen_remaining": 4449,
+  "historical_tested": 10109,
+  "historical_ever_successful": 6111,
   "queue_by_priority": {
     "P0": {
       "eligible": 312,
       "unseen": 0,
-      "due": 25,
-      "deferred": 287,
-      "selected": 25,
+      "due": 32,
+      "deferred": 280,
+      "selected": 20,
       "host_blocked": 0
     },
     "P1": {
-      "eligible": 527,
-      "unseen": 0,
-      "due": 284,
-      "deferred": 243,
-      "selected": 17,
+      "eligible": 528,
+      "unseen": 1,
+      "due": 267,
+      "deferred": 260,
+      "selected": 1,
       "host_blocked": 0
     },
     "P2": {
       "eligible": 3562,
       "unseen": 837,
-      "due": 2366,
-      "deferred": 359,
-      "selected": 33,
+      "due": 2341,
+      "deferred": 384,
+      "selected": 14,
       "host_blocked": 837
     },
     "P3": {
-      "eligible": 10023,
-      "unseen": 3792,
-      "due": 4693,
-      "deferred": 1538,
-      "selected": 125,
-      "host_blocked": 814
+      "eligible": 10021,
+      "unseen": 3671,
+      "due": 4757,
+      "deferred": 1593,
+      "selected": 65,
+      "host_blocked": 813
     }
   },
   "source_candidate_priorities": {
     "P0": 312,
-    "P1": 521,
+    "P1": 522,
     "P2": 3562,
-    "P3": 10023
+    "P3": 10021
   },
-  "successful_rechecks": 40,
+  "successful_rechecks": 20,
   "by_priority": {
     "P0": {
-      "tested": 25,
-      "passed": 12
+      "tested": 20,
+      "passed": 20
     },
     "P1": {
-      "tested": 17,
+      "tested": 1,
       "passed": 1
     },
     "P2": {
-      "tested": 33,
-      "passed": 18
+      "tested": 14,
+      "passed": 0
     },
     "P3": {
-      "tested": 125,
-      "passed": 75
+      "tested": 65,
+      "passed": 33
     }
   },
   "failures": {
-    "metadata_failed": 61,
-    "decode_failed": 6,
-    "timeout": 14,
-    "missing_av_stream": 13
+    "metadata_failed": 26,
+    "missing_av_stream": 12,
+    "timeout": 6,
+    "decode_failed": 2
   },
   "probe_lg_comparison": {
-    "decoded_av_with_h264_buffering_warning": 3,
+    "decoded_av_with_h264_buffering_warning": 8,
     "lg_played_at_previous_test": 2,
     "lg_played_but_strict_failed": 0,
     "lg_no_playback_at_previous_test": 0
   },
   "source_documents": 27,
   "source_errors": 1,
-  "unique_url_hashes": 22174,
+  "unique_url_hashes": 22172,
   "published": false,
   "playlist_selected": 0,
   "live_review_stages": {
-    "technical_test_only_candidates": 14424,
-    "technical_test_only_this_run": 200,
-    "technical_test_only_passed": 106,
-    "technical_review_count": 6040,
+    "technical_test_only_candidates": 14423,
+    "technical_test_only_this_run": 100,
+    "technical_test_only_passed": 54,
+    "technical_review_count": 6073,
     "publication_withheld": false,
-    "automatic_selected": 6040,
+    "automatic_selected": 6073,
     "manual_selected": 97
   },
   "iran_stability": {
     "iran_duration": 300,
     "iran_tested": 4,
-    "iran_passed": 3,
+    "iran_passed": 4,
     "iran_paired_targets_tested": 0,
     "diagnostics": {
-      "both_passed": 3,
-      "both_failed": 1
+      "unpaced_only_realtime_rate": 4
     }
   },
   "core_identity_coverage": {
@@ -603,7 +602,7 @@
     "DO - Culture": 1,
     "DO - Documentary": 1,
     "DO - Entertainment": 19,
-    "DO - General": 156,
+    "DO - General": 154,
     "DO - Kids": 3,
     "DO - Lifestyle": 1,
     "DO - Movies": 2,
@@ -612,7 +611,7 @@
     "DO - Ready TV Group": 1,
     "DO - Religious": 10,
     "DO - Sports": 3,
-    "DO - Travel": 3,
+    "DO - Travel": 2,
     "DO - Unclassified": 5,
     "DZ - General": 2,
     "DZ - Kids": 1,
@@ -639,7 +638,6 @@
     "EE - Series": 1,
     "EE - Unclassified": 1,
     "EE - Vantage Television Group": 5,
-    "EG - Entertainment": 1,
     "EG - General": 3,
     "EG - Kids": 1,
     "EG - Movies": 3,
@@ -2002,8 +2000,8 @@
     "ZW - Religious": 1
   },
   "backup_preview_summary": {
-    "identities_tested": 5752,
-    "with_primary": 1385,
+    "identities_tested": 5777,
+    "with_primary": 1388,
     "with_two_backup_hosts": 19,
     "core": {
       "IRIBMostanad.ir": {
@@ -2143,20 +2141,20 @@
     "note": "Host diversity is not proof of independent origin or identical feed; preview only."
   },
   "quality_preview_summary": {
-    "feeds": 5752,
-    "with_options": 1395,
+    "feeds": 5777,
+    "with_options": 1397,
     "with_three_distinct_host_options": 19,
     "independent_origins_verified": false,
     "publication_approved": false
   },
   "media_recency_summary": {
-    "checked_at": "2026-12-18T17:12:33.056558+00:00",
+    "checked_at": "2026-12-18T18:15:48.250648+00:00",
     "feeds": 0,
     "recent_candidates": 0,
     "reserved_selected": 0,
     "playback_verified": false
   },
-  "trigger": "schedule",
-  "run_id": "50342746067",
-  "checked_at": "2026-12-18T16:53:01.070184+00:00"
+  "trigger": "workflow_dispatch",
+  "run_id": "50354399037",
+  "checked_at": "2026-12-18T17:55:08.683576+00:00"
 }
