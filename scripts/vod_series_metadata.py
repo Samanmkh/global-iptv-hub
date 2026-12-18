@@ -63,13 +63,17 @@ def evidence(query, series, episode, now):
 def refresh(candidates,items,prior,fetcher,now,limit=LIMIT):
     saved=prior.setdefault("items",{})
     due=[]
+    eligible=0
+    cooldown=0
     for key,item in items.items():
         query=target(candidates.get(key,{}),item,now)
         if not query:
             continue
+        eligible+=1
         old=saved.get(key,{})
         try:
             if old.get("query")==query and timedelta(0)<=now-datetime.fromisoformat(old["checked_at"])<timedelta(days=1 if old.get("status")=="error" else 7):
+                cooldown+=1
                 continue
         except (KeyError,ValueError,TypeError):
             pass
@@ -84,7 +88,11 @@ def refresh(candidates,items,prior,fetcher,now,limit=LIMIT):
             saved[key]=dict(row or {},query=query,status="matched" if row else "unconfirmed",checked_at=now.isoformat())
         except (OSError,ValueError,TypeError,KeyError):
             saved[key]=dict(query=query,status="error",checked_at=now.isoformat())
-    prior["last_report"]=dict(attempted=len(batch),matched=sum(r.get("status")=="matched" for r in saved.values()))
+    prior["last_report"]=dict(eligible=eligible,cooldown=cooldown,due=len(due),
+        attempted=len(batch),remaining_due=len(due)-len(batch),
+        matched=sum(r.get("status")=="matched" for r in saved.values()),
+        unconfirmed=sum(r.get("status")=="unconfirmed" for r in saved.values()),
+        errors=sum(r.get("status")=="error" for r in saved.values()))
     return prior
 
 def main():

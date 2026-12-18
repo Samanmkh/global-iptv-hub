@@ -26,6 +26,14 @@ _LABEL=re.compile(r"(?<![a-z0-9])(?:(?:season|s)\s*(\d{1,2})\s*)?(?:episode|ep|e
 
 def label(value):
     words=" ".join(re.findall(r"[^\W_]+",unicodedata.normalize("NFKC",value).casefold()))
+    # Accept the same explicit season/episode formats as episode_hint,
+    # including 2x12. Reject contradictory explicit episode labels.
+    explicit=PATTERN.search(words)
+    if explicit:
+        hint=episode_hint(words)
+        if not hint:
+            return None
+        return words[:explicit.start()].strip(),hint["season"],hint["episode"]
     m=_LABEL.search(words)
     if not m:
         return None

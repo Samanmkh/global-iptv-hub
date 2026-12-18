@@ -26,6 +26,17 @@ class IndependentSeriesTests(unittest.TestCase):
         self.assertNotIn("license_claim",rows[0])
         record=dict(candidate=rows[0],success=True,end_ok=True,duration=1800,codec="h264",audio_codec="aac",checked_at=self.now.isoformat())
         self.assertEqual(select({rows[0]["id"]:record},{},self.now)[0],[])
+    def test_alternate_exact_episode_notation(self):
+        from episode_identity import label, compatible_file
+        self.assertEqual(label("Example Drama 1x02"),("example drama",1,2))
+        self.assertTrue(compatible_file("Example Drama 1x02","Example.Drama.S01E02.mp4",multiple=True))
+        self.assertFalse(compatible_file("Example Drama 1x02","Example.Drama.1x03.mp4",multiple=True))
+        self.assertIsNone(label("Example Drama 1x02 S01E03"))
+        self.m[self.key]["title"]="Example Drama 1x02"
+        metadata=self.cache()
+        self.assertEqual(metadata[self.key]["status"],"matched")
+        self.assertEqual(len(choose(self.c,self.m,{},self.now,identity_gate=True,series_metadata=metadata)),1)
+
     def test_wrong_episode_or_genre_rejected(self):
         for field,value in (("Episode","3"),("seriesID","tt7654321"),("Released","01 Jan 2024"),("Genre","Animation")):
             with self.subTest(field=field):
@@ -46,6 +57,10 @@ class IndependentSeriesTests(unittest.TestCase):
         prior=refresh(self.c,self.m,{},fetch,self.now)
         refresh(self.c,self.m,prior,fetch,self.now)
         self.assertEqual(len(calls),2)
+        self.assertEqual(prior["last_report"]["eligible"],1)
+        self.assertEqual(prior["last_report"]["cooldown"],1)
+        self.assertEqual(prior["last_report"]["due"],0)
+        self.assertEqual(prior["last_report"]["attempted"],0)
 
     def test_technical_summary_does_not_imply_publication(self):
         from vod_readiness import review_summary

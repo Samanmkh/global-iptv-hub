@@ -1,5 +1,9 @@
 # Global IPTV Hub — Project status
 
+## 18 December 2026 — Improve independent episode metadata coverage and queue reporting
+
+Recognize exact `2x12` season/episode notation in the normalized episode label, consistently with the existing hint parser, while retaining show/episode matching and rejecting conflicting explicit labels. No changes to source-access protections, publication checks, or media entries. Fixture tests verify that differently formatted exact labels can match, conflicts cannot, and metadata-only verification remains independent of final publication. Series metadata reports now distinguish eligible, cooldown, due, remaining due, unconfirmed and error counts; existing attempt cap and cooldowns are unchanged. Earlier Project checks 50197457727 succeeded. Latest persisted Live progress at 7eb813f7 reported 14,471 technical candidates and 48 successes in a 100-probe run (50251912221); VOD readiness reported 43 matched film identities, 13 fresh technical passes without publication approval, and zero selected new movies or episodes. Local subset: 103 tests passed; updated workflow results pending.
+
 ## 18 December 2026 — Remove redundant public live diagnostic opt-in
 
 Targeted live diagnostics no longer require a second positive diagnostic flag when an exact requested record already belongs to the public technical registry and satisfies existing technical eligibility. Explicit diagnostic denials, missing public-access/unencrypted evidence, credentials and unsafe URLs still exclude testing. No change to third-party access controls or VOD pilot eligibility, publication decisions, source entries, requested IDs, or playlist outputs. Requested IDs are currently empty, so no additional production diagnostics are claimed. The earlier project checks run 50195761740 succeeded; 102 local subset tests passed after this change, including a regression for a public test-only record without the redundant flag. New production checks pending.
