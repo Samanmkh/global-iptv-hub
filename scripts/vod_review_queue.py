@@ -177,7 +177,8 @@ def choose(candidates,items,history,now,limit=LIMIT,film_metadata=None,identity_
     chosen.extend([r for r in ranked if r["id"] not in used][:cap-len(chosen)])
     return sorted(chosen,key=lambda r:-r["year"])
 
-def approved_due(history, approvals, now, limit=RECHECK_LIMIT):
+def reviewed_due(history, approvals, now, limit=RECHECK_LIMIT):
+    """Renew exact identity-reviewed candidates independently of their publication flag."""
     eligible=[]
     for key, approval in approvals.items():
         record=history.get(key,{})
@@ -186,7 +187,13 @@ def approved_due(history, approvals, now, limit=RECHECK_LIMIT):
             continue
         if not verified_fiction(approval):
             continue
-        if release_year(approval.get("year"),now.year) is None or approval.get("approved") is not True or not row.get("url") or approval.get("url")!=row["url"] or hashlib.sha256(row["url"].encode()).hexdigest()!=key:
+        if release_year(approval.get("year"),now.year) is None or approval.get("diagnostic_test_authorized") is False or not row.get("url") or approval.get("url")!=row["url"] or hashlib.sha256(row["url"].encode()).hexdigest()!=key:
+            continue
+        try:
+            parsed=urlsplit(row["url"])
+        except (ValueError,TypeError):
+            continue
+        if parsed.scheme!="https" or parsed.hostname!="archive.org" or not parsed.path.startswith("/download/") or any((parsed.username,parsed.password,parsed.query,parsed.fragment)):
             continue
         try:
             age=now-datetime.fromisoformat(record["checked_at"])
@@ -200,6 +207,8 @@ def approved_due(history, approvals, now, limit=RECHECK_LIMIT):
     due=[(-age,key,row) for age,key,row,passed in eligible
          if age>=timedelta(days=days if passed else 1)]
     return [r for _,_,r in sorted(due)[:max(0,limit)]]
+
+approved_due=reviewed_due  # Compatibility for existing callers.
 
 def main():
     from probe_vod import probe
@@ -215,7 +224,7 @@ def main():
     film_metadata=json.loads(film_path.read_text()).get("items",{}) if film_path.exists() else {}
     series_path=ROOT/"data/vod_series_metadata.json"
     series_metadata=json.loads(series_path.read_text()).get("items",{}) if series_path.exists() else {}
-    renew=approved_due(history,approvals,now)
+    renew=reviewed_due(history,approvals,now)
     renewal_ids={r["id"] for r in renew}
     queue=renew+[r for r in choose(candidates,items,history,now,limit=LIMIT-len(renew),film_metadata=film_metadata,identity_gate=True,approvals=approvals,series_metadata=series_metadata) if r["id"] not in renewal_ids]
     queue.sort(key=lambda r:-int(effective_year(r) or approvals.get(r["id"],{}).get("year") or 0))
@@ -225,7 +234,7 @@ def main():
         passed+=bool(result.get("success"))
         history[row["id"]]=dict(candidate=row,checked_at=datetime.now(timezone.utc).isoformat(),**result)
         time.sleep(3)
-    state["last_report"]=dict(tested=len(queue),passed=passed,total=len(history),approved_rechecks=len(renew),series_review=sum(r.get("kind")=="series_review" for r in queue),published=0)
+    state["last_report"]=dict(tested=len(queue),passed=passed,total=len(history),identity_rechecks=len(renew),approved_rechecks=sum(approvals.get(r["id"],{}).get("approved") is True for r in renew),series_review=sum(r.get("kind")=="series_review" for r in queue),published=0)
     state["last_report"]["feature_hints"]=sum(bool(r.get("feature_hint")) for r in queue)
     state["last_report"]["feature_passes"]=sum(
         r["kind"]=="movie" and bool(history[r["id"]].get("success"))

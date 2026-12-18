@@ -23,3 +23,10 @@ class VODProbeTests(unittest.TestCase):
     def test_encoder_diagnostics(self):
         r=diagnostics(SimpleNamespace(stderr="ff_frame_thread_encoder_init failed",returncode=1))
         self.assertIn("encoder",r["signatures"])
+
+    def test_pilot_test_access_independent_of_publication(self):
+        from probe_vod import pilot_test_eligible
+        row=dict(title="Example",year=2025,source="synthetic",approved=False,diagnostic_test_authorized=True)
+        self.assertTrue(pilot_test_eligible(row))
+        self.assertFalse(pilot_test_eligible(dict(row,diagnostic_test_authorized=False,approved=True)))
+        self.assertFalse(pilot_test_eligible(dict(row,year=1990)))

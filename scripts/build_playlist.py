@@ -15,12 +15,12 @@ ROOT=Path(__file__).resolve().parents[1]
 def clean(value):
     return re.sub(r'[\x00-\x1f\x7f"]',' ',str(value or "")).strip()
 
-def alternatives(rows, rankings):
-    """Rank authorized healthy alternatives independently for each channel/feed."""
+def technical_alternatives(rows, rankings):
+    """Rank healthy alternatives independently of publication approval; preview only."""
     pools={}
     for row in rows:
         r=rankings.get(row["id"],{})
-        if row.get("status")!="approved" or not eligible(row) or r.get("state")!="healthy_candidate" or not r.get("latest_success"):
+        if not eligible(row) or r.get("state")!="healthy_candidate" or not r.get("latest_success"):
             continue
         if r.get("url_hash")!=hashlib.sha256(row["url"].encode()).hexdigest():
             continue
@@ -39,6 +39,10 @@ def alternatives(rows, rankings):
                 seen.add(row["url"])
         out[key]=unique
     return out
+
+def alternatives(rows, rankings):
+    """Final publication selection; test-only candidates cannot enter the playlist."""
+    return technical_alternatives([r for r in rows if r.get("status")=="approved"],rankings)
 
 def choose(rows, rankings):
     return [pool[0] for pool in alternatives(rows,rankings).values()]
@@ -60,7 +64,10 @@ def render(rows):
     return "\n".join(lines)+"\n"
 
 def main():
-    rows=json.loads((ROOT/"config/approved_streams.json").read_text())["streams"]
+    approved_rows=json.loads((ROOT/"config/approved_streams.json").read_text())["streams"]
+    approved_keys={(r["id"],r["url"]) for r in approved_rows}
+    rows=list(approved_rows)
+    rows+=json.loads((ROOT/"config/pilot_streams.json").read_text())["streams"]
     target=ROOT/"reports"
     inv=target/"channel_inventory.json"
     inventory={(r["channel_id"],r.get("feed_id") or ""):r for r in json.loads(inv.read_text()) if r.get("channel_id")} if inv.exists() else {}
@@ -74,7 +81,8 @@ def main():
                 continue
             checks=[dict(checked_at=t,success=bool(ok),result=json.loads(result)) for t,ok,result in db.execute("SELECT checked_at,success,result FROM checks WHERE stream_id=?",(row["id"],))]
             rankings[row["id"]]=dict(rank(checks),url_hash=current[0])
-    pools=alternatives(rows,rankings)
+    publication_rows=[r for r in rows if (r["id"],r["url"]) in approved_keys]
+    pools=alternatives(publication_rows,rankings)
     selected=[pool[0] for pool in pools.values()]
     target=ROOT/"reports"
     target.mkdir(exist_ok=True)
@@ -103,12 +111,15 @@ def main():
         strict.append(dict(channel_id=key[0],feed_id=key[1],**reviewed_selection(candidates,origins)))
     report["reviewed_selection_preview"]=strict
     report["reviewed_selection_active"]=False
-    report["approved_stream_count"]=len(rows)
+    review_pools=technical_alternatives(rows,rankings)
+    report["technical_preview"]=selection_report(review_pools,rankings)
+    report["technical_preview_only"]=True
+    report["approved_stream_count"]=sum(r.get("status")=="approved" for r in publication_rows)
     collection=target/"collection_summary.json"
     source_errors=len(json.loads(collection.read_text()).get("document_errors",{})) if collection.exists() else 0
     # Preview snapshot remains a job-local artifact, not a deployed playlist.
     snapshot=ROOT/"data/playlist_snapshot.json"
-    approved=[r for r in rows if r.get("status")=="approved" and eligible(r)]
+    approved=[r for r in publication_rows if r.get("status")=="approved" and eligible(r)]
     report.update(save_snapshot(snapshot,selected,approved,render,source_errors))
     preview=target/"preview.m3u"
     if snapshot.exists():

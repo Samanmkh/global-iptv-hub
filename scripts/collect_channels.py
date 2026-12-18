@@ -1,4 +1,4 @@
-"""Collect candidate metadata; never publish or probe unapproved stream URLs."""
+"""Collect metadata and build technical-only candidates without granting publication approval."""
 import concurrent.futures as cf
 from discovery_queue import public_candidate, select as select_probe_candidates
 import argparse

@@ -11,7 +11,8 @@
       "approved": false,
       "review_note": "Paused after run 6: 404",
       "year": 2008,
-      "year_reference": "https://peach.blender.org/about/"
+      "year_reference": "https://peach.blender.org/about/",
+      "diagnostic_test_authorized": false
     },
     {
       "id": "caminandes-2",
@@ -28,7 +29,8 @@
       "approved": false,
       "review_note": "Paused after run 6: 429 and initial decode failure",
       "year": 2013,
-      "year_reference": "https://studio.blender.org/films/"
+      "year_reference": "https://studio.blender.org/films/",
+      "diagnostic_test_authorized": false
     },
     {
       "id": "bbb-mp4-alt",
@@ -41,7 +43,8 @@
       "group": "Open Movies",
       "review_note": "Paused after run 6: 403",
       "year": 2008,
-      "year_reference": "https://peach.blender.org/about/"
+      "year_reference": "https://peach.blender.org/about/",
+      "diagnostic_test_authorized": false
     },
     {
       "id": "elephants-dream-mp4",
@@ -54,7 +57,8 @@
       "group": "Open Movies",
       "review_note": "Paused after run 6: 403",
       "year": 2006,
-      "year_reference": "https://orange.blender.org/"
+      "year_reference": "https://orange.blender.org/",
+      "diagnostic_test_authorized": false
     },
     {
       "id": "bbb-clip-480",
@@ -67,7 +71,8 @@
       "approved": true,
       "year": 2008,
       "year_reference": "https://peach.blender.org/about/",
-      "test_clip": true
+      "test_clip": true,
+      "diagnostic_test_authorized": true
     },
     {
       "id": "bbb-clip-1080",
@@ -80,7 +85,8 @@
       "approved": true,
       "year": 2008,
       "year_reference": "https://peach.blender.org/about/",
-      "test_clip": true
+      "test_clip": true,
+      "diagnostic_test_authorized": true
     },
     {
       "id": "bbb-archive-full",
@@ -93,7 +99,8 @@
       "approved": false,
       "year": 2008,
       "year_reference": "https://peach.blender.org/about/",
-      "review_note": "Archived short on 2026-12-17 under long-form viewing preference. "
+      "review_note": "Archived short on 2026-12-17 under long-form viewing preference. ",
+      "diagnostic_test_authorized": false
     },
     {
       "id": "caminandes-archive-1",
@@ -110,7 +117,8 @@
       "approved": false,
       "year": 2013,
       "year_reference": "https://studio.blender.org/films/",
-      "review_note": "Archived short on 2026-12-17 under long-form viewing preference. "
+      "review_note": "Archived short on 2026-12-17 under long-form viewing preference. ",
+      "diagnostic_test_authorized": false
     },
     {
       "id": "caminandes-archive-2",
@@ -127,7 +135,8 @@
       "approved": false,
       "year": 2013,
       "year_reference": "https://studio.blender.org/films/",
-      "review_note": "Archived short on 2026-12-17 under long-form viewing preference. "
+      "review_note": "Archived short on 2026-12-17 under long-form viewing preference. ",
+      "diagnostic_test_authorized": false
     },
     {
       "id": "caminandes-archive-3",
@@ -146,7 +155,8 @@
       "group": "Open Series",
       "approved": false,
       "check_run": 49798515316,
-      "review_note": "Archived short on 2026-12-17 under long-form viewing preference. "
+      "review_note": "Archived short on 2026-12-17 under long-form viewing preference. ",
+      "diagnostic_test_authorized": false
     },
     {
       "id": "wing-it-2023",
@@ -161,7 +171,8 @@
       "group": "Open Movies",
       "approved": false,
       "check_run": 49798515316,
-      "review_note": "Archived short on 2026-12-17 under long-form viewing preference. "
+      "review_note": "Archived short on 2026-12-17 under long-form viewing preference. ",
+      "diagnostic_test_authorized": false
     },
     {
       "id": "cosmos-laundromat-2015",
@@ -180,7 +191,8 @@
       "group": "Open Series",
       "approved": false,
       "check_run": 49798515316,
-      "review_note": "Archived short on 2026-12-17 under long-form viewing preference. "
+      "review_note": "Archived short on 2026-12-17 under long-form viewing preference. ",
+      "diagnostic_test_authorized": false
     },
     {
       "id": "spring-2019",
@@ -195,7 +207,8 @@
       "group": "Open Movies",
       "approved": false,
       "check_run": 49798515316,
-      "review_note": "Archived short on 2026-12-17 under long-form viewing preference. "
+      "review_note": "Archived short on 2026-12-17 under long-form viewing preference. ",
+      "diagnostic_test_authorized": false
     },
     {
       "id": "sprite-fright-2021",
@@ -210,7 +223,8 @@
       "group": "Open Movies",
       "approved": false,
       "check_run": 49798515316,
-      "review_note": "Archived short on 2026-12-17 under long-form viewing preference. "
+      "review_note": "Archived short on 2026-12-17 under long-form viewing preference. ",
+      "diagnostic_test_authorized": false
     },
     {
       "id": "hero-2018-alt",
@@ -225,7 +239,8 @@
       "group": "Open Movies",
       "approved": false,
       "check_run": 49918979550,
-      "review_note": "Archived short on 2026-12-17 under long-form viewing preference. "
+      "review_note": "Archived short on 2026-12-17 under long-form viewing preference. ",
+      "diagnostic_test_authorized": false
     },
     {
       "id": "agent-327-2017",
@@ -240,7 +255,8 @@
       "group": "Open Movies",
       "approved": false,
       "check_run": 49918979550,
-      "review_note": "Archived short on 2026-12-17 under long-form viewing preference. "
+      "review_note": "Archived short on 2026-12-17 under long-form viewing preference. ",
+      "diagnostic_test_authorized": false
     },
     {
       "id": "tears-of-steel-2012",
@@ -255,7 +271,8 @@
       "group": "Open Movies",
       "approved": false,
       "check_run": 49918979550,
-      "review_note": "Archived short on 2026-12-17 under long-form viewing preference. "
+      "review_note": "Archived short on 2026-12-17 under long-form viewing preference. ",
+      "diagnostic_test_authorized": false
     },
     {
       "id": "sintel-2010",
@@ -270,7 +287,8 @@
       "group": "Open Movies",
       "approved": false,
       "check_run": 49918979550,
-      "review_note": "Archived short on 2026-12-17 under long-form viewing preference. "
+      "review_note": "Archived short on 2026-12-17 under long-form viewing preference. ",
+      "diagnostic_test_authorized": false
     },
     {
       "id": "elephants-dream-2006",
@@ -285,7 +303,8 @@
       "group": "Open Movies",
       "approved": false,
       "check_run": 49918979550,
-      "review_note": "Archived short on 2026-12-17 under long-form viewing preference. "
+      "review_note": "Archived short on 2026-12-17 under long-form viewing preference. ",
+      "diagnostic_test_authorized": false
     }
   ],
   "candidates": [

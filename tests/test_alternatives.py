@@ -24,6 +24,12 @@ class AlternativeTests(unittest.TestCase):
         a,b=row("a",status="test_only"),row("b")
         rs={"a":ranking(a,99),"b":dict(ranking(b,90),url_hash="wrong")}
         self.assertEqual(choose([a,b],rs),[])
+    def test_technical_preview_without_publication(self):
+        from build_playlist import technical_alternatives
+        a=row("a",status="test_only")
+        rs={"a":ranking(a,99)}
+        self.assertEqual(technical_alternatives([a],rs)[("Example.us","")],[a])
+        self.assertEqual(choose([a],rs),[])
     def test_duplicate_url_and_report(self):
         a=row("a")
         b=row("b",url=a["url"])

@@ -38,6 +38,12 @@ def main():
     reports=ROOT/"reports"
     result=summarize(*(json.loads((reports/name).read_text()) for name in
         ("health_summary.json","collection_summary.json","playlist_summary.json")))
+    live= json.loads((reports/"health_summary.json").read_text())
+    publication=json.loads((reports/"test_playlist_summary.json").read_text())
+    result["live_review_stages"]={k:live.get(k,0) for k in ("technical_test_only_candidates","technical_test_only_this_run","technical_test_only_passed")}
+    result["live_review_stages"].update(technical_review_count=publication.get("technical_review_count",0),
+        publication_withheld=publication.get("publication_withheld"),automatic_selected=publication.get("included",0),
+        manual_selected=publication.get("manual_tv_test_count",0))
     stability=json.loads((reports/"stability_summary.json").read_text())
     result["iran_stability"]={k:stability.get(k,0) for k in ("iran_duration","iran_tested","iran_passed","iran_paired_targets_tested")}
     result["iran_stability"]["diagnostics"]=stability.get("iran_diagnostics",{})

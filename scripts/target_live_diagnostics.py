@@ -1,4 +1,4 @@
-"""Independent diagnostics for explicitly approved public streams only."""
+"""Independent diagnostics for explicitly test-authorized public streams."""
 import json
 import hashlib
 from pathlib import Path
@@ -12,13 +12,13 @@ ROOT=Path(__file__).resolve().parents[1]
 LIMIT=4
 DURATION=300
 
-def select(approved, requested):
-    """Exact reviewed IDs only; never use discovery or pilot candidates."""
+def select(candidates, requested):
+    """Exact reviewed IDs and diagnostic access only; publication status is independent."""
     ids=set(requested)
     out=[]
     seen=set()
-    for row in approved:
-        if row.get("id") not in ids or row.get("status")!="approved":
+    for row in candidates:
+        if row.get("id") not in ids:
             continue
         if row.get("diagnostic_test_authorized") is not True or not eligible(row):
             continue
@@ -43,14 +43,16 @@ def diagnose(row, short_probe=probe, sustained_probe=decode_check):
             "status":"diagnostic_only","device_verified":False}
 
 def main():
-    approved=json.loads((ROOT/"config/approved_streams.json").read_text())["streams"]
+    candidates=[]
+    for name in ("approved_streams.json","pilot_streams.json"):
+        candidates.extend(json.loads((ROOT/"config"/name).read_text())["streams"])
     requested=json.loads((ROOT/"config/target_diagnostic_ids.json").read_text())["ids"]
-    rows=select(approved,requested)
+    rows=select(candidates,requested)
     with ThreadPoolExecutor(max_workers=2) as pool:
         results=list(pool.map(diagnose,rows))
     report={"version":1,"checked_at":datetime.now(timezone.utc).isoformat(),
             "selected":len(rows),"requested":len(set(requested)),
-            "status":"completed" if rows else "no_authorized_candidates",
+            "status":"completed" if rows else "no_test_authorized_candidates",
             "duration":DURATION,"results":results,"publication_changed":False}
     path=ROOT/"reports/target_live_diagnostics.json"
     path.parent.mkdir(exist_ok=True)

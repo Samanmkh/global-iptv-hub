@@ -18,7 +18,7 @@ def plan(snapshot):
                      "decoded_both":d.get("decoded_av",{}).get("both",0),
                      "exit_zero":d.get("exit_status",{}).get("zero",0),
                      "detail_evidence_missing":d.get("detail_evidence_missing"),
-                     "next_action":"review_explicit_test_permission"})
+                     "next_action":"review_diagnostic_access_and_exact_identity"})
     return {"version":1,"snapshot_checked_at":snapshot.get("checked_at"),
             "network_probes":0,"publication_changed":False,
             "targets":rows,"note":"Aggregate historical observations only; decoded_both and exit_zero are separate counts. No permission or playback inferred."}

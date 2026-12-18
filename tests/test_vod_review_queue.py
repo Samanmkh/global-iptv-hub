@@ -38,6 +38,8 @@ class ReviewQueueTests(unittest.TestCase):
         h[key]["success"]=False
         self.assertEqual(approved_due(h,a,now),[row])
         a[key]["approved"]=False
+        self.assertEqual(approved_due(h,a,now),[row])
+        a[key]["diagnostic_test_authorized"]=False
         self.assertEqual(approved_due(h,a,now),[])
 
     def test_only_long_films_and_episodes(self):
@@ -70,7 +72,7 @@ class ReviewQueueTests(unittest.TestCase):
         failure={"success":False,"checks":[{"signatures":["tls","range"]}]}
         self.assertFalse(retryable({"success":False,"diagnostics":{"signatures":["http_429","range"]}}))
         self.assertFalse(retryable({"success":False,"diagnostics":{"signatures":["tls"]}}))
-        row={"approved":True,"url":"https://archive.org/download/example/file.mp4"}
+        row={"approved":False,"diagnostic_test_authorized":True,"url":"https://archive.org/download/example/file.mp4"}
         with patch("probe_vod.time.sleep"), patch("probe_vod.probe",side_effect=[failure,{"success":True}]) as probe:
             result=checked_pilot(row,True)
             self.assertTrue(result["success"])

@@ -15,20 +15,19 @@ jobs:
         with:
           persist-credentials: false
       - run: bash scripts/ensure_ffmpeg.sh
-      - name: Recheck retained titles from the last scheduled catalog report
+      - name: Recheck test-authorized candidates from the last scheduled catalog report
         run: |
           python3 - <<'PY'
           import json,sys,time
           from pathlib import Path
           sys.path.insert(0,"scripts")
-          from probe_vod import checked_pilot
+          from probe_vod import checked_pilot, pilot_test_eligible
           def read(name):
               return json.loads(Path("data",name+".json").read_text())
           previous=read("vod_pilot_health")["results"]
-          good=read("vod_last_good")
-          rows=[row for row in read("vod_catalog")["entries"] if row.get("approved") is True
-                and row.get("url")==good.get(row["id"]) and not previous.get(row["id"],{}).get("success",True)]
-          print("OPEN retained",len(rows))
+          rows=[row for row in read("vod_catalog")["entries"] if pilot_test_eligible(row)
+                and not previous.get(row["id"],{}).get("success",True)]
+          print("OPEN diagnostic candidates",len(rows))
           retry=True
           for row in rows[:3]:
               result=checked_pilot(row,retry)

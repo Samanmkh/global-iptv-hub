@@ -293,11 +293,10 @@ def browsing_group(item, priority):
             return prefix+" - "+TOPICS[c]
     return prefix+" - General"
 
-def build(rows, db, inventory, authorized, tv=None, stability=None, grouped=False, recheck_hashes=None):
+def review(rows, db, inventory, tv=None, stability=None, grouped=False, recheck_hashes=None):
+    """Technical preview only. No publication permission or output writes."""
     tv=tv or {}
     stability=stability or {}
-    if authorized is not True:
-        raise ValueError("Project owner authorization required")
     seen=set()
     names={}
     metadata={}
@@ -336,6 +335,12 @@ def build(rows, db, inventory, authorized, tv=None, stability=None, grouped=Fals
         out.append((group,name,url,h,ok))
     out.sort()
     return out,dict(ever_successful=len(history),included=len(out),latest_success=sum(r[4] for r in out),groups=dict(Counter(r[0] for r in out)),not_recovered=len(set(history.values())-seen))
+
+def build(rows, db, inventory, authorized, tv=None, stability=None, grouped=False, recheck_hashes=None):
+    output,report=review(rows,db,inventory,tv,stability,grouped,recheck_hashes)
+    if authorized is not True:
+        raise ValueError("Project owner authorization required")
+    return output,report
 
 # Keep the original country placements. Only cross-list exact reviewed labels.
 FOOTBALL_LINKS = {
@@ -451,8 +456,17 @@ def publish_test(rows,db):
     tv={h:o["status"] for o in observations if o.get("identity_exact") for h in o.get("stream_hashes",[])}
     stability={h:bool(ok) for h,ok in db.execute("SELECT url_hash,success FROM stability_checks ORDER BY checked_at,id")}
     recheck_hashes = set()
-    output,report=build(rows,db,inventory,policy.get("owner_authorized"),tv,stability,
-                        grouped=True,recheck_hashes=recheck_hashes)
+    output,report=review(rows,db,inventory,tv,stability,grouped=True,recheck_hashes=recheck_hashes)
+    report["technical_review_count"]=len(output)
+    if policy.get("owner_authorized") is not True:
+        # Finish technical processing even when publication is withheld.
+        # Withdraw live output rather than retaining a previously approved playlist.
+        for name in ("global-test.m3u","global-stable-test.m3u"):
+            atomic_write(ROOT/name,"#EXTM3U\n")
+        report.update(publication_withheld=True,included=0,stable_test_count=0,manual_tv_test_count=0,latest_success=0,groups={})
+        (ROOT/"reports/test_playlist_summary.json").write_text(json.dumps(report,indent=2)+"\n")
+        return
+    report["publication_withheld"]=False
     stable=[r for r in output if r[4] and stability.get(r[3]) is True and tv.get(r[3]) not in ("stalled","no_playback")]
     atomic_write(ROOT/"global-stable-test.m3u",render(stable))
     report["stable_test_count"]=len(stable)

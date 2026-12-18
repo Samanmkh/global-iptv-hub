@@ -241,7 +241,7 @@ def main():
     from experimental_playlist import publish_test
     with sqlite3.connect(DB) as db:
         publish_test(selected,db)
-    report={"capacity":args.limit,"schedule":schedule,"workers":MAX_WORKERS,"eligible":len(selected),"tested":len(results),"successful":sum(r["success"] for r in results),"results":results,"history":history,"rankings":rankings,"status":"completed" if results else "no_due_candidates","published_streams":0}
+    report={"technical_test_only_candidates":sum(r.get("status")=="test_only" for r in selected),"technical_test_only_this_run":sum(r.get("status")=="test_only" for r in batch),"technical_test_only_passed":sum(r.get("status")=="test_only" and result["success"] for r,result in zip(batch,results)),"capacity":args.limit,"schedule":schedule,"workers":MAX_WORKERS,"eligible":len(selected),"tested":len(results),"successful":sum(r["success"] for r in results),"results":results,"history":history,"rankings":rankings,"status":"completed" if results else "no_due_candidates","published_streams":0}
     (ROOT/"reports").mkdir(exist_ok=True)
     (ROOT/"reports/health_summary.json").write_text(json.dumps(report,indent=2)+"\n")
     collection = ROOT / "reports/collection_summary.json"

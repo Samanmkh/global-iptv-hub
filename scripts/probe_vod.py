@@ -1,4 +1,4 @@
-"""Playback and seek checks for reviewed VOD pilots only."""
+"""Playback and seek checks for independently test-authorized VOD pilots."""
 import json
 import math
 from vod_scope import documentary, animation, excluded_vod
@@ -61,9 +61,16 @@ def retryable(result):
             bool(signs & {"range","http_5xx","dns"}))
 
 
+def pilot_test_eligible(row):
+    """Legacy catalog test permission is distinct from publication approval."""
+    from vod_year_policy import release_year
+    if row.get("diagnostic_test_authorized") is not True or not row.get("source") or excluded_vod(row):
+        return False
+    return bool(row.get("test_clip") or release_year(row.get("year")) is not None)
+
 def checked_pilot(row, retry_available):
     first = probe(row)
-    if (not retry_available or row.get("approved") is not True
+    if (not retry_available or row.get("diagnostic_test_authorized") is not True
             or row.get("test_clip") or not retryable(first)):
         return first
     time.sleep(5)
@@ -77,7 +84,7 @@ def main():
     passed=[]
     retry_available=True
     for row in rows:
-        if row.get("approved") is not True:
+        if not pilot_test_eligible(row):
             continue
         result=checked_pilot(row,retry_available)
         if "first_attempt" in result:
@@ -91,15 +98,15 @@ def main():
     # Retain previous successes only when the exact reviewed ID and URL remain approved.
     state_path=ROOT/"data/vod_last_good.json"
     previous=json.loads(state_path.read_text()) if state_path.exists() else {}
-    current={r["id"]:r for r in rows if r.get("approved") is True}
-    retained=[current[k] for k,v in previous.items() if k in current and not results[k].get("success") and current[k]["url"]==v and k not in {r["id"] for r in passed}]
+    current={r["id"]:r for r in rows if r.get("approved") is True and pilot_test_eligible(r)}
+    retained=[current[k] for k,v in previous.items() if k in current and not results.get(k,{}).get("success") and current[k]["url"]==v and k not in {r["id"] for r in passed}]
     from vod_year_policy import release_year
-    delivery=sorted((r for r in passed+retained if release_year(r.get("year")) is not None and not r.get("test_clip")),key=lambda r:(-release_year(r["year"]),r.get("series_id",""),r.get("season",0),r.get("episode",0),r["id"]))
+    delivery=sorted((r for r in passed+retained if r.get("approved") is True and release_year(r.get("year")) is not None and not r.get("test_clip")),key=lambda r:(-release_year(r["year"]),r.get("series_id",""),r.get("season",0),r.get("episode",0),r["id"]))
     atomic_write(state_path,json.dumps({r["id"]:r["url"] for r in delivery},indent=2)+"\n")
     for kind,name in (("movie","movies-test.m3u"),("serie","series-test.m3u")):
         atomic_write(ROOT/name,render(delivery,kind))
     atomic_write(ROOT/"vod-test.m3u",render(delivery,"movie")+render(delivery,"serie").split("\n",1)[1])
-    report={"tested":len(results),"passed":len(passed),"retained_unverified":len(retained),"delivered":len(delivery),"results":results}
+    report={"tested":len(results),"passed":len(passed),"retained_unverified":len(retained),"delivered":len(delivery),"technical_pass_without_publication_approval":sum(r.get("approved") is not True for r in passed),"results":results}
     atomic_write(ROOT/"data/vod_pilot_health.json",json.dumps(report,indent=2)+"\n")
     print(json.dumps({"vod_pilot":report}))
 if __name__=="__main__":

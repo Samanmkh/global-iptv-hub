@@ -14,7 +14,8 @@ class TargetLiveTests(unittest.TestCase):
         self.assertEqual(select([r],["fixture"]),[r])
         self.assertEqual(select([r],[]),[])
         self.assertEqual(select([dict(r,diagnostic_test_authorized=False)],["fixture"]),[])
-        self.assertEqual(select([dict(r,status="test_only")],["fixture"]),[])
+        self.assertEqual(select([dict(r,status="test_only")],["fixture"]),[dict(r,status="test_only")])
+        self.assertEqual(select([dict(r,status="test_only",public_access=False)],["fixture"]),[])
     def test_failed_short_with_av(self):
         r=self.row()
         result=diagnose(r,lambda url:dict(success=False,video=True,audio=True,exit_code=0,error_details=["unclassified_line"]),
