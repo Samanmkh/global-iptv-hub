@@ -28,9 +28,10 @@ class BackupRankingTests(unittest.TestCase):
         reviews["c"]["url_hash"]="changed"
         self.assertEqual(reviewed_selection(rows,reviews)["backups"],["d","e"])
 
-    def test_reviewed_selection_rejects_mixed_feeds_and_unapproved(self):
+    def test_reviewed_selection_rejects_mixed_feeds_but_allows_test_only(self):
         from backup_ranking import reviewed_selection
         a=candidate("a","1",status="approved",stability=True,channel_id="Example.tv",feed_id="one")
         b=candidate("b","2",status="approved",stability=True,channel_id="Example.tv",feed_id="two")
         self.assertEqual(reviewed_selection([a,b],{})["state"],"mixed_feed_review_required")
-        self.assertIsNone(reviewed_selection([dict(a,status="test_only")],{})["main"])
+        self.assertEqual(reviewed_selection([dict(a,status="test_only")],{})["main"],"a")
+        self.assertIsNone(reviewed_selection([dict(a,status="blocked")],{})["main"])

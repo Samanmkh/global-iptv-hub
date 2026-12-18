@@ -17,18 +17,18 @@ def choose_hosts(candidates):
     return distinct
 
 def reviewed_selection(candidates, origin_reviews):
-    """Choose at most three approved healthy options with reviewed origin diversity.
+    """Choose up to three technically eligible healthy options with reviewed origin diversity.
     Origin labels are explicit human-reviewed evidence, never inferred from host names.
     The result is a review recommendation, not automatic failover or publication.
     """
-    eligible=[c for c in candidates if c.get("status")=="approved"
+    eligible=[c for c in candidates if c.get("status") in ("approved","test_only")
               and c.get("latest_success") is True
               and c.get("state")=="healthy_candidate"
               and c.get("stability") is True
               and c.get("tv_status") not in ("stalled","no_playback")
               and c.get("host_key") and c.get("channel_id")]
     if not eligible:
-        return dict(main=None,backups=[],state="no_approved_stable_candidate")
+        return dict(main=None,backups=[],state="no_technical_stable_candidate")
     identities={(c["channel_id"],c.get("feed_id") or "") for c in eligible}
     if len(identities)!=1:
         return dict(main=None,backups=[],state="mixed_feed_review_required")

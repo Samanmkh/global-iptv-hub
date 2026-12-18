@@ -63,31 +63,38 @@ def render(rows):
             lines.extend([f'#EXTINF:-1 tvg-id="{cid}" tvg-name="{name}"{logo} group-title="{clean(group)}",{name}',row["url"]])
     return "\n".join(lines)+"\n"
 
+def rank_rows(db,rows):
+    rankings={}
+    for row in rows:
+        current=db.execute("SELECT url_hash FROM streams WHERE id=?",(row["id"],)).fetchone()
+        if not current:
+            continue
+        checks=[dict(checked_at=t,success=bool(ok),result=json.loads(result)) for t,ok,result in db.execute("SELECT checked_at,success,result FROM checks WHERE stream_id=?",(row["id"],))]
+        rankings[row["id"]]=dict(rank(checks),url_hash=current[0])
+    return rankings
+
 def main():
-    approved_rows=json.loads((ROOT/"config/approved_streams.json").read_text())["streams"]
-    approved_keys={(r["id"],r["url"]) for r in approved_rows}
-    rows=list(approved_rows)
-    rows+=json.loads((ROOT/"config/pilot_streams.json").read_text())["streams"]
+    from live_review_registry import load_review_streams
+    rows=load_review_streams(ROOT)
     target=ROOT/"reports"
     inv=target/"channel_inventory.json"
     inventory={(r["channel_id"],r.get("feed_id") or ""):r for r in json.loads(inv.read_text()) if r.get("channel_id")} if inv.exists() else {}
     mappings={(r["channel_id"],r.get("feed_id") or ""):r for r in json.loads((ROOT/"config/metadata_mappings.json").read_text())["mappings"]}
     rows=[enrich_metadata(r,inventory,{},mappings) for r in rows]
-    rankings={}
     with sqlite3.connect(ROOT/"data/health.sqlite") as db:
-        for row in rows:
-            current=db.execute("SELECT url_hash FROM streams WHERE id=?",(row["id"],)).fetchone()
-            if not current:
-                continue
-            checks=[dict(checked_at=t,success=bool(ok),result=json.loads(result)) for t,ok,result in db.execute("SELECT checked_at,success,result FROM checks WHERE stream_id=?",(row["id"],))]
-            rankings[row["id"]]=dict(rank(checks),url_hash=current[0])
-    publication_rows=[r for r in rows if (r["id"],r["url"]) in approved_keys]
-    pools=alternatives(publication_rows,rankings)
+        rankings=rank_rows(db,rows)
+    review_pools=technical_alternatives(rows,rankings)
+    # The approval registry is consulted only at the final publication selection.
+    publication_rows=json.loads((ROOT/"config/approved_streams.json").read_text())["streams"]
+    publication_rows=[enrich_metadata(r,inventory,{},mappings) for r in publication_rows]
+    with sqlite3.connect(ROOT/"data/health.sqlite") as db:
+        final_rankings=rank_rows(db,publication_rows)
+    pools=alternatives(publication_rows,final_rankings)
     selected=[pool[0] for pool in pools.values()]
     target=ROOT/"reports"
     target.mkdir(exist_ok=True)
     # Never replace a usable playlist with an empty result.
-    report={"selected":len(selected),"logo_count":sum(public_metadata_url(r.get("logo_url")) for r in selected),"epg_count":sum(bool(r.get("epg_id") and public_metadata_url(r.get("epg_url"))) for r in selected),"backup_count":sum(len(p)-1 for p in pools.values()),"channels_with_backups":sum(len(p)>1 for p in pools.values()),"selection":selection_report(pools,rankings),"status":"ready_for_review" if selected else "no_eligible_streams","published":False}
+    report={"selected":len(selected),"logo_count":sum(public_metadata_url(r.get("logo_url")) for r in selected),"epg_count":sum(bool(r.get("epg_id") and public_metadata_url(r.get("epg_url"))) for r in selected),"backup_count":sum(len(p)-1 for p in pools.values()),"channels_with_backups":sum(len(p)>1 for p in pools.values()),"selection":selection_report(pools,final_rankings),"status":"ready_for_review" if selected else "no_eligible_streams","published":False}
     # Compare the stricter selection against the current release path without changing it.
     from backup_ranking import reviewed_selection
     from urllib.parse import urlsplit
@@ -98,7 +105,7 @@ def main():
     origin_path=ROOT/"config/origin_reviews.json"
     origins=json.loads(origin_path.read_text()).get("reviews",{}) if origin_path.exists() else {}
     strict=[]
-    for key,pool in pools.items():
+    for key,pool in review_pools.items():
         candidates=[]
         for row in pool:
             q=by_feed.get(key,{}).get(row["id"],{})
@@ -111,7 +118,6 @@ def main():
         strict.append(dict(channel_id=key[0],feed_id=key[1],**reviewed_selection(candidates,origins)))
     report["reviewed_selection_preview"]=strict
     report["reviewed_selection_active"]=False
-    review_pools=technical_alternatives(rows,rankings)
     report["technical_preview"]=selection_report(review_pools,rankings)
     report["technical_preview_only"]=True
     report["approved_stream_count"]=sum(r.get("status")=="approved" for r in publication_rows)

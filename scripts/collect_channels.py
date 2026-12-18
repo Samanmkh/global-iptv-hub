@@ -199,9 +199,8 @@ def main():
     summary["logo_channel_fallback_matches"]=sum(bool(not logos.get((r["channel_id"],r.get("feed_id") or "")) and logos.get((r["channel_id"],""))) for r in resolved)
     if args.probe_discovery:
         rules=json.loads((ROOT/"config/probe_rules.json").read_text())["rules"]
-        existing=[]
-        for file in ("approved_streams.json","pilot_streams.json"):
-            existing+=json.loads((ROOT/"config"/file).read_text())["streams"]
+        from live_review_registry import load_review_streams
+        existing=load_review_streams(ROOT)
         # Finalize priority after all source metadata has been merged.
         for _,meta in probe_records:
             meta["priority"]=inventory[meta["inventory_key"]]["priority"]

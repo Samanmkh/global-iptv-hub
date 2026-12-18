@@ -47,7 +47,7 @@ def inspect(body, kind):
 
 def check(source):
     start = time.monotonic()
-    out = {k: source.get(k) for k in ("id", "kind", "priority", "enabled", "rights_status", "related_to", "documentation")}
+    out = {k: source.get(k) for k in ("id", "kind", "priority", "enabled", "related_to", "documentation")}
     out.update(status="error", http_status=None, format=None, entries=None)
     try:
         url = source["url"]

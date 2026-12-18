@@ -29,9 +29,8 @@ def build_queue(records, candidates):
 
 def main():
     records=json.loads((ROOT/"reports/channel_inventory.json").read_text())
-    candidates=[]
-    for name in ("approved_streams.json","pilot_streams.json"):
-        candidates+=json.loads((ROOT/"config"/name).read_text())["streams"]
+    from live_review_registry import load_review_streams
+    candidates=load_review_streams(ROOT)
     queue=build_queue(records,candidates)
     (ROOT/"reports/probe_queue.json").write_text(json.dumps(queue,ensure_ascii=False,indent=2)+"\n")
     print(json.dumps({"queue_entries":len(queue),"matched":sum(r["matched"] for r in queue),"ambiguous":sum(r["ambiguous"] for r in queue)}))

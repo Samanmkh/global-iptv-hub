@@ -43,9 +43,8 @@ def diagnose(row, short_probe=probe, sustained_probe=decode_check):
             "status":"diagnostic_only","device_verified":False}
 
 def main():
-    candidates=[]
-    for name in ("approved_streams.json","pilot_streams.json"):
-        candidates.extend(json.loads((ROOT/"config"/name).read_text())["streams"])
+    from live_review_registry import load_review_streams
+    candidates=load_review_streams(ROOT)
     requested=json.loads((ROOT/"config/target_diagnostic_ids.json").read_text())["ids"]
     rows=select(candidates,requested)
     with ThreadPoolExecutor(max_workers=2) as pool:

@@ -169,8 +169,8 @@ def main():
             if not result["success"]:
                 raise SystemExit("Synthetic playback test failed")
         return
-    rows=json.loads((ROOT/"config/approved_streams.json").read_text())["streams"]
-    rows += json.loads((ROOT/"config/pilot_streams.json").read_text())["streams"]
+    from live_review_registry import load_review_streams
+    rows=load_review_streams(ROOT)
     runtime=ROOT/"reports/runtime_probe_candidates.json"
     if runtime.exists():
         rows+=json.loads(runtime.read_text())["streams"]
@@ -260,7 +260,7 @@ def main():
                 feed["probe_error"] = result.get("error")
         report["football_monitor_intake"] = intake
     # Preview only: group exact channel IDs, keep separate host candidates and no raw URLs.
-    from backup_ranking import choose_hosts
+    from backup_ranking import choose_hosts, reviewed_selection
     observations=json.loads((ROOT/"data/tv_observations.json").read_text())["observations"]
     tv={h:o["status"] for o in observations if o.get("identity_exact") for h in o.get("stream_hashes",[])}
     from collections import defaultdict
@@ -290,8 +290,13 @@ def main():
         tv_status=tv.get(h) if tv_fresh or tv.get(h) in ("stalled","no_playback") else None
         q=quality_preview(candidate,stability,tv_status,startup_ms=candidate.get("startup_ms"),measured_fps=candidate.get("measured_fps"))
         host=urlsplit(row["url"]).hostname or ""
-        quality_groups[(row["channel_id"],row.get("feed_id") or "")].append(dict(candidate,score=q["score"],quality=q,stability=stability,tv_status=tv_status,host_key=hashlib.sha256(host.encode()).hexdigest()[:16] if host else ""))
+        quality_groups[(row["channel_id"],row.get("feed_id") or "")].append(dict(candidate,score=q["score"],quality=q,stability=stability,tv_status=tv_status,host_key=hashlib.sha256(host.encode()).hexdigest()[:16] if host else "",url_hash=h,status=row["status"],feed_id=row.get("feed_id") or ""))
     report["quality_preview"]=[dict(channel_id=cid,feed_id=feed,options=choose_hosts(pool)[:3],candidate_scores=[dict(id=x["id"],**x["quality"]) for x in pool],independent_origins_verified=False) for (cid,feed),pool in sorted(quality_groups.items())]
+    origin_path=ROOT/"config/origin_reviews.json"
+    origins=json.loads(origin_path.read_text()).get("reviews",{}) if origin_path.exists() else {}
+    report["technical_origin_preview"]=[dict(channel_id=cid,feed_id=feed,**reviewed_selection(pool,origins))
+        for (cid,feed),pool in sorted(quality_groups.items())]
+
     backup_preview={}
     for cid,candidates in by_id.items():
         distinct=choose_hosts(candidates)
