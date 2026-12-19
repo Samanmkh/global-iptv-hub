@@ -1,80 +1,80 @@
 {
   "eligible": 14448,
-  "tested_this_run": 200,
-  "successful_this_run": 124,
-  "new_this_run": 120,
-  "retries_this_run": 80,
-  "unseen_remaining": 4112,
-  "historical_tested": 10469,
-  "historical_ever_successful": 6344,
+  "tested_this_run": 100,
+  "successful_this_run": 54,
+  "new_this_run": 60,
+  "retries_this_run": 40,
+  "unseen_remaining": 4052,
+  "historical_tested": 10529,
+  "historical_ever_successful": 6378,
   "queue_by_priority": {
     "P0": {
       "eligible": 312,
       "unseen": 0,
-      "due": 15,
-      "deferred": 297,
-      "selected": 14,
-      "host_blocked": 1
+      "due": 1,
+      "deferred": 311,
+      "selected": 1,
+      "host_blocked": 0
     },
     "P1": {
-      "eligible": 528,
+      "eligible": 529,
       "unseen": 0,
-      "due": 294,
-      "deferred": 234,
-      "selected": 32,
+      "due": 275,
+      "deferred": 254,
+      "selected": 13,
       "host_blocked": 0
     },
     "P2": {
-      "eligible": 3566,
-      "unseen": 841,
-      "due": 2346,
-      "deferred": 379,
-      "selected": 28,
+      "eligible": 3558,
+      "unseen": 837,
+      "due": 2315,
+      "deferred": 406,
+      "selected": 25,
       "host_blocked": 837
     },
     "P3": {
-      "eligible": 10042,
-      "unseen": 3391,
-      "due": 5055,
-      "deferred": 1596,
-      "selected": 126,
-      "host_blocked": 865
+      "eligible": 10049,
+      "unseen": 3275,
+      "due": 5052,
+      "deferred": 1722,
+      "selected": 61,
+      "host_blocked": 858
     }
   },
   "source_candidate_priorities": {
     "P0": 312,
-    "P1": 522,
-    "P2": 3566,
-    "P3": 10042
+    "P1": 523,
+    "P2": 3558,
+    "P3": 10049
   },
-  "successful_rechecks": 40,
+  "successful_rechecks": 20,
   "by_priority": {
     "P0": {
-      "tested": 14,
-      "passed": 14
+      "tested": 1,
+      "passed": 1
     },
     "P1": {
-      "tested": 32,
-      "passed": 7
+      "tested": 13,
+      "passed": 0
     },
     "P2": {
-      "tested": 28,
-      "passed": 17
+      "tested": 25,
+      "passed": 18
     },
     "P3": {
-      "tested": 126,
-      "passed": 86
+      "tested": 61,
+      "passed": 35
     }
   },
   "failures": {
-    "metadata_failed": 52,
-    "decode_failed": 3,
-    "timeout": 14,
-    "missing_av_stream": 7
+    "metadata_failed": 26,
+    "missing_av_stream": 11,
+    "timeout": 8,
+    "decode_failed": 1
   },
   "probe_lg_comparison": {
-    "decoded_av_with_h264_buffering_warning": 9,
-    "lg_played_at_previous_test": 4,
+    "decoded_av_with_h264_buffering_warning": 0,
+    "lg_played_at_previous_test": 0,
     "lg_played_but_strict_failed": 0,
     "lg_no_playback_at_previous_test": 0
   },
@@ -85,21 +85,20 @@
   "playlist_selected": 0,
   "live_review_stages": {
     "technical_test_only_candidates": 14448,
-    "technical_test_only_this_run": 200,
-    "technical_test_only_passed": 124,
-    "technical_review_count": 6308,
+    "technical_test_only_this_run": 100,
+    "technical_test_only_passed": 54,
+    "technical_review_count": 6342,
     "publication_withheld": false,
-    "automatic_selected": 6308,
+    "automatic_selected": 6342,
     "manual_selected": 97
   },
   "iran_stability": {
     "iran_duration": 300,
     "iran_tested": 4,
-    "iran_passed": 3,
+    "iran_passed": 4,
     "iran_paired_targets_tested": 0,
     "diagnostics": {
-      "both_passed": 3,
-      "both_failed": 1
+      "unpaced_only_realtime_rate": 4
     }
   },
   "core_identity_coverage": {
@@ -394,11 +393,11 @@
     "BZ - Religious": 1,
     "CA - 3ABN Group": 1,
     "CA - Cooking": 1,
-    "CA - Culture": 9,
-    "CA - Documentary": 2,
-    "CA - Education": 1,
+    "CA - Culture": 10,
+    "CA - Documentary": 4,
+    "CA - Education": 2,
     "CA - Entertainment": 6,
-    "CA - General": 11,
+    "CA - General": 18,
     "CA - Independent Group": 1,
     "CA - Kids": 3,
     "CA - Lifestyle": 2,
@@ -408,9 +407,9 @@
     "CA - PTC Group": 1,
     "CA - Religious": 11,
     "CA - Series": 2,
-    "CA - Sports": 4,
+    "CA - Sports": 5,
     "CA - TSN Group": 1,
-    "CA - Unclassified": 26,
+    "CA - Unclassified": 15,
     "CA - Weather": 1,
     "CD - Documentary": 1,
     "CD - Entertainment": 1,
@@ -652,22 +651,22 @@
     "EN - Comedy": 80,
     "EN - Cooking": 33,
     "EN - Culture": 43,
-    "EN - Documentary": 89,
+    "EN - Documentary": 90,
     "EN - Education": 70,
     "EN - Entertainment": 234,
     "EN - Football": 5,
-    "EN - General": 308,
+    "EN - General": 311,
     "EN - Kids": 145,
     "EN - Lifestyle": 58,
     "EN - Movies": 179,
-    "EN - Music": 185,
+    "EN - Music": 179,
     "EN - News": 203,
     "EN - Religious": 211,
     "EN - Science": 6,
     "EN - Series": 213,
-    "EN - Sports": 161,
+    "EN - Sports": 162,
     "EN - Travel": 32,
-    "EN - Unclassified": 386,
+    "EN - Unclassified": 380,
     "EN - Weather": 10,
     "ER - General": 1,
     "ES - 3Cat Group": 8,
@@ -1932,7 +1931,7 @@
     "VN - VTVcab Group": 4,
     "VN - Vinh Long TV Group": 5,
     "WORLD - Football": 6,
-    "WORLD - Sports": 462,
+    "WORLD - Sports": 463,
     "WORLD - Sports - A21 Network": 1,
     "WORLD - Sports - Antena Group": 1,
     "WORLD - Sports - Antena TV Group": 1,
@@ -2001,9 +2000,9 @@
     "ZW - Religious": 1
   },
   "backup_preview_summary": {
-    "identities_tested": 5951,
-    "with_primary": 1445,
-    "with_two_backup_hosts": 17,
+    "identities_tested": 5974,
+    "with_primary": 1437,
+    "with_two_backup_hosts": 16,
     "core": {
       "IRIBMostanad.ir": {
         "tested_variants": 2,
@@ -2145,20 +2144,20 @@
     "note": "Host diversity is not proof of independent origin or identical feed; preview only."
   },
   "quality_preview_summary": {
-    "feeds": 5951,
-    "with_options": 1452,
-    "with_three_distinct_host_options": 18,
+    "feeds": 5974,
+    "with_options": 1444,
+    "with_three_distinct_host_options": 17,
     "independent_origins_verified": false,
     "publication_approved": false
   },
   "media_recency_summary": {
-    "checked_at": "2026-12-19T01:04:07.993374+00:00",
+    "checked_at": "2026-12-19T02:15:15.565098+00:00",
     "feeds": 0,
     "recent_candidates": 0,
     "reserved_selected": 0,
     "playback_verified": false
   },
-  "trigger": "schedule",
-  "run_id": "50420351922",
-  "checked_at": "2026-12-19T00:46:15.285735+00:00"
+  "trigger": "workflow_dispatch",
+  "run_id": "50428152609",
+  "checked_at": "2026-12-19T01:54:47.186200+00:00"
 }
