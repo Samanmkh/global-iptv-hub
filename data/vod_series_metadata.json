@@ -419,16 +419,36 @@
       },
       "status": "unconfirmed",
       "checked_at": "2026-12-19T01:09:13.086609+00:00"
+    },
+    "ia:apptvnc-Black_At_App_Season_6_Episode_1": {
+      "query": {
+        "show": "black at app",
+        "year": 2026,
+        "season": 6,
+        "episode": 1
+      },
+      "status": "unconfirmed",
+      "checked_at": "2026-12-19T12:45:30.685700+00:00"
+    },
+    "ia:apptvnc-Religion_In_Life_Season_24_Episode_3_Fall_Festivals_Folk_Tales_and_Extrater-OBg_nqjpR8Q": {
+      "query": {
+        "show": "religion in life",
+        "year": 2026,
+        "season": 24,
+        "episode": 3
+      },
+      "status": "unconfirmed",
+      "checked_at": "2026-12-19T12:45:30.685700+00:00"
     }
   },
   "last_report": {
-    "eligible": 42,
+    "eligible": 44,
     "cooldown": 42,
-    "due": 0,
-    "attempted": 0,
+    "due": 2,
+    "attempted": 2,
     "remaining_due": 0,
     "matched": 0,
-    "unconfirmed": 42,
+    "unconfirmed": 44,
     "errors": 0
   }
 }
