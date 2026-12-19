@@ -1,6 +1,6 @@
 # Football on TV
 
-Fixture snapshot 2026-12-19 10:00 Istanbul
+Fixture snapshot 2026-12-19 11:15 Istanbul
 
 Click a listing for evidence. Times follow the fixture feed. Leads and provider listings are provisional. Folder labels identify candidates only. Access, commentary and actual match playback are unverified. A dash means no reviewed mapping.
 
@@ -10,10 +10,6 @@ Timezone Football status: stale. Fresh ESPN broadcast leads: 0. Unspecified mean
 
 | Istanbul | Competition | Fixture | Territory and broadcaster | Playlist candidates |
 |---|---|---|---|---|
-| 18 Dec 20:30 | Serie A | Frosinone Calcio – SS Lazio | — | — |
-| 18 Dec 22:00 | Eredivisie | Telstar 1963 – Willem II Tilburg | — | — |
-| 18 Dec 22:30 | Bundesliga | FC Bayern München – SV Werder Bremen | — | — |
-| 18 Dec 22:45 | Serie A | US Lecce – FC Internazionale Milano | — | — |
 | 19 Dec 13:30 | Super Lig | Konyaspor – Eyupspor | — | — |
 | 19 Dec 15:00 | Iran Persian Gulf Pro League | Sanat Naft – Zob Ahan | — | — |
 | 19 Dec 15:30 | Premier League | Brentford FC – Newcastle United FC | — | — |
@@ -78,3 +74,7 @@ Timezone Football status: stale. Fresh ESPN broadcast leads: 0. Unspecified mean
 
 | Istanbul | Competition | Fixture | Territory and broadcaster | Playlist candidates |
 |---|---|---|---|---|
+| 18 Dec 20:30 | Serie A | Frosinone Calcio – SS Lazio | — | — |
+| 18 Dec 22:00 | Eredivisie | Telstar 1963 – Willem II Tilburg | — | — |
+| 18 Dec 22:30 | Bundesliga | FC Bayern München – SV Werder Bremen | — | — |
+| 18 Dec 22:45 | Serie A | US Lecce – FC Internazionale Milano | — | — |
