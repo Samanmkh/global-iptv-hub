@@ -1,104 +1,105 @@
 {
-  "eligible": 14423,
-  "tested_this_run": 100,
-  "successful_this_run": 58,
-  "new_this_run": 60,
-  "retries_this_run": 40,
-  "unseen_remaining": 4209,
-  "historical_tested": 10349,
-  "historical_ever_successful": 6259,
+  "eligible": 14448,
+  "tested_this_run": 200,
+  "successful_this_run": 124,
+  "new_this_run": 120,
+  "retries_this_run": 80,
+  "unseen_remaining": 4112,
+  "historical_tested": 10469,
+  "historical_ever_successful": 6344,
   "queue_by_priority": {
     "P0": {
       "eligible": 312,
       "unseen": 0,
-      "due": 25,
-      "deferred": 287,
-      "selected": 24,
+      "due": 15,
+      "deferred": 297,
+      "selected": 14,
       "host_blocked": 1
     },
     "P1": {
       "eligible": 528,
       "unseen": 0,
-      "due": 271,
-      "deferred": 257,
-      "selected": 2,
+      "due": 294,
+      "deferred": 234,
+      "selected": 32,
       "host_blocked": 0
     },
     "P2": {
-      "eligible": 3562,
-      "unseen": 837,
-      "due": 2354,
-      "deferred": 371,
-      "selected": 14,
+      "eligible": 3566,
+      "unseen": 841,
+      "due": 2346,
+      "deferred": 379,
+      "selected": 28,
       "host_blocked": 837
     },
     "P3": {
-      "eligible": 10021,
-      "unseen": 3432,
-      "due": 5007,
-      "deferred": 1582,
-      "selected": 60,
-      "host_blocked": 835
+      "eligible": 10042,
+      "unseen": 3391,
+      "due": 5055,
+      "deferred": 1596,
+      "selected": 126,
+      "host_blocked": 865
     }
   },
   "source_candidate_priorities": {
     "P0": 312,
     "P1": 522,
-    "P2": 3562,
-    "P3": 10021
+    "P2": 3566,
+    "P3": 10042
   },
-  "successful_rechecks": 20,
+  "successful_rechecks": 40,
   "by_priority": {
     "P0": {
-      "tested": 24,
-      "passed": 19
+      "tested": 14,
+      "passed": 14
     },
     "P1": {
-      "tested": 2,
-      "passed": 0
+      "tested": 32,
+      "passed": 7
     },
     "P2": {
-      "tested": 14,
-      "passed": 9
+      "tested": 28,
+      "passed": 17
     },
     "P3": {
-      "tested": 60,
-      "passed": 30
+      "tested": 126,
+      "passed": 86
     }
   },
   "failures": {
-    "metadata_failed": 22,
-    "timeout": 15,
-    "missing_av_stream": 3,
-    "decode_failed": 2
+    "metadata_failed": 52,
+    "decode_failed": 3,
+    "timeout": 14,
+    "missing_av_stream": 7
   },
   "probe_lg_comparison": {
-    "decoded_av_with_h264_buffering_warning": 7,
-    "lg_played_at_previous_test": 3,
+    "decoded_av_with_h264_buffering_warning": 9,
+    "lg_played_at_previous_test": 4,
     "lg_played_but_strict_failed": 0,
     "lg_no_playback_at_previous_test": 0
   },
   "source_documents": 27,
   "source_errors": 1,
-  "unique_url_hashes": 22172,
+  "unique_url_hashes": 22195,
   "published": false,
   "playlist_selected": 0,
   "live_review_stages": {
-    "technical_test_only_candidates": 14423,
-    "technical_test_only_this_run": 100,
-    "technical_test_only_passed": 58,
-    "technical_review_count": 6221,
+    "technical_test_only_candidates": 14448,
+    "technical_test_only_this_run": 200,
+    "technical_test_only_passed": 124,
+    "technical_review_count": 6308,
     "publication_withheld": false,
-    "automatic_selected": 6221,
+    "automatic_selected": 6308,
     "manual_selected": 97
   },
   "iran_stability": {
     "iran_duration": 300,
     "iran_tested": 4,
-    "iran_passed": 4,
+    "iran_passed": 3,
     "iran_paired_targets_tested": 0,
     "diagnostics": {
-      "unpaced_only_realtime_rate": 4
+      "both_passed": 3,
+      "both_failed": 1
     }
   },
   "core_identity_coverage": {
@@ -601,17 +602,17 @@
     "DO - Canal del Sol Group": 1,
     "DO - Culture": 1,
     "DO - Documentary": 1,
-    "DO - Entertainment": 19,
-    "DO - General": 154,
+    "DO - Entertainment": 20,
+    "DO - General": 160,
     "DO - Kids": 3,
     "DO - Lifestyle": 1,
     "DO - Movies": 2,
-    "DO - Music": 8,
+    "DO - Music": 9,
     "DO - News": 13,
     "DO - Ready TV Group": 1,
     "DO - Religious": 10,
     "DO - Sports": 3,
-    "DO - Travel": 2,
+    "DO - Travel": 3,
     "DO - Unclassified": 5,
     "DZ - General": 2,
     "DZ - Kids": 1,
@@ -651,17 +652,17 @@
     "EN - Comedy": 80,
     "EN - Cooking": 33,
     "EN - Culture": 43,
-    "EN - Documentary": 88,
+    "EN - Documentary": 89,
     "EN - Education": 70,
     "EN - Entertainment": 234,
     "EN - Football": 5,
     "EN - General": 308,
-    "EN - Kids": 144,
+    "EN - Kids": 145,
     "EN - Lifestyle": 58,
     "EN - Movies": 179,
     "EN - Music": 185,
     "EN - News": 203,
-    "EN - Religious": 209,
+    "EN - Religious": 211,
     "EN - Science": 6,
     "EN - Series": 213,
     "EN - Sports": 161,
@@ -932,10 +933,10 @@
     "IN - GoodNews Group": 4,
     "IN - India TV Group": 2,
     "IN - India Today Group Group": 3,
-    "IN - JioStar Group": 6,
+    "IN - JioStar Group": 7,
     "IN - Jishu Television's Broadcasting Services Group": 1,
     "IN - Kalaignar TV Group": 6,
-    "IN - Kids": 6,
+    "IN - Kids": 7,
     "IN - Lifestyle": 8,
     "IN - MSO \u2013 Thamizhaga Cable TV Communication Limited (TCCL) Group Group": 1,
     "IN - Malayala Manorama Television Group": 2,
@@ -1788,7 +1789,7 @@
     "UK - Music": 13,
     "UK - News": 15,
     "UK - Nickelodeon Group": 2,
-    "UK - Religious": 17,
+    "UK - Religious": 19,
     "UK - Science": 1,
     "UK - Series": 7,
     "UK - Sky Sports Group": 4,
@@ -1824,7 +1825,7 @@
     "US - Culture": 24,
     "US - Discovery Group": 10,
     "US - Disney Channels Group": 1,
-    "US - Documentary": 59,
+    "US - Documentary": 60,
     "US - ESPN Group": 10,
     "US - EWTN Group": 1,
     "US - Education": 48,
@@ -1852,7 +1853,7 @@
     "US - Movies": 176,
     "US - Music": 68,
     "US - NBC Group": 5,
-    "US - National Geographic Group": 2,
+    "US - National Geographic Group": 3,
     "US - National Iranian Congress Group": 1,
     "US - News": 104,
     "US - News12 Group": 5,
@@ -2000,8 +2001,8 @@
     "ZW - Religious": 1
   },
   "backup_preview_summary": {
-    "identities_tested": 5888,
-    "with_primary": 1407,
+    "identities_tested": 5951,
+    "with_primary": 1445,
     "with_two_backup_hosts": 17,
     "core": {
       "IRIBMostanad.ir": {
@@ -2144,20 +2145,20 @@
     "note": "Host diversity is not proof of independent origin or identical feed; preview only."
   },
   "quality_preview_summary": {
-    "feeds": 5888,
-    "with_options": 1412,
-    "with_three_distinct_host_options": 17,
+    "feeds": 5951,
+    "with_options": 1452,
+    "with_three_distinct_host_options": 18,
     "independent_origins_verified": false,
     "publication_approved": false
   },
   "media_recency_summary": {
-    "checked_at": "2026-12-18T23:39:44.685819+00:00",
+    "checked_at": "2026-12-19T01:04:07.993374+00:00",
     "feeds": 0,
     "recent_candidates": 0,
     "reserved_selected": 0,
     "playback_verified": false
   },
-  "trigger": "workflow_dispatch",
-  "run_id": "50409046357",
-  "checked_at": "2026-12-18T23:18:56.336415+00:00"
+  "trigger": "schedule",
+  "run_id": "50420351922",
+  "checked_at": "2026-12-19T00:46:15.285735+00:00"
 }
