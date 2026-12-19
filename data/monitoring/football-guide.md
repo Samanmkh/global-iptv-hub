@@ -1,6 +1,6 @@
 # Football on TV
 
-Fixture snapshot 2026-12-19 21:42 Istanbul
+Fixture snapshot 2026-12-19 22:42 Istanbul
 
 Click a listing for evidence. Times follow the fixture feed. Leads and provider listings are provisional. Folder labels identify candidates only. Access, commentary and actual match playback are unverified. A dash means no reviewed mapping.
 
@@ -10,22 +10,6 @@ Timezone Football status: stale. Fresh ESPN broadcast leads: 0. Unspecified mean
 
 | Istanbul | Competition | Fixture | Territory and broadcaster | Playlist candidates |
 |---|---|---|---|---|
-| 19 Dec 15:30 | Premier League | Brentford FC – Newcastle United FC | — | — |
-| 19 Dec 16:00 | La Liga | Sevilla FC – Real Racing Club de Santander | — | — |
-| 19 Dec 17:00 | Serie A | US Sassuolo Calcio – Parma Calcio 1913 | — | — |
-| 19 Dec 17:30 | Bundesliga | SV 07 Elversberg – Hamburger SV | — | — |
-| 19 Dec 17:30 | Bundesliga | Bayer 04 Leverkusen – Eintracht Frankfurt | — | — |
-| 19 Dec 17:30 | Bundesliga | 1. FSV Mainz 05 – 1. FC Köln | — | — |
-| 19 Dec 17:30 | Bundesliga | FC Augsburg – SC Paderborn 07 | — | — |
-| 19 Dec 18:00 | Premier League | Leeds United FC – Fulham FC | — | — |
-| 19 Dec 18:00 | Premier League | Manchester City FC – Hull City AFC | — | — |
-| 19 Dec 18:00 | Premier League | AFC Bournemouth – Coventry City FC | — | — |
-| 19 Dec 18:15 | La Liga | Valencia CF – RCD Espanyol de Barcelona | — | — |
-| 19 Dec 18:30 | Eredivisie | SBV Excelsior – AZ | — | — |
-| 19 Dec 20:00 | Serie A | AC Milan – Como 1907 | — | — |
-| 19 Dec 20:30 | Premier League | Liverpool FC – Tottenham Hotspur FC | — | — |
-| 19 Dec 20:30 | La Liga | CA Osasuna – Villarreal CF | — | — |
-| 19 Dec 20:30 | Bundesliga | RB Leipzig – Borussia Dortmund | — | — |
 | 19 Dec 20:45 | Eredivisie | Fortuna Sittard – Sparta Rotterdam | — | — |
 | 19 Dec 21:00 | Primeira Liga | FC Alverca – Gil Vicente FC | — | — |
 | 19 Dec 22:45 | Serie A | AS Roma – Juventus FC | — | — |
@@ -75,5 +59,21 @@ Timezone Football status: stale. Fresh ESPN broadcast leads: 0. Unspecified mean
 | 18 Dec 22:30 | Bundesliga | FC Bayern München – SV Werder Bremen | — | — |
 | 18 Dec 22:45 | Serie A | US Lecce – FC Internazionale Milano | — | — |
 | 19 Dec 13:30 | Super Lig | Konyaspor – Eyupspor | — | — |
+| 19 Dec 15:30 | Premier League | Brentford FC – Newcastle United FC | — | — |
+| 19 Dec 16:00 | La Liga | Sevilla FC – Real Racing Club de Santander | — | — |
 | 19 Dec 16:00 | Super Lig | Istanbul Basaksehir – Erzurum BB | — | — |
+| 19 Dec 17:00 | Serie A | US Sassuolo Calcio – Parma Calcio 1913 | — | — |
+| 19 Dec 17:30 | Bundesliga | SV 07 Elversberg – Hamburger SV | — | — |
+| 19 Dec 17:30 | Bundesliga | Bayer 04 Leverkusen – Eintracht Frankfurt | — | — |
+| 19 Dec 17:30 | Bundesliga | 1. FSV Mainz 05 – 1. FC Köln | — | — |
+| 19 Dec 17:30 | Bundesliga | FC Augsburg – SC Paderborn 07 | — | — |
+| 19 Dec 18:00 | Premier League | Leeds United FC – Fulham FC | — | — |
+| 19 Dec 18:00 | Premier League | Manchester City FC – Hull City AFC | — | — |
+| 19 Dec 18:00 | Premier League | AFC Bournemouth – Coventry City FC | — | — |
+| 19 Dec 18:15 | La Liga | Valencia CF – RCD Espanyol de Barcelona | — | — |
+| 19 Dec 18:30 | Eredivisie | SBV Excelsior – AZ | — | — |
 | 19 Dec 19:00 | Super Lig | Galatasaray – Alanyaspor | — | — |
+| 19 Dec 20:00 | Serie A | AC Milan – Como 1907 | — | — |
+| 19 Dec 20:30 | Premier League | Liverpool FC – Tottenham Hotspur FC | — | — |
+| 19 Dec 20:30 | La Liga | CA Osasuna – Villarreal CF | — | — |
+| 19 Dec 20:30 | Bundesliga | RB Leipzig – Borussia Dortmund | — | — |
