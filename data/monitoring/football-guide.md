@@ -1,6 +1,6 @@
 # Football on TV
 
-Fixture snapshot 2026-12-19 15:21 Istanbul
+Fixture snapshot 2026-12-19 16:42 Istanbul
 
 Click a listing for evidence. Times follow the fixture feed. Leads and provider listings are provisional. Folder labels identify candidates only. Access, commentary and actual match playback are unverified. A dash means no reviewed mapping.
 
@@ -10,9 +10,7 @@ Timezone Football status: stale. Fresh ESPN broadcast leads: 0. Unspecified mean
 
 | Istanbul | Competition | Fixture | Territory and broadcaster | Playlist candidates |
 |---|---|---|---|---|
-| 19 Dec 13:30 | Super Lig | Konyaspor – Eyupspor | — | — |
 | 19 Dec 15:30 | Premier League | Brentford FC – Newcastle United FC | — | — |
-| 19 Dec 15:45 | Iran Persian Gulf Pro League | Gol Gohar Sirjan – Persepolis | — | — |
 | 19 Dec 16:00 | La Liga | Sevilla FC – Real Racing Club de Santander | — | — |
 | 19 Dec 16:00 | Super Lig | Istanbul Basaksehir – Erzurum BB | — | — |
 | 19 Dec 17:00 | Serie A | US Sassuolo Calcio – Parma Calcio 1913 | — | — |
@@ -78,3 +76,4 @@ Timezone Football status: stale. Fresh ESPN broadcast leads: 0. Unspecified mean
 | 18 Dec 22:00 | Eredivisie | Telstar 1963 – Willem II Tilburg | — | — |
 | 18 Dec 22:30 | Bundesliga | FC Bayern München – SV Werder Bremen | — | — |
 | 18 Dec 22:45 | Serie A | US Lecce – FC Internazionale Milano | — | — |
+| 19 Dec 13:30 | Super Lig | Konyaspor – Eyupspor | — | — |
