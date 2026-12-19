@@ -399,16 +399,36 @@
       },
       "status": "unconfirmed",
       "checked_at": "2026-12-18T22:25:56.543944+00:00"
+    },
+    "ia:LADMB105": {
+      "query": {
+        "show": "las aventuras del mario bros",
+        "year": 2026,
+        "season": 1,
+        "episode": 5
+      },
+      "status": "unconfirmed",
+      "checked_at": "2026-12-19T01:09:13.086609+00:00"
+    },
+    "ia:LADMB2-106": {
+      "query": {
+        "show": "las aventuras del mario bros 2",
+        "year": 2026,
+        "season": 1,
+        "episode": 6
+      },
+      "status": "unconfirmed",
+      "checked_at": "2026-12-19T01:09:13.086609+00:00"
     }
   },
   "last_report": {
-    "eligible": 40,
-    "cooldown": 37,
-    "due": 3,
-    "attempted": 3,
+    "eligible": 42,
+    "cooldown": 40,
+    "due": 2,
+    "attempted": 2,
     "remaining_due": 0,
     "matched": 0,
-    "unconfirmed": 40,
+    "unconfirmed": 42,
     "errors": 0
   }
 }
