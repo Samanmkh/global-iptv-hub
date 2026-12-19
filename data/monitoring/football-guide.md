@@ -1,6 +1,6 @@
 # Football on TV
 
-Fixture snapshot 2026-12-19 22:42 Istanbul
+Fixture snapshot 2026-12-19 23:42 Istanbul
 
 Click a listing for evidence. Times follow the fixture feed. Leads and provider listings are provisional. Folder labels identify candidates only. Access, commentary and actual match playback are unverified. A dash means no reviewed mapping.
 
@@ -10,8 +10,6 @@ Timezone Football status: stale. Fresh ESPN broadcast leads: 0. Unspecified mean
 
 | Istanbul | Competition | Fixture | Territory and broadcaster | Playlist candidates |
 |---|---|---|---|---|
-| 19 Dec 20:45 | Eredivisie | Fortuna Sittard – Sparta Rotterdam | — | — |
-| 19 Dec 21:00 | Primeira Liga | FC Alverca – Gil Vicente FC | — | — |
 | 19 Dec 22:45 | Serie A | AS Roma – Juventus FC | — | — |
 | 19 Dec 23:00 | Eredivisie | FC Utrecht – SC Heerenveen | — | — |
 | 19 Dec 23:00 | La Liga | FC Barcelona – Real Sociedad de Fútbol | — | — |
@@ -77,3 +75,5 @@ Timezone Football status: stale. Fresh ESPN broadcast leads: 0. Unspecified mean
 | 19 Dec 20:30 | Premier League | Liverpool FC – Tottenham Hotspur FC | — | — |
 | 19 Dec 20:30 | La Liga | CA Osasuna – Villarreal CF | — | — |
 | 19 Dec 20:30 | Bundesliga | RB Leipzig – Borussia Dortmund | — | — |
+| 19 Dec 20:45 | Eredivisie | Fortuna Sittard – Sparta Rotterdam | — | — |
+| 19 Dec 21:00 | Primeira Liga | FC Alverca – Gil Vicente FC | — | — |
