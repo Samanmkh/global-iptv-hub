@@ -1,44 +1,44 @@
 {
   "eligible": 14445,
   "tested_this_run": 100,
-  "successful_this_run": 50,
+  "successful_this_run": 53,
   "new_this_run": 60,
   "retries_this_run": 40,
-  "unseen_remaining": 3455,
-  "historical_tested": 11128,
-  "historical_ever_successful": 6728,
+  "unseen_remaining": 3395,
+  "historical_tested": 11188,
+  "historical_ever_successful": 6763,
   "queue_by_priority": {
     "P0": {
       "eligible": 312,
       "unseen": 0,
-      "due": 31,
-      "deferred": 281,
-      "selected": 17,
-      "host_blocked": 14
+      "due": 28,
+      "deferred": 284,
+      "selected": 18,
+      "host_blocked": 10
     },
     "P1": {
       "eligible": 528,
       "unseen": 0,
-      "due": 269,
-      "deferred": 259,
-      "selected": 5,
+      "due": 278,
+      "deferred": 250,
+      "selected": 13,
       "host_blocked": 4
     },
     "P2": {
       "eligible": 3558,
       "unseen": 837,
-      "due": 2291,
-      "deferred": 430,
-      "selected": 12,
+      "due": 2336,
+      "deferred": 385,
+      "selected": 9,
       "host_blocked": 845
     },
     "P3": {
       "eligible": 10047,
-      "unseen": 2678,
-      "due": 5683,
-      "deferred": 1686,
-      "selected": 66,
-      "host_blocked": 952
+      "unseen": 2618,
+      "due": 5869,
+      "deferred": 1560,
+      "selected": 60,
+      "host_blocked": 961
     }
   },
   "source_candidate_priorities": {
@@ -50,30 +50,30 @@
   "successful_rechecks": 20,
   "by_priority": {
     "P0": {
-      "tested": 17,
-      "passed": 17
+      "tested": 18,
+      "passed": 15
     },
     "P1": {
-      "tested": 5,
+      "tested": 13,
       "passed": 0
     },
     "P2": {
-      "tested": 12,
-      "passed": 4
+      "tested": 9,
+      "passed": 3
     },
     "P3": {
-      "tested": 66,
-      "passed": 29
+      "tested": 60,
+      "passed": 35
     }
   },
   "failures": {
-    "timeout": 8,
-    "metadata_failed": 29,
-    "missing_av_stream": 10,
-    "decode_failed": 3
+    "timeout": 11,
+    "metadata_failed": 28,
+    "decode_failed": 4,
+    "missing_av_stream": 4
   },
   "probe_lg_comparison": {
-    "decoded_av_with_h264_buffering_warning": 8,
+    "decoded_av_with_h264_buffering_warning": 3,
     "lg_played_at_previous_test": 2,
     "lg_played_but_strict_failed": 0,
     "lg_no_playback_at_previous_test": 0
@@ -86,20 +86,20 @@
   "live_review_stages": {
     "technical_test_only_candidates": 14445,
     "technical_test_only_this_run": 100,
-    "technical_test_only_passed": 50,
-    "technical_review_count": 6690,
+    "technical_test_only_passed": 53,
+    "technical_review_count": 6725,
     "publication_withheld": false,
-    "automatic_selected": 6690,
+    "automatic_selected": 6725,
     "manual_selected": 97
   },
   "iran_stability": {
     "iran_duration": 300,
     "iran_tested": 4,
     "iran_passed": 4,
-    "iran_paired_targets_tested": 2,
+    "iran_paired_targets_tested": 0,
     "diagnostics": {
-      "unpaced_only_realtime_rate": 3,
-      "both_passed": 1
+      "both_passed": 2,
+      "unpaced_only_realtime_rate": 2
     }
   },
   "core_identity_coverage": {
@@ -1986,8 +1986,8 @@
     "ZW - Religious": 1
   },
   "backup_preview_summary": {
-    "identities_tested": 6268,
-    "with_primary": 1436,
+    "identities_tested": 6292,
+    "with_primary": 1390,
     "with_two_backup_hosts": 11,
     "core": {
       "Tamasha.ir": {
@@ -2128,20 +2128,20 @@
     "note": "Host diversity is not proof of independent origin or identical feed; preview only."
   },
   "quality_preview_summary": {
-    "feeds": 6268,
-    "with_options": 1448,
+    "feeds": 6292,
+    "with_options": 1402,
     "with_three_distinct_host_options": 12,
     "independent_origins_verified": false,
     "publication_approved": false
   },
   "media_recency_summary": {
-    "checked_at": "2026-12-19T16:14:59.860614+00:00",
+    "checked_at": "2026-12-19T18:14:45.624326+00:00",
     "feeds": 0,
     "recent_candidates": 0,
     "reserved_selected": 0,
     "playback_verified": false
   },
   "trigger": "workflow_dispatch",
-  "run_id": "50507565609",
-  "checked_at": "2026-12-19T15:54:39.152487+00:00"
+  "run_id": "50520020983",
+  "checked_at": "2026-12-19T17:54:34.462003+00:00"
 }
