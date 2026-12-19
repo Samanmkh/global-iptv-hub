@@ -53,6 +53,8 @@ https://h5cul1yar48um3t.wcetv.com/hls/cgtnd.m3u8
 https://movil.ejeserver.com/live/elmundodelcampo.m3u8
 #EXTINF:-1 tvg-id="a3a095fe9a162e351a45d53df9b1aeb59fbdc08b00bd65f4e4e7880b64acc6bd" group-title="Colombia - General",TV Ipiales [a3a095fe]
 https://server.asilivehd.com/live/tvipiale.m3u8
+#EXTINF:-1 tvg-id="cd9de03bf11a56caf44ea62ad04015262297b0a11a15be2b73237c896c96f569" group-title="Colombia - Music",La Morada Radio TV [cd9de03b]
+https://movil.ejeserver.com/live/lamoradatv.m3u8
 #EXTINF:-1 tvg-id="99e263aa2dcfa473a478e855587c2e0f90a5141c04c0fb12b2e795db4b4cd110" group-title="Colombia - Music",Supermusica TV [99e263aa]
 https://backupmaxmedia.hvmultiplay.com/hls/stream4/supermusica.m3u8
 #EXTINF:-1 tvg-id="5abcc8dc678111147099a6d08a3b4da75d595e3ddf3e8b3e7757cb612c7114aa" group-title="Curacao - Music",VAM TV [5abcc8dc]
@@ -101,8 +103,6 @@ https://amogonetworx-grjngo-3-dk.samsung.wurl.tv/playlist.m3u8
 https://amogonetworx-grjngo-3-fi.samsung.wurl.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="4f16908648b129c8968cb67c5ad0968bad196942ed80fc7117276b0cc144b7c0" group-title="Germany - Sports",World of Freesports [4f169086]
 https://mainstreammedia-worldoffreesportsintl-rakuten.amagi.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="076d55b925bb534c0b2614ec4fba2d6ef05ea4da27982f5a194704f87eb3540b" group-title="Ghana - General",Lixdof TV [076d55b9]
-https://2nbyjq47d53k-hls-live.5centscdn.com/Lixdofmultimedia/f55247a8bae691deb0ae56982af2d6bf.sdp/playlist.m3u8
 #EXTINF:-1 tvg-id="1bb15ba75aa074e419ce3d4f58e7aff1177d1b72b8746293021b93a38b885b86" group-title="Greece - General",Acheloos TV [1bb15ba7]
 https://acheloostv.streamings.gr/live/stream/index.m3u8
 #EXTINF:-1 tvg-id="54e72e6f38329eddd9b7cdc3468d6818e81dd80e2b5ed79751232e1d9b0c1537" group-title="Guam - Music",Star 101 FM [54e72e6f]
@@ -353,8 +353,6 @@ https://ncdn.telewebion.ir/zagros/live/playlist.m3u8
 https://live-aburayhan1109.telewebion.ir/ek/zagros/live/576p/index.m3u8
 #EXTINF:-1 tvg-id="4e889d31cdfcfbb59c01d7b4ee9479e7fa4abb47347bb103ee994eed4da098ea" group-title="Iran - Other",247 Box TV [4e889d31]
 https://hls.247box.live/hls/stream.m3u8
-#EXTINF:-1 tvg-id="5e2e378561cc92866ec027534e626fabe06b9d5b4200c91ca12702099e23711a" group-title="Iran - Other",4 Music [5e2e3785]
-https://musichls.persiana.live/hls/stream.m3u8
 #EXTINF:-1 tvg-id="aa61253f2670bdbcfd18ad4e6d87038baae42e9caeb491f81f304756a3f6b1bc" group-title="Iran - Other",4 Music [aa61253f]
 https://itthls.wns.live/hls/stream.m3u8
 #EXTINF:-1 tvg-id="c982a447682a9d8b6c6794313f1c210cf1f94d5750771cb1dd9195eab584864f" group-title="Iran - Other",4Kurd [c982a447]
@@ -593,6 +591,8 @@ https://stream.globalradio.lu/lgr/index.m3u8
 https://dm5q5evajzvnz.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-svz5xbnmxjdsz/93a2b497-526d-4838-8e13-a059766eecb5/0.m3u8
 #EXTINF:-1 tvg-id="043f4763fe017c764a9e7220f812e600b989a2113c222de2a90c807e494e4d64" group-title="Malta - General",Med.TV [043f4763]
 https://med-tv-it.fast.rakuten.tv/v1/master/0547f18649bd788bec7b67b746e47670f558b6b2/production-hls-aes128-medtv-1-restreaming/bitok/eyJzdGlkIjoiMGUzYjU2OWQtYTY3NC00ZDQxLThmZmMtNjA2NWU5YzMwNTViIiwibWt0IjoiaXQiLCJjaCI6IjUiLCJwdGYiOjV9/hls/main.m3u8
+#EXTINF:-1 tvg-id="cdf6546368e652cf2136d090532c2801ddfd4036b05a357b26e1303fe1714d2d" group-title="Mexico - General",CreaLaTV [cdf65463]
+https://stream.crealatv.com/live.m3u8
 #EXTINF:-1 tvg-id="630ca5fc2bf4dca427865d4ae821bf8e24c3c9a7499b00376eea5a30a1311de9" group-title="Mexico - General",Unison TV [630ca5fc]
 https://stream.unison.mx/hls/unisontvatem.m3u8
 #EXTINF:-1 tvg-id="15db0f534f6415456a70487179420fe4dc65002584630b7161d6db39ae2ae9d6" group-title="Mexico - Sports",ITV Deportes [15db0f53]
@@ -679,6 +679,8 @@ https://streaming004.gestec-video.com/hls/7TVMALAGA.m3u8
 https://especial7tv.gestec-video.com/hls/7TVSEVILLA.m3u8
 #EXTINF:-1 tvg-id="bb6eeba7344550b56dc9cb3d780312a1bb162abeda3b4849eaebdb91e167d01a" group-title="Spain - General",7TV [bb6eeba7]
 https://streaming004.gestec-video.com/hls/7TVARCOS.m3u8
+#EXTINF:-1 tvg-id="cde26a95c364a7578dafea9053357dcfa54d5e1815e917213f35d3023bab7e7c" group-title="Spain - General",7TV [cde26a95]
+https://especial7tv.gestec-video.com/hls/regional.m3u8
 #EXTINF:-1 tvg-id="47aebe02d284e58b644e0cd8a6737c59d8fa4f6d043b049856a551628d2fba7a" group-title="Spain - General",Ahora TV Tenerife [47aebe02]
 https://tv.mediacp.eu/hls/ahoratv/ahoratv.m3u8
 #EXTINF:-1 tvg-id="6aa8febe731095a880d1836c22f52dc693350ad8b235f2e41009001a68da3a7b" group-title="Spain - General",Alacanti TV [6aa8febe]
