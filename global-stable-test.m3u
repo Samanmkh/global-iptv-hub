@@ -119,8 +119,6 @@ https://tv.webmedialive.com/jmrtv/live/playlist.m3u8
 https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starvijayuk.smil/playlist.m3u8
 #EXTINF:-1 tvg-id="4cef34067f5efd1ce369f684af3bde2d0cd97013a3a6f791f49f7bc17f5c347b" group-title="India - Sports",DD Sports [4cef3406]
 https://mumbai-edge.smartplaytv.in/DDSportsHD/index.m3u8
-#EXTINF:-1 tvg-id="03275cb260784ade57c93bcefbbe57a7e8e977e42d94e8c605eb73f3ffdffdd5" group-title="Iran - All",Arvan TV [03275cb2]
-https://me2hls.wns.live/hls/stream.m3u8
 #EXTINF:-1 tvg-id="fdb9fd65de7ab8350b99eb056ef6ece5ea2bf0818a770161dfe376810b87a8c4" group-title="Iran - All",Arvan TV [fdb9fd65]
 https://arvhls.wns.live/hls/stream.m3u8
 #EXTINF:-1 tvg-id="0d4a1183fa2c9d19a608c5b80a4029c3637a378bd4051866ea914b0d1effdfc9" group-title="Iran - All",Datis TV [0d4a1183]
@@ -141,8 +139,6 @@ https://ncdn.telewebion.ir/aflak/live/playlist.m3u8
 https://live-aburayhan1101.telewebion.ir/ek/aftab/live/576p/index.m3u8
 #EXTINF:-1 tvg-id="51800713e6aeadb621c1567fe6595f6e277465a97d9b8d1f193fa3dd7ff3bfc5" group-title="Iran - IRIB",Aftab TV [51800713]
 https://ncdn.telewebion.ir/aftab/live/playlist.m3u8
-#EXTINF:-1 tvg-id="6b0f00e37d6b4376681d3f0d66be0529a1ea7dcaca3ab32c9b2c91d54c52a0a1" group-title="Iran - IRIB",Al Alam [6b0f00e3]
-https://live2.alalam.ir/live/Alalam/index.m3u8
 #EXTINF:-1 tvg-id="ca12c93bab25fcb6bcc4822045c1cb0d57d52aba78b4c744f218bbdf269357fe" group-title="Iran - IRIB",Al Alam [ca12c93b]
 https://ncdn.telewebion.ir/alalam/live/playlist.m3u8
 #EXTINF:-1 tvg-id="cce92f3f1c234a2761a29daad2c3f91f558af37bd715698771770a2b1f3adeff" group-title="Iran - IRIB",Al Alam [cce92f3f]
@@ -571,6 +567,8 @@ https://imn-live.esite-lab.com/hls/iraqia-sports-1.m3u8
 https://amg12058-c15studio-amg12058c1-lg-us-5787.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="23b6db048039d9847a35bbd9f20decef95daf2543be845732811336bbf3b6d10" group-title="Israel - News",i24NEWS English World [23b6db04]
 https://i24newsenglish-cdn.encoders.immergo.tv/master.m3u8
+#EXTINF:-1 tvg-id="deb345c64884697b50f2305ef679f41798a982185e7054749a03476388bf2b54" group-title="Italy - General",TeleMia [deb345c6]
+https://playerssl.telemia.tv/fileadmin/hls/TelemiaHD/telemia85_mediachunks.m3u8
 #EXTINF:-1 tvg-id="0f29f35ca390bd63e752faf8a8a45e7a85c8dad7e0805446f59c62ef17b7e296" group-title="Italy - Kids",Iunior TV [0f29f35c]
 https://5f22d76e220e1.streamlock.net/iuniortv/iuniortv/chunklist_w774879328.m3u8
 #EXTINF:-1 tvg-id="0b4b169b87388228534f584b005ac842b9bb33438acb72c9303bdb948a6527a5" group-title="Italy - Sports",ACI Sport TV [0b4b169b]
@@ -691,6 +689,8 @@ https://streaming01.gestec-video.com/hls/artequatreAlacanti.m3u8
 https://elche7tv.gestec-video.com/hls/canal2.m3u8
 #EXTINF:-1 tvg-id="b0227ebb3b9cda0d9eaa6f846b3e2ed496f88914b38da040e5f69ecccf56a8c0" group-title="Spain - General",La 8 Mediterraneo [b0227ebb]
 https://newscript.gestec-video.com/hls/8TVEVENTOS.m3u8
+#EXTINF:-1 tvg-id="dfeaa5531979f1976a89a8e961c4fdd77d52013f40954f8dcc63ed5de77cf89f" group-title="Spain - General",TV4 La Vall [dfeaa553]
+https://valldeuxo.gestec-video.com/hls/lavall.m3u8
 #EXTINF:-1 tvg-id="8a0792be5ae673e9e5519cac93d1a58be304246df8b1f09004a460a148aaf301" group-title="Spain - General",TVA [8a0792be]
 https://streaming007.gestec-video.com/hls/artequatreTVA.m3u8
 #EXTINF:-1 tvg-id="7d70225f25c6f9e427ae9f0a1de9848b9be1d29c35424fdfe7470c8a2a70dd2d" group-title="Switzerland - General",TeleTicino [7d70225f]
@@ -945,6 +945,8 @@ https://hwlive.streamingmediahosting.com/14215-live/0_obd393sh/playlist.m3u8
 https://tgn.bozztv.com/watc57/watc57-harmony/watc57-harmony/index.m3u8
 #EXTINF:-1 tvg-id="282c1dd244cb7c4ff67a5486d0f0b4728e793705772a8019df2a03007595d90f" group-title="United States - Music",Pleasant Programming [282c1dd2]
 https://hls.botflix.tv/pleasant-programming/index.m3u8
+#EXTINF:-1 tvg-id="7c61bfe2ce875b0ca14f20dafd7228c06c165c8fca551e3d73c2be85412e11e5" group-title="United States - News",Amu TV [7c61bfe2]
+https://jmc-live.ercdn.net/amutv/amutv.m3u8
 #EXTINF:-1 tvg-id="834582a7ed9f8919d2c635a334bb468ac771870bc4bc252880012e0e70e8558f" group-title="United States - News",News of the World [834582a7]
 https://nowhls.wns.live/hls/stream.m3u8
 #EXTINF:-1 tvg-id="0b13b4dde7a3f1091702bd9f9eabd9ffefd6f4062207e8640d61b1a32b3f9031" group-title="United States - News",News12+ New Jersey [0b13b4dd]
