@@ -1,6 +1,6 @@
 # Football on TV
 
-Fixture snapshot 2026-12-20 02:42 Istanbul
+Fixture snapshot 2026-12-20 03:42 Istanbul
 
 Click a listing for evidence. Times follow the fixture feed. Leads and provider listings are provisional. Folder labels identify candidates only. Access, commentary and actual match playback are unverified. A dash means no reviewed mapping.
 
@@ -38,24 +38,22 @@ Timezone Football status: stale. Fresh ESPN broadcast leads: 0. Unspecified mean
 | 20 Dec 22:45 | Serie A | Atalanta BC – SSC Napoli | — | — |
 | 20 Dec 23:00 | La Liga | RC Deportivo La Coruña – Real Madrid CF | — | — |
 | 20 Dec 23:30 | Primeira Liga | CD Santa Clara – Vitória SC | — | — |
-| 21 Dec 17:45 | Saudi Pro League | Al-Riyadh – Al-Hilal | — | — |
+| 21 Dec 17:45 | Saudi Pro League | Al Riyadh – Al Hilal | — | — |
+| 21 Dec 20:00 | Super Lig | Trabzonspor – Kocaelispor | — | — |
+| 21 Dec 20:00 | Saudi Pro League | Al Ittihad – Al Shabab | — | — |
 | 21 Dec 21:45 | Primeira Liga | Rio Ave FC – Sport Lisboa e Benfica | — | — |
 | 21 Dec 23:00 | Premier League | Chelsea FC – Aston Villa FC | — | — |
 | 21 Dec 23:00 | La Liga | Athletic Club – Real Betis Balompié | — | — |
 | 21 Dec 23:45 | Primeira Liga | FC Famalicão – FC Porto | — | — |
+| 22 Dec 21:45 | Primeira Liga | Sporting Clube de Braga – Académico de Viseu FC | — | — |
+| 22 Dec 23:45 | Primeira Liga | Sporting Clube de Portugal – GD Estoril Praia | — | — |
 
 ## Finished
 
 | Istanbul | Competition | Fixture | Territory and broadcaster | Playlist candidates |
 |---|---|---|---|---|
-| 18 Dec 20:30 | Serie A | Frosinone Calcio – SS Lazio | — | — |
-| 18 Dec 22:00 | Eredivisie | Telstar 1963 – Willem II Tilburg | — | — |
-| 18 Dec 22:30 | Bundesliga | FC Bayern München – SV Werder Bremen | — | — |
-| 18 Dec 22:45 | Serie A | US Lecce – FC Internazionale Milano | — | — |
-| 19 Dec 13:30 | Super Lig | Konyaspor – Eyupspor | — | — |
 | 19 Dec 15:30 | Premier League | Brentford FC – Newcastle United FC | — | — |
 | 19 Dec 16:00 | La Liga | Sevilla FC – Real Racing Club de Santander | — | — |
-| 19 Dec 16:00 | Super Lig | Istanbul Basaksehir – Erzurum BB | — | — |
 | 19 Dec 17:00 | Serie A | US Sassuolo Calcio – Parma Calcio 1913 | — | — |
 | 19 Dec 17:30 | Bundesliga | SV 07 Elversberg – Hamburger SV | — | — |
 | 19 Dec 17:30 | Bundesliga | Bayer 04 Leverkusen – Eintracht Frankfurt | — | — |
@@ -66,7 +64,6 @@ Timezone Football status: stale. Fresh ESPN broadcast leads: 0. Unspecified mean
 | 19 Dec 18:00 | Premier League | AFC Bournemouth – Coventry City FC | — | — |
 | 19 Dec 18:15 | La Liga | Valencia CF – RCD Espanyol de Barcelona | — | — |
 | 19 Dec 18:30 | Eredivisie | SBV Excelsior – AZ | — | — |
-| 19 Dec 19:00 | Super Lig | Galatasaray – Alanyaspor | — | — |
 | 19 Dec 20:00 | Serie A | AC Milan – Como 1907 | — | — |
 | 19 Dec 20:30 | Premier League | Liverpool FC – Tottenham Hotspur FC | — | — |
 | 19 Dec 20:30 | La Liga | CA Osasuna – Villarreal CF | — | — |
