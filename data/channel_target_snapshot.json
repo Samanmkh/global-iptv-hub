@@ -2,7 +2,7 @@
   "version": 1,
   "source": "global-test.m3u",
   "method": "Exact normalized labels and explicit aliases; not playback or rights proof",
-  "entries": 6998,
+  "entries": 7034,
   "targets": [
     {
       "target": "OXIR",
@@ -229,11 +229,11 @@
         "untested": 0,
         "latest_passed": 2,
         "latest_failed": 0,
-        "attempts": 15,
-        "successes": 9,
+        "attempts": 16,
+        "successes": 10,
         "failure_reasons": {},
         "stable_latest_passed": 2,
-        "last_checked_at": "2026-12-19T21:18:08.203793+00:00",
+        "last_checked_at": "2026-12-20T01:54:57.472059+00:00",
         "stable_latest_tested": 2,
         "latest_failure_diagnostics": {
           "error_classes": {},
@@ -2255,7 +2255,7 @@
         "untested": 0,
         "latest_passed": 1,
         "latest_failed": 6,
-        "attempts": 31,
+        "attempts": 33,
         "successes": 2,
         "failure_reasons": {
           "timeout": 3,
@@ -2263,7 +2263,7 @@
           "missing_av_stream": 2
         },
         "stable_latest_passed": 1,
-        "last_checked_at": "2026-12-19T13:28:46.403213+00:00",
+        "last_checked_at": "2026-12-20T01:55:51.858279+00:00",
         "stable_latest_tested": 1,
         "latest_failure_diagnostics": {
           "error_classes": {
@@ -2831,13 +2831,13 @@
         "untested": 0,
         "latest_passed": 0,
         "latest_failed": 2,
-        "attempts": 10,
+        "attempts": 11,
         "successes": 0,
         "failure_reasons": {
           "metadata_failed": 2
         },
         "stable_latest_passed": 0,
-        "last_checked_at": "2026-12-18T15:56:06.183384+00:00",
+        "last_checked_at": "2026-12-20T01:55:51.858301+00:00",
         "stable_latest_tested": 0,
         "latest_failure_diagnostics": {
           "error_classes": {
@@ -2936,7 +2936,7 @@
       "inventory_labels": [
         "ESPN Deportes"
       ],
-      "inventory_stream_count": 1,
+      "inventory_stream_count": 2,
       "eligible_stream_count": 0,
       "eligible_history": {
         "tested": 0,
@@ -3819,5 +3819,5 @@
   "matched_targets": 47,
   "history_note": "Historical exact-hash checks for currently eligible sources only; latest outcomes are not live playback or retry schedule proof. Diagnostic classes can overlap; missing evidence is not a clean decode.",
   "inventory_note": "Exact display label matches among resolved identities; eligibility is technical screening, not approval or playback.",
-  "checked_at": "2026-12-20T00:15:48.816599+00:00"
+  "checked_at": "2026-12-20T02:15:04.845367+00:00"
 }
