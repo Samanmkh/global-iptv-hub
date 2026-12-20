@@ -221,3 +221,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# The Live TV health database is stored losslessly as a compressed archive.
+/data/health.sqlite
+/data/health.sqlite-wal
+/data/health.sqlite-shm
