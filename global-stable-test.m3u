@@ -7,6 +7,8 @@ https://hls.tamadon.live/hls/stream.m3u8
 https://stream1.sersat.com/hls/argentinisima.m3u8
 #EXTINF:-1 tvg-id="0ac64e1347a2d064d942b19f7625c28786c7a600e42238420f191ee9dde2876e" group-title="Argentina - Sports",Canal Showsport [0ac64e13]
 https://livestream.lumpentv.com.ar/hls/lumpen.m3u8
+#EXTINF:-1 tvg-id="14e25f5303cc1faf362c046ed8254ebe26cdc13e688aa5fc694205afa80e9ed8" group-title="Aruba - Music",Cool FM 98.9 [14e25f53]
+https://live2.tensila.com/cool-v-1.arubara/hls/master.m3u8
 #EXTINF:-1 tvg-id="a82cae4cd8452a63235401371669ba332fe2ff1902e9ebfac18d75181f809e7e" group-title="Aruba - Music",Heart Radio Aruba [a82cae4c]
 https://live2.tensila.com/heart-v-1.heartar/hls/live/mystream.m3u8
 #EXTINF:-1 tvg-id="0692dd5dee63343281fd1afa13c7d4261c7d7d337917b84070bcbafcedfb529e" group-title="Aruba - Music",VIP TV [0692dd5d]
@@ -177,8 +179,6 @@ https://ncdn.telewebion.ir/bushehr/live/playlist.m3u8
 https://live-aburayhan1106.telewebion.ir/ek/bushehr/live/576p/index.m3u8
 #EXTINF:-1 tvg-id="658ac6fa2a6c8d6a9ed78e71aa0e7e92d35474ab4f320ef852d23ff142cca968" group-title="Iran - IRIB",Dena TV [658ac6fa]
 https://ncdn.telewebion.ir/dena/live/playlist.m3u8
-#EXTINF:-1 tvg-id="3c0b8bf77c4a26102b898c308fc46f9df39852122258934dc969833a9a178559" group-title="Iran - IRIB",Eshragh Network [3c0b8bf7]
-https://ncdn.telewebion.ir/eshragh/live/playlist.m3u8
 #EXTINF:-1 tvg-id="fce01e62389f5ded4e8a2f450b9f63ecfb576f546ce09373df5b265352fa7e2d" group-title="Iran - IRIB",Eshragh Network [fce01e62]
 https://live-aburayhan1112.telewebion.ir/ek/eshragh/live/1080p/index.m3u8
 #EXTINF:-1 tvg-id="3221747732c59287baba640b6dc32533f7d59452cd448edb5cb1f31ffdf23728" group-title="Iran - IRIB",Fars TV [32217477]
@@ -217,8 +217,6 @@ https://ip2stream.iranpress.com/hls/ip2.m3u8
 https://ncdn.telewebion.ir/tv1/live/playlist.m3u8
 #EXTINF:-1 tvg-id="77a2ffe1149148068f20364b3137fe78b64aaa1bb1b2125228d7197f009ed7a0" group-title="Iran - IRIB",IRIB 1 [77a2ffe1]
 https://live-aburayhan1108.telewebion.ir/ek/tv1/live/1080p/index.m3u8
-#EXTINF:-1 tvg-id="14c430259ea8d38637b00df127d596105960a4c7f6374c2b092718bef3f415e3" group-title="Iran - IRIB",IRIB 2 [14c43025]
-https://ncdn.telewebion.ir/tv2/live/playlist.m3u8
 #EXTINF:-1 tvg-id="982cd92133be6caa68a21921384f7ab69788954ab34d5f254b7403bae0b7a1cc" group-title="Iran - IRIB",IRIB 2 [982cd921]
 https://live-aburayhan1111.telewebion.ir/ek/tv2/live/1080p/index.m3u8
 #EXTINF:-1 tvg-id="b44099cc383d1ce530fa74c1e6f1c0af4561581c4984aa10c6cf8b20c527bdca" group-title="Iran - IRIB",IRIB 3 [b44099cc]
@@ -657,6 +655,8 @@ https://netstreaming.eu/m9tv.m3u8
 https://online.tvimpact.live/hls/impact_tv2.m3u8
 #EXTINF:-1 tvg-id="c0f884c2d05d76ced1f6704f33f4c419303c0f513919fddfd2941e403a0115f2" group-title="Romania - Music",Impact TV Manele [c0f884c2]
 https://online.tvimpact.live/hls/impact_tv.m3u8
+#EXTINF:-1 tvg-id="f97238d3af4d5bf01692b2d4508400c5447e8f67fd0c1405753bc2fca706e0cc" group-title="Romania - Music",Tele7music [f97238d3]
+https://live.tele7music.ro/hls/stream/index.m3u8
 #EXTINF:-1 tvg-id="f6a072da081581fbb337a39932dad24c60d314042f88763ca722f917fabbf273" group-title="Romania - Music",Tequila Music TV [f6a072da]
 https://stream.tequilamusic.net/hls/tequila_tv.m3u8
 #EXTINF:-1 tvg-id="f18646fba3aa201d92f33ef9762e468aac80a8315cd78252f596f4aa128c6add" group-title="Romania - Sports",NBA AntenaPlay [f18646fb]
@@ -703,6 +703,8 @@ https://streaming01.gestec-video.com/hls/artequatreAlacanti.m3u8
 https://elche7tv.gestec-video.com/hls/canal2.m3u8
 #EXTINF:-1 tvg-id="ef2a0f2fb173c2e8c8dae35bf3f28b407dbcd1dff83bd50835477d0d9385f697" group-title="Spain - General",Emporda TV [ef2a0f2f]
 https://video3.lhdserver.es/empordatv2/live.m3u8
+#EXTINF:-1 tvg-id="fb3a9ef405238f2779b68c3d3579ca9f98a51ff9ea69c5e01ffebc5bf74e6719" group-title="Spain - General",Intercomarcal TV Alicante [fb3a9ef4]
+https://streamingtvi.gestec-video.com/hls/tvixa.m3u8
 #EXTINF:-1 tvg-id="b0227ebb3b9cda0d9eaa6f846b3e2ed496f88914b38da040e5f69ecccf56a8c0" group-title="Spain - General",La 8 Mediterraneo [b0227ebb]
 https://newscript.gestec-video.com/hls/8TVEVENTOS.m3u8
 #EXTINF:-1 tvg-id="eb33c415bcdf568f6e875843d1310cc0b72dd751e1c1770eec48afe42aa593be" group-title="Spain - General",Sal Television Cadiz [eb33c415]
