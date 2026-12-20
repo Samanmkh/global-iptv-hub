@@ -2,7 +2,7 @@
   "version": 1,
   "source": "global-test.m3u",
   "method": "Exact normalized labels and explicit aliases; not playback or rights proof",
-  "entries": 7393,
+  "entries": 7429,
   "targets": [
     {
       "target": "OXIR",
@@ -947,13 +947,14 @@
         "TRT",
         "TRT 1",
         "TRT 2",
+        "TRT Arabi",
         "TRT Avaz",
         "TRT Belgesel",
         "TRT Haber",
         "TRT Spor",
         "TRT World"
       ],
-      "entries": 14,
+      "entries": 15,
       "recheck_entries": 1,
       "inventory_labels": [
         "TRT",
@@ -969,18 +970,18 @@
       "inventory_stream_count": 16,
       "eligible_stream_count": 15,
       "eligible_history": {
-        "tested": 14,
-        "untested": 1,
-        "latest_passed": 10,
+        "tested": 15,
+        "untested": 0,
+        "latest_passed": 11,
         "latest_failed": 4,
-        "attempts": 31,
-        "successes": 17,
+        "attempts": 32,
+        "successes": 18,
         "failure_reasons": {
           "metadata_failed": 2,
           "decode_failed": 2
         },
         "stable_latest_passed": 0,
-        "last_checked_at": "2026-12-20T03:56:44.931877+00:00",
+        "last_checked_at": "2026-12-20T18:18:37.302406+00:00",
         "stable_latest_tested": 1,
         "latest_failure_diagnostics": {
           "error_classes": {
@@ -2252,7 +2253,7 @@
       "inventory_labels": [
         "TOP Barca"
       ],
-      "inventory_stream_count": 13,
+      "inventory_stream_count": 10,
       "eligible_stream_count": 7,
       "eligible_history": {
         "tested": 7,
@@ -2495,13 +2496,13 @@
         "untested": 0,
         "latest_passed": 0,
         "latest_failed": 1,
-        "attempts": 5,
+        "attempts": 6,
         "successes": 0,
         "failure_reasons": {
           "metadata_failed": 1
         },
         "stable_latest_passed": 0,
-        "last_checked_at": "2026-12-18T16:54:31.917540+00:00",
+        "last_checked_at": "2026-12-20T18:17:37.368762+00:00",
         "stable_latest_tested": 0,
         "latest_failure_diagnostics": {
           "error_classes": {
@@ -3823,5 +3824,5 @@
   "matched_targets": 47,
   "history_note": "Historical exact-hash checks for currently eligible sources only; latest outcomes are not live playback or retry schedule proof. Diagnostic classes can overlap; missing evidence is not a clean decode.",
   "inventory_note": "Exact display label matches among resolved identities; eligibility is technical screening, not approval or playback.",
-  "checked_at": "2026-12-20T16:38:52.938591+00:00"
+  "checked_at": "2026-12-20T18:35:46.509863+00:00"
 }
