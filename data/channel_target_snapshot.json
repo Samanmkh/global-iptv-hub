@@ -2,7 +2,7 @@
   "version": 1,
   "source": "global-test.m3u",
   "method": "Exact normalized labels and explicit aliases; not playback or rights proof",
-  "entries": 7249,
+  "entries": 7287,
   "targets": [
     {
       "target": "OXIR",
@@ -437,13 +437,13 @@
         "untested": 0,
         "latest_passed": 1,
         "latest_failed": 1,
-        "attempts": 21,
-        "successes": 18,
+        "attempts": 22,
+        "successes": 19,
         "failure_reasons": {
           "timeout": 1
         },
         "stable_latest_passed": 2,
-        "last_checked_at": "2026-12-20T02:16:31.428899+00:00",
+        "last_checked_at": "2026-12-20T13:55:34.759752+00:00",
         "stable_latest_tested": 2,
         "latest_failure_diagnostics": {
           "error_classes": {},
@@ -479,11 +479,11 @@
         "untested": 0,
         "latest_passed": 2,
         "latest_failed": 0,
-        "attempts": 22,
-        "successes": 20,
+        "attempts": 23,
+        "successes": 21,
         "failure_reasons": {},
         "stable_latest_passed": 2,
-        "last_checked_at": "2026-12-20T10:50:25.116106+00:00",
+        "last_checked_at": "2026-12-20T13:55:22.436116+00:00",
         "stable_latest_tested": 2,
         "latest_failure_diagnostics": {
           "error_classes": {},
@@ -515,11 +515,11 @@
         "untested": 0,
         "latest_passed": 2,
         "latest_failed": 0,
-        "attempts": 21,
-        "successes": 20,
+        "attempts": 22,
+        "successes": 21,
         "failure_reasons": {},
         "stable_latest_passed": 2,
-        "last_checked_at": "2026-12-19T15:54:59.754498+00:00",
+        "last_checked_at": "2026-12-20T13:55:31.918344+00:00",
         "stable_latest_tested": 2,
         "latest_failure_diagnostics": {
           "error_classes": {},
@@ -649,42 +649,40 @@
       "matches": [
         "MBC TV"
       ],
-      "entries": 2,
+      "entries": 3,
       "recheck_entries": 0,
       "inventory_labels": [
-        "MBC",
         "MBC TV"
       ],
-      "inventory_stream_count": 6,
-      "eligible_stream_count": 5,
+      "inventory_stream_count": 5,
+      "eligible_stream_count": 4,
       "eligible_history": {
         "tested": 4,
-        "untested": 1,
-        "latest_passed": 2,
-        "latest_failed": 2,
-        "attempts": 5,
-        "successes": 2,
+        "untested": 0,
+        "latest_passed": 3,
+        "latest_failed": 1,
+        "attempts": 4,
+        "successes": 3,
         "failure_reasons": {
-          "metadata_failed": 2
+          "metadata_failed": 1
         },
         "stable_latest_passed": 0,
-        "last_checked_at": "2026-12-19T03:58:43.273948+00:00",
+        "last_checked_at": "2026-12-20T13:57:38.801176+00:00",
         "stable_latest_tested": 0,
         "latest_failure_diagnostics": {
           "error_classes": {
-            "network": 1,
-            "other": 1
+            "network": 1
           },
           "decoded_av": {
-            "unknown": 2
+            "unknown": 1
           },
           "exit_status": {
-            "nonzero": 2
+            "nonzero": 1
           },
           "class_evidence_missing": 0,
           "error_details": {
             "network_io": 1,
-            "unclassified_line": 2
+            "unclassified_line": 1
           },
           "detail_evidence_missing": 0,
           "zero_exit_both_av_with_stderr": 0,
@@ -2261,7 +2259,7 @@
         "untested": 0,
         "latest_passed": 1,
         "latest_failed": 6,
-        "attempts": 35,
+        "attempts": 36,
         "successes": 2,
         "failure_reasons": {
           "timeout": 3,
@@ -2269,7 +2267,7 @@
           "missing_av_stream": 2
         },
         "stable_latest_passed": 1,
-        "last_checked_at": "2026-12-20T10:52:02.107057+00:00",
+        "last_checked_at": "2026-12-20T13:55:54.782286+00:00",
         "stable_latest_tested": 1,
         "latest_failure_diagnostics": {
           "error_classes": {
@@ -2942,7 +2940,7 @@
       "inventory_labels": [
         "ESPN Deportes"
       ],
-      "inventory_stream_count": 2,
+      "inventory_stream_count": 1,
       "eligible_stream_count": 0,
       "eligible_history": {
         "tested": 0,
@@ -3825,5 +3823,5 @@
   "matched_targets": 47,
   "history_note": "Historical exact-hash checks for currently eligible sources only; latest outcomes are not live playback or retry schedule proof. Diagnostic classes can overlap; missing evidence is not a clean decode.",
   "inventory_note": "Exact display label matches among resolved identities; eligibility is technical screening, not approval or playback.",
-  "checked_at": "2026-12-20T12:13:55.832443+00:00"
+  "checked_at": "2026-12-20T14:13:45.449239+00:00"
 }
