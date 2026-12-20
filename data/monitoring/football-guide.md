@@ -1,6 +1,6 @@
 # Football on TV
 
-Fixture snapshot 2026-12-20 13:42 Istanbul
+Fixture snapshot 2026-12-20 14:42 Istanbul
 
 Click a listing for evidence. Times follow the fixture feed. Leads and provider listings are provisional. Folder labels identify candidates only. Access, commentary and actual match playback are unverified. A dash means no reviewed mapping.
 
@@ -47,6 +47,7 @@ Timezone Football status: stale. Fresh ESPN broadcast leads: 0. Unspecified mean
 | 21 Dec 23:45 | Primeira Liga | FC Famalicão – FC Porto | — | — |
 | 22 Dec 21:45 | Primeira Liga | Sporting Clube de Braga – Académico de Viseu FC | — | — |
 | 22 Dec 23:45 | Primeira Liga | Sporting Clube de Portugal – GD Estoril Praia | — | — |
+| 23 Dec 14:30 | Iran Persian Gulf Pro League | Mes Shahr-e Babak – Esteghlal Khuzestan | — | — |
 
 ## Finished
 
