@@ -1,6 +1,6 @@
 # Football on TV
 
-Fixture snapshot 2026-12-20 23:42 Istanbul
+Fixture snapshot 2026-12-21 00:42 Istanbul
 
 Click a listing for evidence. Times follow the fixture feed. Leads and provider listings are provisional. Folder labels identify candidates only. Access, commentary and actual match playback are unverified. A dash means no reviewed mapping.
 
@@ -10,7 +10,6 @@ Timezone Football status: stale. Fresh ESPN broadcast leads: 0. Unspecified mean
 
 | Istanbul | Competition | Fixture | Territory and broadcaster | Playlist candidates |
 |---|---|---|---|---|
-| 20 Dec 22:00 | Eredivisie | PSV – PEC Zwolle | — | — |
 | 20 Dec 22:45 | Serie A | Atalanta BC – SSC Napoli | — | — |
 | 20 Dec 23:00 | La Liga | RC Deportivo La Coruña – Real Madrid CF | — | — |
 | 20 Dec 23:30 | Primeira Liga | CD Santa Clara – Vitória SC | — | — |
@@ -75,3 +74,4 @@ Timezone Football status: stale. Fresh ESPN broadcast leads: 0. Unspecified mean
 | 20 Dec 20:30 | La Liga | Deportivo Alavés – Elche CF | — | — |
 | 20 Dec 21:00 | Primeira Liga | CF Estrela da Amadora – CS Marítimo | — | — |
 | 20 Dec 21:30 | Bundesliga | FC Schalke 04 – Borussia Mönchengladbach | — | — |
+| 20 Dec 22:00 | Eredivisie | PSV – PEC Zwolle | — | — |
