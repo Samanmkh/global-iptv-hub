@@ -197,8 +197,6 @@ https://live.presstv.co.uk/hls/ifilmfa.m3u8
 https://live.presstv.co.uk/hls/ifilmfa_4_482/index.m3u8
 #EXTINF:-1 tvg-id="b2769cbab725cb18a3a81fd506cefe7a6307e3250effb035f2ecec8bcbbcceac" group-title="Iran - IRIB",iFilm Persian [b2769cba]
 https://ncdn.telewebion.ir/ifilm/live/playlist.m3u8
-#EXTINF:-1 tvg-id="c3f8a0725bade9437062cefdd363763615714f2eef196d9debf259370848b9e4" group-title="Iran - IRIB",iFilm Persian [c3f8a072]
-https://live-aburayhan1113.telewebion.ir/ek/ifilm/live/1080p/index.m3u8
 #EXTINF:-1 tvg-id="6ba3af160458a6cbc4105cc91bab3a98f7a18237314eb20e295bd7d544d4357b" group-title="Iran - IRIB",Ilam TV [6ba3af16]
 https://live-aburayhan1103.telewebion.ir/ek/ilam/live/576p/index.m3u8
 #EXTINF:-1 tvg-id="d47df5343d82461655ffe14a8837e2175ed1df41c5abca154e474c6eebb6dce9" group-title="Iran - IRIB",Ilam TV [d47df534]
@@ -613,6 +611,8 @@ https://viewmedia7219.bozztv.com/wmedia/viewmedia100/web_019/Stream/playlist.m3u
 https://stream.fortistv.com/hls/fortis-news/index.m3u8
 #EXTINF:-1 tvg-id="5a80ffc4b48b824661790da5826af8cc917c4ecc478208378ea1305e67ec0224" group-title="Oman - General",Alistiqama TV [5a80ffc4]
 https://jmc-live.ercdn.net/alistiqama/alistiqama.m3u8
+#EXTINF:-1 tvg-id="e338a20ebda371673a35c68212d778a86ce91956fa7f88d501f1c0f3152f2720" group-title="Palestine - General",Qudsuna TV [e338a20e]
+https://qudsunatv-live.cdnnew.com/qudsunatv/qudsuna.m3u8
 #EXTINF:-1 tvg-id="3e12c61794ba675f6cc10c0e8cb81ce60dd225e28763b9b357caea9d081bf413" group-title="Paraguay - General",Invasiva TV [3e12c617]
 https://tv-omega-nine.vercel.app/hls/live.m3u8
 #EXTINF:-1 tvg-id="4f5b515a4c7e355c3b2e3794446e319a20932f00b32acd03c9eb0c3c636dd6f9" group-title="Peru - General",Siscom TV [4f5b515a]
@@ -693,8 +693,6 @@ https://newscript.gestec-video.com/hls/8TVEVENTOS.m3u8
 https://valldeuxo.gestec-video.com/hls/lavall.m3u8
 #EXTINF:-1 tvg-id="8a0792be5ae673e9e5519cac93d1a58be304246df8b1f09004a460a148aaf301" group-title="Spain - General",TVA [8a0792be]
 https://streaming007.gestec-video.com/hls/artequatreTVA.m3u8
-#EXTINF:-1 tvg-id="7d70225f25c6f9e427ae9f0a1de9848b9be1d29c35424fdfe7470c8a2a70dd2d" group-title="Switzerland - General",TeleTicino [7d70225f]
-https://vstream-cdn.ch/hls/teleticino_720p/index.m3u8
 #EXTINF:-1 tvg-id="0dbf97186bc7b620fcb81c0a4852276e5f5d8b8b1661beec972ab28f81394105" group-title="Switzerland - General",wedotv Amor [0dbf9718]
 https://a-cdn.klowdtv.com/live3/amor_720p/playlist.m3u8
 #EXTINF:-1 tvg-id="47127c782ba1cb47b50aa5a4e6f533202cbf4960f2b01315a834609501358bc3" group-title="Syria - Sports",Prime [47127c78]
@@ -761,8 +759,6 @@ https://mojhls.wns.live/hls/stream.m3u8
 https://kanal24-live.lg.mncdn.com/kanal24_turkmedya/live.m3u8
 #EXTINF:-1 tvg-id="a5da4248318d728a907bb041238280794f83bd1c5716390721f4922588701ed1" group-title="Turkey - News",360 [a5da4248]
 https://360tv-live.lg.mncdn.com/tv360_turkmedya/live.m3u8
-#EXTINF:-1 tvg-id="7c890602e4cf76356e8d9e3f80489a5b227bf88d3b35e054bdd257c610907142" group-title="Turkey - News",TGRT Haber [7c890602]
-https://canli.tgrthaber.com/tgrt.m3u8
 #EXTINF:-1 tvg-id="fc77027f5aa8a9d55945b2cb35a5110116a1fd07ff58f72edd5a8a87d3119ed7" group-title="Turkey - Sports",Tivibu Spor [fc77027f]
 https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/tivibusporhd.m3u8
 #EXTINF:-1 tvg-id="202a4ef93dfd0109ae285274ad687e14a23193b28f98028163cc69a6c6fa948f" group-title="Uganda - Entertainment",FORT TV [202a4ef9]
@@ -883,6 +879,8 @@ https://edge1.lifestreamcdn.com/live/geb/playlist.m3u8
 https://2-fss-1.streamhoster.com/pl_122/amlst:206018-2645902/playlist.m3u8
 #EXTINF:-1 tvg-id="27ec051e5c40bb88c00a2aeff194128528c1af82ba60376600d7b0681e73abd9" group-title="United States - General",Global Fashion Channel [27ec051e]
 https://pubgfc.teleosmedia.com/linear/globalfashionchannel/globalfashionchannel/playlist.m3u8
+#EXTINF:-1 tvg-id="7ddd127f2bb7553bc9d822cfa3977a38a49deb6b2f8a928cfe8c64782f4e003c" group-title="United States - General",Guangdong TV America [7ddd127f]
+https://h5cul1yar48um3t.wcetv.com/hls/gdtv.m3u8
 #EXTINF:-1 tvg-id="16bb66b39aed3d5316273d38fd724ca51bf8d055bbda4712135d5db630d54b38" group-title="United States - General",Just for Laughs Gags [16bb66b3]
 https://distributionsjustepourrire-justforlaughsgags-1-dk.samsung.wurl.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="21f2f28c84b9aa248bfd06d92260d9fcc421aee2ea37268f84299073f31e7ef9" group-title="United States - General",Just for Laughs Gags [21f2f28c]
