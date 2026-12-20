@@ -1,6 +1,6 @@
 # Football on TV
 
-Fixture snapshot 2026-12-20 17:51 Istanbul
+Fixture snapshot 2026-12-20 18:42 Istanbul
 
 Click a listing for evidence. Times follow the fixture feed. Leads and provider listings are provisional. Folder labels identify candidates only. Access, commentary and actual match playback are unverified. A dash means no reviewed mapping.
 
@@ -10,10 +10,6 @@ Timezone Football status: stale. Fresh ESPN broadcast leads: 0. Unspecified mean
 
 | Istanbul | Competition | Fixture | Territory and broadcaster | Playlist candidates |
 |---|---|---|---|---|
-| 20 Dec 16:00 | La Liga | Rayo Vallecano de Madrid – Málaga CF | — | — |
-| 20 Dec 16:00 | Super Lig | Samsunspor – Gaziantep FK | — | — |
-| 20 Dec 16:30 | Eredivisie | SC Cambuur-Leeuwarden – FC Groningen | — | — |
-| 20 Dec 16:30 | Eredivisie | Feyenoord Rotterdam – FC Twente &#x27;65 | — | — |
 | 20 Dec 17:00 | Serie A | Torino FC – Cagliari Calcio | — | — |
 | 20 Dec 17:00 | Serie A | Venezia FC – AC Monza | — | — |
 | 20 Dec 17:00 | Premier League | Brighton &amp; Hove Albion FC – Ipswich Town FC | — | — |
@@ -75,3 +71,7 @@ Timezone Football status: stale. Fresh ESPN broadcast leads: 0. Unspecified mean
 | 20 Dec 13:30 | Super Lig | Genclerbirligi – Çorum FK | — | — |
 | 20 Dec 14:15 | Eredivisie | NEC – ADO Den Haag | — | — |
 | 20 Dec 14:30 | Serie A | ACF Fiorentina – Bologna FC 1909 | — | — |
+| 20 Dec 16:00 | La Liga | Rayo Vallecano de Madrid – Málaga CF | — | — |
+| 20 Dec 16:00 | Super Lig | Samsunspor – Gaziantep FK | — | — |
+| 20 Dec 16:30 | Eredivisie | SC Cambuur-Leeuwarden – FC Groningen | — | — |
+| 20 Dec 16:30 | Eredivisie | Feyenoord Rotterdam – FC Twente &#x27;65 | — | — |
