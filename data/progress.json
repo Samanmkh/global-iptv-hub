@@ -1,44 +1,44 @@
 {
   "eligible": 14445,
   "tested_this_run": 100,
-  "successful_this_run": 57,
+  "successful_this_run": 58,
   "new_this_run": 60,
   "retries_this_run": 40,
-  "unseen_remaining": 2617,
-  "historical_tested": 11993,
-  "historical_ever_successful": 7265,
+  "unseen_remaining": 2557,
+  "historical_tested": 12053,
+  "historical_ever_successful": 7303,
   "queue_by_priority": {
     "P0": {
       "eligible": 312,
       "unseen": 0,
-      "due": 79,
-      "deferred": 233,
+      "due": 59,
+      "deferred": 253,
       "selected": 20,
-      "host_blocked": 10
+      "host_blocked": 7
     },
     "P1": {
       "eligible": 526,
-      "unseen": 1,
-      "due": 276,
-      "deferred": 249,
-      "selected": 5,
+      "unseen": 0,
+      "due": 273,
+      "deferred": 253,
+      "selected": 1,
       "host_blocked": 0
     },
     "P2": {
       "eligible": 3554,
-      "unseen": 838,
-      "due": 2340,
-      "deferred": 376,
-      "selected": 17,
-      "host_blocked": 846
+      "unseen": 837,
+      "due": 2334,
+      "deferred": 383,
+      "selected": 18,
+      "host_blocked": 842
     },
     "P3": {
       "eligible": 10053,
-      "unseen": 1838,
-      "due": 6796,
-      "deferred": 1419,
-      "selected": 58,
-      "host_blocked": 1090
+      "unseen": 1780,
+      "due": 6821,
+      "deferred": 1452,
+      "selected": 61,
+      "host_blocked": 1104
     }
   },
   "source_candidate_priorities": {
@@ -51,30 +51,30 @@
   "by_priority": {
     "P0": {
       "tested": 20,
-      "passed": 19
+      "passed": 20
     },
     "P1": {
-      "tested": 5,
-      "passed": 1
+      "tested": 1,
+      "passed": 0
     },
     "P2": {
-      "tested": 17,
-      "passed": 3
+      "tested": 18,
+      "passed": 1
     },
     "P3": {
-      "tested": 58,
-      "passed": 34
+      "tested": 61,
+      "passed": 37
     }
   },
   "failures": {
-    "timeout": 13,
-    "metadata_failed": 21,
-    "decode_failed": 2,
-    "missing_av_stream": 7
+    "timeout": 7,
+    "metadata_failed": 19,
+    "missing_av_stream": 14,
+    "decode_failed": 2
   },
   "probe_lg_comparison": {
-    "decoded_av_with_h264_buffering_warning": 3,
-    "lg_played_at_previous_test": 1,
+    "decoded_av_with_h264_buffering_warning": 8,
+    "lg_played_at_previous_test": 5,
     "lg_played_but_strict_failed": 0,
     "lg_no_playback_at_previous_test": 0
   },
@@ -86,19 +86,20 @@
   "live_review_stages": {
     "technical_test_only_candidates": 14445,
     "technical_test_only_this_run": 100,
-    "technical_test_only_passed": 57,
-    "technical_review_count": 7224,
+    "technical_test_only_passed": 58,
+    "technical_review_count": 7262,
     "publication_withheld": false,
-    "automatic_selected": 7224,
+    "automatic_selected": 7262,
     "manual_selected": 97
   },
   "iran_stability": {
     "iran_duration": 300,
     "iran_tested": 4,
-    "iran_passed": 4,
+    "iran_passed": 3,
     "iran_paired_targets_tested": 0,
     "diagnostics": {
-      "both_passed": 4
+      "both_passed": 3,
+      "unpaced_only_realtime_rate": 1
     }
   },
   "core_identity_coverage": {
@@ -1984,9 +1985,9 @@
     "ZW - Religious": 1
   },
   "backup_preview_summary": {
-    "identities_tested": 6627,
-    "with_primary": 1307,
-    "with_two_backup_hosts": 10,
+    "identities_tested": 6650,
+    "with_primary": 1297,
+    "with_two_backup_hosts": 9,
     "core": {
       "iFilmPersian.ir": {
         "tested_variants": 4,
@@ -2125,20 +2126,20 @@
     "note": "Host diversity is not proof of independent origin or identical feed; preview only."
   },
   "quality_preview_summary": {
-    "feeds": 6627,
-    "with_options": 1331,
-    "with_three_distinct_host_options": 12,
+    "feeds": 6650,
+    "with_options": 1321,
+    "with_three_distinct_host_options": 11,
     "independent_origins_verified": false,
     "publication_approved": false
   },
   "media_recency_summary": {
-    "checked_at": "2026-12-20T14:13:40.090982+00:00",
+    "checked_at": "2026-12-20T16:13:01.516427+00:00",
     "feeds": 0,
     "recent_candidates": 0,
     "reserved_selected": 0,
     "playback_verified": false
   },
   "trigger": "workflow_dispatch",
-  "run_id": "50633879181",
-  "checked_at": "2026-12-20T13:54:48.114748+00:00"
+  "run_id": "50646647973",
+  "checked_at": "2026-12-20T15:54:43.399199+00:00"
 }

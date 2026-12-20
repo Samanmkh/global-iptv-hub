@@ -2,7 +2,7 @@
   "version": 1,
   "source": "global-test.m3u",
   "method": "Exact normalized labels and explicit aliases; not playback or rights proof",
-  "entries": 7287,
+  "entries": 7325,
   "targets": [
     {
       "target": "OXIR",
@@ -49,7 +49,7 @@
         "4U TV"
       ],
       "entries": 3,
-      "recheck_entries": 0,
+      "recheck_entries": 1,
       "inventory_labels": [
         "4U TV"
       ],
@@ -180,13 +180,13 @@
         "untested": 0,
         "latest_passed": 1,
         "latest_failed": 1,
-        "attempts": 13,
-        "successes": 4,
+        "attempts": 14,
+        "successes": 5,
         "failure_reasons": {
           "metadata_failed": 1
         },
         "stable_latest_passed": 1,
-        "last_checked_at": "2026-12-20T10:51:20.466190+00:00",
+        "last_checked_at": "2026-12-20T15:55:29.350688+00:00",
         "stable_latest_tested": 1,
         "latest_failure_diagnostics": {
           "error_classes": {
@@ -3823,5 +3823,5 @@
   "matched_targets": 47,
   "history_note": "Historical exact-hash checks for currently eligible sources only; latest outcomes are not live playback or retry schedule proof. Diagnostic classes can overlap; missing evidence is not a clean decode.",
   "inventory_note": "Exact display label matches among resolved identities; eligibility is technical screening, not approval or playback.",
-  "checked_at": "2026-12-20T14:13:45.449239+00:00"
+  "checked_at": "2026-12-20T16:13:07.004543+00:00"
 }
