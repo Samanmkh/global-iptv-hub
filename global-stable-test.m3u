@@ -65,6 +65,8 @@ https://server.asilivehd.com/live/tvipiale.m3u8
 https://movil.ejeserver.com/live/lamoradatv.m3u8
 #EXTINF:-1 tvg-id="99e263aa2dcfa473a478e855587c2e0f90a5141c04c0fb12b2e795db4b4cd110" group-title="Colombia - Music",Supermusica TV [99e263aa]
 https://backupmaxmedia.hvmultiplay.com/hls/stream4/supermusica.m3u8
+#EXTINF:-1 tvg-id="f3c4c7aa99c6cd78453589389d9853425be86a7b9818c89739d88941cd798b01" group-title="Croatia - Entertainment",Plava Vinkovacka [f3c4c7aa]
+https://edge2.livebroadcastsolutions.com/hls/stream.m3u8
 #EXTINF:-1 tvg-id="5abcc8dc678111147099a6d08a3b4da75d595e3ddf3e8b3e7757cb612c7114aa" group-title="Curacao - Music",VAM TV [5abcc8dc]
 https://sincerecloud.stream/loadbalancer/public/J9EmQQGf.m3u8
 #EXTINF:-1 tvg-id="54343bdf8146ed585c39a2f32dc7bce0d90fb6fb6e9fbef8ca336d6fb6544782" group-title="Czechia - General",UTV [54343bdf]
@@ -191,8 +193,6 @@ https://ncdn.telewebion.ir/sina/live/playlist.m3u8
 https://live-aburayhan1112.telewebion.ir/ek/hamoon/live/576p/index.m3u8
 #EXTINF:-1 tvg-id="bf6f80bacf74f01107de279200f0787e4817f7d2dccbc6cc15f52ad6fc185808" group-title="Iran - IRIB",Hispan TV [bf6f80ba]
 https://live.presstv.co.uk/hls/hispantv.m3u8
-#EXTINF:-1 tvg-id="998e9a3e5bda3cd5d2014b4542ca73543c56690dfa8d0f69f3f0c45cd9d70097" group-title="Iran - IRIB",iFilm 2 [998e9a3e]
-https://live.presstv.co.uk/hls/ifilm2_4_482/index.m3u8
 #EXTINF:-1 tvg-id="dd2bee3bc4bb2abf07122631a16983d933c411845f09838bb07b3d783e84b5e4" group-title="Iran - IRIB",iFilm 2 [dd2bee3b]
 https://live.presstv.co.uk/hls/ifilm2.m3u8
 #EXTINF:-1 tvg-id="474e60670dddbe85e53d553b529b73d5bc8b9350b655d7b68a2f310026f58764" group-title="Iran - IRIB",iFilm Arabic [474e6067]
@@ -459,8 +459,8 @@ https://hls.maahtv.live/hls/stream.m3u8
 https://metafilmhls.wns.live/hls/stream.m3u8
 #EXTINF:-1 tvg-id="7acbd13e1e082edce087ee2266067fb3c7ccc80e07c10e3cd94b966cd759d3d3" group-title="Iran - Other",Mihan TV [7acbd13e]
 https://iptv.mihantv.com/mihantv/playlist.m3u8
-#EXTINF:-1 tvg-id="8026cd5991a023b980bc42de60abc2cd556f550bfd58764d4c04f82b3b34bf65" group-title="Iran - Other",Mohabat TV [8026cd59]
-https://5ad386ff92705.streamlock.net/live_transcodermh/ngrp:mohabat.stream_all/playlist.m3u8
+#EXTINF:-1 tvg-id="c43d280ffaece199bc222da3dd740aba2d962853e883de1076d1cc354f1399f5" group-title="Iran - Other",Mohabat TV [c43d280f]
+https://mohabathls.wns.live/hls/stream.m3u8
 #EXTINF:-1 tvg-id="d425150ef861ea5757a50076905dbd5f1d608f386e60bc649b7d04f34e8b864b" group-title="Iran - Other",MTC [d425150e]
 https://mtchls.wns.live/hls/stream.m3u8
 #EXTINF:-1 tvg-id="9f8a65185d4aa47032aa4ea89628ec34cc5a723375e44f1623dce8e8048f5fd0" group-title="Iran - Other",National Iranian Congress TV [9f8a6518]
@@ -473,8 +473,6 @@ https://simahls.wns.live/hls/stream.m3u8
 https://newfhls.wns.live/hls/stream.m3u8
 #EXTINF:-1 tvg-id="2fef9b076d0f17636ef867687483f182ea11776289ceeee38358978b66513dad" group-title="Iran - Other",Novin TV [2fef9b07]
 https://stream.novin.live/hls/playlist.m3u8
-#EXTINF:-1 tvg-id="b9bb8add6971fb568f61b4fc9486c4f9e577a7d107fd448620529b9785999a6f" group-title="Iran - Other",Omid e Iran TV [b9bb8add]
-https://oitnhls.wns.live/hls/stream.m3u8
 #EXTINF:-1 tvg-id="b45783458bab0f8c05c9ad96eb6cb1a54aace43a54b5d69c600b9d969f6b20cf" group-title="Iran - Other",Omid Javedan [b4578345]
 https://livestream.5centscdn.com/pwocchurchweb1/cebac1e921182acff008ab1222f0c916.sdp/playlist.m3u8
 #EXTINF:-1 tvg-id="c49bb0a93661e40cb625826c77388e6f0343392871d95db32f7f7f829dce916b" group-title="Iran - Other",OXIR TV [c49bb0a9]
