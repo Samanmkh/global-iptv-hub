@@ -1,94 +1,94 @@
 {
-  "eligible": 14422,
+  "eligible": 14426,
   "tested_this_run": 100,
   "successful_this_run": 77,
-  "new_this_run": 17,
-  "retries_this_run": 83,
-  "unseen_remaining": 1965,
-  "historical_tested": 12657,
-  "historical_ever_successful": 7669,
+  "new_this_run": 8,
+  "retries_this_run": 92,
+  "unseen_remaining": 1960,
+  "historical_tested": 12665,
+  "historical_ever_successful": 7672,
   "queue_by_priority": {
     "P0": {
       "eligible": 311,
-      "unseen": 11,
+      "unseen": 0,
       "due": 38,
-      "deferred": 262,
-      "selected": 31,
+      "deferred": 273,
+      "selected": 25,
       "host_blocked": 0
     },
     "P1": {
       "eligible": 524,
       "unseen": 0,
-      "due": 266,
-      "deferred": 258,
-      "selected": 5,
-      "host_blocked": 1
+      "due": 272,
+      "deferred": 252,
+      "selected": 10,
+      "host_blocked": 6
     },
     "P2": {
-      "eligible": 3551,
-      "unseen": 837,
-      "due": 1979,
-      "deferred": 735,
-      "selected": 46,
-      "host_blocked": 844
+      "eligible": 3552,
+      "unseen": 838,
+      "due": 1974,
+      "deferred": 740,
+      "selected": 55,
+      "host_blocked": 845
     },
     "P3": {
-      "eligible": 10036,
-      "unseen": 1134,
-      "due": 7624,
-      "deferred": 1278,
-      "selected": 18,
-      "host_blocked": 1129
+      "eligible": 10039,
+      "unseen": 1130,
+      "due": 7722,
+      "deferred": 1187,
+      "selected": 10,
+      "host_blocked": 1127
     }
   },
   "source_candidate_priorities": {
     "P0": 311,
     "P1": 518,
-    "P2": 3551,
-    "P3": 10036
+    "P2": 3552,
+    "P3": 10039
   },
-  "successful_rechecks": 63,
+  "successful_rechecks": 72,
   "by_priority": {
     "P0": {
-      "tested": 31,
-      "passed": 31
+      "tested": 25,
+      "passed": 21
     },
     "P1": {
-      "tested": 5,
-      "passed": 0
+      "tested": 10,
+      "passed": 4
     },
     "P2": {
-      "tested": 46,
-      "passed": 37
+      "tested": 55,
+      "passed": 48
     },
     "P3": {
-      "tested": 18,
-      "passed": 9
+      "tested": 10,
+      "passed": 4
     }
   },
   "failures": {
     "timeout": 8,
-    "metadata_failed": 11,
-    "missing_av_stream": 4
+    "missing_av_stream": 8,
+    "metadata_failed": 7
   },
   "probe_lg_comparison": {
-    "decoded_av_with_h264_buffering_warning": 1,
-    "lg_played_at_previous_test": 1,
+    "decoded_av_with_h264_buffering_warning": 9,
+    "lg_played_at_previous_test": 2,
     "lg_played_but_strict_failed": 0,
     "lg_no_playback_at_previous_test": 0
   },
   "source_documents": 27,
   "source_errors": 1,
-  "unique_url_hashes": 22059,
+  "unique_url_hashes": 21998,
   "published": false,
   "playlist_selected": 0,
   "live_review_stages": {
-    "technical_test_only_candidates": 14422,
+    "technical_test_only_candidates": 14426,
     "technical_test_only_this_run": 100,
     "technical_test_only_passed": 77,
-    "technical_review_count": 7605,
+    "technical_review_count": 7608,
     "publication_withheld": false,
-    "automatic_selected": 7605,
+    "automatic_selected": 7608,
     "manual_selected": 97
   },
   "iran_stability": {
@@ -474,12 +474,12 @@
     "CN - Culture": 9,
     "CN - Documentary": 8,
     "CN - Education": 9,
-    "CN - Entertainment": 5,
-    "CN - General": 37,
+    "CN - Entertainment": 6,
+    "CN - General": 38,
     "CN - HBS Group": 4,
     "CN - Jiangsu Broadcasting Corporation Group": 4,
     "CN - Kids": 9,
-    "CN - Lifestyle": 8,
+    "CN - Lifestyle": 9,
     "CN - Movies": 9,
     "CN - Music": 2,
     "CN - News": 26,
@@ -1983,8 +1983,8 @@
     "ZW - Religious": 1
   },
   "backup_preview_summary": {
-    "identities_tested": 6876,
-    "with_primary": 1343,
+    "identities_tested": 6877,
+    "with_primary": 1314,
     "with_two_backup_hosts": 25,
     "core": {
       "IRIB1.ir": {
@@ -2125,20 +2125,20 @@
     "note": "Host diversity is not proof of independent origin or identical feed; preview only."
   },
   "quality_preview_summary": {
-    "feeds": 6876,
-    "with_options": 1394,
+    "feeds": 6877,
+    "with_options": 1370,
     "with_three_distinct_host_options": 28,
     "independent_origins_verified": false,
     "publication_approved": false
   },
   "media_recency_summary": {
-    "checked_at": "2026-12-21T12:13:05.299603+00:00",
+    "checked_at": "2026-12-21T14:13:37.915277+00:00",
     "feeds": 0,
     "recent_candidates": 0,
     "reserved_selected": 0,
     "playback_verified": false
   },
   "trigger": "workflow_dispatch",
-  "run_id": "50794785362",
-  "checked_at": "2026-12-21T11:54:41.555784+00:00"
+  "run_id": "50815760715",
+  "checked_at": "2026-12-21T13:54:52.248839+00:00"
 }
