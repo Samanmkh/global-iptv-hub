@@ -609,16 +609,26 @@
       },
       "status": "unconfirmed",
       "checked_at": "2026-12-20T19:08:54.058045+00:00"
+    },
+    "ia:apsutn-CrunchTime_Season_13_Episode_11_December_2nd_2026-R62NdW1hILg": {
+      "query": {
+        "show": "crunchtime",
+        "year": 2026,
+        "season": 13,
+        "episode": 11
+      },
+      "status": "unconfirmed",
+      "checked_at": "2026-12-21T06:16:37.515699+00:00"
     }
   },
   "last_report": {
-    "eligible": 61,
+    "eligible": 62,
     "cooldown": 61,
-    "due": 0,
-    "attempted": 0,
+    "due": 1,
+    "attempted": 1,
     "remaining_due": 0,
     "matched": 0,
-    "unconfirmed": 61,
+    "unconfirmed": 62,
     "errors": 0
   }
 }
