@@ -1,94 +1,95 @@
 {
-  "eligible": 14426,
+  "eligible": 14424,
   "tested_this_run": 100,
-  "successful_this_run": 77,
-  "new_this_run": 8,
-  "retries_this_run": 92,
-  "unseen_remaining": 1960,
-  "historical_tested": 12665,
-  "historical_ever_successful": 7672,
+  "successful_this_run": 79,
+  "new_this_run": 4,
+  "retries_this_run": 96,
+  "unseen_remaining": 1956,
+  "historical_tested": 12669,
+  "historical_ever_successful": 7675,
   "queue_by_priority": {
     "P0": {
       "eligible": 311,
       "unseen": 0,
-      "due": 38,
-      "deferred": 273,
-      "selected": 25,
-      "host_blocked": 0
+      "due": 32,
+      "deferred": 279,
+      "selected": 20,
+      "host_blocked": 2
     },
     "P1": {
       "eligible": 524,
       "unseen": 0,
-      "due": 272,
-      "deferred": 252,
-      "selected": 10,
-      "host_blocked": 6
+      "due": 263,
+      "deferred": 261,
+      "selected": 5,
+      "host_blocked": 1
     },
     "P2": {
       "eligible": 3552,
-      "unseen": 838,
-      "due": 1974,
-      "deferred": 740,
-      "selected": 55,
-      "host_blocked": 845
+      "unseen": 837,
+      "due": 1923,
+      "deferred": 792,
+      "selected": 50,
+      "host_blocked": 846
     },
     "P3": {
-      "eligible": 10039,
-      "unseen": 1130,
-      "due": 7722,
-      "deferred": 1187,
-      "selected": 10,
-      "host_blocked": 1127
+      "eligible": 10037,
+      "unseen": 1123,
+      "due": 7750,
+      "deferred": 1164,
+      "selected": 25,
+      "host_blocked": 1124
     }
   },
   "source_candidate_priorities": {
     "P0": 311,
     "P1": 518,
     "P2": 3552,
-    "P3": 10039
+    "P3": 10037
   },
-  "successful_rechecks": 72,
+  "successful_rechecks": 76,
   "by_priority": {
     "P0": {
-      "tested": 25,
-      "passed": 21
+      "tested": 20,
+      "passed": 20
     },
     "P1": {
-      "tested": 10,
-      "passed": 4
+      "tested": 5,
+      "passed": 0
     },
     "P2": {
-      "tested": 55,
-      "passed": 48
+      "tested": 50,
+      "passed": 47
     },
     "P3": {
-      "tested": 10,
-      "passed": 4
+      "tested": 25,
+      "passed": 12
     }
   },
   "failures": {
-    "timeout": 8,
-    "missing_av_stream": 8,
-    "metadata_failed": 7
+    "timeout": 7,
+    "metadata_failed": 8,
+    "missing_av_stream": 5,
+    "decode_failed": 1
   },
   "probe_lg_comparison": {
-    "decoded_av_with_h264_buffering_warning": 9,
-    "lg_played_at_previous_test": 2,
+    "decoded_av_with_h264_buffering_warning": 10,
+    "lg_played_at_previous_test": 5,
     "lg_played_but_strict_failed": 0,
     "lg_no_playback_at_previous_test": 0
   },
   "source_documents": 27,
   "source_errors": 1,
-  "unique_url_hashes": 21998,
+  "unique_url_hashes": 22048,
   "published": false,
   "playlist_selected": 0,
   "live_review_stages": {
-    "technical_test_only_candidates": 14426,
+    "technical_test_only_candidates": 14424,
     "technical_test_only_this_run": 100,
-    "technical_test_only_passed": 77,
-    "technical_review_count": 7608,
+    "technical_test_only_passed": 79,
+    "technical_review_count": 7611,
     "publication_withheld": false,
-    "automatic_selected": 7608,
+    "automatic_selected": 7611,
     "manual_selected": 97
   },
   "iran_stability": {
@@ -398,7 +399,7 @@
     "CA - General": 17,
     "CA - Kids": 3,
     "CA - Movies": 1,
-    "CA - Music": 44,
+    "CA - Music": 43,
     "CA - News": 6,
     "CA - PTC Group": 1,
     "CA - Religious": 11,
@@ -474,12 +475,12 @@
     "CN - Culture": 9,
     "CN - Documentary": 8,
     "CN - Education": 9,
-    "CN - Entertainment": 6,
-    "CN - General": 38,
+    "CN - Entertainment": 5,
+    "CN - General": 37,
     "CN - HBS Group": 4,
     "CN - Jiangsu Broadcasting Corporation Group": 4,
     "CN - Kids": 9,
-    "CN - Lifestyle": 9,
+    "CN - Lifestyle": 8,
     "CN - Movies": 9,
     "CN - Music": 2,
     "CN - News": 26,
@@ -648,14 +649,14 @@
     "EN - Kids": 141,
     "EN - Lifestyle": 55,
     "EN - Movies": 179,
-    "EN - Music": 181,
+    "EN - Music": 178,
     "EN - News": 202,
     "EN - Religious": 213,
     "EN - Science": 7,
     "EN - Series": 209,
     "EN - Sports": 160,
     "EN - Travel": 32,
-    "EN - Unclassified": 372,
+    "EN - Unclassified": 371,
     "EN - Weather": 10,
     "ER - General": 1,
     "ES - 3Cat Group": 8,
@@ -670,7 +671,7 @@
     "ES - Education": 1,
     "ES - Entertainment": 13,
     "ES - General": 156,
-    "ES - Kids": 9,
+    "ES - Kids": 8,
     "ES - Lifestyle": 4,
     "ES - Love Crime & History Group": 2,
     "ES - Love TV Group": 1,
@@ -743,7 +744,7 @@
     "FR - Lifestyle": 7,
     "FR - M6 Group": 1,
     "FR - Movies": 17,
-    "FR - Music": 39,
+    "FR - Music": 37,
     "FR - News": 37,
     "FR - Persiana Group": 22,
     "FR - Radio Monte Carlo Group": 1,
@@ -1238,8 +1239,8 @@
     "MX - RYTA Group": 1,
     "MX - Religious": 4,
     "MX - Series": 2,
-    "MX - Sky Sports Group": 2,
-    "MX - Sports": 11,
+    "MX - Sky Sports Group": 1,
+    "MX - Sports": 10,
     "MX - TV Azteca Internacional Group": 3,
     "MX - TVM\u00c1S Group": 1,
     "MX - Televisa Group": 2,
@@ -1277,7 +1278,7 @@
     "NG - Unclassified": 12,
     "NI - Education": 1,
     "NI - Entertainment": 1,
-    "NI - General": 10,
+    "NI - General": 9,
     "NI - Music": 2,
     "NI - News": 1,
     "NI - Religious": 5,
@@ -1319,7 +1320,7 @@
     "NZ - Music": 1,
     "NZ - Religious": 1,
     "NZ - Sky Free Group": 2,
-    "NZ - Unclassified": 7,
+    "NZ - Unclassified": 6,
     "OM - Culture": 1,
     "OM - General": 1,
     "OM - News": 1,
@@ -1465,7 +1466,7 @@
     "RO - Antena Group Group": 6,
     "RO - Antena TV Group Group": 4,
     "RO - Business": 2,
-    "RO - Comedy": 5,
+    "RO - Comedy": 4,
     "RO - Cooking": 3,
     "RO - Culture": 2,
     "RO - Documentary": 4,
@@ -1474,22 +1475,22 @@
     "RO - Euronews Group": 1,
     "RO - FTV Group": 1,
     "RO - Food Network Group": 1,
-    "RO - General": 58,
+    "RO - General": 57,
     "RO - HBO Europe Group": 1,
     "RO - Kids": 9,
     "RO - Lifestyle": 6,
-    "RO - Movies": 15,
+    "RO - Movies": 14,
     "RO - Music": 35,
     "RO - National Geographic Group": 2,
     "RO - News": 16,
     "RO - Nickelodeon Group": 3,
-    "RO - Pro TV Group": 2,
+    "RO - Pro TV Group": 1,
     "RO - RCS-RDS Group": 1,
     "RO - Religious": 5,
     "RO - Series": 3,
     "RO - Sports": 16,
     "RO - Travel": 3,
-    "RO - Unclassified": 25,
+    "RO - Unclassified": 23,
     "RS - Cooking": 1,
     "RS - Culture": 1,
     "RS - Entertainment": 1,
@@ -1914,7 +1915,7 @@
     "VN - VTVcab Group": 4,
     "VN - Vinh Long TV Group": 5,
     "WORLD - Football": 5,
-    "WORLD - Sports": 452,
+    "WORLD - Sports": 451,
     "WORLD - Sports - A21 Network": 1,
     "WORLD - Sports - Antena Group": 1,
     "WORLD - Sports - Antena TV Group": 1,
@@ -1945,7 +1946,7 @@
     "WORLD - Sports - RTVS": 1,
     "WORLD - Sports - Scripps Networks": 1,
     "WORLD - Sports - Seven Network/Foxtel": 1,
-    "WORLD - Sports - Sky Sports": 11,
+    "WORLD - Sports - Sky Sports": 10,
     "WORLD - Sports - Sport TV": 2,
     "WORLD - Sports - Sportitalia": 4,
     "WORLD - Sports - Sports": 1,
@@ -1983,19 +1984,10 @@
     "ZW - Religious": 1
   },
   "backup_preview_summary": {
-    "identities_tested": 6877,
-    "with_primary": 1314,
-    "with_two_backup_hosts": 25,
+    "identities_tested": 6876,
+    "with_primary": 1323,
+    "with_two_backup_hosts": 28,
     "core": {
-      "IRIB1.ir": {
-        "tested_variants": 2,
-        "latest_success_variants": 2,
-        "distinct_success_hosts": 2,
-        "primary_candidate": "discovered-77a2ffe1149148068f20364b3137fe78b64aaa1bb1b2125228d7197f009ed7a0",
-        "backup_candidates": [
-          "discovered-3edaf21f8e49a1cf1a7636a359e031310b747b8d29816218f8fa14180e88701f"
-        ]
-      },
       "iFilmPersian.ir": {
         "tested_variants": 4,
         "latest_success_variants": 4,
@@ -2004,6 +1996,15 @@
         "backup_candidates": [
           "discovered-aa0d99e4a2f55c10501126e926ddd21fb9785c29a491fd1ec5d45c5146f899b8",
           "discovered-b2769cbab725cb18a3a81fd506cefe7a6307e3250effb035f2ecec8bcbbcceac"
+        ]
+      },
+      "IRIB1.ir": {
+        "tested_variants": 2,
+        "latest_success_variants": 2,
+        "distinct_success_hosts": 2,
+        "primary_candidate": "discovered-77a2ffe1149148068f20364b3137fe78b64aaa1bb1b2125228d7197f009ed7a0",
+        "backup_candidates": [
+          "discovered-3edaf21f8e49a1cf1a7636a359e031310b747b8d29816218f8fa14180e88701f"
         ]
       },
       "Tamasha.ir": {
@@ -2125,20 +2126,20 @@
     "note": "Host diversity is not proof of independent origin or identical feed; preview only."
   },
   "quality_preview_summary": {
-    "feeds": 6877,
-    "with_options": 1370,
-    "with_three_distinct_host_options": 28,
+    "feeds": 6876,
+    "with_options": 1380,
+    "with_three_distinct_host_options": 30,
     "independent_origins_verified": false,
     "publication_approved": false
   },
   "media_recency_summary": {
-    "checked_at": "2026-12-21T14:13:37.915277+00:00",
+    "checked_at": "2026-12-21T16:13:23.180476+00:00",
     "feeds": 0,
     "recent_candidates": 0,
     "reserved_selected": 0,
     "playback_verified": false
   },
   "trigger": "workflow_dispatch",
-  "run_id": "50815760715",
-  "checked_at": "2026-12-21T13:54:52.248839+00:00"
+  "run_id": "50839310575",
+  "checked_at": "2026-12-21T15:54:54.944801+00:00"
 }
