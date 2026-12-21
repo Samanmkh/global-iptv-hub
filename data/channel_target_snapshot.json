@@ -498,7 +498,7 @@
         "IRIB 2"
       ],
       "entries": 2,
-      "recheck_entries": 1,
+      "recheck_entries": 2,
       "inventory_labels": [
         "IRIB 2"
       ],
@@ -512,7 +512,7 @@
         "attempts": 23,
         "successes": 22,
         "failure_reasons": {},
-        "stable_latest_passed": 1,
+        "stable_latest_passed": 0,
         "last_checked_at": "2026-12-20T16:16:35.446971+00:00",
         "stable_latest_tested": 2,
         "latest_failure_diagnostics": {
@@ -545,13 +545,13 @@
         "untested": 0,
         "latest_passed": 1,
         "latest_failed": 1,
-        "attempts": 30,
+        "attempts": 31,
         "successes": 15,
         "failure_reasons": {
           "timeout": 1
         },
         "stable_latest_passed": 2,
-        "last_checked_at": "2026-12-20T20:46:48.762157+00:00",
+        "last_checked_at": "2026-12-21T05:55:56.994798+00:00",
         "stable_latest_tested": 2,
         "latest_failure_diagnostics": {
           "error_classes": {},
@@ -3818,5 +3818,5 @@
   "matched_targets": 47,
   "history_note": "Historical exact-hash checks for currently eligible sources only; latest outcomes are not live playback or retry schedule proof. Diagnostic classes can overlap; missing evidence is not a clean decode.",
   "inventory_note": "Exact display label matches among resolved identities; eligibility is technical screening, not approval or playback.",
-  "checked_at": "2026-12-21T04:15:06.437358+00:00"
+  "checked_at": "2026-12-21T06:14:41.629336+00:00"
 }

@@ -227,8 +227,6 @@ https://ip2stream.iranpress.com/hls/ip2.m3u8
 https://ncdn.telewebion.ir/tv1/live/playlist.m3u8
 #EXTINF:-1 tvg-id="77a2ffe1149148068f20364b3137fe78b64aaa1bb1b2125228d7197f009ed7a0" group-title="Iran - IRIB",IRIB 1 [77a2ffe1]
 https://live-aburayhan1108.telewebion.ir/ek/tv1/live/1080p/index.m3u8
-#EXTINF:-1 tvg-id="982cd92133be6caa68a21921384f7ab69788954ab34d5f254b7403bae0b7a1cc" group-title="Iran - IRIB",IRIB 2 [982cd921]
-https://live-aburayhan1111.telewebion.ir/ek/tv2/live/1080p/index.m3u8
 #EXTINF:-1 tvg-id="b44099cc383d1ce530fa74c1e6f1c0af4561581c4984aa10c6cf8b20c527bdca" group-title="Iran - IRIB",IRIB 3 [b44099cc]
 https://live-aburayhan1112.telewebion.ir/ek/tv3/live/108050p/index.m3u8
 #EXTINF:-1 tvg-id="0cc74b0b9140ad8106607c9b2084c9584a369444e13e62ee59f9f069c3e4a798" group-title="Iran - IRIB",IRIB 4 [0cc74b0b]
@@ -359,6 +357,8 @@ https://live-aburayhan1102.telewebion.ir/ek/sport2/live/108050p/index.m3u8
 https://live-aburayhan1101.telewebion.ir/ek/sport3/live/108050p/index.m3u8
 #EXTINF:-1 tvg-id="67c35ec606b7a8e8c0fb92a2326ab21c6610058e1dfcb8a26857260feb0a4409" group-title="Iran - IRIB",Varzesh TV [67c35ec6]
 https://live-aburayhan1110.telewebion.ir/ek/varzesh/live/108050p/index.m3u8
+#EXTINF:-1 tvg-id="863c952a3a5c30efad292288c24f9f80310a91f40b2dbb28e07144ba6d7b18b7" group-title="Iran - IRIB",Varzesh TV [863c952a]
+https://ncdn.telewebion.ir/varzesh/live/playlist.m3u8
 #EXTINF:-1 tvg-id="16f20f8d939b75154d2351fb7c172f8b0d91fd55c58af1ef4d5125da557f180b" group-title="Iran - IRIB",West Azerbaijan TV [16f20f8d]
 https://ncdn.telewebion.ir/azarbayjangharbi/live/playlist.m3u8
 #EXTINF:-1 tvg-id="379bc703cda7b41e002a8658d5602aec8e6ffb8b64afe1fdd1a16fa88ea36868" group-title="Iran - IRIB",West Azerbaijan TV [379bc703]
@@ -695,6 +695,8 @@ https://53be5ef2d13aa.streamlock.net/soskanalplus/soskanalplus.stream/playlist.m
 https://arenasportslovakia.ddns.net/hls/cetv2.m3u8
 #EXTINF:-1 tvg-id="2296954c98c0a09b818c3db2a91cb9b2b28f8267b1f8d33d97a3aa144b405700" group-title="South Korea - General",GS Shop [2296954c]
 https://gstv-gsshop.gsshop.com/gsshop_hd/gsshop_hd.stream/playlist.m3u8
+#EXTINF:-1 tvg-id="45970c52f98de2e5c2547818bd6cdd80f26704424a6a119758ab3f6cd2717451" group-title="Spain - General",12tv Alicante [45970c52]
+https://cloud.fastchannel.es/mic/manifiest/hls/12tv/12tv.m3u8
 #EXTINF:-1 tvg-id="58f6b2417ea9c22d041266ce111989dd8c62c70d8732a052a6e297a99152c7db" group-title="Spain - General",7TV [58f6b241]
 https://streaming004.gestec-video.com/hls/7TVCADIZ.m3u8
 #EXTINF:-1 tvg-id="7a2d8863aba7e927f718fd279ea9c527616b69415f071105fcceec9e10e0d196" group-title="Spain - General",7TV [7a2d8863]
@@ -997,8 +999,6 @@ https://hls.botflix.tv/pleasant-programming/index.m3u8
 https://jmc-live.ercdn.net/amutv/amutv.m3u8
 #EXTINF:-1 tvg-id="834582a7ed9f8919d2c635a334bb468ac771870bc4bc252880012e0e70e8558f" group-title="United States - News",News of the World [834582a7]
 https://nowhls.wns.live/hls/stream.m3u8
-#EXTINF:-1 tvg-id="0b13b4dde7a3f1091702bd9f9eabd9ffefd6f4062207e8640d61b1a32b3f9031" group-title="United States - News",News12+ New Jersey [0b13b4dd]
-https://mdc.ott.alticeusa.net/live4.ott.optimum.net/live4-uploads/N12PLUS_H_NJ_A1/index_new.m3u8
 #EXTINF:-1 tvg-id="0866d05f3abd2e3e9301e801ab90316de5c1830957989c028ba926021765c91e" group-title="United States - News",Newsmax 2 [0866d05f]
 https://newsmax-vizio.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="16b9005de61e853f9ab40fb883a4326b11347337400291da6ce2ad9cc7b10291" group-title="United States - News",NowMedia Television [16b9005d]
