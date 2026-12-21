@@ -33,8 +33,6 @@ https://parecisfmlive.brasilstream.com.br/hls/parecisfmlive/index.m3u8
 https://live.kpoptv.top/cdn/index.m3u8
 #EXTINF:-1 tvg-id="566e28ac643b3f10e3cc26dc2cd674cf5d269eaf6c2373168a92e6780a39ccb5" group-title="Brazil - Sports",ge TV [566e28ac]
 https://amg00716-globo-amg00716c1-tcl-br-9495.playouts.now.amagi.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="47e6d33dcacc074fd37098d05c56ff4a1f85ad3b0e9ba34976c8896cc59b92bc" group-title="Bulgaria - General",TV Spravedliva Bulgariya [47e6d33d]
-https://tv.tvsb.bg/112.m3u8
 #EXTINF:-1 tvg-id="7b5b3615f7ef1939cb76acc355e7fe4e7f05bc37cc2109400cc92243812729ff" group-title="Canada - General",Doyel TV [7b5b3615]
 https://3d46w.doyeltv.com/memfs/aa3aa6f7-ec12-41a2-8183-a891e157bbf8.m3u8
 #EXTINF:-1 tvg-id="1d5fa285472aeb387a1edfe5a856448b072714deb59b3ea189ed5c4154d24cb1" group-title="Canada - General",Gusto TV [1d5fa285]
@@ -95,8 +93,6 @@ https://edge.livestreaminggroup.info/colimdotvlive/index.m3u8
 https://revo2.discovr.now/majestadtv.m3u8
 #EXTINF:-1 tvg-id="7f4739d09d6f001c85d318655f429c46fb560b050cf0242f860bfb7bfb566f47" group-title="Ecuador - General",Oromar TV [7f4739d0]
 https://stream.oromar.tv/hls/oromartv_hi/index.m3u8
-#EXTINF:-1 tvg-id="4a72ace2fcc25d8c69ba07a5e07d715e2bae1c45ee8d5b1ce4f402a105425331" group-title="El Salvador - General",Legislative Assembly of El Salvador [4a72ace2]
-https://streaming.asamblea.gob.sv/hls/plenariahd.m3u8
 #EXTINF:-1 tvg-id="19b7b571a5f4f0bd22c13719d182c483a1a3401962684efa5f6bf08549d61bfd" group-title="Estonia - Music",Vantage Music [19b7b571]
 https://hls.vantagetv.ee/vmusic_stream/main_stream.m3u8
 #EXTINF:-1 tvg-id="0c29cc6f26cc6a32dc1cd359406e48381c7b0845dfa410dd16c048aefd12388f" group-title="Estonia - Music",Vantage Rock [0c29cc6f]
@@ -187,6 +183,8 @@ https://ncdn.telewebion.ir/bushehr/live/playlist.m3u8
 https://live-aburayhan1106.telewebion.ir/ek/bushehr/live/576p/index.m3u8
 #EXTINF:-1 tvg-id="658ac6fa2a6c8d6a9ed78e71aa0e7e92d35474ab4f320ef852d23ff142cca968" group-title="Iran - IRIB",Dena TV [658ac6fa]
 https://ncdn.telewebion.ir/dena/live/playlist.m3u8
+#EXTINF:-1 tvg-id="3c0b8bf77c4a26102b898c308fc46f9df39852122258934dc969833a9a178559" group-title="Iran - IRIB",Eshragh Network [3c0b8bf7]
+https://ncdn.telewebion.ir/eshragh/live/playlist.m3u8
 #EXTINF:-1 tvg-id="fce01e62389f5ded4e8a2f450b9f63ecfb576f546ce09373df5b265352fa7e2d" group-title="Iran - IRIB",Eshragh Network [fce01e62]
 https://live-aburayhan1112.telewebion.ir/ek/eshragh/live/1080p/index.m3u8
 #EXTINF:-1 tvg-id="3221747732c59287baba640b6dc32533f7d59452cd448edb5cb1f31ffdf23728" group-title="Iran - IRIB",Fars TV [32217477]
@@ -307,6 +305,8 @@ https://live-aburayhan1110.telewebion.ir/ek/nasim/live/1080p/index.m3u8
 https://ncdn.telewebion.ir/noor/live/playlist.m3u8
 #EXTINF:-1 tvg-id="8a2c91b0b7fd3d045b29396a4116728ee5d966d6feff6924a032a35aaae9fb89" group-title="Iran - IRIB",Ofogh TV [8a2c91b0]
 https://live-aburayhan1106.telewebion.ir/ek/ofogh/live/1080p/index.m3u8
+#EXTINF:-1 tvg-id="f9da1cb67f644af0de8097a6b50414cfe17f38d6676caff461c239c4f188ea93" group-title="Iran - IRIB",Ofogh TV [f9da1cb6]
+https://ncdn.telewebion.ir/ofogh/live/playlist.m3u8
 #EXTINF:-1 tvg-id="e1567ff41cfd2ec4e872e383508d1640497a7c3ec250365e788d5e070c2f3192" group-title="Iran - IRIB",Pooya TV [e1567ff4]
 https://live-aburayhan1112.telewebion.ir/ek/pooya/live/1080p/index.m3u8
 #EXTINF:-1 tvg-id="fe178c583b5b01d09ec3a70155fda79bf40ccf8b051da5565e5bd87d125ffecc" group-title="Iran - IRIB",Pooya TV [fe178c58]
@@ -663,12 +663,8 @@ https://panel2.videocontentstreaming.com/live/4fd37e086394ac7e11a87acbc55e8f91.m
 https://netstreaming.eu/hd1.m3u8
 #EXTINF:-1 tvg-id="3ca8bd209d9fc999a1f0257991694308788edd97de56a00a900eb944896307af" group-title="Romania - General",Info HD [3ca8bd20]
 https://netstreaming.eu/InfoHd.m3u8
-#EXTINF:-1 tvg-id="6a42e1e41e84e79b25e98466c793f608a56579bf18fa8c732afc22a05f13b221" group-title="Romania - General",M9TV Romania [6a42e1e4]
-https://netstreaming.eu/m9tv.m3u8
 #EXTINF:-1 tvg-id="d8e12be4c3804942e0f080d0d1be21733ba2cd19e432be6622feed7d1801129d" group-title="Romania - Music",Impact TV 2 [d8e12be4]
 https://online.tvimpact.live/hls/impact_tv2.m3u8
-#EXTINF:-1 tvg-id="c0f884c2d05d76ced1f6704f33f4c419303c0f513919fddfd2941e403a0115f2" group-title="Romania - Music",Impact TV Manele [c0f884c2]
-https://online.tvimpact.live/hls/impact_tv.m3u8
 #EXTINF:-1 tvg-id="f97238d3af4d5bf01692b2d4508400c5447e8f67fd0c1405753bc2fca706e0cc" group-title="Romania - Music",Tele7music [f97238d3]
 https://live.tele7music.ro/hls/stream/index.m3u8
 #EXTINF:-1 tvg-id="f6a072da081581fbb337a39932dad24c60d314042f88763ca722f917fabbf273" group-title="Romania - Music",Tequila Music TV [f6a072da]
@@ -743,6 +739,8 @@ https://mediamtx.elitelatrade.com/live/stream/main_stream.m3u8
 https://hls.sunmusic.live/hls/stream.m3u8
 #EXTINF:-1 tvg-id="1a4eb8cc63c8e9c5923e45282105dff1b3fc9a6ffe3a1ace105153cf5c68fe57" group-title="Test - Unidentified",Unknown 1a4eb8cc63 [1a4eb8cc]
 https://choghls.wns.live/hls/stream.m3u8
+#EXTINF:-1 tvg-id="2d5693b764e1ad7c72d16b719bb826c7b3ab55013d33bd69b3c35e3d94e90ec7" group-title="Test - Unidentified",Unknown 2d5693b764 [2d5693b7]
+https://streamingtvi.gestec-video.com/hls/tvixa1.m3u8
 #EXTINF:-1 tvg-id="346d11f2d0bb15dd1138d9b36ecec76daf1b2a1810bfba34aa41365c3b61a352" group-title="Test - Unidentified",Unknown 346d11f2d0 [346d11f2]
 https://pleonhls.wns.live/hls/stream.m3u8
 #EXTINF:-1 tvg-id="35471adb42e4892a6c2b495bb42a01ae726a15abd81735787b8792c6f06cc46f" group-title="Test - Unidentified",Unknown 35471adb42 [35471adb]
