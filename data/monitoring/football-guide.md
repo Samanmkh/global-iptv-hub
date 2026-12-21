@@ -1,6 +1,6 @@
 # Football on TV
 
-Fixture snapshot 2026-12-21 21:55 Istanbul
+Fixture snapshot 2026-12-21 22:42 Istanbul
 
 Click a listing for evidence. Times follow the fixture feed. Leads and provider listings are provisional. Folder labels identify candidates only. Access, commentary and actual match playback are unverified. A dash means no reviewed mapping.
 
@@ -10,7 +10,6 @@ Timezone Football status: stale. Fresh ESPN broadcast leads: 0. Unspecified mean
 
 | Istanbul | Competition | Fixture | Territory and broadcaster | Playlist candidates |
 |---|---|---|---|---|
-| 21 Dec 20:00 | Saudi Pro League | Al Ittihad – Al Shabab | — | — |
 | 21 Dec 21:45 | Primeira Liga | Rio Ave FC – Sport Lisboa e Benfica | — | — |
 | 21 Dec 23:00 | Premier League | Chelsea FC – Aston Villa FC | — | — |
 | 21 Dec 23:00 | La Liga | Athletic Club – Real Betis Balompié | — | — |
@@ -50,3 +49,4 @@ Timezone Football status: stale. Fresh ESPN broadcast leads: 0. Unspecified mean
 | 20 Dec 23:30 | Primeira Liga | CD Santa Clara – Vitória SC | — | — |
 | 21 Dec 17:45 | Saudi Pro League | Al Riyadh – Al Hilal | — | — |
 | 21 Dec 20:00 | Super Lig | Trabzonspor – Kocaelispor | — | — |
+| 21 Dec 20:00 | Saudi Pro League | Al Ittihad – Al Shabab | — | — |
