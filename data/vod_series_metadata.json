@@ -649,16 +649,36 @@
       },
       "status": "unconfirmed",
       "checked_at": "2026-12-21T07:09:32.341498+00:00"
+    },
+    "ia:apptvnc-Buenos_Dias_Boone_Season_9_Episode_3": {
+      "query": {
+        "show": "buenos días boone",
+        "year": 2026,
+        "season": 9,
+        "episode": 3
+      },
+      "status": "unconfirmed",
+      "checked_at": "2026-12-21T13:13:06.856229+00:00"
+    },
+    "ia:apsutn-CrunchTime_Season_12_Episode_1_-_February_11th_2026-20260211": {
+      "query": {
+        "show": "crunchtime",
+        "year": 2026,
+        "season": 12,
+        "episode": 1
+      },
+      "status": "unconfirmed",
+      "checked_at": "2026-12-21T13:13:06.856229+00:00"
     }
   },
   "last_report": {
-    "eligible": 65,
-    "cooldown": 62,
-    "due": 3,
-    "attempted": 3,
+    "eligible": 67,
+    "cooldown": 65,
+    "due": 2,
+    "attempted": 2,
     "remaining_due": 0,
     "matched": 0,
-    "unconfirmed": 65,
+    "unconfirmed": 67,
     "errors": 0
   }
 }
