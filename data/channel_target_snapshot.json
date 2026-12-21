@@ -2,7 +2,7 @@
   "version": 1,
   "source": "global-test.m3u",
   "method": "Exact normalized labels and explicit aliases; not playback or rights proof",
-  "entries": 7686,
+  "entries": 7689,
   "targets": [
     {
       "target": "OXIR",
@@ -142,11 +142,11 @@
         "untested": 0,
         "latest_passed": 1,
         "latest_failed": 0,
-        "attempts": 8,
-        "successes": 5,
+        "attempts": 9,
+        "successes": 6,
         "failure_reasons": {},
         "stable_latest_passed": 1,
-        "last_checked_at": "2026-12-20T16:17:29.778388+00:00",
+        "last_checked_at": "2026-12-21T19:17:44.837387+00:00",
         "stable_latest_tested": 1,
         "latest_failure_diagnostics": {
           "error_classes": {},
@@ -180,13 +180,13 @@
         "untested": 0,
         "latest_passed": 1,
         "latest_failed": 1,
-        "attempts": 14,
-        "successes": 5,
+        "attempts": 15,
+        "successes": 6,
         "failure_reasons": {
           "metadata_failed": 1
         },
         "stable_latest_passed": 1,
-        "last_checked_at": "2026-12-20T15:55:29.350688+00:00",
+        "last_checked_at": "2026-12-21T19:17:13.665070+00:00",
         "stable_latest_tested": 1,
         "latest_failure_diagnostics": {
           "error_classes": {
@@ -301,11 +301,11 @@
         "untested": 0,
         "latest_passed": 1,
         "latest_failed": 0,
-        "attempts": 11,
-        "successes": 11,
+        "attempts": 12,
+        "successes": 12,
         "failure_reasons": {},
         "stable_latest_passed": 1,
-        "last_checked_at": "2026-12-20T16:17:19.568567+00:00",
+        "last_checked_at": "2026-12-21T19:17:39.633088+00:00",
         "stable_latest_tested": 1,
         "latest_failure_diagnostics": {
           "error_classes": {},
@@ -894,25 +894,25 @@
       "matches": [
         "Kanal D"
       ],
-      "entries": 1,
+      "entries": 2,
       "recheck_entries": 0,
       "inventory_labels": [
         "Kanal D"
       ],
-      "inventory_stream_count": 2,
-      "eligible_stream_count": 1,
+      "inventory_stream_count": 3,
+      "eligible_stream_count": 2,
       "eligible_history": {
-        "tested": 1,
+        "tested": 2,
         "untested": 0,
-        "latest_passed": 0,
+        "latest_passed": 1,
         "latest_failed": 1,
-        "attempts": 1,
-        "successes": 0,
+        "attempts": 2,
+        "successes": 1,
         "failure_reasons": {
           "metadata_failed": 1
         },
         "stable_latest_passed": 0,
-        "last_checked_at": "2026-12-13T03:56:38.573485+00:00",
+        "last_checked_at": "2026-12-21T11:57:03.934207+00:00",
         "stable_latest_tested": 0,
         "latest_failure_diagnostics": {
           "error_classes": {
@@ -2247,7 +2247,7 @@
       "inventory_labels": [
         "TOP Barca"
       ],
-      "inventory_stream_count": 13,
+      "inventory_stream_count": 10,
       "eligible_stream_count": 7,
       "eligible_history": {
         "tested": 7,
@@ -3818,5 +3818,5 @@
   "matched_targets": 47,
   "history_note": "Historical exact-hash checks for currently eligible sources only; latest outcomes are not live playback or retry schedule proof. Diagnostic classes can overlap; missing evidence is not a clean decode.",
   "inventory_note": "Exact display label matches among resolved identities; eligibility is technical screening, not approval or playback.",
-  "checked_at": "2026-12-21T18:14:32.572244+00:00"
+  "checked_at": "2026-12-21T19:36:48.583344+00:00"
 }
