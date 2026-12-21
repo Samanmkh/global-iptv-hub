@@ -1,95 +1,95 @@
 {
-  "eligible": 14433,
-  "tested_this_run": 100,
-  "successful_this_run": 64,
-  "new_this_run": 60,
-  "retries_this_run": 40,
-  "unseen_remaining": 2079,
-  "historical_tested": 12530,
-  "historical_ever_successful": 7596,
+  "eligible": 14434,
+  "tested_this_run": 200,
+  "successful_this_run": 129,
+  "new_this_run": 84,
+  "retries_this_run": 116,
+  "unseen_remaining": 1996,
+  "historical_tested": 12614,
+  "historical_ever_successful": 7648,
   "queue_by_priority": {
     "P0": {
       "eligible": 310,
       "unseen": 0,
-      "due": 29,
-      "deferred": 281,
-      "selected": 23,
+      "due": 30,
+      "deferred": 280,
+      "selected": 30,
       "host_blocked": 0
     },
     "P1": {
       "eligible": 525,
       "unseen": 0,
-      "due": 271,
-      "deferred": 254,
-      "selected": 0,
+      "due": 273,
+      "deferred": 252,
+      "selected": 5,
       "host_blocked": 0
     },
     "P2": {
       "eligible": 3554,
       "unseen": 837,
-      "due": 2321,
-      "deferred": 396,
-      "selected": 9,
+      "due": 2314,
+      "deferred": 403,
+      "selected": 74,
       "host_blocked": 837
     },
     "P3": {
-      "eligible": 10044,
-      "unseen": 1302,
-      "due": 7237,
-      "deferred": 1505,
-      "selected": 68,
-      "host_blocked": 1146
+      "eligible": 10045,
+      "unseen": 1243,
+      "due": 7265,
+      "deferred": 1537,
+      "selected": 91,
+      "host_blocked": 1159
     }
   },
   "source_candidate_priorities": {
     "P0": 310,
     "P1": 519,
     "P2": 3554,
-    "P3": 10044
+    "P3": 10045
   },
-  "successful_rechecks": 20,
+  "successful_rechecks": 76,
   "by_priority": {
     "P0": {
-      "tested": 23,
-      "passed": 21
+      "tested": 30,
+      "passed": 27
     },
     "P1": {
-      "tested": 0,
-      "passed": 0
+      "tested": 5,
+      "passed": 3
     },
     "P2": {
-      "tested": 9,
-      "passed": 0
+      "tested": 74,
+      "passed": 43
     },
     "P3": {
-      "tested": 68,
-      "passed": 43
+      "tested": 91,
+      "passed": 56
     }
   },
   "failures": {
-    "metadata_failed": 21,
-    "decode_failed": 2,
-    "timeout": 6,
-    "missing_av_stream": 7
+    "metadata_failed": 43,
+    "timeout": 15,
+    "missing_av_stream": 9,
+    "decode_failed": 4
   },
   "probe_lg_comparison": {
-    "decoded_av_with_h264_buffering_warning": 5,
-    "lg_played_at_previous_test": 1,
+    "decoded_av_with_h264_buffering_warning": 11,
+    "lg_played_at_previous_test": 4,
     "lg_played_but_strict_failed": 0,
     "lg_no_playback_at_previous_test": 0
   },
   "source_documents": 27,
   "source_errors": 1,
-  "unique_url_hashes": 21971,
+  "unique_url_hashes": 21983,
   "published": false,
   "playlist_selected": 0,
   "live_review_stages": {
-    "technical_test_only_candidates": 14433,
-    "technical_test_only_this_run": 100,
-    "technical_test_only_passed": 64,
-    "technical_review_count": 7554,
+    "technical_test_only_candidates": 14434,
+    "technical_test_only_this_run": 200,
+    "technical_test_only_passed": 129,
+    "technical_review_count": 7606,
     "publication_withheld": false,
-    "automatic_selected": 7554,
+    "automatic_selected": 7606,
     "manual_selected": 97
   },
   "iran_stability": {
@@ -98,7 +98,7 @@
     "iran_passed": 4,
     "iran_paired_targets_tested": 0,
     "diagnostics": {
-      "both_passed": 4
+      "unpaced_only_realtime_rate": 4
     }
   },
   "core_identity_coverage": {
@@ -399,7 +399,7 @@
     "CA - General": 17,
     "CA - Kids": 3,
     "CA - Movies": 1,
-    "CA - Music": 43,
+    "CA - Music": 44,
     "CA - News": 6,
     "CA - PTC Group": 1,
     "CA - Religious": 11,
@@ -648,15 +648,15 @@
     "EN - General": 307,
     "EN - Kids": 141,
     "EN - Lifestyle": 55,
-    "EN - Movies": 178,
-    "EN - Music": 180,
+    "EN - Movies": 179,
+    "EN - Music": 181,
     "EN - News": 202,
     "EN - Religious": 213,
     "EN - Science": 7,
     "EN - Series": 209,
-    "EN - Sports": 157,
+    "EN - Sports": 160,
     "EN - Travel": 32,
-    "EN - Unclassified": 371,
+    "EN - Unclassified": 372,
     "EN - Weather": 10,
     "ER - General": 1,
     "ES - 3Cat Group": 8,
@@ -996,7 +996,7 @@
     "IR - Religious": 25,
     "IR - Series": 25,
     "IR - Sports": 1,
-    "IR - Unclassified": 23,
+    "IR - Unclassified": 21,
     "IS - General": 2,
     "IS - Music": 1,
     "IS - News": 1,
@@ -1028,7 +1028,7 @@
     "IT - Sports": 20,
     "IT - TSN Group": 1,
     "IT - Travel": 4,
-    "IT - Unclassified": 97,
+    "IT - Unclassified": 98,
     "Iran - IRIB": 72,
     "JM - General": 2,
     "JM - Music": 1,
@@ -1778,7 +1778,7 @@
     "UK - Skydance EMEA Group": 1,
     "UK - Sports": 12,
     "UK - Travel": 1,
-    "UK - Unclassified": 48,
+    "UK - Unclassified": 47,
     "UK - Viasat World Group": 1,
     "UK - Weather": 1,
     "US - 3ABN Group": 8,
@@ -1819,7 +1819,7 @@
     "US - FloSports Group": 2,
     "US - Food Network Group": 2,
     "US - Football": 2,
-    "US - Fox Sports Group": 1,
+    "US - Fox Sports Group": 2,
     "US - GEM Group": 1,
     "US - General": 166,
     "US - HBO Group": 3,
@@ -1832,7 +1832,7 @@
     "US - Local Group": 1,
     "US - MBC Group": 1,
     "US - Miami TV Group": 1,
-    "US - Movies": 173,
+    "US - Movies": 174,
     "US - Music": 70,
     "US - NBC Group": 5,
     "US - National Geographic Group": 3,
@@ -1854,11 +1854,11 @@
     "US - Scripps Networks Group": 10,
     "US - Series": 225,
     "US - Spanish Independent Group": 1,
-    "US - Sports": 104,
+    "US - Sports": 107,
     "US - Telemundo Group": 2,
     "US - Tourist Info Group": 1,
     "US - Travel": 14,
-    "US - Unclassified": 242,
+    "US - Unclassified": 243,
     "US - We TV Group": 4,
     "US - Weather": 7,
     "US - Whiplash Group": 5,
@@ -1915,7 +1915,7 @@
     "VN - VTVcab Group": 4,
     "VN - Vinh Long TV Group": 5,
     "WORLD - Football": 5,
-    "WORLD - Sports": 449,
+    "WORLD - Sports": 452,
     "WORLD - Sports - A21 Network": 1,
     "WORLD - Sports - Antena Group": 1,
     "WORLD - Sports - Antena TV Group": 1,
@@ -1927,7 +1927,7 @@
     "WORLD - Sports - FIFA+": 2,
     "WORLD - Sports - Facetas Televisi\u00f3n": 1,
     "WORLD - Sports - FloSports": 2,
-    "WORLD - Sports - Fox Sports": 2,
+    "WORLD - Sports - Fox Sports": 3,
     "WORLD - Sports - Gazprom-Media": 1,
     "WORLD - Sports - ITV": 1,
     "WORLD - Sports - Infomercials": 1,
@@ -1984,9 +1984,9 @@
     "ZW - Religious": 1
   },
   "backup_preview_summary": {
-    "identities_tested": 6851,
-    "with_primary": 1293,
-    "with_two_backup_hosts": 10,
+    "identities_tested": 6883,
+    "with_primary": 1360,
+    "with_two_backup_hosts": 13,
     "core": {
       "iFilmPersian.ir": {
         "tested_variants": 4,
@@ -2098,6 +2098,13 @@
         "primary_candidate": null,
         "backup_candidates": []
       },
+      "VarzeshTV.ir": {
+        "tested_variants": 3,
+        "latest_success_variants": 1,
+        "distinct_success_hosts": 1,
+        "primary_candidate": "discovered-67c35ec606b7a8e8c0fb92a2326ab21c6610058e1dfcb8a26857260feb0a4409",
+        "backup_candidates": []
+      },
       "AVASeries.ir": {
         "tested_variants": 1,
         "latest_success_variants": 1,
@@ -2111,32 +2118,25 @@
         "distinct_success_hosts": 1,
         "primary_candidate": "discovered-556ce4c1d459750b2eb4b85a214d92be6ea8fcd7064cfd27c786992034c9f392",
         "backup_candidates": []
-      },
-      "VarzeshTV.ir": {
-        "tested_variants": 3,
-        "latest_success_variants": 0,
-        "distinct_success_hosts": 0,
-        "primary_candidate": null,
-        "backup_candidates": []
       }
     },
     "note": "Host diversity is not proof of independent origin or identical feed; preview only."
   },
   "quality_preview_summary": {
-    "feeds": 6851,
-    "with_options": 1317,
-    "with_three_distinct_host_options": 11,
+    "feeds": 6883,
+    "with_options": 1392,
+    "with_three_distinct_host_options": 14,
     "independent_origins_verified": false,
     "publication_approved": false
   },
   "media_recency_summary": {
-    "checked_at": "2026-12-21T00:13:56.762347+00:00",
+    "checked_at": "2026-12-21T00:57:00.686438+00:00",
     "feeds": 0,
     "recent_candidates": 0,
     "reserved_selected": 0,
     "playback_verified": false
   },
-  "trigger": "workflow_dispatch",
-  "run_id": "50697321110",
-  "checked_at": "2026-12-20T23:54:48.633392+00:00"
+  "trigger": "schedule",
+  "run_id": "50701580184",
+  "checked_at": "2026-12-21T00:34:09.149430+00:00"
 }
