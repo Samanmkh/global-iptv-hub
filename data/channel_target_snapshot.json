@@ -2,7 +2,7 @@
   "version": 1,
   "source": "global-test.m3u",
   "method": "Exact normalized labels and explicit aliases; not playback or rights proof",
-  "entries": 7694,
+  "entries": 7695,
   "targets": [
     {
       "target": "OXIR",
@@ -60,11 +60,11 @@
         "untested": 0,
         "latest_passed": 1,
         "latest_failed": 0,
-        "attempts": 9,
-        "successes": 6,
+        "attempts": 10,
+        "successes": 7,
         "failure_reasons": {},
         "stable_latest_passed": 1,
-        "last_checked_at": "2026-12-21T00:34:42.939937+00:00",
+        "last_checked_at": "2026-12-22T05:55:52.556861+00:00",
         "stable_latest_tested": 1,
         "latest_failure_diagnostics": {
           "error_classes": {},
@@ -96,13 +96,13 @@
         "untested": 0,
         "latest_passed": 1,
         "latest_failed": 1,
-        "attempts": 16,
-        "successes": 6,
+        "attempts": 17,
+        "successes": 7,
         "failure_reasons": {
           "metadata_failed": 1
         },
         "stable_latest_passed": 1,
-        "last_checked_at": "2026-12-22T03:56:32.292316+00:00",
+        "last_checked_at": "2026-12-22T05:55:52.268300+00:00",
         "stable_latest_tested": 1,
         "latest_failure_diagnostics": {
           "error_classes": {
@@ -437,11 +437,11 @@
         "untested": 0,
         "latest_passed": 2,
         "latest_failed": 0,
-        "attempts": 24,
-        "successes": 21,
+        "attempts": 25,
+        "successes": 22,
         "failure_reasons": {},
         "stable_latest_passed": 2,
-        "last_checked_at": "2026-12-21T17:55:30.137348+00:00",
+        "last_checked_at": "2026-12-22T05:55:41.044704+00:00",
         "stable_latest_tested": 2,
         "latest_failure_diagnostics": {
           "error_classes": {},
@@ -2247,7 +2247,7 @@
       "inventory_labels": [
         "TOP Barca"
       ],
-      "inventory_stream_count": 10,
+      "inventory_stream_count": 13,
       "eligible_stream_count": 7,
       "eligible_history": {
         "tested": 7,
@@ -2622,13 +2622,13 @@
         "untested": 0,
         "latest_passed": 0,
         "latest_failed": 1,
-        "attempts": 6,
+        "attempts": 7,
         "successes": 0,
         "failure_reasons": {
           "metadata_failed": 1
         },
         "stable_latest_passed": 0,
-        "last_checked_at": "2026-12-20T03:56:26.077584+00:00",
+        "last_checked_at": "2026-12-22T05:56:19.090631+00:00",
         "stable_latest_tested": 0,
         "latest_failure_diagnostics": {
           "error_classes": {
@@ -2666,13 +2666,13 @@
         "untested": 0,
         "latest_passed": 0,
         "latest_failed": 1,
-        "attempts": 6,
+        "attempts": 7,
         "successes": 0,
         "failure_reasons": {
           "metadata_failed": 1
         },
         "stable_latest_passed": 0,
-        "last_checked_at": "2026-12-20T03:56:26.077485+00:00",
+        "last_checked_at": "2026-12-22T05:56:19.090581+00:00",
         "stable_latest_tested": 0,
         "latest_failure_diagnostics": {
           "error_classes": {
@@ -2754,13 +2754,13 @@
         "untested": 0,
         "latest_passed": 0,
         "latest_failed": 1,
-        "attempts": 6,
+        "attempts": 7,
         "successes": 0,
         "failure_reasons": {
           "metadata_failed": 1
         },
         "stable_latest_passed": 0,
-        "last_checked_at": "2026-12-20T03:56:26.077630+00:00",
+        "last_checked_at": "2026-12-22T05:56:19.090673+00:00",
         "stable_latest_tested": 0,
         "latest_failure_diagnostics": {
           "error_classes": {
@@ -3818,5 +3818,5 @@
   "matched_targets": 47,
   "history_note": "Historical exact-hash checks for currently eligible sources only; latest outcomes are not live playback or retry schedule proof. Diagnostic classes can overlap; missing evidence is not a clean decode.",
   "inventory_note": "Exact display label matches among resolved identities; eligibility is technical screening, not approval or playback.",
-  "checked_at": "2026-12-22T04:15:45.024390+00:00"
+  "checked_at": "2026-12-22T06:17:05.209931+00:00"
 }
