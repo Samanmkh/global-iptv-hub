@@ -1,6 +1,6 @@
 # Football on TV
 
-Fixture snapshot 2026-12-22 02:42 Istanbul
+Fixture snapshot 2026-12-22 03:42 Istanbul
 
 Click a listing for evidence. Times follow the fixture feed. Leads and provider listings are provisional. Folder labels identify candidates only. Access, commentary and actual match playback are unverified. A dash means no reviewed mapping.
 
@@ -10,6 +10,10 @@ Timezone Football status: stale. Fresh ESPN broadcast leads: 0. Unspecified mean
 
 | Istanbul | Competition | Fixture | Territory and broadcaster | Playlist candidates |
 |---|---|---|---|---|
+| 21 Dec 21:45 | Primeira Liga | Rio Ave FC – Sport Lisboa e Benfica | — | — |
+| 21 Dec 23:00 | Premier League | Chelsea FC – Aston Villa FC | — | — |
+| 21 Dec 23:00 | La Liga | Athletic Club – Real Betis Balompié | — | — |
+| 21 Dec 23:45 | Primeira Liga | FC Famalicão – FC Porto | — | — |
 | 22 Dec 21:45 | Primeira Liga | Sporting Clube de Braga – Académico de Viseu FC | — | — |
 | 22 Dec 23:45 | Primeira Liga | Sporting Clube de Portugal – GD Estoril Praia | — | — |
 | 23 Dec 14:30 | Iran Persian Gulf Pro League | Mes Shahr-e Babak – Esteghlal Khuzestan | — | — |
@@ -18,35 +22,3 @@ Timezone Football status: stale. Fresh ESPN broadcast leads: 0. Unspecified mean
 
 | Istanbul | Competition | Fixture | Territory and broadcaster | Playlist candidates |
 |---|---|---|---|---|
-| 20 Dec 14:15 | Eredivisie | NEC – ADO Den Haag | — | — |
-| 20 Dec 14:30 | Serie A | ACF Fiorentina – Bologna FC 1909 | — | — |
-| 20 Dec 16:00 | La Liga | Rayo Vallecano de Madrid – Málaga CF | — | — |
-| 20 Dec 16:30 | Eredivisie | SC Cambuur-Leeuwarden – FC Groningen | — | — |
-| 20 Dec 16:30 | Eredivisie | Feyenoord Rotterdam – FC Twente &#x27;65 | — | — |
-| 20 Dec 17:00 | Serie A | Torino FC – Cagliari Calcio | — | — |
-| 20 Dec 17:00 | Serie A | Venezia FC – AC Monza | — | — |
-| 20 Dec 17:00 | Premier League | Brighton &amp; Hove Albion FC – Ipswich Town FC | — | — |
-| 20 Dec 17:00 | Premier League | Nottingham Forest FC – Everton FC | — | — |
-| 20 Dec 17:00 | Premier League | Sunderland AFC – Crystal Palace FC | — | — |
-| 20 Dec 17:30 | Bundesliga | SC Freiburg – VfB Stuttgart | — | — |
-| 20 Dec 18:15 | La Liga | RC Celta de Vigo – Club Atlético de Madrid | — | — |
-| 20 Dec 18:30 | Primeira Liga | CD Nacional – Moreirense FC | — | — |
-| 20 Dec 18:45 | Eredivisie | Go Ahead Eagles – AFC Ajax | — | — |
-| 20 Dec 19:30 | Premier League | Arsenal FC – Manchester United FC | — | — |
-| 20 Dec 19:30 | Bundesliga | 1. FC Union Berlin – TSG 1899 Hoffenheim | — | — |
-| 20 Dec 20:00 | Serie A | Genoa CFC – Udinese Calcio | — | — |
-| 20 Dec 20:30 | La Liga | Getafe CF – Levante UD | — | — |
-| 20 Dec 20:30 | La Liga | Deportivo Alavés – Elche CF | — | — |
-| 20 Dec 21:00 | Primeira Liga | CF Estrela da Amadora – CS Marítimo | — | — |
-| 20 Dec 21:30 | Bundesliga | FC Schalke 04 – Borussia Mönchengladbach | — | — |
-| 20 Dec 22:00 | Eredivisie | PSV – PEC Zwolle | — | — |
-| 20 Dec 22:45 | Serie A | Atalanta BC – SSC Napoli | — | — |
-| 20 Dec 23:00 | La Liga | RC Deportivo La Coruña – Real Madrid CF | — | — |
-| 20 Dec 23:30 | Primeira Liga | CD Santa Clara – Vitória SC | — | — |
-| 21 Dec 17:45 | Saudi Pro League | Al Riyadh – Al Hilal | — | — |
-| 21 Dec 20:00 | Super Lig | Trabzonspor – Kocaelispor | — | — |
-| 21 Dec 20:00 | Saudi Pro League | Al Ittihad – Al Shabab | — | — |
-| 21 Dec 21:45 | Primeira Liga | Rio Ave FC – Sport Lisboa e Benfica | — | — |
-| 21 Dec 23:00 | Premier League | Chelsea FC – Aston Villa FC | — | — |
-| 21 Dec 23:00 | La Liga | Athletic Club – Real Betis Balompié | — | — |
-| 21 Dec 23:45 | Primeira Liga | FC Famalicão – FC Porto | — | — |
