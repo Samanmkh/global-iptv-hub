@@ -1,95 +1,95 @@
 {
-  "eligible": 14437,
-  "tested_this_run": 100,
-  "successful_this_run": 78,
-  "new_this_run": 5,
-  "retries_this_run": 95,
-  "unseen_remaining": 1939,
-  "historical_tested": 12687,
-  "historical_ever_successful": 7682,
+  "eligible": 14445,
+  "tested_this_run": 200,
+  "successful_this_run": 147,
+  "new_this_run": 10,
+  "retries_this_run": 190,
+  "unseen_remaining": 1937,
+  "historical_tested": 12697,
+  "historical_ever_successful": 7684,
   "queue_by_priority": {
     "P0": {
       "eligible": 311,
       "unseen": 0,
-      "due": 60,
-      "deferred": 251,
-      "selected": 20,
-      "host_blocked": 5
+      "due": 87,
+      "deferred": 224,
+      "selected": 40,
+      "host_blocked": 9
     },
     "P1": {
-      "eligible": 525,
-      "unseen": 0,
-      "due": 260,
-      "deferred": 265,
-      "selected": 5,
-      "host_blocked": 5
+      "eligible": 526,
+      "unseen": 1,
+      "due": 259,
+      "deferred": 266,
+      "selected": 11,
+      "host_blocked": 0
     },
     "P2": {
       "eligible": 3555,
       "unseen": 837,
-      "due": 1776,
-      "deferred": 942,
-      "selected": 60,
+      "due": 1783,
+      "deferred": 935,
+      "selected": 89,
       "host_blocked": 849
     },
     "P3": {
-      "eligible": 10046,
-      "unseen": 1107,
-      "due": 8160,
-      "deferred": 779,
-      "selected": 15,
-      "host_blocked": 1113
+      "eligible": 10053,
+      "unseen": 1109,
+      "due": 8281,
+      "deferred": 663,
+      "selected": 60,
+      "host_blocked": 1112
     }
   },
   "source_candidate_priorities": {
     "P0": 311,
-    "P1": 519,
+    "P1": 520,
     "P2": 3555,
-    "P3": 10046
+    "P3": 10053
   },
-  "successful_rechecks": 75,
+  "successful_rechecks": 150,
   "by_priority": {
     "P0": {
-      "tested": 20,
-      "passed": 20
+      "tested": 40,
+      "passed": 39
     },
     "P1": {
-      "tested": 5,
-      "passed": 0
+      "tested": 11,
+      "passed": 5
     },
     "P2": {
-      "tested": 60,
-      "passed": 54
+      "tested": 89,
+      "passed": 72
     },
     "P3": {
-      "tested": 15,
-      "passed": 4
+      "tested": 60,
+      "passed": 31
     }
   },
   "failures": {
+    "metadata_failed": 35,
     "timeout": 9,
-    "metadata_failed": 9,
-    "decode_failed": 2,
-    "missing_av_stream": 2
+    "missing_av_stream": 7,
+    "decode_failed": 2
   },
   "probe_lg_comparison": {
-    "decoded_av_with_h264_buffering_warning": 10,
-    "lg_played_at_previous_test": 3,
+    "decoded_av_with_h264_buffering_warning": 13,
+    "lg_played_at_previous_test": 4,
     "lg_played_but_strict_failed": 0,
     "lg_no_playback_at_previous_test": 0
   },
   "source_documents": 27,
   "source_errors": 1,
-  "unique_url_hashes": 21966,
+  "unique_url_hashes": 21975,
   "published": false,
   "playlist_selected": 0,
   "live_review_stages": {
-    "technical_test_only_candidates": 14437,
-    "technical_test_only_this_run": 100,
-    "technical_test_only_passed": 78,
-    "technical_review_count": 7629,
+    "technical_test_only_candidates": 14445,
+    "technical_test_only_this_run": 200,
+    "technical_test_only_passed": 147,
+    "technical_review_count": 7631,
     "publication_withheld": false,
-    "automatic_selected": 7629,
+    "automatic_selected": 7631,
     "manual_selected": 97
   },
   "iran_stability": {
@@ -1402,10 +1402,10 @@
     "PL - Series": 5,
     "PL - Sports": 11,
     "PL - TVN Group": 4,
-    "PL - TVP Group": 9,
+    "PL - TVP Group": 11,
     "PL - Telewizja BTB Group": 2,
     "PL - Travel": 1,
-    "PL - Unclassified": 59,
+    "PL - Unclassified": 61,
     "PL - mediateka Group": 1,
     "PR - Business": 1,
     "PR - Educational Group": 1,
@@ -1477,7 +1477,7 @@
     "RO - Food Network Group": 1,
     "RO - General": 57,
     "RO - HBO Europe Group": 1,
-    "RO - Kids": 9,
+    "RO - Kids": 10,
     "RO - Lifestyle": 6,
     "RO - Movies": 14,
     "RO - Music": 35,
@@ -1984,9 +1984,9 @@
     "ZW - Religious": 1
   },
   "backup_preview_summary": {
-    "identities_tested": 6882,
-    "with_primary": 1295,
-    "with_two_backup_hosts": 36,
+    "identities_tested": 6886,
+    "with_primary": 1354,
+    "with_two_backup_hosts": 41,
     "core": {
       "iFilmPersian.ir": {
         "tested_variants": 4,
@@ -2126,20 +2126,20 @@
     "note": "Host diversity is not proof of independent origin or identical feed; preview only."
   },
   "quality_preview_summary": {
-    "feeds": 6882,
-    "with_options": 1363,
-    "with_three_distinct_host_options": 41,
+    "feeds": 6886,
+    "with_options": 1424,
+    "with_three_distinct_host_options": 47,
     "independent_origins_verified": false,
     "publication_approved": false
   },
   "media_recency_summary": {
-    "checked_at": "2026-12-22T00:12:54.143131+00:00",
+    "checked_at": "2026-12-22T02:01:13.067641+00:00",
     "feeds": 0,
     "recent_candidates": 0,
     "reserved_selected": 0,
     "playback_verified": false
   },
-  "trigger": "workflow_dispatch",
-  "run_id": "50929622058",
-  "checked_at": "2026-12-21T23:54:49.740600+00:00"
+  "trigger": "schedule",
+  "run_id": "50946839146",
+  "checked_at": "2026-12-22T01:41:46.397170+00:00"
 }
