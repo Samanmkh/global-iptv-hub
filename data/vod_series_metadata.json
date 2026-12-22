@@ -679,16 +679,56 @@
       },
       "status": "unconfirmed",
       "checked_at": "2026-12-21T16:15:26.113920+00:00"
+    },
+    "ia:LADMB102": {
+      "query": {
+        "show": "las aventuras del mario bros",
+        "year": 2026,
+        "season": 1,
+        "episode": 2
+      },
+      "status": "unconfirmed",
+      "checked_at": "2026-12-22T01:00:59.788064+00:00"
+    },
+    "ia:LADMB3-102": {
+      "query": {
+        "show": "las aventuras del mario bros 3",
+        "year": 2026,
+        "season": 1,
+        "episode": 2
+      },
+      "status": "unconfirmed",
+      "checked_at": "2026-12-22T01:00:59.788064+00:00"
+    },
+    "ia:LADMB3-110": {
+      "query": {
+        "show": "las aventuras del mario bros 3",
+        "year": 2026,
+        "season": 1,
+        "episode": 10
+      },
+      "status": "unconfirmed",
+      "checked_at": "2026-12-22T01:00:59.788064+00:00"
+    },
+    "ia:apptvnc-Religion_In_Life_Season_24_Episode_6_The_Quest_of_Immortality_in_Religion-Ox03calMYCw": {
+      "query": {
+        "show": "religion in life",
+        "year": 2026,
+        "season": 24,
+        "episode": 6
+      },
+      "status": "unconfirmed",
+      "checked_at": "2026-12-22T01:00:59.788064+00:00"
     }
   },
   "last_report": {
-    "eligible": 68,
+    "eligible": 72,
     "cooldown": 68,
-    "due": 0,
-    "attempted": 0,
+    "due": 4,
+    "attempted": 4,
     "remaining_due": 0,
     "matched": 0,
-    "unconfirmed": 68,
+    "unconfirmed": 72,
     "errors": 0
   }
 }
