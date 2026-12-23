@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-23T13:10:24.237112+00:00",
-  "metadata_confirmed": 102,
+  "checked_at": "2026-12-23T14:20:45.376464+00:00",
+  "metadata_confirmed": 103,
   "episode_metadata_matches": 0,
   "technical_review": {
-    "stale": 120,
-    "other_review_required": 85,
-    "technical_failed": 26,
+    "stale": 130,
+    "other_review_required": 79,
+    "technical_failed": 22,
     "outside_scope": 102,
     "fresh_technical_pass": 13,
     "fresh_technical_pass_without_publication_approval": 13
@@ -623,6 +623,12 @@
       "title": "The Unforgivable",
       "year": 2021,
       "rating": 7.2,
+      "status": "authorized_source_required"
+    },
+    "tt11083552": {
+      "title": "Wrath of Man",
+      "year": 2021,
+      "rating": 7.1,
       "status": "authorized_source_required"
     }
   },
