@@ -59,6 +59,8 @@ https://a-cdn.klowdtv.com/live2/fntsy_720p/playlist.m3u8
 https://d3uyzhwvmemdyf.cloudfront.net/v1/master/9d062541f2ff39b5c0f48b743c6411d25f62fc25/HardKnocks-PLEX/121.m3u8
 #EXTINF:-1 tvg-id="61aaba474f62c3c63b8aad37c06bf038b3cb389fcf6630a929c768b5a7165122" group-title="Caribbean Netherlands - General",Energia TV [61aaba47]
 https://sincerecloud.stream/loadbalancer/public/actMdyoE.m3u8
+#EXTINF:-1 tvg-id="39f38831a9c92703931a7a44a580cec1621210e3dd2ebf571168db460b59b806" group-title="Chile - General",Arica TV [39f38831]
+https://envivo.arica.tv/hls/Live2025AricaTV.m3u8
 #EXTINF:-1 tvg-id="fd581de913d049017a2f737776a49637ef0504b1bfe59854fcbb8d9f30a1736e" group-title="Chile - General",San Nicolas TV [fd581de9]
 https://v4.tustreaming.cl/sannicolastv/index.m3u8
 #EXTINF:-1 tvg-id="00c102f0e971aeebc1fbe64e847858fce394c54ce78c0351358b149cddb44e61" group-title="China - Documentary",CGTN Documentary [00c102f0]
@@ -383,8 +385,6 @@ https://live-aburayhan1108.telewebion.ir/ek/tehran/live/1080p/index.m3u8
 https://live-aburayhan1101.telewebion.ir/ek/sport3/live/108050p/index.m3u8
 #EXTINF:-1 tvg-id="863c952a3a5c30efad292288c24f9f80310a91f40b2dbb28e07144ba6d7b18b7" group-title="Iran - IRIB",Varzesh TV [863c952a]
 https://ncdn.telewebion.ir/varzesh/live/playlist.m3u8
-#EXTINF:-1 tvg-id="86f6a6e130208e2db1f9bdc43d0119b5f308ac4d68cd51169b6e062bd10fd203" group-title="Iran - IRIB",Varzesh TV [86f6a6e1]
-https://live-aburayhan1108.telewebion.ir/ek/varzesh/live/108050p/index.m3u8
 #EXTINF:-1 tvg-id="16f20f8d939b75154d2351fb7c172f8b0d91fd55c58af1ef4d5125da557f180b" group-title="Iran - IRIB",West Azerbaijan TV [16f20f8d]
 https://ncdn.telewebion.ir/azarbayjangharbi/live/playlist.m3u8
 #EXTINF:-1 tvg-id="379bc703cda7b41e002a8658d5602aec8e6ffb8b64afe1fdd1a16fa88ea36868" group-title="Iran - IRIB",West Azerbaijan TV [379bc703]
@@ -649,6 +649,8 @@ https://stream.globalradio.lu/lgr/index.m3u8
 https://dm5q5evajzvnz.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-svz5xbnmxjdsz/93a2b497-526d-4838-8e13-a059766eecb5/0.m3u8
 #EXTINF:-1 tvg-id="043f4763fe017c764a9e7220f812e600b989a2113c222de2a90c807e494e4d64" group-title="Malta - General",Med.TV [043f4763]
 https://med-tv-it.fast.rakuten.tv/v1/master/0547f18649bd788bec7b67b746e47670f558b6b2/production-hls-aes128-medtv-1-restreaming/bitok/eyJzdGlkIjoiMGUzYjU2OWQtYTY3NC00ZDQxLThmZmMtNjA2NWU5YzMwNTViIiwibWt0IjoiaXQiLCJjaCI6IjUiLCJwdGYiOjV9/hls/main.m3u8
+#EXTINF:-1 tvg-id="28e291149d312897b9534fd72d5ffba5f13482d0f9fb08d9dbd8032d56c6b868" group-title="Mexico - General",Nayarit Comunica [28e29114]
+https://live.iplanay.gob.mx/hls/nayarittv.m3u8
 #EXTINF:-1 tvg-id="630ca5fc2bf4dca427865d4ae821bf8e24c3c9a7499b00376eea5a30a1311de9" group-title="Mexico - General",Unison TV [630ca5fc]
 https://stream.unison.mx/hls/unisontvatem.m3u8
 #EXTINF:-1 tvg-id="15db0f534f6415456a70487179420fe4dc65002584630b7161d6db39ae2ae9d6" group-title="Mexico - Sports",ITV Deportes [15db0f53]
@@ -727,6 +729,8 @@ https://tvr-sport.lg.mncdn.com/tvrsport/smil:tvrsport.smil/playlist.m3u8
 https://hls01ns.antenaplay.ro/hls/tvr-sport-hd/index.m3u8
 #EXTINF:-1 tvg-id="75f7a0266d97672e1e4ef659c858080e8c2d3f7475db6631ec6d9e60bbcf08aa" group-title="Russia - General",Hope Channel Russia [75f7a026]
 https://live-tvhope.cdnvideo.ru/tvhope-pull/tvhope_1/playlist.m3u8
+#EXTINF:-1 tvg-id="2870c88ddff797ff47aa5a7c13695d03bf8cb003852741ea7d242990c1060f2c" group-title="Russia - General",Moy mir [2870c88d]
+https://moymir.ru/hls/onair.m3u8
 #EXTINF:-1 tvg-id="079b156cfd98b5ea5a593db564af7ffd7e2ef05fc8e73fb75743799149aae942" group-title="Russia - News",RT [079b156c]
 https://wisewatchoott.wiseplayout.com/RT/master.m3u8
 #EXTINF:-1 tvg-id="a96622b2a3ed12edd46c7842a72cba77372ebca95d146b20edcacb493ff98f33" group-title="Russia - Sports",MMA-TV.com [a96622b2]
@@ -765,6 +769,8 @@ https://streaming004.gestec-video.com/hls/7TVJAEN.m3u8
 https://tv.mediacp.eu/hls/ahoratv/ahoratv.m3u8
 #EXTINF:-1 tvg-id="6aa8febe731095a880d1836c22f52dc693350ad8b235f2e41009001a68da3a7b" group-title="Spain - General",Alacanti TV [6aa8febe]
 https://streaming01.gestec-video.com/hls/artequatreAlacanti.m3u8
+#EXTINF:-1 tvg-id="e804153171dab95a1d5df756bc2fbd5d8120f59eb31c45d26815ad418f096c3f" group-title="Spain - General",Canal Coin TV [e8041531]
+https://canalcoin.garjim.es/hls/directo.m3u8
 #EXTINF:-1 tvg-id="bfaaa2da7cb196aa822b12c92a538c2b1028c59b6e0a2de386195a6f8b0bca4a" group-title="Spain - General",Elche 7 TV [bfaaa2da]
 https://elche7tv.gestec-video.com/hls/canal2.m3u8
 #EXTINF:-1 tvg-id="ef2a0f2fb173c2e8c8dae35bf3f28b407dbcd1dff83bd50835477d0d9385f697" group-title="Spain - General",Emporda TV [ef2a0f2f]

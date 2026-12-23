@@ -2,7 +2,7 @@
   "version": 1,
   "source": "global-test.m3u",
   "method": "Exact normalized labels and explicit aliases; not playback or rights proof",
-  "entries": 7760,
+  "entries": 7769,
   "targets": [
     {
       "target": "OXIR",
@@ -2247,7 +2247,7 @@
       "inventory_labels": [
         "TOP Barca"
       ],
-      "inventory_stream_count": 10,
+      "inventory_stream_count": 13,
       "eligible_stream_count": 7,
       "eligible_history": {
         "tested": 7,
@@ -3818,5 +3818,5 @@
   "matched_targets": 47,
   "history_note": "Historical exact-hash checks for currently eligible sources only; latest outcomes are not live playback or retry schedule proof. Diagnostic classes can overlap; missing evidence is not a clean decode.",
   "inventory_note": "Exact display label matches among resolved identities; eligibility is technical screening, not approval or playback.",
-  "checked_at": "2026-12-23T07:52:46.947357+00:00"
+  "checked_at": "2026-12-23T10:13:20.736973+00:00"
 }
