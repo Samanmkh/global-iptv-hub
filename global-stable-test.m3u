@@ -35,6 +35,8 @@ https://e7c8f7d5.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdX
 https://stream01.msolutionbrasil.com.br/hls/conectv/live.m3u8
 #EXTINF:-1 tvg-id="b9a393c00653427c5224621eb01dd8ffece157605befb6ef264ba0668867fae5" group-title="Brazil - General",SIC TV [b9a393c0]
 https://parecisfmlive.brasilstream.com.br/hls/parecisfmlive/index.m3u8
+#EXTINF:-1 tvg-id="315e3adaa6422470b491cac520c0b4b062d6c2a1aa5d7d2ea4225af38721c2a9" group-title="Brazil - General",TV UFOP [315e3ada]
+https://app.tvufop.com.br/hls/tvufop.m3u8
 #EXTINF:-1 tvg-id="d329d77dc390555c47b2c85c79346a5a128653807462de0077a2aba7fbf61989" group-title="Brazil - Music",KpopTV Play [d329d77d]
 https://live.kpoptv.top/cdn/index.m3u8
 #EXTINF:-1 tvg-id="566e28ac643b3f10e3cc26dc2cd674cf5d269eaf6c2373168a92e6780a39ccb5" group-title="Brazil - Sports",ge TV [566e28ac]
@@ -213,8 +215,6 @@ https://ncdn.telewebion.ir/eshragh/live/playlist.m3u8
 https://live-aburayhan1112.telewebion.ir/ek/eshragh/live/1080p/index.m3u8
 #EXTINF:-1 tvg-id="bcc8ed90c02111f4cefc4352c7ae6e67515160da846fff1ba466e89b09eab9e5" group-title="Iran - IRIB",Fars TV [bcc8ed90]
 https://ncdn.telewebion.ir/fars/live/playlist.m3u8
-#EXTINF:-1 tvg-id="f952b1b4890e208e74be58e37b84657ad3c67780dff0ab97dc679382c45c2e8c" group-title="Iran - IRIB",Fars TV [f952b1b4]
-https://live-aburayhan1102.telewebion.ir/ek/fars/live/1080p/index.m3u8
 #EXTINF:-1 tvg-id="9e99ef4a5929ad604658bd2c0d100424c8d3319bea76c3441c6ed430ec3a44af" group-title="Iran - IRIB",Habib TV [9e99ef4a]
 https://live-aburayhan1108.telewebion.ir/na/habib/live/720p/index.m3u8
 #EXTINF:-1 tvg-id="6f147112b7fd519a5055993db960027a2071c88e01c48ab23be7f1682266ceeb" group-title="Iran - IRIB",Hamedan TV [6f147112]
@@ -293,8 +293,6 @@ https://live-aburayhan1107.telewebion.ir/ek/karoon/live/576p/index.m3u8
 https://ncdn.telewebion.ir/kerman/live/playlist.m3u8
 #EXTINF:-1 tvg-id="adfaa468b80cbb843bd42aaef0aa642bb50c08d46f324be2d390e7e73a50687e" group-title="Iran - IRIB",Kerman TV [adfaa468]
 https://live-aburayhan1104.telewebion.ir/ek/kerman/live/576p/index.m3u8
-#EXTINF:-1 tvg-id="ab79f7216621dcee9bbd505162bcf7c5b890ad31e5e150375303143831f0a6e8" group-title="Iran - IRIB",Khalij-e Fars TV [ab79f721]
-https://live-aburayhan1109.telewebion.ir/ek/khalijefars/live/576p/index.m3u8
 #EXTINF:-1 tvg-id="e763ad47409861303a25207550a486c23b3c8f9b596b8a55e5c0544bf14b5e19" group-title="Iran - IRIB",Khalij-e Fars TV [e763ad47]
 https://ncdn.telewebion.ir/khalijefars/live/playlist.m3u8
 #EXTINF:-1 tvg-id="1ad71d2cfd30e0a8ab52b4f45b596dc88267f35b81b0fe3d7f4f8d95e47e1c47" group-title="Iran - IRIB",Khavaran TV [1ad71d2c]
@@ -303,8 +301,6 @@ https://ncdn.telewebion.ir/khavaran/live/playlist.m3u8
 https://live-aburayhan1112.telewebion.ir/ek/khavaran/live/576p/index.m3u8
 #EXTINF:-1 tvg-id="54f51dbffca03747de37f90d27d3fc785517a7733c086a38ca338ac26a560c8f" group-title="Iran - IRIB",Khorasan Razavi TV [54f51dbf]
 https://ncdn.telewebion.ir/khorasanrazavi/live/playlist.m3u8
-#EXTINF:-1 tvg-id="735fb03c92fe002bd93e6f937ce97a6da67fdcde3d3b5d52480fe8e8f6263219" group-title="Iran - IRIB",Khorasan Razavi TV [735fb03c]
-https://live-aburayhan1108.telewebion.ir/ek/khorasanrazavi/live/1080p/index.m3u8
 #EXTINF:-1 tvg-id="2b39d8ff0a71a9a55bc3a629d87a447a1c2cd9fc54f83408a7b28b36f26580a8" group-title="Iran - IRIB",Khozestan TV [2b39d8ff]
 https://live-aburayhan1109.telewebion.ir/ek/khoozestan/live/576p/index.m3u8
 #EXTINF:-1 tvg-id="44aa153bc2d0f207f195771c4b9390e93e8b6556ed240381e844aa11a8153183" group-title="Iran - IRIB",Khozestan TV [44aa153b]
@@ -317,8 +313,6 @@ https://ncdn.telewebion.ir/kish/live/playlist.m3u8
 https://ncdn.telewebion.ir/kordestan/live/playlist.m3u8
 #EXTINF:-1 tvg-id="eb5051b66f1e50b73e165248050e8a6494b4e68f501d2069389521a2d7d35163" group-title="Iran - IRIB",Kordestan TV [eb5051b6]
 https://live-aburayhan1104.telewebion.ir/ek/kordestan/live/576p/index.m3u8
-#EXTINF:-1 tvg-id="2db20bdba38485ba82e14e434a13045d70410cd976099fd0f26e550c7d6952c4" group-title="Iran - IRIB",LabbaykTV [2db20bdb]
-https://live-aburayhan1106.telewebion.ir/ek/labbayk/live/720p/index.m3u8
 #EXTINF:-1 tvg-id="07ac08b04a34e1c0ea8e20d6a7db4162c3782f45cff2317f55329708bfece2bb" group-title="Iran - IRIB",Mahabad TV [07ac08b0]
 https://ncdn.telewebion.ir/mahabad/live/playlist.m3u8
 #EXTINF:-1 tvg-id="41e170891dc4e95c7645bb18a8af054fb8e44d212b2fc829095e70a6f89d5fb6" group-title="Iran - IRIB",Mahabad TV [41e17089]
@@ -363,8 +357,6 @@ https://ncdn.telewebion.ir/sahand/live/playlist.m3u8
 https://live-aburayhan1107.telewebion.ir/ek/salamat/live/576p/index.m3u8
 #EXTINF:-1 tvg-id="74b06b7b6ae210dc52b16586d3eb74796aeb1fbb3613e2fe1dc3aacabe4f0aff" group-title="Iran - IRIB",Salamat TV [74b06b7b]
 https://ncdn.telewebion.ir/salamat/live/playlist.m3u8
-#EXTINF:-1 tvg-id="b7287279f8d4a281560fd9c99fc2fe10accc8759184525a6bb97d1aac7955a29" group-title="Iran - IRIB",Semnan TV [b7287279]
-https://ncdn.telewebion.ir/semnan/live/playlist.m3u8
 #EXTINF:-1 tvg-id="6747fab7b289f44c1fd9527a3ee1f8511b56fbd2e703010f0566700704573ee8" group-title="Iran - IRIB",Tabarestan TV [6747fab7]
 https://ncdn.telewebion.ir/tabarestan/live/playlist.m3u8
 #EXTINF:-1 tvg-id="958f902f33120374a784377326ded9c3f05b43f991491154e23709f36d6eb96a" group-title="Iran - IRIB",Tabarestan TV [958f902f]
@@ -385,8 +377,6 @@ https://ncdn.telewebion.ir/varzesh/live/playlist.m3u8
 https://ncdn.telewebion.ir/azarbayjangharbi/live/playlist.m3u8
 #EXTINF:-1 tvg-id="379bc703cda7b41e002a8658d5602aec8e6ffb8b64afe1fdd1a16fa88ea36868" group-title="Iran - IRIB",West Azerbaijan TV [379bc703]
 https://live-aburayhan1107.telewebion.ir/ek/azarbayjangharbi/live/576p/index.m3u8
-#EXTINF:-1 tvg-id="1ec7353b543244e0f31f1c013f108db05988fdad8fe4fbfd08add3cc50e0488d" group-title="Iran - IRIB",Yazd TV [1ec7353b]
-https://live-aburayhan1107.telewebion.ir/ek/taban/live/576p/index.m3u8
 #EXTINF:-1 tvg-id="6d7ee614f4b3d88ed28c6b88505a2e3f4dd7c791a06df85e5d444e938b254ae4" group-title="Iran - IRIB",Yazd TV [6d7ee614]
 https://ncdn.telewebion.ir/taban/live/playlist.m3u8
 #EXTINF:-1 tvg-id="29dc6bd537f91174264b579231e23e286bbc8d972770099d1e4b7abdd53251be" group-title="Iran - IRIB",Zagros TV [29dc6bd5]
@@ -439,8 +429,6 @@ https://clshls.wns.live/hls/stream.m3u8
 https://rdejhls.wns.live/hls/stream.m3u8
 #EXTINF:-1 tvg-id="95232429158b3c25e700f75f16cd4ae3b0bb54d2c20997d7f2850dfa46682627" group-title="Iran - Other",Derakhte Zendegi TV [95232429]
 https://derakhtzhls.wns.live/hls/stream.m3u8
-#EXTINF:-1 tvg-id="904821adcaaaf9f0b437948fe55f2ecd60da0e2faf375c198d30bbc8868bc1b7" group-title="Iran - Other",Energy [904821ad]
-https://live-aburayhan1106.telewebion.ir/na/baenergy/live/1080p/index.m3u8
 #EXTINF:-1 tvg-id="225d8366fedacf5231c04f873651460116d3ef02b14604f1b3e8db32445d36fc" group-title="Iran - Other",EPlanet TV [225d8366]
 https://eplhls.wns.live/hls/stream.m3u8
 #EXTINF:-1 tvg-id="80ea707e7cf5dd2ccac0c68bf56a0e37e3ae879c48a09d87cfac28ee68b9202c" group-title="Iran - Other",Erfan Halgheh TV [80ea707e]
@@ -591,8 +579,6 @@ https://bozztv.com/1gbw5/tintv/tintv/playlist.m3u8
 https://tulixcdn.akamaized.net/tintv6/tintv/tintv/playlist.m3u8
 #EXTINF:-1 tvg-id="e8c6c3661532c2360f61b5f1bb3961ce54bb70b3bb0f28e37d62af5fb2d790ba" group-title="Iran - Other",TM TV [e8c6c366]
 https://hls.tmtv.live/hls/stream.m3u8
-#EXTINF:-1 tvg-id="d61498c3a8580a5a872c9a8c3e03cece838248e2db9553cc0a8fd98630358cdd" group-title="Iran - Other",Velayat TV [d61498c3]
-https://live-aburayhan1104.telewebion.ir/na/velayat/live/720p/index.m3u8
 #EXTINF:-1 tvg-id="20b41bb42872643da34b486a09ce1c202262817bb9383e683d516e6a3a80ffb2" group-title="Iran - Other",Velayat TV Network [20b41bb4]
 https://nl.livekadeh.com/hls2/velayattv.m3u8
 #EXTINF:-1 tvg-id="b657b0b155e52f3bbf7d33222456ae602a09d571512dd4295eab7570a8ef3b14" group-title="Iran - Other",VoA TV Persian [b657b0b1]
