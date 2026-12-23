@@ -1,44 +1,44 @@
 {
   "eligible": 14250,
-  "tested_this_run": 100,
-  "successful_this_run": 61,
+  "tested_this_run": 200,
+  "successful_this_run": 115,
   "new_this_run": 0,
-  "retries_this_run": 100,
+  "retries_this_run": 200,
   "unseen_remaining": 1914,
   "historical_tested": 12738,
-  "historical_ever_successful": 7785,
+  "historical_ever_successful": 7793,
   "queue_by_priority": {
     "P0": {
       "eligible": 311,
       "unseen": 0,
-      "due": 42,
-      "deferred": 269,
-      "selected": 23,
-      "host_blocked": 6
+      "due": 41,
+      "deferred": 270,
+      "selected": 36,
+      "host_blocked": 5
     },
     "P1": {
       "eligible": 509,
       "unseen": 0,
-      "due": 281,
-      "deferred": 228,
-      "selected": 19,
-      "host_blocked": 4
+      "due": 263,
+      "deferred": 246,
+      "selected": 7,
+      "host_blocked": 0
     },
     "P2": {
       "eligible": 3515,
       "unseen": 835,
-      "due": 2389,
-      "deferred": 291,
-      "selected": 13,
-      "host_blocked": 837
+      "due": 2399,
+      "deferred": 281,
+      "selected": 17,
+      "host_blocked": 839
     },
     "P3": {
       "eligible": 9915,
       "unseen": 1079,
-      "due": 7606,
-      "deferred": 1230,
-      "selected": 45,
-      "host_blocked": 1090
+      "due": 7580,
+      "deferred": 1256,
+      "selected": 140,
+      "host_blocked": 1095
     }
   },
   "source_candidate_priorities": {
@@ -47,34 +47,34 @@
     "P2": 3515,
     "P3": 9915
   },
-  "successful_rechecks": 65,
+  "successful_rechecks": 110,
   "by_priority": {
     "P0": {
-      "tested": 23,
-      "passed": 21
+      "tested": 36,
+      "passed": 35
     },
     "P1": {
-      "tested": 19,
-      "passed": 2
+      "tested": 7,
+      "passed": 1
     },
     "P2": {
-      "tested": 13,
-      "passed": 12
+      "tested": 17,
+      "passed": 9
     },
     "P3": {
-      "tested": 45,
-      "passed": 26
+      "tested": 140,
+      "passed": 70
     }
   },
   "failures": {
-    "metadata_failed": 24,
-    "timeout": 8,
-    "missing_av_stream": 6,
-    "decode_failed": 1
+    "timeout": 12,
+    "metadata_failed": 58,
+    "missing_av_stream": 9,
+    "decode_failed": 6
   },
   "probe_lg_comparison": {
-    "decoded_av_with_h264_buffering_warning": 0,
-    "lg_played_at_previous_test": 0,
+    "decoded_av_with_h264_buffering_warning": 18,
+    "lg_played_at_previous_test": 12,
     "lg_played_but_strict_failed": 0,
     "lg_no_playback_at_previous_test": 0
   },
@@ -85,11 +85,11 @@
   "playlist_selected": 0,
   "live_review_stages": {
     "technical_test_only_candidates": 14250,
-    "technical_test_only_this_run": 100,
-    "technical_test_only_passed": 61,
-    "technical_review_count": 7632,
+    "technical_test_only_this_run": 200,
+    "technical_test_only_passed": 115,
+    "technical_review_count": 7640,
     "publication_withheld": false,
-    "automatic_selected": 7632,
+    "automatic_selected": 7640,
     "manual_selected": 97
   },
   "iran_stability": {
@@ -1983,8 +1983,8 @@
   },
   "backup_preview_summary": {
     "identities_tested": 6805,
-    "with_primary": 1312,
-    "with_two_backup_hosts": 19,
+    "with_primary": 1364,
+    "with_two_backup_hosts": 22,
     "core": {
       "Tamasha.ir": {
         "tested_variants": 2,
@@ -2114,19 +2114,19 @@
   },
   "quality_preview_summary": {
     "feeds": 6805,
-    "with_options": 1334,
-    "with_three_distinct_host_options": 21,
+    "with_options": 1386,
+    "with_three_distinct_host_options": 24,
     "independent_origins_verified": false,
     "publication_approved": false
   },
   "media_recency_summary": {
-    "checked_at": "2026-12-23T22:14:17.302104+00:00",
+    "checked_at": "2026-12-23T22:37:52.472159+00:00",
     "feeds": 0,
     "recent_candidates": 0,
     "reserved_selected": 0,
     "playback_verified": false
   },
-  "trigger": "workflow_dispatch",
-  "run_id": "51447000605",
-  "checked_at": "2026-12-23T21:55:21.046067+00:00"
+  "trigger": "schedule",
+  "run_id": "51448151840",
+  "checked_at": "2026-12-23T22:16:30.927725+00:00"
 }
