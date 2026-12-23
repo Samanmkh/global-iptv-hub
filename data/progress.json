@@ -1,105 +1,103 @@
 {
-  "eligible": 14439,
+  "eligible": 14440,
   "tested_this_run": 100,
-  "successful_this_run": 58,
-  "new_this_run": 0,
-  "retries_this_run": 100,
+  "successful_this_run": 57,
+  "new_this_run": 1,
+  "retries_this_run": 99,
   "unseen_remaining": 1914,
-  "historical_tested": 12737,
-  "historical_ever_successful": 7762,
+  "historical_tested": 12738,
+  "historical_ever_successful": 7765,
   "queue_by_priority": {
     "P0": {
       "eligible": 311,
       "unseen": 0,
-      "due": 8,
-      "deferred": 303,
-      "selected": 5,
-      "host_blocked": 3
+      "due": 6,
+      "deferred": 305,
+      "selected": 6,
+      "host_blocked": 0
     },
     "P1": {
       "eligible": 524,
       "unseen": 0,
-      "due": 261,
-      "deferred": 263,
-      "selected": 5,
-      "host_blocked": 0
+      "due": 271,
+      "deferred": 253,
+      "selected": 8,
+      "host_blocked": 2
     },
     "P2": {
-      "eligible": 3561,
-      "unseen": 835,
-      "due": 2415,
-      "deferred": 311,
-      "selected": 23,
+      "eligible": 3562,
+      "unseen": 836,
+      "due": 2432,
+      "deferred": 294,
+      "selected": 15,
       "host_blocked": 837
     },
     "P3": {
       "eligible": 10043,
       "unseen": 1079,
-      "due": 7914,
-      "deferred": 1050,
-      "selected": 67,
+      "due": 7904,
+      "deferred": 1060,
+      "selected": 71,
       "host_blocked": 1082
     }
   },
   "source_candidate_priorities": {
     "P0": 311,
     "P1": 518,
-    "P2": 3561,
+    "P2": 3562,
     "P3": 10043
   },
-  "successful_rechecks": 61,
+  "successful_rechecks": 57,
   "by_priority": {
     "P0": {
-      "tested": 5,
-      "passed": 5
-    },
-    "P1": {
-      "tested": 5,
+      "tested": 6,
       "passed": 1
     },
+    "P1": {
+      "tested": 8,
+      "passed": 2
+    },
     "P2": {
-      "tested": 23,
-      "passed": 12
+      "tested": 15,
+      "passed": 14
     },
     "P3": {
-      "tested": 67,
+      "tested": 71,
       "passed": 40
     }
   },
   "failures": {
-    "timeout": 11,
-    "metadata_failed": 25,
-    "missing_av_stream": 5,
-    "decode_failed": 1
+    "timeout": 12,
+    "metadata_failed": 29,
+    "decode_failed": 2
   },
   "probe_lg_comparison": {
-    "decoded_av_with_h264_buffering_warning": 1,
+    "decoded_av_with_h264_buffering_warning": 0,
     "lg_played_at_previous_test": 0,
     "lg_played_but_strict_failed": 0,
     "lg_no_playback_at_previous_test": 0
   },
   "source_documents": 27,
   "source_errors": 1,
-  "unique_url_hashes": 22063,
+  "unique_url_hashes": 22068,
   "published": false,
   "playlist_selected": 0,
   "live_review_stages": {
-    "technical_test_only_candidates": 14439,
+    "technical_test_only_candidates": 14440,
     "technical_test_only_this_run": 100,
-    "technical_test_only_passed": 58,
-    "technical_review_count": 7709,
+    "technical_test_only_passed": 57,
+    "technical_review_count": 7712,
     "publication_withheld": false,
-    "automatic_selected": 7709,
+    "automatic_selected": 7712,
     "manual_selected": 97
   },
   "iran_stability": {
     "iran_duration": 300,
     "iran_tested": 4,
     "iran_passed": 4,
-    "iran_paired_targets_tested": 2,
+    "iran_paired_targets_tested": 0,
     "diagnostics": {
-      "unpaced_only_realtime_rate": 3,
-      "both_passed": 1
+      "unpaced_only_realtime_rate": 4
     }
   },
   "core_identity_coverage": {
@@ -646,7 +644,7 @@
     "EN - Culture": 44,
     "EN - Documentary": 90,
     "EN - Education": 70,
-    "EN - Entertainment": 235,
+    "EN - Entertainment": 236,
     "EN - Football": 4,
     "EN - General": 308,
     "EN - Kids": 141,
@@ -911,12 +909,13 @@
     "IN - Comedy": 4,
     "IN - Cooking": 1,
     "IN - Culture": 7,
+    "IN - Discovery Group": 1,
     "IN - Documentary": 5,
     "IN - Doordarshan Group": 35,
     "IN - ETV Group": 11,
     "IN - Education": 6,
     "IN - Enterr10 Group": 3,
-    "IN - Entertainment": 130,
+    "IN - Entertainment": 131,
     "IN - Epic Group": 6,
     "IN - GEM Group": 1,
     "IN - GTC Network Group": 2,
@@ -1987,7 +1986,7 @@
   },
   "backup_preview_summary": {
     "identities_tested": 6892,
-    "with_primary": 1277,
+    "with_primary": 1282,
     "with_two_backup_hosts": 23,
     "core": {
       "Nasim.ir": {
@@ -2129,19 +2128,19 @@
   },
   "quality_preview_summary": {
     "feeds": 6892,
-    "with_options": 1322,
+    "with_options": 1321,
     "with_three_distinct_host_options": 25,
     "independent_origins_verified": false,
     "publication_approved": false
   },
   "media_recency_summary": {
-    "checked_at": "2026-12-23T12:16:13.700759+00:00",
+    "checked_at": "2026-12-23T14:17:35.547840+00:00",
     "feeds": 0,
     "recent_candidates": 0,
     "reserved_selected": 0,
     "playback_verified": false
   },
   "trigger": "workflow_dispatch",
-  "run_id": "51325703829",
-  "checked_at": "2026-12-23T11:55:01.129831+00:00"
+  "run_id": "51348996602",
+  "checked_at": "2026-12-23T13:55:52.432901+00:00"
 }

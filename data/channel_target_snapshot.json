@@ -2,7 +2,7 @@
   "version": 1,
   "source": "global-test.m3u",
   "method": "Exact normalized labels and explicit aliases; not playback or rights proof",
-  "entries": 7771,
+  "entries": 7774,
   "targets": [
     {
       "target": "OXIR",
@@ -545,13 +545,13 @@
         "untested": 0,
         "latest_passed": 1,
         "latest_failed": 1,
-        "attempts": 36,
+        "attempts": 37,
         "successes": 17,
         "failure_reasons": {
           "timeout": 1
         },
         "stable_latest_passed": 1,
-        "last_checked_at": "2026-12-22T21:56:22.503940+00:00",
+        "last_checked_at": "2026-12-23T13:57:06.789366+00:00",
         "stable_latest_tested": 2,
         "latest_failure_diagnostics": {
           "error_classes": {},
@@ -3818,5 +3818,5 @@
   "matched_targets": 47,
   "history_note": "Historical exact-hash checks for currently eligible sources only; latest outcomes are not live playback or retry schedule proof. Diagnostic classes can overlap; missing evidence is not a clean decode.",
   "inventory_note": "Exact display label matches among resolved identities; eligibility is technical screening, not approval or playback.",
-  "checked_at": "2026-12-23T12:16:19.138217+00:00"
+  "checked_at": "2026-12-23T14:17:43.212591+00:00"
 }
