@@ -1,6 +1,6 @@
 # Football on TV
 
-Fixture snapshot 2026-12-23 15:42 Istanbul
+Fixture snapshot 2026-12-23 16:42 Istanbul
 
 Click a listing for evidence. Times follow the fixture feed. Leads and provider listings are provisional. Folder labels identify candidates only. Access, commentary and actual match playback are unverified. A dash means no reviewed mapping.
 
@@ -10,7 +10,7 @@ Timezone Football status: stale. Fresh ESPN broadcast leads: 0. Unspecified mean
 
 | Istanbul | Competition | Fixture | Territory and broadcaster | Playlist candidates |
 |---|---|---|---|---|
-| 23 Dec 16:30 | Iran Persian Gulf Pro League | Aluminium Arak – Tractor | — | — |
+| 24 Dec 14:30 | Iran Persian Gulf Pro League | Zob Ahan – Kheybar Khorramabad | — | — |
 
 ## Finished
 
