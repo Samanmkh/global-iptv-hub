@@ -31,6 +31,8 @@ https://stream.fs1.tv/hls/webstream.m3u8
 https://886bd3fbc782459f8de7555d32d7e9ce.mediatailor.us-west-2.amazonaws.com/v1/master/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-957-WORBLATAMESFAST-WHALETVPLUS/957/whaletvplus/hls/master/playlist.m3u8
 #EXTINF:-1 tvg-id="dcdadbc7c23110ef7e198050a74d3cb458db4c89365b0ebee9a36e69ffd75e62" group-title="Austria - Sports",Red Bull TV [dcdadbc7]
 https://e7c8f7d5.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWdiX1JlZEJ1bGxUVi0xX0hMUw/playlist.m3u8
+#EXTINF:-1 tvg-id="1acc2615c69fbee5676e6d97d87f2804378bea9b6342ccbbb14bcdad72416e3c" group-title="Brazil - General",ConecTV Brasil [1acc2615]
+https://stream01.msolutionbrasil.com.br/hls/conectv/live.m3u8
 #EXTINF:-1 tvg-id="b9a393c00653427c5224621eb01dd8ffece157605befb6ef264ba0668867fae5" group-title="Brazil - General",SIC TV [b9a393c0]
 https://parecisfmlive.brasilstream.com.br/hls/parecisfmlive/index.m3u8
 #EXTINF:-1 tvg-id="d329d77dc390555c47b2c85c79346a5a128653807462de0077a2aba7fbf61989" group-title="Brazil - Music",KpopTV Play [d329d77d]
@@ -497,8 +499,6 @@ https://hls.mbcpersia.live/hls/stream.m3u8
 https://metafilmhls.wns.live/hls/stream.m3u8
 #EXTINF:-1 tvg-id="7acbd13e1e082edce087ee2266067fb3c7ccc80e07c10e3cd94b966cd759d3d3" group-title="Iran - Other",Mihan TV [7acbd13e]
 https://iptv.mihantv.com/mihantv/playlist.m3u8
-#EXTINF:-1 tvg-id="c43d280ffaece199bc222da3dd740aba2d962853e883de1076d1cc354f1399f5" group-title="Iran - Other",Mohabat TV [c43d280f]
-https://mohabathls.wns.live/hls/stream.m3u8
 #EXTINF:-1 tvg-id="d425150ef861ea5757a50076905dbd5f1d608f386e60bc649b7d04f34e8b864b" group-title="Iran - Other",MTC [d425150e]
 https://mtchls.wns.live/hls/stream.m3u8
 #EXTINF:-1 tvg-id="9f8a65185d4aa47032aa4ea89628ec34cc5a723375e44f1623dce8e8048f5fd0" group-title="Iran - Other",National Iranian Congress TV [9f8a6518]
@@ -555,6 +555,8 @@ https://tfnhls.wns.live/hls/stream.m3u8
 https://noshls.persiana.live/hls/stream.m3u8
 #EXTINF:-1 tvg-id="e27a774057cfc1460a5e8625466d3dd477135ccdaa45874cb0e2f18f01c57382" group-title="Iran - Other",Persiana Plus [e27a7740]
 https://euhls.persiana.live/hls/stream.m3u8
+#EXTINF:-1 tvg-id="df00d83af4cc2cb36ba7081fda12b201cac1863da51a31689e316aa0511a579c" group-title="Iran - Other",Persiana Reality [df00d83a]
+https://twohls.persiana.live/hls/stream.m3u8
 #EXTINF:-1 tvg-id="a607efbc3d033688bf01475a0e313d7f080ffe517aaa83f2f2d6f2efb39fc45e" group-title="Iran - Other",Persiana Turkiye [a607efbc]
 https://turkhls.persiana.live/hls/stream.m3u8
 #EXTINF:-1 tvg-id="6a34850026e0e9feb403d7724a081e3bf93fa4046ff1e1eab3b165df2e8b36f6" group-title="Iran - Other",Persiana Vibe [6a348500]
