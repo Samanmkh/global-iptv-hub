@@ -1,9 +1,9 @@
 {
   "eligible": 14250,
   "tested_this_run": 100,
-  "successful_this_run": 69,
-  "new_this_run": 1,
-  "retries_this_run": 99,
+  "successful_this_run": 62,
+  "new_this_run": 0,
+  "retries_this_run": 100,
   "unseen_remaining": 1912,
   "historical_tested": 12741,
   "historical_ever_successful": 7804,
@@ -11,34 +11,34 @@
     "P0": {
       "eligible": 311,
       "unseen": 0,
-      "due": 46,
-      "deferred": 265,
+      "due": 36,
+      "deferred": 275,
       "selected": 20,
-      "host_blocked": 6
+      "host_blocked": 5
     },
     "P1": {
       "eligible": 510,
       "unseen": 0,
-      "due": 232,
-      "deferred": 278,
-      "selected": 10,
-      "host_blocked": 2
+      "due": 222,
+      "deferred": 288,
+      "selected": 4,
+      "host_blocked": 0
     },
     "P2": {
       "eligible": 3518,
-      "unseen": 836,
-      "due": 2423,
-      "deferred": 259,
-      "selected": 4,
-      "host_blocked": 847
+      "unseen": 835,
+      "due": 2449,
+      "deferred": 234,
+      "selected": 9,
+      "host_blocked": 846
     },
     "P3": {
       "eligible": 9911,
       "unseen": 1077,
-      "due": 7549,
-      "deferred": 1285,
-      "selected": 66,
-      "host_blocked": 1104
+      "due": 7582,
+      "deferred": 1252,
+      "selected": 67,
+      "host_blocked": 1102
     }
   },
   "source_candidate_priorities": {
@@ -47,46 +47,45 @@
     "P2": 3518,
     "P3": 9911
   },
-  "successful_rechecks": 69,
+  "successful_rechecks": 65,
   "by_priority": {
     "P0": {
       "tested": 20,
       "passed": 19
     },
     "P1": {
-      "tested": 10,
-      "passed": 0
+      "tested": 4,
+      "passed": 1
     },
     "P2": {
-      "tested": 4,
-      "passed": 0
+      "tested": 9,
+      "passed": 7
     },
     "P3": {
-      "tested": 66,
-      "passed": 50
+      "tested": 67,
+      "passed": 35
     }
   },
   "failures": {
-    "timeout": 7,
-    "metadata_failed": 22,
-    "decode_failed": 1,
-    "missing_av_stream": 1
+    "timeout": 9,
+    "decode_failed": 3,
+    "metadata_failed": 26
   },
   "probe_lg_comparison": {
-    "decoded_av_with_h264_buffering_warning": 13,
-    "lg_played_at_previous_test": 5,
-    "lg_played_but_strict_failed": 1,
+    "decoded_av_with_h264_buffering_warning": 9,
+    "lg_played_at_previous_test": 3,
+    "lg_played_but_strict_failed": 0,
     "lg_no_playback_at_previous_test": 0
   },
   "source_documents": 27,
   "source_errors": 1,
-  "unique_url_hashes": 21875,
+  "unique_url_hashes": 21872,
   "published": false,
   "playlist_selected": 0,
   "live_review_stages": {
     "technical_test_only_candidates": 14250,
     "technical_test_only_this_run": 100,
-    "technical_test_only_passed": 69,
+    "technical_test_only_passed": 62,
     "technical_review_count": 7650,
     "publication_withheld": false,
     "automatic_selected": 7650,
@@ -95,10 +94,11 @@
   "iran_stability": {
     "iran_duration": 300,
     "iran_tested": 4,
-    "iran_passed": 4,
+    "iran_passed": 3,
     "iran_paired_targets_tested": 0,
     "diagnostics": {
-      "unpaced_only_realtime_rate": 4
+      "unpaced_only_realtime_rate": 3,
+      "both_failed": 1
     }
   },
   "core_identity_coverage": {
@@ -1983,8 +1983,8 @@
   },
   "backup_preview_summary": {
     "identities_tested": 6805,
-    "with_primary": 1296,
-    "with_two_backup_hosts": 20,
+    "with_primary": 1220,
+    "with_two_backup_hosts": 19,
     "core": {
       "Tamasha.ir": {
         "tested_variants": 2,
@@ -2119,19 +2119,19 @@
   },
   "quality_preview_summary": {
     "feeds": 6805,
-    "with_options": 1333,
-    "with_three_distinct_host_options": 23,
+    "with_options": 1259,
+    "with_three_distinct_host_options": 22,
     "independent_origins_verified": false,
     "publication_approved": false
   },
   "media_recency_summary": {
-    "checked_at": "2026-12-24T10:17:00.374118+00:00",
+    "checked_at": "2026-12-24T12:17:32.373672+00:00",
     "feeds": 0,
     "recent_candidates": 0,
     "reserved_selected": 0,
     "playback_verified": false
   },
   "trigger": "workflow_dispatch",
-  "run_id": "51559930212",
-  "checked_at": "2026-12-24T09:56:08.693984+00:00"
+  "run_id": "51579481553",
+  "checked_at": "2026-12-24T11:55:46.732998+00:00"
 }
