@@ -2,7 +2,7 @@
   "version": 1,
   "source": "global-test.m3u",
   "method": "Exact normalized labels and explicit aliases; not playback or rights proof",
-  "entries": 7699,
+  "entries": 7700,
   "targets": [
     {
       "target": "OXIR",
@@ -556,7 +556,7 @@
         "IRIB 3"
       ],
       "entries": 2,
-      "recheck_entries": 2,
+      "recheck_entries": 1,
       "inventory_labels": [
         "IRIB 3"
       ],
@@ -565,33 +565,31 @@
       "eligible_history": {
         "tested": 2,
         "untested": 0,
-        "latest_passed": 0,
-        "latest_failed": 2,
-        "attempts": 38,
-        "successes": 17,
+        "latest_passed": 1,
+        "latest_failed": 1,
+        "attempts": 39,
+        "successes": 18,
         "failure_reasons": {
-          "timeout": 1,
           "metadata_failed": 1
         },
         "stable_latest_passed": 1,
-        "last_checked_at": "2026-12-23T17:56:36.318036+00:00",
+        "last_checked_at": "2026-12-23T23:56:55.131528+00:00",
         "stable_latest_tested": 2,
         "latest_failure_diagnostics": {
           "error_classes": {
             "network": 1
           },
           "decoded_av": {
-            "unknown": 2
+            "unknown": 1
           },
           "exit_status": {
-            "unknown": 1,
             "nonzero": 1
           },
-          "class_evidence_missing": 1,
+          "class_evidence_missing": 0,
           "error_details": {
             "network_io": 1
           },
-          "detail_evidence_missing": 1,
+          "detail_evidence_missing": 0,
           "zero_exit_both_av_with_stderr": 0,
           "zero_exit_both_av_stderr_unknown": 0
         }
@@ -3846,5 +3844,5 @@
   "matched_targets": 47,
   "history_note": "Historical exact-hash checks for currently eligible sources only; latest outcomes are not live playback or retry schedule proof. Diagnostic classes can overlap; missing evidence is not a clean decode.",
   "inventory_note": "Exact display label matches among resolved identities; eligibility is technical screening, not approval or playback.",
-  "checked_at": "2026-12-23T22:37:59.622383+00:00"
+  "checked_at": "2026-12-24T00:16:40.860286+00:00"
 }
