@@ -2,7 +2,7 @@
   "version": 1,
   "source": "global-test.m3u",
   "method": "Exact normalized labels and explicit aliases; not playback or rights proof",
-  "entries": 7700,
+  "entries": 7702,
   "targets": [
     {
       "target": "OXIR",
@@ -22,11 +22,11 @@
         "untested": 0,
         "latest_passed": 1,
         "latest_failed": 0,
-        "attempts": 10,
-        "successes": 7,
+        "attempts": 11,
+        "successes": 8,
         "failure_reasons": {},
         "stable_latest_passed": 1,
-        "last_checked_at": "2026-12-22T23:56:04.071277+00:00",
+        "last_checked_at": "2026-12-24T01:55:56.992558+00:00",
         "stable_latest_tested": 1,
         "latest_failure_diagnostics": {
           "error_classes": {},
@@ -229,11 +229,11 @@
         "untested": 0,
         "latest_passed": 2,
         "latest_failed": 0,
-        "attempts": 22,
-        "successes": 16,
+        "attempts": 23,
+        "successes": 17,
         "failure_reasons": {},
         "stable_latest_passed": 1,
-        "last_checked_at": "2026-12-23T05:55:25.651576+00:00",
+        "last_checked_at": "2026-12-24T01:55:30.576158+00:00",
         "stable_latest_tested": 2,
         "latest_failure_diagnostics": {
           "error_classes": {},
@@ -509,7 +509,7 @@
         "IRIB 2"
       ],
       "entries": 2,
-      "recheck_entries": 2,
+      "recheck_entries": 1,
       "inventory_labels": [
         "IRIB 2"
       ],
@@ -518,29 +518,29 @@
       "eligible_history": {
         "tested": 2,
         "untested": 0,
-        "latest_passed": 0,
-        "latest_failed": 2,
-        "attempts": 29,
-        "successes": 26,
+        "latest_passed": 1,
+        "latest_failed": 1,
+        "attempts": 30,
+        "successes": 27,
         "failure_reasons": {
-          "metadata_failed": 2
+          "metadata_failed": 1
         },
         "stable_latest_passed": 2,
-        "last_checked_at": "2026-12-23T17:56:27.600561+00:00",
+        "last_checked_at": "2026-12-24T01:56:28.744208+00:00",
         "stable_latest_tested": 2,
         "latest_failure_diagnostics": {
           "error_classes": {
-            "network": 2
+            "network": 1
           },
           "decoded_av": {
-            "unknown": 2
+            "unknown": 1
           },
           "exit_status": {
-            "nonzero": 2
+            "nonzero": 1
           },
           "class_evidence_missing": 0,
           "error_details": {
-            "network_io": 2,
+            "network_io": 1,
             "unclassified_line": 1
           },
           "detail_evidence_missing": 0,
@@ -565,30 +565,20 @@
       "eligible_history": {
         "tested": 2,
         "untested": 0,
-        "latest_passed": 1,
-        "latest_failed": 1,
-        "attempts": 39,
-        "successes": 18,
-        "failure_reasons": {
-          "metadata_failed": 1
-        },
+        "latest_passed": 2,
+        "latest_failed": 0,
+        "attempts": 40,
+        "successes": 19,
+        "failure_reasons": {},
         "stable_latest_passed": 1,
-        "last_checked_at": "2026-12-23T23:56:55.131528+00:00",
+        "last_checked_at": "2026-12-24T01:56:36.001336+00:00",
         "stable_latest_tested": 2,
         "latest_failure_diagnostics": {
-          "error_classes": {
-            "network": 1
-          },
-          "decoded_av": {
-            "unknown": 1
-          },
-          "exit_status": {
-            "nonzero": 1
-          },
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
           "class_evidence_missing": 0,
-          "error_details": {
-            "network_io": 1
-          },
+          "error_details": {},
           "detail_evidence_missing": 0,
           "zero_exit_both_av_with_stderr": 0,
           "zero_exit_both_av_stderr_unknown": 0
@@ -3844,5 +3834,5 @@
   "matched_targets": 47,
   "history_note": "Historical exact-hash checks for currently eligible sources only; latest outcomes are not live playback or retry schedule proof. Diagnostic classes can overlap; missing evidence is not a clean decode.",
   "inventory_note": "Exact display label matches among resolved identities; eligibility is technical screening, not approval or playback.",
-  "checked_at": "2026-12-24T00:16:40.860286+00:00"
+  "checked_at": "2026-12-24T02:15:47.532552+00:00"
 }
