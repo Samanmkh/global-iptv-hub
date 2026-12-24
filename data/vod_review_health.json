@@ -15250,20 +15250,42 @@
           "classes": []
         }
       ]
+    },
+    "2e8c24435760bdbe74a0da9fd9d05232a11eca88467cded43b19730259633fb2": {
+      "candidate": {
+        "id": "2e8c24435760bdbe74a0da9fd9d05232a11eca88467cded43b19730259633fb2",
+        "archive_id": "ia:wicked-2024-pal",
+        "title": "Wicked (2024)",
+        "kind": "movie",
+        "url": "https://archive.org/download/wicked-2024-pal/Wicked_%282024%29_%5BPAL%5D.mp4",
+        "year": 2024,
+        "feature_hint": true,
+        "duration_hint": 9702.48,
+        "source": "https://archive.org/details/wicked-2024-pal",
+        "approved": false,
+        "episode_hint": null,
+        "metadata_match_hint": "tt1262426"
+      },
+      "checked_at": "2026-12-24T13:11:35.357125+00:00",
+      "success": false,
+      "reason": "probe_exception",
+      "error_type": "TimeoutExpired"
     }
   },
   "last_report": {
-    "tested": 0,
+    "tested": 1,
     "passed": 0,
-    "total": 346,
+    "total": 347,
     "identity_rechecks": 0,
     "series_review": 0,
     "published": 0,
-    "feature_hints": 0,
+    "feature_hints": 1,
     "feature_passes": 0,
     "episode_passes": 0,
-    "movie_review": 0,
-    "metadata_matched_movies": 0,
-    "review_years": []
+    "movie_review": 1,
+    "metadata_matched_movies": 1,
+    "review_years": [
+      2024
+    ]
   }
 }
