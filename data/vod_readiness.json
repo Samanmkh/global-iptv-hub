@@ -1,12 +1,12 @@
 {
-  "checked_at": "2026-12-23T23:31:45.975118+00:00",
-  "metadata_confirmed": 103,
+  "checked_at": "2026-12-24T01:10:36.661144+00:00",
+  "metadata_confirmed": 105,
   "episode_metadata_matches": 0,
   "technical_review": {
-    "stale": 149,
-    "other_review_required": 69,
+    "stale": 152,
+    "other_review_required": 67,
     "outside_scope": 102,
-    "technical_failed": 13,
+    "technical_failed": 12,
     "fresh_technical_pass": 13,
     "fresh_technical_pass_without_publication_approval": 13
   },
@@ -629,6 +629,18 @@
       "title": "Wrath of Man",
       "year": 2021,
       "rating": 7.1,
+      "status": "authorized_source_required"
+    },
+    "tt1051906": {
+      "title": "The Invisible Man",
+      "year": 2020,
+      "rating": 7.1,
+      "status": "authorized_source_required"
+    },
+    "tt10329134": {
+      "title": "Your Name Engraved Herein",
+      "year": 2020,
+      "rating": 7.3,
       "status": "authorized_source_required"
     }
   },
