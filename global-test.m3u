@@ -5651,7 +5651,7 @@ https://voyhls.persiana.live/hls/stream.m3u8
 https://slonehls.wns.live/hls/stream.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="94b8d72cf35f61a754c18c943a29eeb0049da4135c4b21fd795b8ad401c5280a" group-title="Iran - All",SL 2 [94b8d72c]
 https://sltwohls.wns.live/hls/stream.m3u8
-#EXTINF:-1 tvg-type="live" tvg-id="e5d548c9816b79205e6624a8d5d13f0241cdd5bd330a39f7575f27a4ff886a80" group-title="Iran - All" x-iptv-recheck="true",TV ITN [e5d548c9]
+#EXTINF:-1 tvg-type="live" tvg-id="e5d548c9816b79205e6624a8d5d13f0241cdd5bd330a39f7575f27a4ff886a80" group-title="Iran - All",TV ITN [e5d548c9]
 https://itnhls.wns.live/hls/stream.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="179c2e407aa62a64a1c3ff00ae7190a489be568123949cb707553f9b63b2a363" group-title="Iran - All",YourTime TV [179c2e40]
 https://live.yourtime.tv/hls/stream.m3u8
@@ -5853,7 +5853,7 @@ https://ncdn.telewebion.ir/ofogh/live/playlist.m3u8
 https://live-aburayhan1112.telewebion.ir/ek/pooya/live/1080p/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="fe178c583b5b01d09ec3a70155fda79bf40ccf8b051da5565e5bd87d125ffecc" group-title="Iran - IRIB",Pooya TV [fe178c58]
 https://ncdn.telewebion.ir/pooya/live/playlist.m3u8
-#EXTINF:-1 tvg-type="live" tvg-id="3918213910df45fe2b2ef298c60137d487e37d42fe4d791027e293095eb298ce" group-title="Iran - IRIB",Press TV [39182139]
+#EXTINF:-1 tvg-type="live" tvg-id="3918213910df45fe2b2ef298c60137d487e37d42fe4d791027e293095eb298ce" group-title="Iran - IRIB" x-iptv-recheck="true",Press TV [39182139]
 https://live.presstv.co.uk/hls/presstv.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="08a081dc213ba77303abe89bf0d372cef75ee6f1af1010390fd749784ec43d21" group-title="Iran - IRIB" x-iptv-recheck="true",Press TV French [08a081dc]
 https://live4.presstv.ir/live/mp4:presstvfr/playlist.m3u8
@@ -14529,6 +14529,8 @@ https://cdn.fast.jwp.services/v1/channel/1_jB6940Ei_TvhvIHDL/manifest.m3u8
 https://hls.botflix.tv/kids/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="d2f4d43211d6610dcdf6517e857169ee583968238dddcc1e01b8ebf634046a79" group-title="United States - Kids",Brat TV [d2f4d432]
 https://brat-samsung-us.amagi.tv/playlist.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="57dd50580a151d9409190eb804723f665031cbafb95528c26b543b17f9e2b423" group-title="United States - Kids",Cartoon Cartoons [57dd5058]
+https://cartooncartoons.thatsoretro.com/hls/stream.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="6883f782da34f1e8ad48f9a8fcca8e2e7235d07766b08c28b94b0240bafb6ed5" group-title="United States - Kids",Cartoon Network Latin America [6883f782]
 https://cdn-1.netplaygo.com.br/CARTOON_NETWORK/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="ce42755c25d1ee3a0189ec86aff293d1361684326bd1ad2e8f7ab7f1d29a1bfe" group-title="United States - Kids",Cartoon Network Latin America [ce42755c]
