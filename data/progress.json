@@ -1,44 +1,44 @@
 {
   "eligible": 14238,
-  "tested_this_run": 100,
-  "successful_this_run": 59,
-  "new_this_run": 13,
-  "retries_this_run": 87,
+  "tested_this_run": 200,
+  "successful_this_run": 102,
+  "new_this_run": 0,
+  "retries_this_run": 200,
   "unseen_remaining": 1909,
   "historical_tested": 12757,
-  "historical_ever_successful": 7822,
+  "historical_ever_successful": 7823,
   "queue_by_priority": {
     "P0": {
       "eligible": 311,
       "unseen": 0,
-      "due": 32,
-      "deferred": 279,
-      "selected": 22,
-      "host_blocked": 2
+      "due": 17,
+      "deferred": 294,
+      "selected": 17,
+      "host_blocked": 0
     },
     "P1": {
       "eligible": 507,
       "unseen": 0,
-      "due": 182,
-      "deferred": 325,
-      "selected": 7,
-      "host_blocked": 1
+      "due": 203,
+      "deferred": 304,
+      "selected": 41,
+      "host_blocked": 0
     },
     "P2": {
       "eligible": 3519,
-      "unseen": 838,
-      "due": 2461,
-      "deferred": 220,
-      "selected": 8,
+      "unseen": 835,
+      "due": 2472,
+      "deferred": 212,
+      "selected": 12,
       "host_blocked": 846
     },
     "P3": {
       "eligible": 9901,
-      "unseen": 1084,
-      "due": 7544,
-      "deferred": 1273,
-      "selected": 63,
-      "host_blocked": 1109
+      "unseen": 1074,
+      "due": 7616,
+      "deferred": 1211,
+      "selected": 130,
+      "host_blocked": 1115
     }
   },
   "source_candidate_priorities": {
@@ -47,34 +47,34 @@
     "P2": 3519,
     "P3": 9901
   },
-  "successful_rechecks": 46,
+  "successful_rechecks": 108,
   "by_priority": {
     "P0": {
-      "tested": 22,
-      "passed": 19
+      "tested": 17,
+      "passed": 11
     },
     "P1": {
-      "tested": 7,
-      "passed": 0
+      "tested": 41,
+      "passed": 13
     },
     "P2": {
-      "tested": 8,
-      "passed": 3
+      "tested": 12,
+      "passed": 2
     },
     "P3": {
-      "tested": 63,
-      "passed": 37
+      "tested": 130,
+      "passed": 76
     }
   },
   "failures": {
-    "timeout": 14,
-    "decode_failed": 4,
-    "metadata_failed": 20,
-    "missing_av_stream": 3
+    "timeout": 13,
+    "decode_failed": 5,
+    "metadata_failed": 67,
+    "missing_av_stream": 13
   },
   "probe_lg_comparison": {
-    "decoded_av_with_h264_buffering_warning": 2,
-    "lg_played_at_previous_test": 1,
+    "decoded_av_with_h264_buffering_warning": 9,
+    "lg_played_at_previous_test": 3,
     "lg_played_but_strict_failed": 0,
     "lg_no_playback_at_previous_test": 0
   },
@@ -85,11 +85,11 @@
   "playlist_selected": 0,
   "live_review_stages": {
     "technical_test_only_candidates": 14238,
-    "technical_test_only_this_run": 100,
-    "technical_test_only_passed": 59,
-    "technical_review_count": 7667,
+    "technical_test_only_this_run": 200,
+    "technical_test_only_passed": 102,
+    "technical_review_count": 7668,
     "publication_withheld": false,
-    "automatic_selected": 7667,
+    "automatic_selected": 7668,
     "manual_selected": 97
   },
   "iran_stability": {
@@ -642,14 +642,14 @@
     "EN - Culture": 44,
     "EN - Documentary": 90,
     "EN - Education": 70,
-    "EN - Entertainment": 235,
+    "EN - Entertainment": 236,
     "EN - Football": 4,
     "EN - General": 307,
     "EN - Kids": 141,
     "EN - Lifestyle": 54,
     "EN - Movies": 179,
-    "EN - Music": 178,
-    "EN - News": 201,
+    "EN - Music": 179,
+    "EN - News": 202,
     "EN - Religious": 209,
     "EN - Science": 7,
     "EN - Series": 209,
@@ -1055,9 +1055,11 @@
     "JP - Unclassified": 3,
     "JP - Weather": 1,
     "KE - Ecclesia Broadcasting Network Group": 1,
+    "KE - Entertainment": 1,
     "KE - General": 17,
     "KE - Kids": 1,
-    "KE - News": 2,
+    "KE - Music": 1,
+    "KE - News": 3,
     "KE - Religious": 17,
     "KE - Unclassified": 3,
     "KG - 312 TV Group": 2,
@@ -1982,8 +1984,8 @@
     "ZW - Religious": 1
   },
   "backup_preview_summary": {
-    "identities_tested": 6787,
-    "with_primary": 1293,
+    "identities_tested": 6788,
+    "with_primary": 1304,
     "with_two_backup_hosts": 16,
     "core": {
       "IRIB1.ir": {
@@ -2122,20 +2124,20 @@
     "note": "Host diversity is not proof of independent origin or identical feed; preview only."
   },
   "quality_preview_summary": {
-    "feeds": 6787,
-    "with_options": 1343,
-    "with_three_distinct_host_options": 21,
+    "feeds": 6788,
+    "with_options": 1359,
+    "with_three_distinct_host_options": 23,
     "independent_origins_verified": false,
     "publication_approved": false
   },
   "media_recency_summary": {
-    "checked_at": "2026-12-24T18:16:21.500083+00:00",
+    "checked_at": "2026-12-24T19:59:00.333224+00:00",
     "feeds": 0,
     "recent_candidates": 0,
     "reserved_selected": 0,
     "playback_verified": false
   },
-  "trigger": "workflow_dispatch",
-  "run_id": "51638518427",
-  "checked_at": "2026-12-24T17:56:16.863822+00:00"
+  "trigger": "schedule",
+  "run_id": "51654143921",
+  "checked_at": "2026-12-24T19:37:54.025178+00:00"
 }
