@@ -969,16 +969,56 @@
       },
       "status": "unconfirmed",
       "checked_at": "2026-12-23T23:31:08.326384+00:00"
+    },
+    "ia:LADMB112": {
+      "query": {
+        "show": "las aventuras del mario bros",
+        "year": 2026,
+        "season": 1,
+        "episode": 12
+      },
+      "status": "unconfirmed",
+      "checked_at": "2026-12-24T06:42:13.565746+00:00"
+    },
+    "ia:LADMB2-112": {
+      "query": {
+        "show": "las aventuras del mario bros 2",
+        "year": 2026,
+        "season": 1,
+        "episode": 12
+      },
+      "status": "unconfirmed",
+      "checked_at": "2026-12-24T06:42:13.565746+00:00"
+    },
+    "ia:apsutn-Crunchtime_-_Season_13_Episode_1_-_Sept._3rd_2026-20260903": {
+      "query": {
+        "show": "crunchtime",
+        "year": 2026,
+        "season": 13,
+        "episode": 1
+      },
+      "status": "unconfirmed",
+      "checked_at": "2026-12-24T06:42:13.565746+00:00"
+    },
+    "ia:den-rickmorty-s01-e06-08": {
+      "query": {
+        "show": "blind reaction rick and morty",
+        "year": 2026,
+        "season": 1,
+        "episode": 6
+      },
+      "status": "unconfirmed",
+      "checked_at": "2026-12-24T06:42:13.565746+00:00"
     }
   },
   "last_report": {
-    "eligible": 97,
+    "eligible": 101,
     "cooldown": 97,
-    "due": 0,
-    "attempted": 0,
+    "due": 4,
+    "attempted": 4,
     "remaining_due": 0,
     "matched": 0,
-    "unconfirmed": 97,
+    "unconfirmed": 101,
     "errors": 0
   }
 }
