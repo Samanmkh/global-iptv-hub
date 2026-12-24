@@ -1,12 +1,12 @@
 {
-  "checked_at": "2026-12-24T13:11:38.546547+00:00",
-  "metadata_confirmed": 108,
+  "checked_at": "2026-12-24T19:12:26.197752+00:00",
+  "metadata_confirmed": 109,
   "episode_metadata_matches": 0,
   "technical_review": {
-    "stale": 167,
-    "other_review_required": 54,
+    "stale": 189,
     "outside_scope": 102,
-    "technical_failed": 11,
+    "other_review_required": 34,
+    "technical_failed": 9,
     "fresh_technical_pass": 13,
     "fresh_technical_pass_without_publication_approval": 13
   },
@@ -659,6 +659,12 @@
       "title": "Empire Waist",
       "year": 2024,
       "rating": 8.7,
+      "status": "authorized_source_required"
+    },
+    "tt17013888": {
+      "title": "The Greatest",
+      "year": 2024,
+      "rating": 9.6,
       "status": "authorized_source_required"
     }
   },
