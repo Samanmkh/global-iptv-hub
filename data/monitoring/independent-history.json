@@ -7880,6 +7880,20 @@
           "workflow": "Review football events"
         }
       ],
+      "football-event-review:51642173383": [
+        {
+          "conclusion": "success",
+          "created_at": "2026-12-24T18:17:08Z",
+          "event": "workflow_dispatch",
+          "html_url": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/51642173383",
+          "id": 51642173383,
+          "key": "football-event-review:51642173383",
+          "name": "Review football events",
+          "status": "completed",
+          "updated_at": "2026-12-24T18:17:26Z",
+          "workflow": "Review football events"
+        }
+      ],
       "football-fixtures:49735892766": [
         {
           "conclusion": "success",
@@ -11289,6 +11303,20 @@
           "name": "Refresh football fixtures",
           "status": "completed",
           "updated_at": "2026-12-24T17:42:46Z",
+          "workflow": "Refresh football fixtures"
+        }
+      ],
+      "football-fixtures:51646020848": [
+        {
+          "conclusion": "success",
+          "created_at": "2026-12-24T18:42:08Z",
+          "event": "workflow_dispatch",
+          "html_url": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/51646020848",
+          "id": 51646020848,
+          "key": "football-fixtures:51646020848",
+          "name": "Refresh football fixtures",
+          "status": "completed",
+          "updated_at": "2026-12-24T18:42:45Z",
           "workflow": "Refresh football fixtures"
         }
       ],
@@ -18721,6 +18749,32 @@
           "status": "in_progress",
           "updated_at": "2026-12-24T17:42:54Z",
           "workflow": "Independent IPTV monitoring"
+        },
+        {
+          "conclusion": "success",
+          "created_at": "2026-12-24T17:42:48Z",
+          "event": "workflow_run",
+          "html_url": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/51636822808",
+          "id": 51636822808,
+          "key": "independent-iptv-monitoring:51636822808",
+          "name": "Independent IPTV monitoring",
+          "status": "completed",
+          "updated_at": "2026-12-24T17:43:28Z",
+          "workflow": "Independent IPTV monitoring"
+        }
+      ],
+      "independent-iptv-monitoring:51646118740": [
+        {
+          "conclusion": null,
+          "created_at": "2026-12-24T18:42:47Z",
+          "event": "workflow_run",
+          "html_url": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/51646118740",
+          "id": 51646118740,
+          "key": "independent-iptv-monitoring:51646118740",
+          "name": "Independent IPTV monitoring",
+          "status": "in_progress",
+          "updated_at": "2026-12-24T18:42:54Z",
+          "workflow": "Independent IPTV monitoring"
         }
       ],
       "probe_streams:49550237129": [
@@ -21202,6 +21256,20 @@
           "name": "Probe streams",
           "status": "completed",
           "updated_at": "2026-12-24T16:15:23Z",
+          "workflow": "Probe streams"
+        }
+      ],
+      "probe_streams:51638518427": [
+        {
+          "conclusion": "success",
+          "created_at": "2026-12-24T17:53:46Z",
+          "event": "workflow_dispatch",
+          "html_url": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/51638518427",
+          "id": 51638518427,
+          "key": "probe_streams:51638518427",
+          "name": "Probe streams",
+          "status": "completed",
+          "updated_at": "2026-12-24T18:16:51Z",
           "workflow": "Probe streams"
         }
       ],
@@ -28025,6 +28093,34 @@
           "name": "Recover overdue IPTV jobs",
           "status": "queued",
           "updated_at": "2026-12-24T17:42:48Z",
+          "workflow": "Recover overdue IPTV jobs"
+        }
+      ],
+      "schedule-recovery:51642134664": [
+        {
+          "conclusion": "success",
+          "created_at": "2026-12-24T18:16:53Z",
+          "event": "workflow_run",
+          "html_url": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/51642134664",
+          "id": 51642134664,
+          "key": "schedule-recovery:51642134664",
+          "name": "Recover overdue IPTV jobs",
+          "status": "completed",
+          "updated_at": "2026-12-24T18:17:12Z",
+          "workflow": "Recover overdue IPTV jobs"
+        }
+      ],
+      "schedule-recovery:51646118854": [
+        {
+          "conclusion": null,
+          "created_at": "2026-12-24T18:42:47Z",
+          "event": "workflow_run",
+          "html_url": "https://github.com/Samanmkh/global-iptv-hub/actions/runs/51646118854",
+          "id": 51646118854,
+          "key": "schedule-recovery:51646118854",
+          "name": "Recover overdue IPTV jobs",
+          "status": "in_progress",
+          "updated_at": "2026-12-24T18:42:53Z",
           "workflow": "Recover overdue IPTV jobs"
         }
       ],
@@ -54007,6 +54103,68 @@
         "provider_time": "2026-12-15T02:00:47.367Z",
         "selected": "unavailable",
         "source_run_id": "51627267241",
+        "status": "available",
+        "usable_sources": {}
+      }
+    },
+    "51646118740:1": {
+      "football": {
+        "as_of": "2026-12-24T18:43:05.838560+00:00",
+        "by_source": {},
+        "fallback_generated": "2026-12-15T02:00:47.367Z",
+        "fallback_status": "stale",
+        "findings": {},
+        "fixture_cache": {
+          "checked_at": "2026-12-24T18:42:24.428878+00:00",
+          "supplemental_status": "ok",
+          "total": 8,
+          "within_24h": 1
+        },
+        "guide_status": "unavailable_or_stale",
+        "guide_summary": {
+          "fixtures": 8,
+          "with_listings": 0,
+          "with_playlist_labels": 0
+        },
+        "matched_count": 0,
+        "monitor": "football",
+        "provider_generated": null,
+        "status": "no_listings",
+        "version": 1
+      },
+      "iptv-execution": {
+        "alerts": {},
+        "as_of": "2026-12-24T18:43:05.838560+00:00",
+        "findings": {
+          "broadcast-provider-trial:51568086118": 0,
+          "broadcast-provider-trial:51619316052": 0,
+          "football-event-review:51609027789": 1,
+          "football-event-review:51642173383": 0,
+          "football-fixtures:51575336305": 1,
+          "football-fixtures:51646020848": 0,
+          "independent-iptv-monitoring:51538126283": 1,
+          "independent-iptv-monitoring:51628850616": 1,
+          "independent-iptv-monitoring:51636822808": 1,
+          "independent-iptv-monitoring:51646118740": 0,
+          "probe_streams:51587054223": 2,
+          "probe_streams:51638518427": 0,
+          "schedule-recovery:51611645110": 1,
+          "schedule-recovery:51642134664": 0,
+          "schedule-recovery:51646118854": 0,
+          "vod_refresh:51528656421": 2,
+          "vod_refresh:51591432741": 0
+        },
+        "monitor": "iptv-execution",
+        "version": 1
+      },
+      "review": {
+        "comparison": "provider_timestamp_missing_or_stale",
+        "fixture_run_id": "51646020848",
+        "inline_review": "ok",
+        "live_provider": "stale",
+        "provider_time": "2026-12-15T02:00:47.367Z",
+        "selected": "unavailable",
+        "source_run_id": "51642173383",
         "status": "available",
         "usable_sources": {}
       }
