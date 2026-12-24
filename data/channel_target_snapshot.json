@@ -2,7 +2,7 @@
   "version": 1,
   "source": "global-test.m3u",
   "method": "Exact normalized labels and explicit aliases; not playback or rights proof",
-  "entries": 7713,
+  "entries": 7712,
   "targets": [
     {
       "target": "OXIR",
@@ -462,7 +462,7 @@
         "IRIB 1"
       ],
       "entries": 2,
-      "recheck_entries": 1,
+      "recheck_entries": 0,
       "inventory_labels": [
         "IRIB 1"
       ],
@@ -471,31 +471,20 @@
       "eligible_history": {
         "tested": 2,
         "untested": 0,
-        "latest_passed": 1,
-        "latest_failed": 1,
-        "attempts": 29,
-        "successes": 26,
-        "failure_reasons": {
-          "metadata_failed": 1
-        },
+        "latest_passed": 2,
+        "latest_failed": 0,
+        "attempts": 30,
+        "successes": 27,
+        "failure_reasons": {},
         "stable_latest_passed": 2,
-        "last_checked_at": "2026-12-23T17:56:27.600228+00:00",
+        "last_checked_at": "2026-12-24T13:56:41.619610+00:00",
         "stable_latest_tested": 2,
         "latest_failure_diagnostics": {
-          "error_classes": {
-            "network": 1
-          },
-          "decoded_av": {
-            "unknown": 1
-          },
-          "exit_status": {
-            "nonzero": 1
-          },
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
           "class_evidence_missing": 0,
-          "error_details": {
-            "network_io": 1,
-            "unclassified_line": 1
-          },
+          "error_details": {},
           "detail_evidence_missing": 0,
           "zero_exit_both_av_with_stderr": 0,
           "zero_exit_both_av_stderr_unknown": 0
@@ -509,7 +498,7 @@
         "IRIB 2"
       ],
       "entries": 2,
-      "recheck_entries": 1,
+      "recheck_entries": 0,
       "inventory_labels": [
         "IRIB 2"
       ],
@@ -518,31 +507,20 @@
       "eligible_history": {
         "tested": 2,
         "untested": 0,
-        "latest_passed": 1,
-        "latest_failed": 1,
-        "attempts": 30,
-        "successes": 27,
-        "failure_reasons": {
-          "metadata_failed": 1
-        },
+        "latest_passed": 2,
+        "latest_failed": 0,
+        "attempts": 31,
+        "successes": 28,
+        "failure_reasons": {},
         "stable_latest_passed": 2,
-        "last_checked_at": "2026-12-24T01:56:28.744208+00:00",
+        "last_checked_at": "2026-12-24T13:56:54.449830+00:00",
         "stable_latest_tested": 2,
         "latest_failure_diagnostics": {
-          "error_classes": {
-            "network": 1
-          },
-          "decoded_av": {
-            "unknown": 1
-          },
-          "exit_status": {
-            "nonzero": 1
-          },
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
           "class_evidence_missing": 0,
-          "error_details": {
-            "network_io": 1,
-            "unclassified_line": 1
-          },
+          "error_details": {},
           "detail_evidence_missing": 0,
           "zero_exit_both_av_with_stderr": 0,
           "zero_exit_both_av_stderr_unknown": 0
@@ -2424,8 +2402,8 @@
       "matches": [
         "KTV Sport"
       ],
-      "entries": 2,
-      "recheck_entries": 0,
+      "entries": 1,
+      "recheck_entries": 1,
       "inventory_labels": [
         "KTV Sport"
       ],
@@ -2434,20 +2412,30 @@
       "eligible_history": {
         "tested": 1,
         "untested": 0,
-        "latest_passed": 1,
-        "latest_failed": 0,
-        "attempts": 2,
+        "latest_passed": 0,
+        "latest_failed": 1,
+        "attempts": 3,
         "successes": 2,
-        "failure_reasons": {},
+        "failure_reasons": {
+          "metadata_failed": 1
+        },
         "stable_latest_passed": 1,
-        "last_checked_at": "2026-12-14T23:17:34.432974+00:00",
+        "last_checked_at": "2026-12-24T13:58:31.711307+00:00",
         "stable_latest_tested": 1,
         "latest_failure_diagnostics": {
-          "error_classes": {},
-          "decoded_av": {},
-          "exit_status": {},
+          "error_classes": {
+            "other": 1
+          },
+          "decoded_av": {
+            "unknown": 1
+          },
+          "exit_status": {
+            "nonzero": 1
+          },
           "class_evidence_missing": 0,
-          "error_details": {},
+          "error_details": {
+            "unclassified_line": 1
+          },
           "detail_evidence_missing": 0,
           "zero_exit_both_av_with_stderr": 0,
           "zero_exit_both_av_stderr_unknown": 0
@@ -3834,5 +3822,5 @@
   "matched_targets": 47,
   "history_note": "Historical exact-hash checks for currently eligible sources only; latest outcomes are not live playback or retry schedule proof. Diagnostic classes can overlap; missing evidence is not a clean decode.",
   "inventory_note": "Exact display label matches among resolved identities; eligibility is technical screening, not approval or playback.",
-  "checked_at": "2026-12-24T13:06:24.273971+00:00"
+  "checked_at": "2026-12-24T14:16:45.452697+00:00"
 }
