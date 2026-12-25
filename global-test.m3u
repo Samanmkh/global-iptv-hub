@@ -45,8 +45,6 @@ https://w1.manasat.com/ktv-angola/smil:ktv-angola.smil/playlist.m3u8
 https://5cf4a2c2512a2.streamlock.net/tvmuzangala/tvmuzangala/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="dec3e1eb4e55b94b7fb9b89fef7d80230ce4faddfeaa7263346e3712ed447750" group-title="Antigua and Barbuda - General",Pointe TV [dec3e1eb]
 https://tv.pointville.ag/hls/mystream.m3u8
-#EXTINF:-1 tvg-type="live" tvg-id="6bfa446c4d8189e79c1d7a400fa2c6ef552c34ae266467fe2b6c8dab8770e67a" group-title="Argentina - Entertainment",Canal Pulpo TV [6bfa446c]
-https://vs20.live.opencaster.com/canalpulpotv_bdeee6e2/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="669608e149ecd6cf0e5cf336c32ce77c2ff47d7de5fe1bea21c892d6d453625d" group-title="Argentina - Entertainment",Caras TV [669608e1]
 https://unlimited1-us.dps.live/carastv/carastv.smil/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="cc9c9ba0139c1e8f3d165b565feccd61d33fca5b22595c836275087e0e6b5f2f" group-title="Argentina - General",ABTV Bariloche [cc9c9ba0]
@@ -719,8 +717,6 @@ https://live.ams.com.kh/app/stream/playlist.m3u8
 https://live-evg2.tv360.metfone.com.kh/livebayontv/bayontvhd.stream/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="a424694a5c8ae09bb3e1c13f8f501303064cc6299ba83db08b0146bc781d0134" group-title="Cambodia - General",CTN [a424694a]
 https://ip.pdtvhd.com/Khmer/streams/CTNHD.m3u8
-#EXTINF:-1 tvg-type="live" tvg-id="6b64c09f019cd98fc102efe50f50a7dde75b2edf0c093e93a08e79d721cd97cf" group-title="Cambodia - General",CTV 9 [6b64c09f]
-https://stream.pdtvhd.com/live/streams/ctv9_hd_playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="5f8367e1f0288efe0acce4e61c386f7fdcab83d0906fb166b027505182f1bd88" group-title="Cambodia - General",EBC General Education [5f8367e1]
 https://iptv.ebc.edu.kh/iptv/channel/1.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="49fdcfb2878677c54262ba87d685c5b4db526cf0c3111a04fbf5a11bcf03be3a" group-title="Cambodia - General",EBC Lifelong Learning [49fdcfb2]
@@ -2037,6 +2033,10 @@ https://5d95f7d7.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdX
 https://4397879b.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWRlX0ZJRkFQbHVzR2VybWFuX0hMUw/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="85765fc3a3049c520230d9afbb667c7097c0fb809909753a3d18102021512842" group-title="Football" x-iptv-recheck="true",FIFA+ [85765fc3]
 https://d2w9q46ikgrcwx.cloudfront.net/v1/sysdata_s_p_a_fifa_7/samsungheadend_us/latest/main/hls/playlist.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="92ef4849a79d31a36ed7f61708e90d737ae7ef2f9d75c1f1d1a4343cb88fcf58" group-title="Football",FIFA+ [92ef4849]
+https://jmp2.uk/plu-66997d18a1b69e00082ee85f.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="a57f4dd4373a6cec60a62e9fb9aa61c803cf15e262ec03c09ae76873a65865f8" group-title="Football",FIFA+ [a57f4dd4]
+https://jmp2.uk/plu-660c29b5aec9680008f5b4a4.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="d692edd111fce07a18ce60f795623a021fd107125bb25555796c93e5e713550b" group-title="Football" x-iptv-recheck="true",FIFA+ [d692edd1]
 https://37b4c228.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWZyX0ZJRkFQbHVzRnJlbmNoX0hMUw/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="5cfdc2e4da392d777395219dc3f0214a127f996ae87d235ca55113a4e187d1cd" group-title="Football" x-iptv-recheck="true",FIFA+ (English FAST) [5cfdc2e4]
@@ -5765,7 +5765,7 @@ https://live-aburayhan1112.telewebion.ir/ek/tv3/live/108050p/index.m3u8
 https://live-aburayhan1109.telewebion.ir/ek/tv4/live/576p/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="7ae1f0b7190d06f5d3fb0907abf3529b682be3b2bd0626eab0590332c1c356b9" group-title="Iran - IRIB",IRIB 4 [7ae1f0b7]
 https://ncdn.telewebion.ir/tv4/live/playlist.m3u8
-#EXTINF:-1 tvg-type="live" tvg-id="159629f7d5b8c362a1c3c1399a8fbc807daf8131f99dfb9867ff36b8c51907b2" group-title="Iran - IRIB" x-iptv-recheck="true",IRIB Mostanad [159629f7]
+#EXTINF:-1 tvg-type="live" tvg-id="159629f7d5b8c362a1c3c1399a8fbc807daf8131f99dfb9867ff36b8c51907b2" group-title="Iran - IRIB",IRIB Mostanad [159629f7]
 https://ncdn.telewebion.ir/mostanad/live/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="ed72b47342f7dde11a49f6e8bc74609b8e24d3d1ba4bba6e340b2ef1b62e9d5f" group-title="Iran - IRIB",IRIB Mostanad [ed72b473]
 https://live-aburayhan1104.telewebion.ir/ek/mostanad/live/1080p/index.m3u8
@@ -9893,6 +9893,8 @@ https://live.krongkhmernews.com.kh/livebayontv/btvhd.stream/playlist.m3u8
 https://cdnapisec.kaltura.com/p/2184561/sp/218456100/playManifest/entryId/1_68qxw4eu/format/applehttp/a.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="1d2a2819ba4f0f6c055aa31426da1af3117b37abb01433cf3c6ce89ed7994ec0" group-title="Test - Recheck",Canal Calima TV [1d2a2819]
 https://movil.ejeserver.com/live/calimatv.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="6bfa446c4d8189e79c1d7a400fa2c6ef552c34ae266467fe2b6c8dab8770e67a" group-title="Test - Recheck",Canal Pulpo TV [6bfa446c]
+https://vs20.live.opencaster.com/canalpulpotv_bdeee6e2/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="05726c17e19a6b2740d677ee8055f872128570d6c2b808e8e3d7aaf794c85170" group-title="Test - Recheck",Canica TV [05726c17]
 https://stmv4.voxtvhd.com.br/canicatv/canicatv/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="5256e9e065e64c44f32b1f04c42d4693abb1c7f50ffe413c4fcf749896305121" group-title="Test - Recheck",Caribbean Gospel TV [5256e9e0]
@@ -9935,6 +9937,8 @@ https://pb-2rv53xe17yzvq.akamaized.net/Court_TV_US.m3u8
 https://streams2.sofast.tv/scheduler/scheduleMaster/418.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="f9036fdbff38d9141603c89b0d4c4713d68eb7e361f92fa73fe26d5376fe8b76" group-title="Test - Recheck",CRTV [f9036fdb]
 https://stmv2.voxtvhd.com.br/crtvchile/crtvchile/playlist.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="6b64c09f019cd98fc102efe50f50a7dde75b2edf0c093e93a08e79d721cd97cf" group-title="Test - Recheck",CTV 9 [6b64c09f]
+https://stream.pdtvhd.com/live/streams/ctv9_hd_playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="010df8b119e8c04a2c4cb6249922f158a6cb670b91924e66ab7131574ee884c8" group-title="Test - Recheck",DD India [010df8b1]
 https://cdn.pishow.tv/ott/live/23/master.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="24696040f8fc36b604e9f00bb4c4dd6fd5357803d7bb67029db5457eb274d916" group-title="Test - Recheck",DD India [24696040]
