@@ -6,84 +6,28 @@
   "technical_pass_without_publication_approval": 0,
   "results": {
     "bbb-clip-480": {
-      "success": true,
-      "start_ok": true,
-      "midpoint_ok": true,
-      "end_ok": true,
-      "duration": 30.0,
-      "width": 854,
-      "height": 480,
-      "codec": "h264",
-      "audio_codec": "aac",
-      "checks": [
-        {
-          "position": 0,
-          "video_frames": 120,
-          "audio_frames": 235,
-          "exit_code": 0,
-          "error_lines": 0,
-          "signatures": [],
-          "classes": []
-        },
-        {
-          "position": 15,
-          "video_frames": 120,
-          "audio_frames": 235,
-          "exit_code": 0,
-          "error_lines": 0,
-          "signatures": [],
-          "classes": []
-        },
-        {
-          "position": 20,
-          "video_frames": 120,
-          "audio_frames": 235,
-          "exit_code": 0,
-          "error_lines": 0,
-          "signatures": [],
-          "classes": []
-        }
-      ]
+      "success": false,
+      "reason": "metadata_failed",
+      "diagnostics": {
+        "exit_code": 1,
+        "error_lines": 1,
+        "signatures": [],
+        "classes": [
+          "other"
+        ]
+      }
     },
     "bbb-clip-1080": {
-      "success": true,
-      "start_ok": true,
-      "midpoint_ok": true,
-      "end_ok": true,
-      "duration": 30.0,
-      "width": 1920,
-      "height": 1080,
-      "codec": "h264",
-      "audio_codec": "aac",
-      "checks": [
-        {
-          "position": 0,
-          "video_frames": 300,
-          "audio_frames": 235,
-          "exit_code": 0,
-          "error_lines": 0,
-          "signatures": [],
-          "classes": []
-        },
-        {
-          "position": 15,
-          "video_frames": 300,
-          "audio_frames": 235,
-          "exit_code": 0,
-          "error_lines": 0,
-          "signatures": [],
-          "classes": []
-        },
-        {
-          "position": 20,
-          "video_frames": 300,
-          "audio_frames": 235,
-          "exit_code": 0,
-          "error_lines": 0,
-          "signatures": [],
-          "classes": []
-        }
-      ]
+      "success": false,
+      "reason": "metadata_failed",
+      "diagnostics": {
+        "exit_code": 1,
+        "error_lines": 1,
+        "signatures": [],
+        "classes": [
+          "other"
+        ]
+      }
     }
   }
 }
