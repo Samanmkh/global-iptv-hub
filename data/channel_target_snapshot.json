@@ -2,7 +2,7 @@
   "version": 1,
   "source": "global-test.m3u",
   "method": "Exact normalized labels and explicit aliases; not playback or rights proof",
-  "entries": 7766,
+  "entries": 7770,
   "targets": [
     {
       "target": "OXIR",
@@ -2257,7 +2257,7 @@
       "inventory_labels": [
         "TOP Barca"
       ],
-      "inventory_stream_count": 13,
+      "inventory_stream_count": 10,
       "eligible_stream_count": 7,
       "eligible_history": {
         "tested": 7,
@@ -2382,8 +2382,8 @@
       "matches": [
         "Al Iraqia Sport"
       ],
-      "entries": 1,
-      "recheck_entries": 1,
+      "entries": 2,
+      "recheck_entries": 0,
       "inventory_labels": [
         "Al Iraqia Sport"
       ],
@@ -2392,32 +2392,20 @@
       "eligible_history": {
         "tested": 1,
         "untested": 0,
-        "latest_passed": 0,
-        "latest_failed": 1,
-        "attempts": 3,
-        "successes": 2,
-        "failure_reasons": {
-          "metadata_failed": 1
-        },
+        "latest_passed": 1,
+        "latest_failed": 0,
+        "attempts": 4,
+        "successes": 3,
+        "failure_reasons": {},
         "stable_latest_passed": 1,
-        "last_checked_at": "2026-12-25T13:58:05.631239+00:00",
+        "last_checked_at": "2026-12-25T21:58:16.734706+00:00",
         "stable_latest_tested": 1,
         "latest_failure_diagnostics": {
-          "error_classes": {
-            "network": 1
-          },
-          "decoded_av": {
-            "unknown": 1
-          },
-          "exit_status": {
-            "nonzero": 1
-          },
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
           "class_evidence_missing": 0,
-          "error_details": {
-            "hls_segment": 1,
-            "network_io": 1,
-            "unclassified_line": 1
-          },
+          "error_details": {},
           "detail_evidence_missing": 0,
           "zero_exit_both_av_with_stderr": 0,
           "zero_exit_both_av_stderr_unknown": 0
@@ -2442,13 +2430,13 @@
         "untested": 0,
         "latest_passed": 0,
         "latest_failed": 1,
-        "attempts": 6,
+        "attempts": 7,
         "successes": 2,
         "failure_reasons": {
           "metadata_failed": 1
         },
         "stable_latest_passed": 1,
-        "last_checked_at": "2026-12-25T13:56:29.215109+00:00",
+        "last_checked_at": "2026-12-25T21:58:16.734664+00:00",
         "stable_latest_tested": 1,
         "latest_failure_diagnostics": {
           "error_classes": {
@@ -3850,5 +3838,5 @@
   "matched_targets": 47,
   "history_note": "Historical exact-hash checks for currently eligible sources only; latest outcomes are not live playback or retry schedule proof. Diagnostic classes can overlap; missing evidence is not a clean decode.",
   "inventory_note": "Exact display label matches among resolved identities; eligibility is technical screening, not approval or playback.",
-  "checked_at": "2026-12-25T20:15:23.774711+00:00"
+  "checked_at": "2026-12-25T22:17:01.391349+00:00"
 }
