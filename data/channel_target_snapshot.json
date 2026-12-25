@@ -2,7 +2,7 @@
   "version": 1,
   "source": "global-test.m3u",
   "method": "Exact normalized labels and explicit aliases; not playback or rights proof",
-  "entries": 7727,
+  "entries": 7728,
   "targets": [
     {
       "target": "OXIR",
@@ -437,11 +437,11 @@
         "untested": 0,
         "latest_passed": 2,
         "latest_failed": 0,
-        "attempts": 29,
-        "successes": 26,
+        "attempts": 30,
+        "successes": 27,
         "failure_reasons": {},
         "stable_latest_passed": 2,
-        "last_checked_at": "2026-12-24T09:57:03.265754+00:00",
+        "last_checked_at": "2026-12-24T23:55:46.465360+00:00",
         "stable_latest_tested": 2,
         "latest_failure_diagnostics": {
           "error_classes": {},
@@ -962,14 +962,14 @@
         "untested": 0,
         "latest_passed": 11,
         "latest_failed": 4,
-        "attempts": 40,
-        "successes": 23,
+        "attempts": 41,
+        "successes": 24,
         "failure_reasons": {
           "decode_failed": 3,
           "metadata_failed": 1
         },
         "stable_latest_passed": 0,
-        "last_checked_at": "2026-12-24T09:57:42.786384+00:00",
+        "last_checked_at": "2026-12-24T23:57:27.658683+00:00",
         "stable_latest_tested": 1,
         "latest_failure_diagnostics": {
           "error_classes": {
@@ -3822,5 +3822,5 @@
   "matched_targets": 47,
   "history_note": "Historical exact-hash checks for currently eligible sources only; latest outcomes are not live playback or retry schedule proof. Diagnostic classes can overlap; missing evidence is not a clean decode.",
   "inventory_note": "Exact display label matches among resolved identities; eligibility is technical screening, not approval or playback.",
-  "checked_at": "2026-12-24T22:13:30.002721+00:00"
+  "checked_at": "2026-12-25T00:14:53.148129+00:00"
 }
