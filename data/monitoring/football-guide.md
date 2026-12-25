@@ -1,6 +1,6 @@
 # Football on TV
 
-Fixture snapshot 2026-12-25 08:57 Istanbul
+Fixture snapshot 2026-12-25 09:58 Istanbul
 
 Click a listing for evidence. Times follow the fixture feed. Leads and provider listings are provisional. Folder labels identify candidates only. Access, commentary and actual match playback are unverified. A dash means no reviewed mapping.
 
