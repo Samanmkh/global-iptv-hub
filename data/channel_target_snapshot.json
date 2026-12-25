@@ -2,7 +2,7 @@
   "version": 1,
   "source": "global-test.m3u",
   "method": "Exact normalized labels and explicit aliases; not playback or rights proof",
-  "entries": 7759,
+  "entries": 7761,
   "targets": [
     {
       "target": "OXIR",
@@ -60,11 +60,11 @@
         "untested": 0,
         "latest_passed": 1,
         "latest_failed": 0,
-        "attempts": 12,
-        "successes": 9,
+        "attempts": 13,
+        "successes": 10,
         "failure_reasons": {},
         "stable_latest_passed": 1,
-        "last_checked_at": "2026-12-24T09:57:06.773721+00:00",
+        "last_checked_at": "2026-12-25T11:55:55.736718+00:00",
         "stable_latest_tested": 1,
         "latest_failure_diagnostics": {
           "error_classes": {},
@@ -96,13 +96,13 @@
         "untested": 0,
         "latest_passed": 1,
         "latest_failed": 1,
-        "attempts": 20,
-        "successes": 9,
+        "attempts": 21,
+        "successes": 10,
         "failure_reasons": {
           "metadata_failed": 1
         },
         "stable_latest_passed": 1,
-        "last_checked_at": "2026-12-24T09:57:05.399219+00:00",
+        "last_checked_at": "2026-12-25T11:55:55.353720+00:00",
         "stable_latest_tested": 1,
         "latest_failure_diagnostics": {
           "error_classes": {
@@ -437,11 +437,11 @@
         "untested": 0,
         "latest_passed": 2,
         "latest_failed": 0,
-        "attempts": 30,
-        "successes": 27,
+        "attempts": 31,
+        "successes": 28,
         "failure_reasons": {},
         "stable_latest_passed": 2,
-        "last_checked_at": "2026-12-24T23:55:46.465360+00:00",
+        "last_checked_at": "2026-12-25T11:55:55.353221+00:00",
         "stable_latest_tested": 2,
         "latest_failure_diagnostics": {
           "error_classes": {},
@@ -3828,5 +3828,5 @@
   "matched_targets": 47,
   "history_note": "Historical exact-hash checks for currently eligible sources only; latest outcomes are not live playback or retry schedule proof. Diagnostic classes can overlap; missing evidence is not a clean decode.",
   "inventory_note": "Exact display label matches among resolved identities; eligibility is technical screening, not approval or playback.",
-  "checked_at": "2026-12-25T11:19:33.852776+00:00"
+  "checked_at": "2026-12-25T12:15:27.367073+00:00"
 }
