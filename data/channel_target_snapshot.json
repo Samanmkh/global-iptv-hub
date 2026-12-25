@@ -2,7 +2,7 @@
   "version": 1,
   "source": "global-test.m3u",
   "method": "Exact normalized labels and explicit aliases; not playback or rights proof",
-  "entries": 7744,
+  "entries": 7749,
   "targets": [
     {
       "target": "OXIR",
@@ -337,11 +337,11 @@
         "untested": 0,
         "latest_passed": 1,
         "latest_failed": 0,
-        "attempts": 14,
-        "successes": 14,
+        "attempts": 15,
+        "successes": 15,
         "failure_reasons": {},
         "stable_latest_passed": 1,
-        "last_checked_at": "2026-12-24T03:34:07.327482+00:00",
+        "last_checked_at": "2026-12-25T09:58:47.415911+00:00",
         "stable_latest_tested": 1,
         "latest_failure_diagnostics": {
           "error_classes": {},
@@ -545,13 +545,13 @@
         "untested": 0,
         "latest_passed": 1,
         "latest_failed": 1,
-        "attempts": 42,
+        "attempts": 43,
         "successes": 20,
         "failure_reasons": {
           "timeout": 1
         },
         "stable_latest_passed": 1,
-        "last_checked_at": "2026-12-25T03:56:02.635408+00:00",
+        "last_checked_at": "2026-12-25T09:59:30.279253+00:00",
         "stable_latest_tested": 2,
         "latest_failure_diagnostics": {
           "error_classes": {},
@@ -3828,5 +3828,5 @@
   "matched_targets": 47,
   "history_note": "Historical exact-hash checks for currently eligible sources only; latest outcomes are not live playback or retry schedule proof. Diagnostic classes can overlap; missing evidence is not a clean decode.",
   "inventory_note": "Exact display label matches among resolved identities; eligibility is technical screening, not approval or playback.",
-  "checked_at": "2026-12-25T08:15:59.702585+00:00"
+  "checked_at": "2026-12-25T10:18:11.853647+00:00"
 }

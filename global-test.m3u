@@ -1113,6 +1113,8 @@ https://unlimited6-cl.dps.live/thema/thema.smil/playlist.m3u8
 https://unlimited1-us.dps.live/thema/thema.smil/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="080a33a09838916bb0177209f000b93831f6d87132b38a47b936e1d8c080a5d9" group-title="Chile - General",Turismo Travel TV [080a33a0]
 https://stmv3.voxtvhd.com.br/turismotraveltv/turismotraveltv/playlist.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="7cc807fee35b812da7130dcc4ed3777883667c188dd900c64fbb30702c3477b7" group-title="Chile - General",TV Chile [7cc807fe]
+https://streaming.onnethn.com/TV_CHILE/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="30ae5f18d34669c92060f2c95abc547c4ea0ee694d6253ff51271361da93ebfa" group-title="Chile - General",TV UCT [30ae5f18]
 https://unlimited1-us.dps.live/uct/uct.smil/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="da460ad926295fb82c8969e38964f8c4ab13a2bc33d43ad8b5c06b5ccf5e3002" group-title="Chile - General",TV Usach [da460ad9]
@@ -2653,6 +2655,8 @@ https://redirector.rudo.video/hls-video/c54ac2799874375c81c1672abb700870537c5223
 https://mdstrm.com/live-stream-playlist/6287fda8ea3b8b397d1ca2ed.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="11a16868bd353c84754a7fada60a43a2a5e4dc90a9698eab9ba0db98ad0b8db1" group-title="Honduras - General",CHTV [11a16868]
 https://viewhn.com/chtv/live/playlist.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="4821ba02fcf6445b1a79d1df7593b3bbce7a455b1128f2bf4ef6a442d12c90a0" group-title="Honduras - General",DTV [4821ba02]
+https://streaming.onnethn.com/DTV/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="46cf52698499845bf1217808e74a033ea5bcdb47312ec1b1d375db744a931607" group-title="Honduras - General",Ebenezer TV [46cf5269]
 https://5e85d90130e77.streamlock.net/6010/ngrp:6010_all/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="9ba78698354c1be27d7cd1cc1fe7b5cd79d089e5876eef81d05c4bb1a01c3632" group-title="Honduras - General",Emanuel TV [9ba78698]
@@ -2711,6 +2715,8 @@ https://streaming.icndigital.com/live_output/icn_live_stream_1.m3u8
 https://lencatelevision.com/hls/stream.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="5ed1d6ce6d32a0d6d2bfa47371c93d710cfbae9ca09da793a87d3d01e7782e28" group-title="Honduras - News",RCV TV [5ed1d6ce]
 https://59d39900ebfb8.streamlock.net/rcv/rcv/playlist.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="44f35128ca84260f0e54ab2f22ae2bfd02e3eac79f8e4963d951d8e47d92a3f9" group-title="Honduras - News",TSi [44f35128]
+https://streaming.onnethn.com/TSI/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="51881299fb79115028f9eea99af201a784703795c76ddb445b5cceddc620f180" group-title="Honduras - News",TSi [51881299]
 https://mdstrm.com/live-stream-playlist/6287fdc9303e3008289ab711.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="f0c8e27a669b084ae20898b87048c76bac74a7af5aa442fc53b0b0109ad5f367" group-title="Hong Kong - Entertainment",Pet Club TV [f0c8e27a]
@@ -5859,9 +5865,9 @@ https://live-aburayhan1106.telewebion.ir/ek/ofogh/live/1080p/index.m3u8
 https://ncdn.telewebion.ir/ofogh/live/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="e1567ff41cfd2ec4e872e383508d1640497a7c3ec250365e788d5e070c2f3192" group-title="Iran - IRIB",Pooya TV [e1567ff4]
 https://live-aburayhan1112.telewebion.ir/ek/pooya/live/1080p/index.m3u8
-#EXTINF:-1 tvg-type="live" tvg-id="fe178c583b5b01d09ec3a70155fda79bf40ccf8b051da5565e5bd87d125ffecc" group-title="Iran - IRIB",Pooya TV [fe178c58]
+#EXTINF:-1 tvg-type="live" tvg-id="fe178c583b5b01d09ec3a70155fda79bf40ccf8b051da5565e5bd87d125ffecc" group-title="Iran - IRIB" x-iptv-recheck="true",Pooya TV [fe178c58]
 https://ncdn.telewebion.ir/pooya/live/playlist.m3u8
-#EXTINF:-1 tvg-type="live" tvg-id="3918213910df45fe2b2ef298c60137d487e37d42fe4d791027e293095eb298ce" group-title="Iran - IRIB" x-iptv-recheck="true",Press TV [39182139]
+#EXTINF:-1 tvg-type="live" tvg-id="3918213910df45fe2b2ef298c60137d487e37d42fe4d791027e293095eb298ce" group-title="Iran - IRIB",Press TV [39182139]
 https://live.presstv.co.uk/hls/presstv.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="08a081dc213ba77303abe89bf0d372cef75ee6f1af1010390fd749784ec43d21" group-title="Iran - IRIB" x-iptv-recheck="true",Press TV French [08a081dc]
 https://live4.presstv.ir/live/mp4:presstvfr/playlist.m3u8
@@ -9147,6 +9153,8 @@ https://53be5ef2d13aa.streamlock.net/soskanalplus/soskanalplus.stream/playlist.m
 https://cdn-cloudfront.eu-central-1.prod.ingest.aws-infra.dacast.com/live/bff8bd53-ee89-2c76-6a51-95a0003f7d96/master.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="2c766666d3fa677b5e40cfdec64503cd4336fc8bf384e6d1a550e3d8b66c39f0" group-title="Singapore - Documentary",CNA Originals [2c766666]
 https://amg01082-cna-amg01082c1-rlaxx-us-11304.playouts.now.amagi.tv/playlist.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="235fc46ddbb13cfc8a2efe09d25009c1a635e4c26a6fbe4d8d8ca7d24e464d17" group-title="Singapore - Kids",ZooMoo [235fc46d]
+https://streaming.onnethn.com/ZooMoo/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="4cf61a36701c07e7114d2c82e18248e06af2fb5bf7f14eac48e08983586ed89c" group-title="Singapore - Kids",ZooMoo [4cf61a36]
 https://d1bpufuvfayfg8.cloudfront.net/ZooMoo.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="579c0d6bb696c72cc32016606a203e395886680144a21f131acae0c8673486fa" group-title="Singapore - Kids",ZooMoo [579c0d6b]
@@ -14361,6 +14369,8 @@ https://5d23269b3ec0c.streamlock.net/WEB_Ukraine24/ngrp:Ukraine24.stream-adaptiv
 https://streaming.onnethn.com/TCM_HD/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="7750aa6c4eafbc8476d5af0ef0502af0b7ad3c7dcd389d29a62dace1a1354ddb" group-title="United States - General",TCT [7750aa6c]
 https://a-cdn.klowdtv.com/live2/tct_720p/playlist.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="771a04a36ab31ec1d66582c573921e94ab59f51fdf4cc1d3c39a60bbdbcd802f" group-title="United States - General",Telemundo Internacional [771a04a3]
+https://streaming.onnethn.com/TELEMUNDO/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="1505133b2241a68171c4a3572b1dc34dc815312b4d3f18ddc912522663a8277d" group-title="United States - General",Tempe 11 [1505133b]
 https://cdn3.wowza.com/5/cFh0V0QwUVc4SDl2/tempe/G0355_003/chunklist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="6bd9e0e4062a7b9e1d9a96b3f9e561c22cc279d5736a49329653886a7d5ec77b" group-title="United States - General",Teve Vida Network [6bd9e0e4]

@@ -1,94 +1,95 @@
 {
-  "eligible": 14248,
+  "eligible": 14256,
   "tested_this_run": 100,
-  "successful_this_run": 65,
-  "new_this_run": 0,
-  "retries_this_run": 100,
-  "unseen_remaining": 1897,
-  "historical_tested": 12779,
-  "historical_ever_successful": 7841,
+  "successful_this_run": 42,
+  "new_this_run": 5,
+  "retries_this_run": 95,
+  "unseen_remaining": 1900,
+  "historical_tested": 12784,
+  "historical_ever_successful": 7846,
   "queue_by_priority": {
     "P0": {
       "eligible": 311,
       "unseen": 0,
-      "due": 77,
-      "deferred": 234,
+      "due": 75,
+      "deferred": 236,
       "selected": 22,
-      "host_blocked": 1
+      "host_blocked": 0
     },
     "P1": {
       "eligible": 507,
       "unseen": 0,
-      "due": 202,
-      "deferred": 305,
-      "selected": 13,
+      "due": 211,
+      "deferred": 296,
+      "selected": 27,
       "host_blocked": 0
     },
     "P2": {
-      "eligible": 3528,
-      "unseen": 835,
-      "due": 2501,
-      "deferred": 192,
-      "selected": 8,
+      "eligible": 3529,
+      "unseen": 836,
+      "due": 2499,
+      "deferred": 194,
+      "selected": 28,
       "host_blocked": 846
     },
     "P3": {
-      "eligible": 9902,
-      "unseen": 1062,
-      "due": 7746,
-      "deferred": 1094,
-      "selected": 57,
-      "host_blocked": 1097
+      "eligible": 9909,
+      "unseen": 1069,
+      "due": 7745,
+      "deferred": 1095,
+      "selected": 23,
+      "host_blocked": 1100
     }
   },
   "source_candidate_priorities": {
     "P0": 311,
     "P1": 501,
-    "P2": 3528,
-    "P3": 9902
+    "P2": 3529,
+    "P3": 9909
   },
-  "successful_rechecks": 67,
+  "successful_rechecks": 38,
   "by_priority": {
     "P0": {
       "tested": 22,
-      "passed": 20
+      "passed": 19
     },
     "P1": {
-      "tested": 13,
-      "passed": 0
+      "tested": 27,
+      "passed": 10
     },
     "P2": {
-      "tested": 8,
-      "passed": 5
+      "tested": 28,
+      "passed": 2
     },
     "P3": {
-      "tested": 57,
-      "passed": 40
+      "tested": 23,
+      "passed": 11
     }
   },
   "failures": {
-    "timeout": 13,
-    "metadata_failed": 19,
-    "missing_av_stream": 3
+    "timeout": 10,
+    "metadata_failed": 27,
+    "missing_av_stream": 18,
+    "decode_failed": 3
   },
   "probe_lg_comparison": {
-    "decoded_av_with_h264_buffering_warning": 11,
-    "lg_played_at_previous_test": 3,
+    "decoded_av_with_h264_buffering_warning": 4,
+    "lg_played_at_previous_test": 2,
     "lg_played_but_strict_failed": 0,
-    "lg_no_playback_at_previous_test": 0
+    "lg_no_playback_at_previous_test": 1
   },
   "source_documents": 27,
   "source_errors": 1,
-  "unique_url_hashes": 21760,
+  "unique_url_hashes": 21769,
   "published": false,
   "playlist_selected": 0,
   "live_review_stages": {
-    "technical_test_only_candidates": 14248,
+    "technical_test_only_candidates": 14256,
     "technical_test_only_this_run": 100,
-    "technical_test_only_passed": 65,
-    "technical_review_count": 7686,
+    "technical_test_only_passed": 42,
+    "technical_review_count": 7691,
     "publication_withheld": false,
-    "automatic_selected": 7686,
+    "automatic_selected": 7691,
     "manual_selected": 97
   },
   "iran_stability": {
@@ -97,8 +98,8 @@
     "iran_passed": 4,
     "iran_paired_targets_tested": 0,
     "diagnostics": {
-      "paced_only_passed": 1,
-      "both_passed": 3
+      "both_passed": 3,
+      "unpaced_only_realtime_rate": 1
     }
   },
   "core_identity_coverage": {
@@ -808,18 +809,18 @@
     "HK - Entertainment": 5,
     "HK - General": 3,
     "HK - HOY TV Group": 1,
-    "HK - Movies": 6,
+    "HK - Movies": 7,
     "HK - News": 4,
     "HK - Unclassified": 6,
     "HN - Education": 2,
     "HN - Entertainment": 7,
-    "HN - General": 30,
+    "HN - General": 31,
     "HN - Kids": 1,
     "HN - Music": 5,
     "HN - News": 10,
     "HN - Religious": 17,
     "HN - Sports": 1,
-    "HN - Unclassified": 10,
+    "HN - Unclassified": 11,
     "HR - Automotive": 1,
     "HR - Culture": 1,
     "HR - Documentary": 2,
@@ -1985,9 +1986,9 @@
     "ZW - Religious": 1
   },
   "backup_preview_summary": {
-    "identities_tested": 6791,
-    "with_primary": 1179,
-    "with_two_backup_hosts": 10,
+    "identities_tested": 6793,
+    "with_primary": 1156,
+    "with_two_backup_hosts": 12,
     "core": {
       "IRIB1.ir": {
         "tested_variants": 2,
@@ -2125,20 +2126,20 @@
     "note": "Host diversity is not proof of independent origin or identical feed; preview only."
   },
   "quality_preview_summary": {
-    "feeds": 6791,
-    "with_options": 1249,
-    "with_three_distinct_host_options": 15,
+    "feeds": 6793,
+    "with_options": 1231,
+    "with_three_distinct_host_options": 19,
     "independent_origins_verified": false,
     "publication_approved": false
   },
   "media_recency_summary": {
-    "checked_at": "2026-12-25T08:15:54.503122+00:00",
+    "checked_at": "2026-12-25T10:18:05.377318+00:00",
     "feeds": 0,
     "recent_candidates": 0,
     "reserved_selected": 0,
     "playback_verified": false
   },
   "trigger": "workflow_dispatch",
-  "run_id": "51750808106",
-  "checked_at": "2026-12-25T07:56:41.034902+00:00"
+  "run_id": "51766226530",
+  "checked_at": "2026-12-25T09:58:23.199839+00:00"
 }
