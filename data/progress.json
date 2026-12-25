@@ -1,92 +1,92 @@
 {
   "eligible": 14256,
   "tested_this_run": 100,
-  "successful_this_run": 41,
-  "new_this_run": 5,
-  "retries_this_run": 95,
+  "successful_this_run": 53,
+  "new_this_run": 1,
+  "retries_this_run": 99,
   "unseen_remaining": 1890,
-  "historical_tested": 12794,
-  "historical_ever_successful": 7858,
+  "historical_tested": 12795,
+  "historical_ever_successful": 7859,
   "queue_by_priority": {
     "P0": {
-      "eligible": 311,
+      "eligible": 310,
       "unseen": 0,
-      "due": 13,
-      "deferred": 298,
-      "selected": 13,
+      "due": 30,
+      "deferred": 280,
+      "selected": 20,
       "host_blocked": 0
     },
     "P1": {
       "eligible": 507,
       "unseen": 0,
-      "due": 175,
-      "deferred": 332,
-      "selected": 1,
+      "due": 203,
+      "deferred": 304,
+      "selected": 15,
       "host_blocked": 0
     },
     "P2": {
-      "eligible": 3529,
-      "unseen": 835,
+      "eligible": 3530,
+      "unseen": 836,
       "due": 2456,
       "deferred": 238,
-      "selected": 9,
-      "host_blocked": 846
+      "selected": 26,
+      "host_blocked": 847
     },
     "P3": {
       "eligible": 9909,
-      "unseen": 1060,
-      "due": 7625,
-      "deferred": 1224,
-      "selected": 77,
-      "host_blocked": 1093
+      "unseen": 1055,
+      "due": 7675,
+      "deferred": 1179,
+      "selected": 39,
+      "host_blocked": 1091
     }
   },
   "source_candidate_priorities": {
-    "P0": 311,
+    "P0": 310,
     "P1": 501,
-    "P2": 3529,
+    "P2": 3530,
     "P3": 9909
   },
-  "successful_rechecks": 43,
+  "successful_rechecks": 54,
   "by_priority": {
     "P0": {
-      "tested": 13,
-      "passed": 13
+      "tested": 20,
+      "passed": 20
     },
     "P1": {
-      "tested": 1,
-      "passed": 1
+      "tested": 15,
+      "passed": 8
     },
     "P2": {
-      "tested": 9,
-      "passed": 2
+      "tested": 26,
+      "passed": 14
     },
     "P3": {
-      "tested": 77,
-      "passed": 25
+      "tested": 39,
+      "passed": 11
     }
   },
   "failures": {
-    "metadata_failed": 44,
-    "decode_failed": 1,
-    "timeout": 7,
-    "missing_av_stream": 7
+    "metadata_failed": 24,
+    "timeout": 13,
+    "missing_av_stream": 9,
+    "decode_failed": 1
   },
   "probe_lg_comparison": {
-    "decoded_av_with_h264_buffering_warning": 6,
+    "decoded_av_with_h264_buffering_warning": 10,
     "lg_played_at_previous_test": 3,
     "lg_played_but_strict_failed": 0,
     "lg_no_playback_at_previous_test": 0
   },
-  "source_documents": 27,
-  "source_errors": 1,
+  "source_documents": 24,
+  "source_errors": 4,
   "unique_url_hashes": 21785,
   "published": false,
   "playlist_selected": 0,
   "live_review_stages": {
     "technical_test_only_candidates": 14256,
     "technical_test_only_this_run": 100,
-    "technical_test_only_passed": 41,
+    "technical_test_only_passed": 53,
     "technical_review_count": 7703,
     "publication_withheld": false,
     "automatic_selected": 7703,
@@ -96,10 +96,10 @@
     "iran_duration": 300,
     "iran_tested": 4,
     "iran_passed": 4,
-    "iran_paired_targets_tested": 0,
+    "iran_paired_targets_tested": 2,
     "diagnostics": {
-      "both_passed": 1,
-      "unpaced_only_realtime_rate": 3
+      "unpaced_only_realtime_rate": 3,
+      "both_passed": 1
     }
   },
   "core_identity_coverage": {
@@ -647,10 +647,10 @@
     "EN - Football": 4,
     "EN - General": 308,
     "EN - Kids": 141,
-    "EN - Lifestyle": 54,
+    "EN - Lifestyle": 55,
     "EN - Movies": 179,
     "EN - Music": 181,
-    "EN - News": 202,
+    "EN - News": 203,
     "EN - Religious": 209,
     "EN - Science": 7,
     "EN - Series": 209,
@@ -700,11 +700,11 @@
     "FA - Culture": 1,
     "FA - Documentary": 3,
     "FA - Education": 2,
-    "FA - Entertainment": 19,
+    "FA - Entertainment": 13,
     "FA - General": 6,
     "FA - Kids": 4,
-    "FA - Movies": 20,
-    "FA - Music": 16,
+    "FA - Movies": 18,
+    "FA - Music": 15,
     "FA - National Iranian Congress Group": 1,
     "FA - News": 15,
     "FA - Persiana Group": 21,
@@ -735,14 +735,14 @@
     "FR - Culture": 2,
     "FR - Documentary": 7,
     "FR - Education": 2,
-    "FR - Entertainment": 15,
+    "FR - Entertainment": 12,
     "FR - Euronews Group": 9,
     "FR - Eurosport Group": 2,
     "FR - General": 24,
     "FR - Kids": 8,
     "FR - Lifestyle": 7,
     "FR - M6 Group": 1,
-    "FR - Movies": 17,
+    "FR - Movies": 15,
     "FR - Music": 38,
     "FR - News": 37,
     "FR - Persiana Group": 22,
@@ -926,7 +926,7 @@
     "IN - Jishu Television's Broadcasting Services Group": 1,
     "IN - Kalaignar TV Group": 6,
     "IN - Kids": 7,
-    "IN - Lifestyle": 8,
+    "IN - Lifestyle": 9,
     "IN - MSO \u2013 Thamizhaga Cable TV Communication Limited (TCCL) Group Group": 1,
     "IN - Malayala Manorama Television Group": 2,
     "IN - Mantaro Network Private Limited Group": 1,
@@ -986,11 +986,11 @@
     "IR - Culture": 1,
     "IR - Documentary": 3,
     "IR - Education": 2,
-    "IR - Entertainment": 19,
+    "IR - Entertainment": 13,
     "IR - General": 6,
     "IR - Kids": 4,
-    "IR - Movies": 20,
-    "IR - Music": 16,
+    "IR - Movies": 18,
+    "IR - Music": 15,
     "IR - National Iranian Congress Group": 1,
     "IR - News": 15,
     "IR - Persiana Group": 21,
@@ -1353,7 +1353,7 @@
     "PE - Unclassified": 26,
     "PG - General": 1,
     "PH - General": 2,
-    "PH - News": 2,
+    "PH - News": 3,
     "PH - Premier Sports Group": 2,
     "PH - Religious": 4,
     "PH - Sports": 3,
@@ -1814,7 +1814,7 @@
     "US - EWTN Group": 1,
     "US - Education": 48,
     "US - Educational Group": 1,
-    "US - Entertainment": 163,
+    "US - Entertainment": 162,
     "US - Ethnic Group": 1,
     "US - FX Channels Group": 3,
     "US - FilmRise Group": 3,
@@ -1835,7 +1835,7 @@
     "US - MBC Group": 1,
     "US - Miami TV Group": 1,
     "US - Movies": 174,
-    "US - Music": 71,
+    "US - Music": 70,
     "US - NBC Group": 5,
     "US - National Geographic Group": 3,
     "US - National Iranian Congress Group": 1,
@@ -1987,8 +1987,8 @@
   },
   "backup_preview_summary": {
     "identities_tested": 6796,
-    "with_primary": 1219,
-    "with_two_backup_hosts": 13,
+    "with_primary": 1183,
+    "with_two_backup_hosts": 14,
     "core": {
       "IRIB1.ir": {
         "tested_variants": 2,
@@ -2034,12 +2034,12 @@
         ]
       },
       "iFilmPersian.ir": {
-        "tested_variants": 4,
-        "latest_success_variants": 4,
+        "tested_variants": 3,
+        "latest_success_variants": 3,
         "distinct_success_hosts": 3,
         "primary_candidate": "discovered-c3f8a0725bade9437062cefdd363763615714f2eef196d9debf259370848b9e4",
         "backup_candidates": [
-          "discovered-aa0d99e4a2f55c10501126e926ddd21fb9785c29a491fd1ec5d45c5146f899b8",
+          "discovered-6203301d6b568b1cc5a9d5694050faf515328a127f603bb3b95fe28122492b52",
           "discovered-b2769cbab725cb18a3a81fd506cefe7a6307e3250effb035f2ecec8bcbbcceac"
         ]
       },
@@ -2127,19 +2127,19 @@
   },
   "quality_preview_summary": {
     "feeds": 6796,
-    "with_options": 1299,
-    "with_three_distinct_host_options": 20,
+    "with_options": 1270,
+    "with_three_distinct_host_options": 22,
     "independent_origins_verified": false,
     "publication_approved": false
   },
   "media_recency_summary": {
-    "checked_at": "2026-12-25T12:15:21.496728+00:00",
+    "checked_at": "2026-12-25T14:16:09.851032+00:00",
     "feeds": 0,
     "recent_candidates": 0,
     "reserved_selected": 0,
     "playback_verified": false
   },
   "trigger": "workflow_dispatch",
-  "run_id": "51780902601",
-  "checked_at": "2026-12-25T11:55:21.299987+00:00"
+  "run_id": "51795472478",
+  "checked_at": "2026-12-25T13:55:24.858177+00:00"
 }

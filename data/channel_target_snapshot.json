@@ -2,7 +2,7 @@
   "version": 1,
   "source": "global-test.m3u",
   "method": "Exact normalized labels and explicit aliases; not playback or rights proof",
-  "entries": 7761,
+  "entries": 7760,
   "targets": [
     {
       "target": "OXIR",
@@ -2372,8 +2372,8 @@
       "matches": [
         "Al Iraqia Sport"
       ],
-      "entries": 2,
-      "recheck_entries": 0,
+      "entries": 1,
+      "recheck_entries": 1,
       "inventory_labels": [
         "Al Iraqia Sport"
       ],
@@ -2382,20 +2382,32 @@
       "eligible_history": {
         "tested": 1,
         "untested": 0,
-        "latest_passed": 1,
-        "latest_failed": 0,
-        "attempts": 2,
+        "latest_passed": 0,
+        "latest_failed": 1,
+        "attempts": 3,
         "successes": 2,
-        "failure_reasons": {},
+        "failure_reasons": {
+          "metadata_failed": 1
+        },
         "stable_latest_passed": 1,
-        "last_checked_at": "2026-12-15T16:25:03.059854+00:00",
+        "last_checked_at": "2026-12-25T13:58:05.631239+00:00",
         "stable_latest_tested": 1,
         "latest_failure_diagnostics": {
-          "error_classes": {},
-          "decoded_av": {},
-          "exit_status": {},
+          "error_classes": {
+            "network": 1
+          },
+          "decoded_av": {
+            "unknown": 1
+          },
+          "exit_status": {
+            "nonzero": 1
+          },
           "class_evidence_missing": 0,
-          "error_details": {},
+          "error_details": {
+            "hls_segment": 1,
+            "network_io": 1,
+            "unclassified_line": 1
+          },
           "detail_evidence_missing": 0,
           "zero_exit_both_av_with_stderr": 0,
           "zero_exit_both_av_stderr_unknown": 0
@@ -2420,13 +2432,13 @@
         "untested": 0,
         "latest_passed": 0,
         "latest_failed": 1,
-        "attempts": 5,
+        "attempts": 6,
         "successes": 2,
         "failure_reasons": {
           "metadata_failed": 1
         },
         "stable_latest_passed": 1,
-        "last_checked_at": "2026-12-25T05:56:27.391883+00:00",
+        "last_checked_at": "2026-12-25T13:56:29.215109+00:00",
         "stable_latest_tested": 1,
         "latest_failure_diagnostics": {
           "error_classes": {
@@ -3828,5 +3840,5 @@
   "matched_targets": 47,
   "history_note": "Historical exact-hash checks for currently eligible sources only; latest outcomes are not live playback or retry schedule proof. Diagnostic classes can overlap; missing evidence is not a clean decode.",
   "inventory_note": "Exact display label matches among resolved identities; eligibility is technical screening, not approval or playback.",
-  "checked_at": "2026-12-25T12:15:27.367073+00:00"
+  "checked_at": "2026-12-25T14:16:15.865610+00:00"
 }
