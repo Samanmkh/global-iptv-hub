@@ -1,9 +1,9 @@
 {
-  "eligible": 14236,
-  "tested_this_run": 200,
-  "successful_this_run": 110,
+  "eligible": 14233,
+  "tested_this_run": 100,
+  "successful_this_run": 49,
   "new_this_run": 0,
-  "retries_this_run": 200,
+  "retries_this_run": 100,
   "unseen_remaining": 1886,
   "historical_tested": 12809,
   "historical_ever_successful": 7895,
@@ -11,94 +11,95 @@
     "P0": {
       "eligible": 311,
       "unseen": 0,
-      "due": 37,
-      "deferred": 274,
-      "selected": 23,
-      "host_blocked": 14
+      "due": 14,
+      "deferred": 297,
+      "selected": 5,
+      "host_blocked": 9
     },
     "P1": {
       "eligible": 505,
       "unseen": 0,
-      "due": 271,
-      "deferred": 234,
-      "selected": 9,
-      "host_blocked": 1
+      "due": 266,
+      "deferred": 239,
+      "selected": 5,
+      "host_blocked": 0
     },
     "P2": {
       "eligible": 3530,
       "unseen": 835,
-      "due": 2460,
-      "deferred": 235,
-      "selected": 17,
-      "host_blocked": 855
+      "due": 2452,
+      "deferred": 243,
+      "selected": 8,
+      "host_blocked": 853
     },
     "P3": {
-      "eligible": 9890,
+      "eligible": 9887,
       "unseen": 1051,
-      "due": 7747,
-      "deferred": 1092,
-      "selected": 151,
-      "host_blocked": 1154
+      "due": 7620,
+      "deferred": 1216,
+      "selected": 82,
+      "host_blocked": 1146
     }
   },
   "source_candidate_priorities": {
     "P0": 311,
     "P1": 499,
     "P2": 3530,
-    "P3": 9890
+    "P3": 9887
   },
-  "successful_rechecks": 111,
+  "successful_rechecks": 50,
   "by_priority": {
     "P0": {
-      "tested": 23,
-      "passed": 21
+      "tested": 5,
+      "passed": 5
     },
     "P1": {
-      "tested": 9,
+      "tested": 5,
       "passed": 0
     },
     "P2": {
-      "tested": 17,
-      "passed": 2
+      "tested": 8,
+      "passed": 0
     },
     "P3": {
-      "tested": 151,
-      "passed": 87
+      "tested": 82,
+      "passed": 44
     }
   },
   "failures": {
+    "metadata_failed": 32,
     "timeout": 9,
-    "decode_failed": 9,
-    "metadata_failed": 55,
-    "missing_av_stream": 17
+    "decode_failed": 2,
+    "missing_av_stream": 8
   },
   "probe_lg_comparison": {
-    "decoded_av_with_h264_buffering_warning": 3,
-    "lg_played_at_previous_test": 2,
+    "decoded_av_with_h264_buffering_warning": 2,
+    "lg_played_at_previous_test": 0,
     "lg_played_but_strict_failed": 0,
     "lg_no_playback_at_previous_test": 0
   },
   "source_documents": 27,
   "source_errors": 1,
-  "unique_url_hashes": 21689,
+  "unique_url_hashes": 21686,
   "published": false,
   "playlist_selected": 0,
   "live_review_stages": {
-    "technical_test_only_candidates": 14236,
-    "technical_test_only_this_run": 200,
-    "technical_test_only_passed": 110,
-    "technical_review_count": 7736,
+    "technical_test_only_candidates": 14233,
+    "technical_test_only_this_run": 100,
+    "technical_test_only_passed": 49,
+    "technical_review_count": 7733,
     "publication_withheld": false,
-    "automatic_selected": 7736,
+    "automatic_selected": 7733,
     "manual_selected": 97
   },
   "iran_stability": {
     "iran_duration": 300,
     "iran_tested": 4,
-    "iran_passed": 4,
+    "iran_passed": 1,
     "iran_paired_targets_tested": 0,
     "diagnostics": {
-      "both_passed": 4
+      "both_failed": 2,
+      "unpaced_only_realtime_rate": 2
     }
   },
   "core_identity_coverage": {
@@ -1987,8 +1988,8 @@
   },
   "backup_preview_summary": {
     "identities_tested": 6775,
-    "with_primary": 1123,
-    "with_two_backup_hosts": 10,
+    "with_primary": 1126,
+    "with_two_backup_hosts": 11,
     "core": {
       "IRIB1.ir": {
         "tested_variants": 2,
@@ -2036,17 +2037,15 @@
       "IRIBMostanad.ir": {
         "tested_variants": 2,
         "latest_success_variants": 2,
-        "distinct_success_hosts": 2,
-        "primary_candidate": "discovered-ed72b47342f7dde11a49f6e8bc74609b8e24d3d1ba4bba6e340b2ef1b62e9d5f",
-        "backup_candidates": [
-          "discovered-159629f7d5b8c362a1c3c1399a8fbc807daf8131f99dfb9867ff36b8c51907b2"
-        ]
+        "distinct_success_hosts": 1,
+        "primary_candidate": "discovered-159629f7d5b8c362a1c3c1399a8fbc807daf8131f99dfb9867ff36b8c51907b2",
+        "backup_candidates": []
       },
       "IRIB3.ir": {
         "tested_variants": 2,
         "latest_success_variants": 2,
-        "distinct_success_hosts": 1,
-        "primary_candidate": "discovered-0239fbdd8cb5eb8af01d0a88785e78c570757929966eeb913643925d7100234a",
+        "distinct_success_hosts": 0,
+        "primary_candidate": null,
         "backup_candidates": []
       },
       "iFilmPersian.ir": {
@@ -2126,18 +2125,18 @@
   "quality_preview_summary": {
     "feeds": 6775,
     "with_options": 1183,
-    "with_three_distinct_host_options": 11,
+    "with_three_distinct_host_options": 12,
     "independent_origins_verified": false,
     "publication_approved": false
   },
   "media_recency_summary": {
-    "checked_at": "2026-12-26T21:23:39.741882+00:00",
+    "checked_at": "2026-12-26T22:17:33.848918+00:00",
     "feeds": 0,
     "recent_candidates": 0,
     "reserved_selected": 0,
     "playback_verified": false
   },
-  "trigger": "schedule",
-  "run_id": "52007888572",
-  "checked_at": "2026-12-26T21:01:45.287278+00:00"
+  "trigger": "workflow_dispatch",
+  "run_id": "52014173777",
+  "checked_at": "2026-12-26T21:55:32.801625+00:00"
 }
