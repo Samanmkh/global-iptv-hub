@@ -1,6 +1,6 @@
 # Football on TV
 
-Fixture snapshot 2026-12-26 21:04 Istanbul
+Fixture snapshot 2026-12-26 23:17 Istanbul
 
 Click a listing for evidence. Times follow the fixture feed. Leads and provider listings are provisional. Folder labels identify candidates only. Access, commentary and actual match playback are unverified. A dash means no reviewed mapping.
 
@@ -10,7 +10,6 @@ Timezone Football status: stale. Fresh ESPN broadcast leads: 0. Unspecified mean
 
 | Istanbul | Competition | Fixture | Territory and broadcaster | Playlist candidates |
 |---|---|---|---|---|
-| 26 Dec 20:30 | Premier League | Hull City AFC – Liverpool FC | — | — |
 | 26 Dec 23:00 | Premier League | Newcastle United FC – Manchester City FC | — | — |
 | 27 Dec 17:00 | Premier League | Coventry City FC – Chelsea FC | — | — |
 | 27 Dec 18:30 | Primeira Liga | CD Santa Clara – CF Estrela da Amadora | — | — |
@@ -31,3 +30,4 @@ Timezone Football status: stale. Fresh ESPN broadcast leads: 0. Unspecified mean
 | 26 Dec 18:00 | Premier League | Fulham FC – Brighton &amp; Hove Albion FC | — | — |
 | 26 Dec 18:00 | Premier League | Tottenham Hotspur FC – AFC Bournemouth | — | — |
 | 26 Dec 18:00 | Premier League | Ipswich Town FC – Brentford FC | — | — |
+| 26 Dec 20:30 | Premier League | Hull City AFC – Liverpool FC | — | — |
