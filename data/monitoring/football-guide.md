@@ -1,6 +1,6 @@
 # Football on TV
 
-Fixture snapshot 2026-12-26 14:42 Istanbul
+Fixture snapshot 2026-12-26 15:42 Istanbul
 
 Click a listing for evidence. Times follow the fixture feed. Leads and provider listings are provisional. Folder labels identify candidates only. Access, commentary and actual match playback are unverified. A dash means no reviewed mapping.
 
@@ -25,6 +25,7 @@ Timezone Football status: stale. Fresh ESPN broadcast leads: 0. Unspecified mean
 | 28 Dec 21:00 | Primeira Liga | CS Marítimo – Sporting Clube de Braga | — | — |
 | 28 Dec 21:45 | Primeira Liga | Gil Vicente FC – FC Arouca | — | — |
 | 28 Dec 23:45 | Primeira Liga | FC Porto – CD Nacional | — | — |
+| 29 Dec 15:00 | Iran Persian Gulf Pro League | Kheybar Khorramabad – Esteghlal | — | — |
 
 ## Finished
 
