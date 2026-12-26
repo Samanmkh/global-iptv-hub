@@ -328,7 +328,7 @@
         "episode": 1
       },
       "status": "unconfirmed",
-      "checked_at": "2026-12-18T19:09:17.852617+00:00"
+      "checked_at": "2026-12-26T06:37:58.227196+00:00"
     },
     "ia:apptvnc-The_A_Game_Season_24_Episode_2-F624leTQkQ8": {
       "query": {
@@ -338,7 +338,7 @@
         "episode": 2
       },
       "status": "unconfirmed",
-      "checked_at": "2026-12-18T19:09:17.852617+00:00"
+      "checked_at": "2026-12-26T06:37:58.227196+00:00"
     },
     "ia:apptvnc-Up_Late_Season_20_Episode_3": {
       "query": {
@@ -348,7 +348,7 @@
         "episode": 3
       },
       "status": "unconfirmed",
-      "checked_at": "2026-12-18T19:09:17.852617+00:00"
+      "checked_at": "2026-12-26T06:37:58.227196+00:00"
     },
     "ia:apptvnc-Up_Late_Season_21_Episode_4-0_wg7pozAhY": {
       "query": {
@@ -358,7 +358,7 @@
         "episode": 4
       },
       "status": "unconfirmed",
-      "checked_at": "2026-12-18T19:09:17.852617+00:00"
+      "checked_at": "2026-12-26T06:37:58.227196+00:00"
     },
     "ia:apsutn-CrunchTime_Season_13_Episode_6-Qnw2CTWipZA": {
       "query": {
@@ -368,7 +368,7 @@
         "episode": 6
       },
       "status": "unconfirmed",
-      "checked_at": "2026-12-18T19:09:17.852617+00:00"
+      "checked_at": "2026-12-26T06:37:58.227196+00:00"
     },
     "ia:apsutn-CrunchTime_Season_13_Episode_8-yDS_dDwg3gE": {
       "query": {
@@ -378,7 +378,7 @@
         "episode": 8
       },
       "status": "unconfirmed",
-      "checked_at": "2026-12-18T22:25:56.543944+00:00"
+      "checked_at": "2026-12-26T06:37:58.227196+00:00"
     },
     "ia:apsutn-CrunchTime_Season_13_Episode_9-beXE1ULGCEk": {
       "query": {
@@ -388,7 +388,7 @@
         "episode": 9
       },
       "status": "unconfirmed",
-      "checked_at": "2026-12-18T22:25:56.543944+00:00"
+      "checked_at": "2026-12-26T06:37:58.227196+00:00"
     },
     "ia:apsutn-TuesdayTailgate_-_Season_2_Episode_7_-_November_3rd_2026-iej99zCc1jI": {
       "query": {
@@ -398,7 +398,7 @@
         "episode": 7
       },
       "status": "unconfirmed",
-      "checked_at": "2026-12-18T22:25:56.543944+00:00"
+      "checked_at": "2026-12-26T06:37:58.227196+00:00"
     },
     "ia:LADMB105": {
       "query": {
@@ -1139,16 +1139,36 @@
       },
       "status": "unconfirmed",
       "checked_at": "2026-12-26T01:10:52.749571+00:00"
+    },
+    "ia:ectv40pa-Flightzone_Season_2_Episode_8-7ExuPqRW-IM": {
+      "query": {
+        "show": "flightzone",
+        "year": 2026,
+        "season": 2,
+        "episode": 8
+      },
+      "status": "unconfirmed",
+      "checked_at": "2026-12-26T06:37:58.227196+00:00"
+    },
+    "ia:en-702": {
+      "query": {
+        "show": "miracolous",
+        "year": 2026,
+        "season": 7,
+        "episode": 2
+      },
+      "status": "unconfirmed",
+      "checked_at": "2026-12-26T06:37:58.227196+00:00"
     }
   },
   "last_report": {
-    "eligible": 114,
-    "cooldown": 96,
-    "due": 18,
+    "eligible": 116,
+    "cooldown": 106,
+    "due": 10,
     "attempted": 10,
-    "remaining_due": 8,
+    "remaining_due": 0,
     "matched": 0,
-    "unconfirmed": 114,
+    "unconfirmed": 116,
     "errors": 0
   }
 }
