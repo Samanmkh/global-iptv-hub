@@ -2,7 +2,7 @@
   "version": 1,
   "source": "global-test.m3u",
   "method": "Exact normalized labels and explicit aliases; not playback or rights proof",
-  "entries": 7607,
+  "entries": 7780,
   "targets": [
     {
       "target": "OXIR",
@@ -218,21 +218,22 @@
       "entries": 2,
       "recheck_entries": 0,
       "inventory_labels": [
+        "AVA",
         "AVA Family",
         "AVA Series"
       ],
-      "inventory_stream_count": 2,
+      "inventory_stream_count": 3,
       "eligible_stream_count": 2,
       "eligible_history": {
         "tested": 2,
         "untested": 0,
         "latest_passed": 2,
         "latest_failed": 0,
-        "attempts": 27,
-        "successes": 21,
+        "attempts": 28,
+        "successes": 22,
         "failure_reasons": {},
         "stable_latest_passed": 2,
-        "last_checked_at": "2026-12-26T03:57:02.602105+00:00",
+        "last_checked_at": "2026-12-26T09:55:22.428103+00:00",
         "stable_latest_tested": 2,
         "latest_failure_diagnostics": {
           "error_classes": {},
@@ -647,7 +648,7 @@
       "inventory_labels": [
         "MBC TV"
       ],
-      "inventory_stream_count": 4,
+      "inventory_stream_count": 5,
       "eligible_stream_count": 4,
       "eligible_history": {
         "tested": 4,
@@ -692,7 +693,7 @@
       "inventory_labels": [
         "MBC 2"
       ],
-      "inventory_stream_count": 1,
+      "inventory_stream_count": 2,
       "eligible_stream_count": 0,
       "eligible_history": {
         "tested": 0,
@@ -758,7 +759,7 @@
       "inventory_labels": [
         "MBC Action"
       ],
-      "inventory_stream_count": 1,
+      "inventory_stream_count": 2,
       "eligible_stream_count": 0,
       "eligible_history": {
         "tested": 0,
@@ -960,34 +961,36 @@
         "TRT Spor",
         "TRT World"
       ],
-      "inventory_stream_count": 14,
-      "eligible_stream_count": 14,
+      "inventory_stream_count": 16,
+      "eligible_stream_count": 15,
       "eligible_history": {
-        "tested": 14,
+        "tested": 15,
         "untested": 0,
         "latest_passed": 11,
-        "latest_failed": 3,
-        "attempts": 40,
+        "latest_failed": 4,
+        "attempts": 42,
         "successes": 25,
         "failure_reasons": {
-          "decode_failed": 3
+          "decode_failed": 3,
+          "metadata_failed": 1
         },
         "stable_latest_passed": 0,
         "last_checked_at": "2026-12-26T05:58:21.225619+00:00",
         "stable_latest_tested": 1,
         "latest_failure_diagnostics": {
           "error_classes": {
-            "other": 3
+            "other": 4
           },
           "decoded_av": {
-            "neither": 3
+            "neither": 3,
+            "unknown": 1
           },
           "exit_status": {
-            "nonzero": 3
+            "nonzero": 4
           },
           "class_evidence_missing": 0,
           "error_details": {
-            "unclassified_line": 3
+            "unclassified_line": 4
           },
           "detail_evidence_missing": 0,
           "zero_exit_both_av_with_stderr": 0,
@@ -2142,13 +2145,13 @@
         "untested": 0,
         "latest_passed": 0,
         "latest_failed": 1,
-        "attempts": 4,
+        "attempts": 5,
         "successes": 2,
         "failure_reasons": {
           "metadata_failed": 1
         },
         "stable_latest_passed": 1,
-        "last_checked_at": "2026-12-26T01:57:04.036746+00:00",
+        "last_checked_at": "2026-12-26T09:56:30.565065+00:00",
         "stable_latest_tested": 1,
         "latest_failure_diagnostics": {
           "error_classes": {
@@ -2254,7 +2257,7 @@
       "inventory_labels": [
         "TOP Barca"
       ],
-      "inventory_stream_count": 10,
+      "inventory_stream_count": 13,
       "eligible_stream_count": 7,
       "eligible_history": {
         "tested": 7,
@@ -2497,26 +2500,38 @@
       "matches": [],
       "entries": 0,
       "recheck_entries": 0,
-      "inventory_labels": [],
-      "inventory_stream_count": 0,
-      "eligible_stream_count": 0,
+      "inventory_labels": [
+        "Dubai Sports 1"
+      ],
+      "inventory_stream_count": 1,
+      "eligible_stream_count": 1,
       "eligible_history": {
-        "tested": 0,
+        "tested": 1,
         "untested": 0,
         "latest_passed": 0,
-        "latest_failed": 0,
-        "attempts": 0,
+        "latest_failed": 1,
+        "attempts": 8,
         "successes": 0,
-        "failure_reasons": {},
+        "failure_reasons": {
+          "metadata_failed": 1
+        },
         "stable_latest_passed": 0,
-        "last_checked_at": null,
+        "last_checked_at": "2026-12-24T19:40:00.584279+00:00",
         "stable_latest_tested": 0,
         "latest_failure_diagnostics": {
-          "error_classes": {},
-          "decoded_av": {},
-          "exit_status": {},
+          "error_classes": {
+            "other": 1
+          },
+          "decoded_av": {
+            "unknown": 1
+          },
+          "exit_status": {
+            "nonzero": 1
+          },
           "class_evidence_missing": 0,
-          "error_details": {},
+          "error_details": {
+            "unclassified_line": 1
+          },
           "detail_evidence_missing": 0,
           "zero_exit_both_av_with_stderr": 0,
           "zero_exit_both_av_stderr_unknown": 0
@@ -2529,26 +2544,38 @@
       "matches": [],
       "entries": 0,
       "recheck_entries": 0,
-      "inventory_labels": [],
-      "inventory_stream_count": 0,
-      "eligible_stream_count": 0,
+      "inventory_labels": [
+        "Dubai Sports 2"
+      ],
+      "inventory_stream_count": 1,
+      "eligible_stream_count": 1,
       "eligible_history": {
-        "tested": 0,
+        "tested": 1,
         "untested": 0,
         "latest_passed": 0,
-        "latest_failed": 0,
-        "attempts": 0,
+        "latest_failed": 1,
+        "attempts": 8,
         "successes": 0,
-        "failure_reasons": {},
+        "failure_reasons": {
+          "metadata_failed": 1
+        },
         "stable_latest_passed": 0,
-        "last_checked_at": null,
+        "last_checked_at": "2026-12-25T03:57:18.458844+00:00",
         "stable_latest_tested": 0,
         "latest_failure_diagnostics": {
-          "error_classes": {},
-          "decoded_av": {},
-          "exit_status": {},
+          "error_classes": {
+            "other": 1
+          },
+          "decoded_av": {
+            "unknown": 1
+          },
+          "exit_status": {
+            "nonzero": 1
+          },
           "class_evidence_missing": 0,
-          "error_details": {},
+          "error_details": {
+            "unclassified_line": 1
+          },
           "detail_evidence_missing": 0,
           "zero_exit_both_av_with_stderr": 0,
           "zero_exit_both_av_stderr_unknown": 0
@@ -2561,26 +2588,38 @@
       "matches": [],
       "entries": 0,
       "recheck_entries": 0,
-      "inventory_labels": [],
-      "inventory_stream_count": 0,
-      "eligible_stream_count": 0,
+      "inventory_labels": [
+        "Dubai Sports 3"
+      ],
+      "inventory_stream_count": 1,
+      "eligible_stream_count": 1,
       "eligible_history": {
-        "tested": 0,
+        "tested": 1,
         "untested": 0,
         "latest_passed": 0,
-        "latest_failed": 0,
-        "attempts": 0,
+        "latest_failed": 1,
+        "attempts": 8,
         "successes": 0,
-        "failure_reasons": {},
+        "failure_reasons": {
+          "metadata_failed": 1
+        },
         "stable_latest_passed": 0,
-        "last_checked_at": null,
+        "last_checked_at": "2026-12-25T07:58:12.930050+00:00",
         "stable_latest_tested": 0,
         "latest_failure_diagnostics": {
-          "error_classes": {},
-          "decoded_av": {},
-          "exit_status": {},
+          "error_classes": {
+            "other": 1
+          },
+          "decoded_av": {
+            "unknown": 1
+          },
+          "exit_status": {
+            "nonzero": 1
+          },
           "class_evidence_missing": 0,
-          "error_details": {},
+          "error_details": {
+            "unclassified_line": 1
+          },
           "detail_evidence_missing": 0,
           "zero_exit_both_av_with_stderr": 0,
           "zero_exit_both_av_stderr_unknown": 0
@@ -2593,26 +2632,38 @@
       "matches": [],
       "entries": 0,
       "recheck_entries": 0,
-      "inventory_labels": [],
-      "inventory_stream_count": 0,
-      "eligible_stream_count": 0,
+      "inventory_labels": [
+        "Alkass One"
+      ],
+      "inventory_stream_count": 1,
+      "eligible_stream_count": 1,
       "eligible_history": {
-        "tested": 0,
+        "tested": 1,
         "untested": 0,
         "latest_passed": 0,
-        "latest_failed": 0,
-        "attempts": 0,
+        "latest_failed": 1,
+        "attempts": 9,
         "successes": 0,
-        "failure_reasons": {},
+        "failure_reasons": {
+          "metadata_failed": 1
+        },
         "stable_latest_passed": 0,
-        "last_checked_at": null,
+        "last_checked_at": "2026-12-26T09:56:30.564665+00:00",
         "stable_latest_tested": 0,
         "latest_failure_diagnostics": {
-          "error_classes": {},
-          "decoded_av": {},
-          "exit_status": {},
+          "error_classes": {
+            "other": 1
+          },
+          "decoded_av": {
+            "unknown": 1
+          },
+          "exit_status": {
+            "nonzero": 1
+          },
           "class_evidence_missing": 0,
-          "error_details": {},
+          "error_details": {
+            "unclassified_line": 1
+          },
           "detail_evidence_missing": 0,
           "zero_exit_both_av_with_stderr": 0,
           "zero_exit_both_av_stderr_unknown": 0
@@ -2625,26 +2676,38 @@
       "matches": [],
       "entries": 0,
       "recheck_entries": 0,
-      "inventory_labels": [],
-      "inventory_stream_count": 0,
-      "eligible_stream_count": 0,
+      "inventory_labels": [
+        "Alkass Two"
+      ],
+      "inventory_stream_count": 1,
+      "eligible_stream_count": 1,
       "eligible_history": {
-        "tested": 0,
+        "tested": 1,
         "untested": 0,
         "latest_passed": 0,
-        "latest_failed": 0,
-        "attempts": 0,
+        "latest_failed": 1,
+        "attempts": 9,
         "successes": 0,
-        "failure_reasons": {},
+        "failure_reasons": {
+          "metadata_failed": 1
+        },
         "stable_latest_passed": 0,
-        "last_checked_at": null,
+        "last_checked_at": "2026-12-26T09:56:30.564619+00:00",
         "stable_latest_tested": 0,
         "latest_failure_diagnostics": {
-          "error_classes": {},
-          "decoded_av": {},
-          "exit_status": {},
+          "error_classes": {
+            "other": 1
+          },
+          "decoded_av": {
+            "unknown": 1
+          },
+          "exit_status": {
+            "nonzero": 1
+          },
           "class_evidence_missing": 0,
-          "error_details": {},
+          "error_details": {
+            "unclassified_line": 1
+          },
           "detail_evidence_missing": 0,
           "zero_exit_both_av_with_stderr": 0,
           "zero_exit_both_av_stderr_unknown": 0
@@ -2657,26 +2720,38 @@
       "matches": [],
       "entries": 0,
       "recheck_entries": 0,
-      "inventory_labels": [],
-      "inventory_stream_count": 0,
-      "eligible_stream_count": 0,
+      "inventory_labels": [
+        "Alkass Three"
+      ],
+      "inventory_stream_count": 1,
+      "eligible_stream_count": 1,
       "eligible_history": {
-        "tested": 0,
+        "tested": 1,
         "untested": 0,
         "latest_passed": 0,
-        "latest_failed": 0,
-        "attempts": 0,
+        "latest_failed": 1,
+        "attempts": 8,
         "successes": 0,
-        "failure_reasons": {},
+        "failure_reasons": {
+          "metadata_failed": 1
+        },
         "stable_latest_passed": 0,
-        "last_checked_at": null,
+        "last_checked_at": "2026-12-24T19:40:00.584220+00:00",
         "stable_latest_tested": 0,
         "latest_failure_diagnostics": {
-          "error_classes": {},
-          "decoded_av": {},
-          "exit_status": {},
+          "error_classes": {
+            "other": 1
+          },
+          "decoded_av": {
+            "unknown": 1
+          },
+          "exit_status": {
+            "nonzero": 1
+          },
           "class_evidence_missing": 0,
-          "error_details": {},
+          "error_details": {
+            "unclassified_line": 1
+          },
           "detail_evidence_missing": 0,
           "zero_exit_both_av_with_stderr": 0,
           "zero_exit_both_av_stderr_unknown": 0
@@ -2689,26 +2764,38 @@
       "matches": [],
       "entries": 0,
       "recheck_entries": 0,
-      "inventory_labels": [],
-      "inventory_stream_count": 0,
-      "eligible_stream_count": 0,
+      "inventory_labels": [
+        "Alkass Four"
+      ],
+      "inventory_stream_count": 1,
+      "eligible_stream_count": 1,
       "eligible_history": {
-        "tested": 0,
+        "tested": 1,
         "untested": 0,
         "latest_passed": 0,
-        "latest_failed": 0,
-        "attempts": 0,
+        "latest_failed": 1,
+        "attempts": 9,
         "successes": 0,
-        "failure_reasons": {},
+        "failure_reasons": {
+          "metadata_failed": 1
+        },
         "stable_latest_passed": 0,
-        "last_checked_at": null,
+        "last_checked_at": "2026-12-26T09:56:30.564708+00:00",
         "stable_latest_tested": 0,
         "latest_failure_diagnostics": {
-          "error_classes": {},
-          "decoded_av": {},
-          "exit_status": {},
+          "error_classes": {
+            "other": 1
+          },
+          "decoded_av": {
+            "unknown": 1
+          },
+          "exit_status": {
+            "nonzero": 1
+          },
           "class_evidence_missing": 0,
-          "error_details": {},
+          "error_details": {
+            "unclassified_line": 1
+          },
           "detail_evidence_missing": 0,
           "zero_exit_both_av_with_stderr": 0,
           "zero_exit_both_av_stderr_unknown": 0
@@ -2753,26 +2840,38 @@
       "matches": [],
       "entries": 0,
       "recheck_entries": 0,
-      "inventory_labels": [],
-      "inventory_stream_count": 0,
-      "eligible_stream_count": 0,
+      "inventory_labels": [
+        "Abu Dhabi Sports 2"
+      ],
+      "inventory_stream_count": 2,
+      "eligible_stream_count": 2,
       "eligible_history": {
-        "tested": 0,
+        "tested": 2,
         "untested": 0,
         "latest_passed": 0,
-        "latest_failed": 0,
-        "attempts": 0,
+        "latest_failed": 2,
+        "attempts": 17,
         "successes": 0,
-        "failure_reasons": {},
+        "failure_reasons": {
+          "metadata_failed": 2
+        },
         "stable_latest_passed": 0,
-        "last_checked_at": null,
+        "last_checked_at": "2026-12-26T09:56:30.564563+00:00",
         "stable_latest_tested": 0,
         "latest_failure_diagnostics": {
-          "error_classes": {},
-          "decoded_av": {},
-          "exit_status": {},
+          "error_classes": {
+            "other": 2
+          },
+          "decoded_av": {
+            "unknown": 2
+          },
+          "exit_status": {
+            "nonzero": 2
+          },
           "class_evidence_missing": 0,
-          "error_details": {},
+          "error_details": {
+            "unclassified_line": 2
+          },
           "detail_evidence_missing": 0,
           "zero_exit_both_av_with_stderr": 0,
           "zero_exit_both_av_stderr_unknown": 0
@@ -2790,7 +2889,7 @@
       "inventory_labels": [
         "L'Equipe"
       ],
-      "inventory_stream_count": 2,
+      "inventory_stream_count": 3,
       "eligible_stream_count": 1,
       "eligible_history": {
         "tested": 1,
@@ -3310,7 +3409,7 @@
       "inventory_labels": [
         "ITV1"
       ],
-      "inventory_stream_count": 1,
+      "inventory_stream_count": 2,
       "eligible_stream_count": 0,
       "eligible_history": {
         "tested": 0,
@@ -3739,5 +3838,5 @@
   "matched_targets": 47,
   "history_note": "Historical exact-hash checks for currently eligible sources only; latest outcomes are not live playback or retry schedule proof. Diagnostic classes can overlap; missing evidence is not a clean decode.",
   "inventory_note": "Exact display label matches among resolved identities; eligibility is technical screening, not approval or playback.",
-  "checked_at": "2026-12-26T07:53:13.638527+00:00"
+  "checked_at": "2026-12-26T10:13:41.532962+00:00"
 }
