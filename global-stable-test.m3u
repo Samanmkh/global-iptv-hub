@@ -267,6 +267,8 @@ https://ncdn.telewebion.ir/tv4/live/playlist.m3u8
 https://ncdn.telewebion.ir/mostanad/live/playlist.m3u8
 #EXTINF:-1 tvg-id="0faa8e1c2c19b4e69dfa8a7f2801d10db1bd2dcf460d76ec1e49523743c6966d" group-title="Iran - IRIB",IRIB Omid [0faa8e1c]
 https://live-aburayhan1111.telewebion.ir/ek/omid/live/1080p/index.m3u8
+#EXTINF:-1 tvg-id="a2431ad181731c21cff72374181cb2a16241d9bdb8e09735e445429cc0a9445c" group-title="Iran - IRIB",IRIB Omid [a2431ad1]
+https://ncdn.telewebion.ir/omid/live/playlist.m3u8
 #EXTINF:-1 tvg-id="3d12341b29bd35314d60184bb66495df4494782da7a83d84b9cded8f6d89df1b" group-title="Iran - IRIB",IRIB UHD [3d12341b]
 https://live-aburayhan1104.telewebion.ir/ek/faratar/live/2160p/index.m3u8
 #EXTINF:-1 tvg-id="1b9c3f62f9a53cea6717c791b322e055d66032e25fe981ac733f4a1c02935eba" group-title="Iran - IRIB",IRINN [1b9c3f62]
@@ -483,8 +485,6 @@ https://klmhls.wns.live/hls/stream.m3u8
 https://player.kalemeh.tv/live/ngrp:kalemeh_all/playlist.m3u8
 #EXTINF:-1 tvg-id="ad5f1a0db3290557689e5a2738092125ebfa40fda903b38d909c6867826b83a2" group-title="Iran - Other",Kanal Jadid [ad5f1a0d]
 https://kjhls.wns.live/hls/stream.m3u8
-#EXTINF:-1 tvg-id="ff5393d0ceb8cd4ec501c100302785a4c8855d8da1781b0ae53ae3b5076d81cf" group-title="Iran - Other",Khalij TV [ff5393d0]
-https://khalijhls.wns.live/hls/stream.m3u8
 #EXTINF:-1 tvg-id="2f957430a211ea85b7ccaf5798127924391ad5654b2310c9bdb835124b0f5695" group-title="Iran - Other",Maah TV [2f957430]
 https://hls.maahtv.live/hls/stream.m3u8
 #EXTINF:-1 tvg-id="05fb070a9a3eefb969d888408f97f4bc07e632c364b5be2feb421a92535c3b2a" group-title="Iran - Other",MBC Persia [05fb070a]
@@ -591,8 +591,6 @@ https://tulixcdn.akamaized.net/tintv6/tintv/tintv/playlist.m3u8
 https://hls.tmtv.live/hls/stream.m3u8
 #EXTINF:-1 tvg-id="e5d548c9816b79205e6624a8d5d13f0241cdd5bd330a39f7575f27a4ff886a80" group-title="Iran - Other",TV ITN [e5d548c9]
 https://itnhls.wns.live/hls/stream.m3u8
-#EXTINF:-1 tvg-id="d61498c3a8580a5a872c9a8c3e03cece838248e2db9553cc0a8fd98630358cdd" group-title="Iran - Other",Velayat TV [d61498c3]
-https://live-aburayhan1104.telewebion.ir/na/velayat/live/720p/index.m3u8
 #EXTINF:-1 tvg-id="20b41bb42872643da34b486a09ce1c202262817bb9383e683d516e6a3a80ffb2" group-title="Iran - Other",Velayat TV Network [20b41bb4]
 https://nl.livekadeh.com/hls2/velayattv.m3u8
 #EXTINF:-1 tvg-id="b657b0b155e52f3bbf7d33222456ae602a09d571512dd4295eab7570a8ef3b14" group-title="Iran - Other",VoA TV Persian [b657b0b1]

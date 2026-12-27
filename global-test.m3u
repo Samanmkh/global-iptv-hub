@@ -399,8 +399,6 @@ https://tv3.bitstreaming.net/hls/ptv-bolivia.m3u8
 https://streamlov.alsolnet.com/grupocentrobo/live/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="c3347a02a41b686b9e4938389110c5eaed1b364a95b93a3c4dbdcfbd1e7bb856" group-title="Bolivia - General",Radio TV Mega [c3347a02]
 https://183.giatvcdn.com/ssh101/ssh101/radiotvmega26/playlist.m3u8
-#EXTINF:-1 tvg-type="live" tvg-id="984bb6cde63c54056ea5634676c3fb5cd4f9dec1fdbba7b36efb4fc7bd2a742c" group-title="Bolivia - General",Red America TV [984bb6cd]
-https://edge.enhdtv.com/redamerica/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="f92de92abc6f960930ed4305af7765fa2a402c30589b1e5201b1a3e1cea393b2" group-title="Bolivia - General",Red TV Shop [f92de92a]
 https://master.tucableip.com/redtvshop/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="8d665162f7aab0c33b51ac4da7679da36dec32e2f6b3a78fa892e582df8ec52a" group-title="Bolivia - General",Red Uno [8d665162]
@@ -5827,7 +5825,7 @@ https://ncdn.telewebion.ir/mostanad/live/playlist.m3u8
 https://live-aburayhan1104.telewebion.ir/ek/mostanad/live/1080p/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="0faa8e1c2c19b4e69dfa8a7f2801d10db1bd2dcf460d76ec1e49523743c6966d" group-title="Iran - IRIB",IRIB Omid [0faa8e1c]
 https://live-aburayhan1111.telewebion.ir/ek/omid/live/1080p/index.m3u8
-#EXTINF:-1 tvg-type="live" tvg-id="a2431ad181731c21cff72374181cb2a16241d9bdb8e09735e445429cc0a9445c" group-title="Iran - IRIB" x-iptv-recheck="true",IRIB Omid [a2431ad1]
+#EXTINF:-1 tvg-type="live" tvg-id="a2431ad181731c21cff72374181cb2a16241d9bdb8e09735e445429cc0a9445c" group-title="Iran - IRIB",IRIB Omid [a2431ad1]
 https://ncdn.telewebion.ir/omid/live/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="3d12341b29bd35314d60184bb66495df4494782da7a83d84b9cded8f6d89df1b" group-title="Iran - IRIB",IRIB UHD [3d12341b]
 https://live-aburayhan1104.telewebion.ir/ek/faratar/live/2160p/index.m3u8
@@ -6059,7 +6057,7 @@ https://klmhls.wns.live/hls/stream.m3u8
 https://player.kalemeh.tv/live/ngrp:kalemeh_all/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="ad5f1a0db3290557689e5a2738092125ebfa40fda903b38d909c6867826b83a2" group-title="Iran - Other",Kanal Jadid [ad5f1a0d]
 https://kjhls.wns.live/hls/stream.m3u8
-#EXTINF:-1 tvg-type="live" tvg-id="ff5393d0ceb8cd4ec501c100302785a4c8855d8da1781b0ae53ae3b5076d81cf" group-title="Iran - Other",Khalij TV [ff5393d0]
+#EXTINF:-1 tvg-type="live" tvg-id="ff5393d0ceb8cd4ec501c100302785a4c8855d8da1781b0ae53ae3b5076d81cf" group-title="Iran - Other" x-iptv-recheck="true",Khalij TV [ff5393d0]
 https://khalijhls.wns.live/hls/stream.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="53acd125b87b871d73707365da0e658f6b636575ed769404e94e637dd2abb6c2" group-title="Iran - Other" x-iptv-recheck="true",LoveWorld Persia [53acd125]
 https://cdn3.wowza.com/5/aVJETlF0UFdmYTFu/LWPP/ngrp:persia.stream_all/playlist.m3u8
@@ -6141,7 +6139,7 @@ https://tulixcdn.akamaized.net/tintv6/tintv/tintv/playlist.m3u8
 https://hls.tmtv.live/hls/stream.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="a9e18cf530d28836eabb0cc5e77dc88a3aacdbbe6a77a6aef899a13a06971875" group-title="Iran - Other" x-iptv-recheck="true",Velayat TV [a9e18cf5]
 https://ncdn.telewebion.ir/velayat/live/playlist.m3u8
-#EXTINF:-1 tvg-type="live" tvg-id="d61498c3a8580a5a872c9a8c3e03cece838248e2db9553cc0a8fd98630358cdd" group-title="Iran - Other",Velayat TV [d61498c3]
+#EXTINF:-1 tvg-type="live" tvg-id="d61498c3a8580a5a872c9a8c3e03cece838248e2db9553cc0a8fd98630358cdd" group-title="Iran - Other" x-iptv-recheck="true",Velayat TV [d61498c3]
 https://live-aburayhan1104.telewebion.ir/na/velayat/live/720p/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="20b41bb42872643da34b486a09ce1c202262817bb9383e683d516e6a3a80ffb2" group-title="Iran - Other",Velayat TV Network [20b41bb4]
 https://nl.livekadeh.com/hls2/velayattv.m3u8
@@ -8307,6 +8305,8 @@ https://hls-mycdn08724960135.cdnvideo.ru/mycdn08724960135/stream1/playlist.m3u8
 https://ingushetia.mediacdn.ru/cdn/ingushetia/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="ca3b5584da3a962cfee1692fc16900c7bb0f90406840a9571cbd14a9ca003f59" group-title="Russia - General",Istoki [ca3b5584]
 https://istoki.tv/live/stream1/playlist.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="f9d0f2a7b1e8aad1a31f600f1f8db3025c74952b977e5841c5c43ff3dd7d4f61" group-title="Russia - General",Kabbala TV [f9d0f2a7]
+https://edge2.uk.kab.tv/live/tvrus-rus-medium/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="e6520e8035de0dccb399929c4ed512600719281deafef9628d47a928d34d627c" group-title="Russia - General",Kavkaz 24 [e6520e80]
 https://live-gtrk.smotrim.ru/vgtrk/stavropol/kavkaz24-hd/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="037c8aeeac6988957d967037d7e10963955f48bc37325b3461290bc678f02376" group-title="Russia - General",Kongress TV [037c8aee]
@@ -10393,6 +10393,8 @@ https://stream.shariarsuvo.com/hls5/rajdhanicable.m3u8
 https://jmp2.uk/plu-696e024a7e92438c27a425a8.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="2c79838c7e9d0f13c66685c25bf964887fd070ce9aef3a6b1b6ae1b37b714c72" group-title="Test - Recheck",Realitatea Sportiva [2c79838c]
 https://stream.realitatea.net/realitatea/sportiva_md/ts:playlist.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="984bb6cde63c54056ea5634676c3fb5cd4f9dec1fdbba7b36efb4fc7bd2a742c" group-title="Test - Recheck",Red America TV [984bb6cd]
+https://edge.enhdtv.com/redamerica/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="0ded6a1cac2d691c83cef8618dc7fe08c1eec6548a988089254b07cdff43bd2f" group-title="Test - Recheck",Red Bull TV [0ded6a1c]
 https://0b73ace69ebb45eaa249bb87837cb958.mediatailor.us-west-2.amazonaws.com/v1/master/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-644-WORBUSENFAST-LG_US/644/lgtv/hls/master/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="12c589f34b3841e430ea1052dff2bd72961b9ddc0c004eb9c599cb025f79b602" group-title="Test - Recheck",Red Bull TV [12c589f3]
