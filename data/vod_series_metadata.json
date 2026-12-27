@@ -458,7 +458,7 @@
         "episode": 9
       },
       "status": "unconfirmed",
-      "checked_at": "2026-12-20T05:38:12.642487+00:00"
+      "checked_at": "2026-12-27T06:32:47.121241+00:00"
     },
     "ia:LADMB106": {
       "query": {
@@ -1309,16 +1309,26 @@
       },
       "status": "unconfirmed",
       "checked_at": "2026-12-27T01:25:09.452592+00:00"
+    },
+    "ia:6x25-miraculous-ladybug-eng": {
+      "query": {
+        "show": "miraculous ladybug",
+        "year": 2026,
+        "season": 6,
+        "episode": 25
+      },
+      "status": "unconfirmed",
+      "checked_at": "2026-12-27T06:32:47.121241+00:00"
     }
   },
   "last_report": {
-    "eligible": 131,
+    "eligible": 132,
     "cooldown": 130,
-    "due": 1,
-    "attempted": 1,
+    "due": 2,
+    "attempted": 2,
     "remaining_due": 0,
     "matched": 0,
-    "unconfirmed": 131,
+    "unconfirmed": 132,
     "errors": 0
   }
 }
