@@ -1369,16 +1369,36 @@
       },
       "status": "unconfirmed",
       "checked_at": "2026-12-27T13:09:55.789448+00:00"
+    },
+    "ia:den-rickmorty-s01-e01": {
+      "query": {
+        "show": "blind reaction rick and morty",
+        "year": 2026,
+        "season": 1,
+        "episode": 1
+      },
+      "status": "unconfirmed",
+      "checked_at": "2026-12-27T14:19:43.663200+00:00"
+    },
+    "ia:dgsvga-Douglasville_Jr_Season_4_Episode_3_The_Douglasville_Conference_Center": {
+      "query": {
+        "show": "douglasville jr",
+        "year": 2026,
+        "season": 4,
+        "episode": 3
+      },
+      "status": "unconfirmed",
+      "checked_at": "2026-12-27T14:19:43.663200+00:00"
     }
   },
   "last_report": {
-    "eligible": 137,
-    "cooldown": 130,
-    "due": 7,
-    "attempted": 7,
+    "eligible": 139,
+    "cooldown": 137,
+    "due": 2,
+    "attempted": 2,
     "remaining_due": 0,
     "matched": 0,
-    "unconfirmed": 137,
+    "unconfirmed": 139,
     "errors": 0
   }
 }
