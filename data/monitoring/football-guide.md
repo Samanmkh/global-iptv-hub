@@ -1,6 +1,6 @@
 # Football on TV
 
-Fixture snapshot 2026-12-27 02:42 Istanbul
+Fixture snapshot 2026-12-27 03:42 Istanbul
 
 Click a listing for evidence. Times follow the fixture feed. Leads and provider listings are provisional. Folder labels identify candidates only. Access, commentary and actual match playback are unverified. A dash means no reviewed mapping.
 
@@ -19,6 +19,11 @@ Timezone Football status: stale. Fresh ESPN broadcast leads: 0. Unspecified mean
 | 28 Dec 21:45 | Primeira Liga | Gil Vicente FC – FC Arouca | — | — |
 | 28 Dec 23:45 | Primeira Liga | FC Porto – CD Nacional | — | — |
 | 29 Dec 15:00 | Iran Persian Gulf Pro League | Kheybar Khorramabad – Esteghlal | — | — |
+| 29 Dec 21:45 | Primeira Liga | Casa Pia AC – FC Famalicão | — | — |
+| 29 Dec 22:30 | Premier League | Hull City AFC – Leeds United FC | — | — |
+| 29 Dec 22:30 | Premier League | Tottenham Hotspur FC – Brighton &amp; Hove Albion FC | — | — |
+| 29 Dec 23:15 | Premier League | Everton FC – Manchester City FC | — | — |
+| 29 Dec 23:45 | Primeira Liga | Sport Lisboa e Benfica – Sporting Clube de Portugal | — | — |
 
 ## Finished
 
