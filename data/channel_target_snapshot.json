@@ -2,7 +2,7 @@
   "version": 1,
   "source": "global-test.m3u",
   "method": "Exact normalized labels and explicit aliases; not playback or rights proof",
-  "entries": 7804,
+  "entries": 7539,
   "targets": [
     {
       "target": "OXIR",
@@ -218,11 +218,10 @@
       "entries": 2,
       "recheck_entries": 0,
       "inventory_labels": [
-        "AVA",
         "AVA Family",
         "AVA Series"
       ],
-      "inventory_stream_count": 3,
+      "inventory_stream_count": 2,
       "eligible_stream_count": 2,
       "eligible_history": {
         "tested": 2,
@@ -425,26 +424,26 @@
       "matches": [
         "IRINN"
       ],
-      "entries": 2,
+      "entries": 1,
       "recheck_entries": 1,
       "inventory_labels": [
         "IRINN"
       ],
-      "inventory_stream_count": 3,
-      "eligible_stream_count": 2,
+      "inventory_stream_count": 2,
+      "eligible_stream_count": 1,
       "eligible_history": {
-        "tested": 2,
+        "tested": 1,
         "untested": 0,
-        "latest_passed": 1,
+        "latest_passed": 0,
         "latest_failed": 1,
-        "attempts": 33,
-        "successes": 29,
+        "attempts": 17,
+        "successes": 13,
         "failure_reasons": {
           "timeout": 1
         },
-        "stable_latest_passed": 2,
+        "stable_latest_passed": 1,
         "last_checked_at": "2026-12-26T19:55:56.832040+00:00",
-        "stable_latest_tested": 2,
+        "stable_latest_tested": 1,
         "latest_failure_diagnostics": {
           "error_classes": {},
           "decoded_av": {
@@ -467,24 +466,24 @@
       "matches": [
         "IRIB 1"
       ],
-      "entries": 2,
+      "entries": 1,
       "recheck_entries": 0,
       "inventory_labels": [
         "IRIB 1"
       ],
-      "inventory_stream_count": 2,
-      "eligible_stream_count": 2,
+      "inventory_stream_count": 1,
+      "eligible_stream_count": 1,
       "eligible_history": {
-        "tested": 2,
+        "tested": 1,
         "untested": 0,
-        "latest_passed": 2,
+        "latest_passed": 1,
         "latest_failed": 0,
-        "attempts": 35,
-        "successes": 32,
+        "attempts": 18,
+        "successes": 15,
         "failure_reasons": {},
-        "stable_latest_passed": 2,
-        "last_checked_at": "2026-12-26T21:02:18.532341+00:00",
-        "stable_latest_tested": 2,
+        "stable_latest_passed": 1,
+        "last_checked_at": "2026-12-26T17:56:00.418537+00:00",
+        "stable_latest_tested": 1,
         "latest_failure_diagnostics": {
           "error_classes": {},
           "decoded_av": {},
@@ -503,24 +502,24 @@
       "matches": [
         "IRIB 2"
       ],
-      "entries": 2,
+      "entries": 1,
       "recheck_entries": 0,
       "inventory_labels": [
         "IRIB 2"
       ],
-      "inventory_stream_count": 2,
-      "eligible_stream_count": 2,
+      "inventory_stream_count": 1,
+      "eligible_stream_count": 1,
       "eligible_history": {
-        "tested": 2,
+        "tested": 1,
         "untested": 0,
-        "latest_passed": 2,
+        "latest_passed": 1,
         "latest_failed": 0,
-        "attempts": 35,
-        "successes": 32,
+        "attempts": 18,
+        "successes": 16,
         "failure_reasons": {},
-        "stable_latest_passed": 2,
+        "stable_latest_passed": 1,
         "last_checked_at": "2026-12-26T17:56:07.223619+00:00",
-        "stable_latest_tested": 2,
+        "stable_latest_tested": 1,
         "latest_failure_diagnostics": {
           "error_classes": {},
           "decoded_av": {},
@@ -539,24 +538,24 @@
       "matches": [
         "IRIB 3"
       ],
-      "entries": 2,
-      "recheck_entries": 2,
+      "entries": 1,
+      "recheck_entries": 1,
       "inventory_labels": [
         "IRIB 3"
       ],
-      "inventory_stream_count": 2,
-      "eligible_stream_count": 2,
+      "inventory_stream_count": 1,
+      "eligible_stream_count": 1,
       "eligible_history": {
-        "tested": 2,
+        "tested": 1,
         "untested": 0,
-        "latest_passed": 2,
+        "latest_passed": 1,
         "latest_failed": 0,
-        "attempts": 47,
-        "successes": 22,
+        "attempts": 30,
+        "successes": 6,
         "failure_reasons": {},
         "stable_latest_passed": 0,
         "last_checked_at": "2026-12-26T13:56:31.260376+00:00",
-        "stable_latest_tested": 2,
+        "stable_latest_tested": 1,
         "latest_failure_diagnostics": {
           "error_classes": {},
           "decoded_av": {},
@@ -575,24 +574,24 @@
       "matches": [
         "IRIB 4"
       ],
-      "entries": 2,
-      "recheck_entries": 1,
+      "entries": 1,
+      "recheck_entries": 0,
       "inventory_labels": [
         "IRIB 4"
       ],
-      "inventory_stream_count": 2,
-      "eligible_stream_count": 2,
+      "inventory_stream_count": 1,
+      "eligible_stream_count": 1,
       "eligible_history": {
-        "tested": 2,
+        "tested": 1,
         "untested": 0,
-        "latest_passed": 2,
+        "latest_passed": 1,
         "latest_failed": 0,
-        "attempts": 34,
-        "successes": 33,
+        "attempts": 17,
+        "successes": 16,
         "failure_reasons": {},
         "stable_latest_passed": 1,
-        "last_checked_at": "2026-12-26T21:02:18.531086+00:00",
-        "stable_latest_tested": 2,
+        "last_checked_at": "2026-12-26T03:57:30.474676+00:00",
+        "stable_latest_tested": 1,
         "latest_failure_diagnostics": {
           "error_classes": {},
           "decoded_av": {},
@@ -648,7 +647,7 @@
       "inventory_labels": [
         "MBC TV"
       ],
-      "inventory_stream_count": 5,
+      "inventory_stream_count": 4,
       "eligible_stream_count": 4,
       "eligible_history": {
         "tested": 4,
@@ -693,7 +692,7 @@
       "inventory_labels": [
         "MBC 2"
       ],
-      "inventory_stream_count": 2,
+      "inventory_stream_count": 1,
       "eligible_stream_count": 0,
       "eligible_history": {
         "tested": 0,
@@ -759,7 +758,7 @@
       "inventory_labels": [
         "MBC Action"
       ],
-      "inventory_stream_count": 2,
+      "inventory_stream_count": 1,
       "eligible_stream_count": 0,
       "eligible_history": {
         "tested": 0,
@@ -961,36 +960,34 @@
         "TRT Spor",
         "TRT World"
       ],
-      "inventory_stream_count": 16,
-      "eligible_stream_count": 15,
+      "inventory_stream_count": 14,
+      "eligible_stream_count": 14,
       "eligible_history": {
-        "tested": 15,
+        "tested": 14,
         "untested": 0,
         "latest_passed": 11,
-        "latest_failed": 4,
-        "attempts": 44,
+        "latest_failed": 3,
+        "attempts": 42,
         "successes": 26,
         "failure_reasons": {
-          "decode_failed": 3,
-          "metadata_failed": 1
+          "decode_failed": 3
         },
         "stable_latest_passed": 0,
         "last_checked_at": "2026-12-26T15:54:58.084262+00:00",
         "stable_latest_tested": 1,
         "latest_failure_diagnostics": {
           "error_classes": {
-            "other": 4
+            "other": 3
           },
           "decoded_av": {
-            "neither": 3,
-            "unknown": 1
+            "neither": 3
           },
           "exit_status": {
-            "nonzero": 4
+            "nonzero": 3
           },
           "class_evidence_missing": 0,
           "error_details": {
-            "unclassified_line": 4
+            "unclassified_line": 3
           },
           "detail_evidence_missing": 0,
           "zero_exit_both_av_with_stderr": 0,
@@ -2500,38 +2497,26 @@
       "matches": [],
       "entries": 0,
       "recheck_entries": 0,
-      "inventory_labels": [
-        "Dubai Sports 1"
-      ],
-      "inventory_stream_count": 1,
-      "eligible_stream_count": 1,
+      "inventory_labels": [],
+      "inventory_stream_count": 0,
+      "eligible_stream_count": 0,
       "eligible_history": {
-        "tested": 1,
+        "tested": 0,
         "untested": 0,
         "latest_passed": 0,
-        "latest_failed": 1,
-        "attempts": 9,
+        "latest_failed": 0,
+        "attempts": 0,
         "successes": 0,
-        "failure_reasons": {
-          "metadata_failed": 1
-        },
+        "failure_reasons": {},
         "stable_latest_passed": 0,
-        "last_checked_at": "2026-12-26T19:56:49.799793+00:00",
+        "last_checked_at": null,
         "stable_latest_tested": 0,
         "latest_failure_diagnostics": {
-          "error_classes": {
-            "other": 1
-          },
-          "decoded_av": {
-            "unknown": 1
-          },
-          "exit_status": {
-            "nonzero": 1
-          },
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
           "class_evidence_missing": 0,
-          "error_details": {
-            "unclassified_line": 1
-          },
+          "error_details": {},
           "detail_evidence_missing": 0,
           "zero_exit_both_av_with_stderr": 0,
           "zero_exit_both_av_stderr_unknown": 0
@@ -2544,38 +2529,26 @@
       "matches": [],
       "entries": 0,
       "recheck_entries": 0,
-      "inventory_labels": [
-        "Dubai Sports 2"
-      ],
-      "inventory_stream_count": 1,
-      "eligible_stream_count": 1,
+      "inventory_labels": [],
+      "inventory_stream_count": 0,
+      "eligible_stream_count": 0,
       "eligible_history": {
-        "tested": 1,
+        "tested": 0,
         "untested": 0,
         "latest_passed": 0,
-        "latest_failed": 1,
-        "attempts": 8,
+        "latest_failed": 0,
+        "attempts": 0,
         "successes": 0,
-        "failure_reasons": {
-          "metadata_failed": 1
-        },
+        "failure_reasons": {},
         "stable_latest_passed": 0,
-        "last_checked_at": "2026-12-25T03:57:18.458844+00:00",
+        "last_checked_at": null,
         "stable_latest_tested": 0,
         "latest_failure_diagnostics": {
-          "error_classes": {
-            "other": 1
-          },
-          "decoded_av": {
-            "unknown": 1
-          },
-          "exit_status": {
-            "nonzero": 1
-          },
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
           "class_evidence_missing": 0,
-          "error_details": {
-            "unclassified_line": 1
-          },
+          "error_details": {},
           "detail_evidence_missing": 0,
           "zero_exit_both_av_with_stderr": 0,
           "zero_exit_both_av_stderr_unknown": 0
@@ -2588,38 +2561,26 @@
       "matches": [],
       "entries": 0,
       "recheck_entries": 0,
-      "inventory_labels": [
-        "Dubai Sports 3"
-      ],
-      "inventory_stream_count": 1,
-      "eligible_stream_count": 1,
+      "inventory_labels": [],
+      "inventory_stream_count": 0,
+      "eligible_stream_count": 0,
       "eligible_history": {
-        "tested": 1,
+        "tested": 0,
         "untested": 0,
         "latest_passed": 0,
-        "latest_failed": 1,
-        "attempts": 8,
+        "latest_failed": 0,
+        "attempts": 0,
         "successes": 0,
-        "failure_reasons": {
-          "metadata_failed": 1
-        },
+        "failure_reasons": {},
         "stable_latest_passed": 0,
-        "last_checked_at": "2026-12-25T07:58:12.930050+00:00",
+        "last_checked_at": null,
         "stable_latest_tested": 0,
         "latest_failure_diagnostics": {
-          "error_classes": {
-            "other": 1
-          },
-          "decoded_av": {
-            "unknown": 1
-          },
-          "exit_status": {
-            "nonzero": 1
-          },
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
           "class_evidence_missing": 0,
-          "error_details": {
-            "unclassified_line": 1
-          },
+          "error_details": {},
           "detail_evidence_missing": 0,
           "zero_exit_both_av_with_stderr": 0,
           "zero_exit_both_av_stderr_unknown": 0
@@ -2632,38 +2593,26 @@
       "matches": [],
       "entries": 0,
       "recheck_entries": 0,
-      "inventory_labels": [
-        "Alkass One"
-      ],
-      "inventory_stream_count": 1,
-      "eligible_stream_count": 1,
+      "inventory_labels": [],
+      "inventory_stream_count": 0,
+      "eligible_stream_count": 0,
       "eligible_history": {
-        "tested": 1,
+        "tested": 0,
         "untested": 0,
         "latest_passed": 0,
-        "latest_failed": 1,
-        "attempts": 9,
+        "latest_failed": 0,
+        "attempts": 0,
         "successes": 0,
-        "failure_reasons": {
-          "metadata_failed": 1
-        },
+        "failure_reasons": {},
         "stable_latest_passed": 0,
-        "last_checked_at": "2026-12-26T09:56:30.564665+00:00",
+        "last_checked_at": null,
         "stable_latest_tested": 0,
         "latest_failure_diagnostics": {
-          "error_classes": {
-            "other": 1
-          },
-          "decoded_av": {
-            "unknown": 1
-          },
-          "exit_status": {
-            "nonzero": 1
-          },
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
           "class_evidence_missing": 0,
-          "error_details": {
-            "unclassified_line": 1
-          },
+          "error_details": {},
           "detail_evidence_missing": 0,
           "zero_exit_both_av_with_stderr": 0,
           "zero_exit_both_av_stderr_unknown": 0
@@ -2676,38 +2625,26 @@
       "matches": [],
       "entries": 0,
       "recheck_entries": 0,
-      "inventory_labels": [
-        "Alkass Two"
-      ],
-      "inventory_stream_count": 1,
-      "eligible_stream_count": 1,
+      "inventory_labels": [],
+      "inventory_stream_count": 0,
+      "eligible_stream_count": 0,
       "eligible_history": {
-        "tested": 1,
+        "tested": 0,
         "untested": 0,
         "latest_passed": 0,
-        "latest_failed": 1,
-        "attempts": 9,
+        "latest_failed": 0,
+        "attempts": 0,
         "successes": 0,
-        "failure_reasons": {
-          "metadata_failed": 1
-        },
+        "failure_reasons": {},
         "stable_latest_passed": 0,
-        "last_checked_at": "2026-12-26T09:56:30.564619+00:00",
+        "last_checked_at": null,
         "stable_latest_tested": 0,
         "latest_failure_diagnostics": {
-          "error_classes": {
-            "other": 1
-          },
-          "decoded_av": {
-            "unknown": 1
-          },
-          "exit_status": {
-            "nonzero": 1
-          },
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
           "class_evidence_missing": 0,
-          "error_details": {
-            "unclassified_line": 1
-          },
+          "error_details": {},
           "detail_evidence_missing": 0,
           "zero_exit_both_av_with_stderr": 0,
           "zero_exit_both_av_stderr_unknown": 0
@@ -2720,38 +2657,26 @@
       "matches": [],
       "entries": 0,
       "recheck_entries": 0,
-      "inventory_labels": [
-        "Alkass Three"
-      ],
-      "inventory_stream_count": 1,
-      "eligible_stream_count": 1,
+      "inventory_labels": [],
+      "inventory_stream_count": 0,
+      "eligible_stream_count": 0,
       "eligible_history": {
-        "tested": 1,
+        "tested": 0,
         "untested": 0,
         "latest_passed": 0,
-        "latest_failed": 1,
-        "attempts": 9,
+        "latest_failed": 0,
+        "attempts": 0,
         "successes": 0,
-        "failure_reasons": {
-          "metadata_failed": 1
-        },
+        "failure_reasons": {},
         "stable_latest_passed": 0,
-        "last_checked_at": "2026-12-26T19:56:49.799702+00:00",
+        "last_checked_at": null,
         "stable_latest_tested": 0,
         "latest_failure_diagnostics": {
-          "error_classes": {
-            "other": 1
-          },
-          "decoded_av": {
-            "unknown": 1
-          },
-          "exit_status": {
-            "nonzero": 1
-          },
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
           "class_evidence_missing": 0,
-          "error_details": {
-            "unclassified_line": 1
-          },
+          "error_details": {},
           "detail_evidence_missing": 0,
           "zero_exit_both_av_with_stderr": 0,
           "zero_exit_both_av_stderr_unknown": 0
@@ -2764,38 +2689,26 @@
       "matches": [],
       "entries": 0,
       "recheck_entries": 0,
-      "inventory_labels": [
-        "Alkass Four"
-      ],
-      "inventory_stream_count": 1,
-      "eligible_stream_count": 1,
+      "inventory_labels": [],
+      "inventory_stream_count": 0,
+      "eligible_stream_count": 0,
       "eligible_history": {
-        "tested": 1,
+        "tested": 0,
         "untested": 0,
         "latest_passed": 0,
-        "latest_failed": 1,
-        "attempts": 9,
+        "latest_failed": 0,
+        "attempts": 0,
         "successes": 0,
-        "failure_reasons": {
-          "metadata_failed": 1
-        },
+        "failure_reasons": {},
         "stable_latest_passed": 0,
-        "last_checked_at": "2026-12-26T09:56:30.564708+00:00",
+        "last_checked_at": null,
         "stable_latest_tested": 0,
         "latest_failure_diagnostics": {
-          "error_classes": {
-            "other": 1
-          },
-          "decoded_av": {
-            "unknown": 1
-          },
-          "exit_status": {
-            "nonzero": 1
-          },
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
           "class_evidence_missing": 0,
-          "error_details": {
-            "unclassified_line": 1
-          },
+          "error_details": {},
           "detail_evidence_missing": 0,
           "zero_exit_both_av_with_stderr": 0,
           "zero_exit_both_av_stderr_unknown": 0
@@ -2840,38 +2753,26 @@
       "matches": [],
       "entries": 0,
       "recheck_entries": 0,
-      "inventory_labels": [
-        "Abu Dhabi Sports 2"
-      ],
-      "inventory_stream_count": 2,
-      "eligible_stream_count": 2,
+      "inventory_labels": [],
+      "inventory_stream_count": 0,
+      "eligible_stream_count": 0,
       "eligible_history": {
-        "tested": 2,
+        "tested": 0,
         "untested": 0,
         "latest_passed": 0,
-        "latest_failed": 2,
-        "attempts": 18,
+        "latest_failed": 0,
+        "attempts": 0,
         "successes": 0,
-        "failure_reasons": {
-          "metadata_failed": 2
-        },
+        "failure_reasons": {},
         "stable_latest_passed": 0,
-        "last_checked_at": "2026-12-26T19:56:49.799638+00:00",
+        "last_checked_at": null,
         "stable_latest_tested": 0,
         "latest_failure_diagnostics": {
-          "error_classes": {
-            "other": 2
-          },
-          "decoded_av": {
-            "unknown": 2
-          },
-          "exit_status": {
-            "nonzero": 2
-          },
+          "error_classes": {},
+          "decoded_av": {},
+          "exit_status": {},
           "class_evidence_missing": 0,
-          "error_details": {
-            "unclassified_line": 2
-          },
+          "error_details": {},
           "detail_evidence_missing": 0,
           "zero_exit_both_av_with_stderr": 0,
           "zero_exit_both_av_stderr_unknown": 0
@@ -2889,7 +2790,7 @@
       "inventory_labels": [
         "L'Equipe"
       ],
-      "inventory_stream_count": 3,
+      "inventory_stream_count": 2,
       "eligible_stream_count": 1,
       "eligible_history": {
         "tested": 1,
@@ -3409,7 +3310,7 @@
       "inventory_labels": [
         "ITV1"
       ],
-      "inventory_stream_count": 2,
+      "inventory_stream_count": 1,
       "eligible_stream_count": 0,
       "eligible_history": {
         "tested": 0,
@@ -3838,5 +3739,5 @@
   "matched_targets": 47,
   "history_note": "Historical exact-hash checks for currently eligible sources only; latest outcomes are not live playback or retry schedule proof. Diagnostic classes can overlap; missing evidence is not a clean decode.",
   "inventory_note": "Exact display label matches among resolved identities; eligibility is technical screening, not approval or playback.",
-  "checked_at": "2026-12-27T01:22:40.046060+00:00"
+  "checked_at": "2026-12-27T02:18:09.190726+00:00"
 }
