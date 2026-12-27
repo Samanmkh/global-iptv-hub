@@ -558,7 +558,7 @@
         "episode": 1
       },
       "status": "unconfirmed",
-      "checked_at": "2026-12-20T12:51:48.798477+00:00"
+      "checked_at": "2026-12-27T13:09:55.789448+00:00"
     },
     "ia:cittvny-The_University_News_Cycle_Season_13_Episode_2_SATIRE-dFKGanLZjyo": {
       "query": {
@@ -568,7 +568,7 @@
         "episode": 2
       },
       "status": "unconfirmed",
-      "checked_at": "2026-12-20T12:51:48.798477+00:00"
+      "checked_at": "2026-12-27T13:09:55.789448+00:00"
     },
     "ia:apptvnc-Buenos_Dias_Boone_Season_10_Episode_1_Regresamos-CDaIvoQ1xUM": {
       "query": {
@@ -1319,16 +1319,66 @@
       },
       "status": "unconfirmed",
       "checked_at": "2026-12-27T06:32:47.121241+00:00"
+    },
+    "ia:LADMB113": {
+      "query": {
+        "show": "las aventuras del mario bros",
+        "year": 2026,
+        "season": 1,
+        "episode": 13
+      },
+      "status": "unconfirmed",
+      "checked_at": "2026-12-27T13:09:55.789448+00:00"
+    },
+    "ia:apptvnc-Elkstone_333_Season_1_Episode_6_Part_1": {
+      "query": {
+        "show": "elkstone 333",
+        "year": 2026,
+        "season": 1,
+        "episode": 6
+      },
+      "status": "unconfirmed",
+      "checked_at": "2026-12-27T13:09:55.789448+00:00"
+    },
+    "ia:apptvnc-Religion_in_Life_Season_23_Episode_4-glrabhdjPGM": {
+      "query": {
+        "show": "religion in life",
+        "year": 2026,
+        "season": 23,
+        "episode": 4
+      },
+      "status": "unconfirmed",
+      "checked_at": "2026-12-27T13:09:55.789448+00:00"
+    },
+    "ia:apptvnc-Up_Late_Season_20_Episode_4": {
+      "query": {
+        "show": "up late",
+        "year": 2026,
+        "season": 20,
+        "episode": 4
+      },
+      "status": "unconfirmed",
+      "checked_at": "2026-12-27T13:09:55.789448+00:00"
+    },
+    "ia:apptvnc-Up_Late_Season_21_Episode_1-K0q5M3IO_cA": {
+      "query": {
+        "show": "up late",
+        "year": 2026,
+        "season": 21,
+        "episode": 1
+      },
+      "status": "unconfirmed",
+      "checked_at": "2026-12-27T13:09:55.789448+00:00"
     }
   },
   "last_report": {
-    "eligible": 132,
-    "cooldown": 123,
-    "due": 9,
-    "attempted": 9,
+    "eligible": 137,
+    "cooldown": 130,
+    "due": 7,
+    "attempted": 7,
     "remaining_due": 0,
     "matched": 0,
-    "unconfirmed": 132,
+    "unconfirmed": 137,
     "errors": 0
   }
 }
