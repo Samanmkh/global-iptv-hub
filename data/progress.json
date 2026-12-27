@@ -1,95 +1,95 @@
 {
-  "eligible": 14234,
-  "tested_this_run": 100,
-  "successful_this_run": 49,
-  "new_this_run": 5,
-  "retries_this_run": 95,
-  "unseen_remaining": 1882,
-  "historical_tested": 12814,
-  "historical_ever_successful": 7896,
+  "eligible": 14248,
+  "tested_this_run": 200,
+  "successful_this_run": 104,
+  "new_this_run": 12,
+  "retries_this_run": 188,
+  "unseen_remaining": 1884,
+  "historical_tested": 12826,
+  "historical_ever_successful": 7909,
   "queue_by_priority": {
     "P0": {
       "eligible": 311,
       "unseen": 0,
-      "due": 39,
-      "deferred": 272,
-      "selected": 20,
-      "host_blocked": 10
+      "due": 24,
+      "deferred": 287,
+      "selected": 16,
+      "host_blocked": 8
     },
     "P1": {
-      "eligible": 505,
-      "unseen": 0,
-      "due": 266,
-      "deferred": 239,
-      "selected": 0,
-      "host_blocked": 2
+      "eligible": 506,
+      "unseen": 1,
+      "due": 273,
+      "deferred": 232,
+      "selected": 10,
+      "host_blocked": 0
     },
     "P2": {
-      "eligible": 3530,
-      "unseen": 835,
-      "due": 2473,
-      "deferred": 222,
-      "selected": 35,
+      "eligible": 3534,
+      "unseen": 839,
+      "due": 2446,
+      "deferred": 249,
+      "selected": 19,
       "host_blocked": 851
     },
     "P3": {
-      "eligible": 9888,
-      "unseen": 1052,
-      "due": 7677,
-      "deferred": 1159,
-      "selected": 45,
-      "host_blocked": 1139
+      "eligible": 9897,
+      "unseen": 1056,
+      "due": 7653,
+      "deferred": 1188,
+      "selected": 155,
+      "host_blocked": 1137
     }
   },
   "source_candidate_priorities": {
     "P0": 311,
-    "P1": 499,
-    "P2": 3530,
-    "P3": 9888
+    "P1": 500,
+    "P2": 3534,
+    "P3": 9897
   },
-  "successful_rechecks": 46,
+  "successful_rechecks": 91,
   "by_priority": {
     "P0": {
-      "tested": 20,
-      "passed": 20
+      "tested": 16,
+      "passed": 11
     },
     "P1": {
-      "tested": 0,
-      "passed": 0
+      "tested": 10,
+      "passed": 1
     },
     "P2": {
-      "tested": 35,
-      "passed": 12
+      "tested": 19,
+      "passed": 5
     },
     "P3": {
-      "tested": 45,
-      "passed": 17
+      "tested": 155,
+      "passed": 87
     }
   },
   "failures": {
-    "timeout": 11,
-    "metadata_failed": 29,
-    "missing_av_stream": 9,
-    "decode_failed": 2
+    "timeout": 14,
+    "metadata_failed": 63,
+    "missing_av_stream": 16,
+    "decode_failed": 3
   },
   "probe_lg_comparison": {
-    "decoded_av_with_h264_buffering_warning": 9,
-    "lg_played_at_previous_test": 2,
+    "decoded_av_with_h264_buffering_warning": 10,
+    "lg_played_at_previous_test": 4,
     "lg_played_but_strict_failed": 0,
     "lg_no_playback_at_previous_test": 0
   },
   "source_documents": 27,
   "source_errors": 1,
-  "unique_url_hashes": 21687,
+  "unique_url_hashes": 21701,
   "published": false,
   "playlist_selected": 0,
   "live_review_stages": {
-    "technical_test_only_candidates": 14234,
-    "technical_test_only_this_run": 100,
-    "technical_test_only_passed": 49,
-    "technical_review_count": 7734,
+    "technical_test_only_candidates": 14248,
+    "technical_test_only_this_run": 200,
+    "technical_test_only_passed": 104,
+    "technical_review_count": 7747,
     "publication_withheld": false,
-    "automatic_selected": 7734,
+    "automatic_selected": 7747,
     "manual_selected": 97
   },
   "iran_stability": {
@@ -566,7 +566,7 @@
     "DE - Education": 5,
     "DE - Entertainment": 30,
     "DE - Folx Network Group": 5,
-    "DE - General": 46,
+    "DE - General": 47,
     "DE - Kids": 19,
     "DE - Lifestyle": 10,
     "DE - Movies": 50,
@@ -649,9 +649,9 @@
     "EN - Movies": 177,
     "EN - Music": 181,
     "EN - News": 202,
-    "EN - Religious": 209,
+    "EN - Religious": 210,
     "EN - Science": 7,
-    "EN - Series": 209,
+    "EN - Series": 210,
     "EN - Sports": 157,
     "EN - Travel": 32,
     "EN - Unclassified": 369,
@@ -706,7 +706,7 @@
     "FA - National Iranian Congress Group": 1,
     "FA - News": 15,
     "FA - Persiana Group": 21,
-    "FA - Religious": 22,
+    "FA - Religious": 23,
     "FA - Series": 25,
     "FA - Sports": 1,
     "FA - Unclassified": 19,
@@ -992,7 +992,7 @@
     "IR - National Iranian Congress Group": 1,
     "IR - News": 15,
     "IR - Persiana Group": 21,
-    "IR - Religious": 25,
+    "IR - Religious": 26,
     "IR - Series": 25,
     "IR - Sports": 1,
     "IR - Unclassified": 21,
@@ -1480,7 +1480,7 @@
     "RO - HBO Europe Group": 1,
     "RO - Kids": 11,
     "RO - Lifestyle": 7,
-    "RO - Movies": 13,
+    "RO - Movies": 14,
     "RO - Music": 35,
     "RO - National Geographic Group": 2,
     "RO - News": 16,
@@ -1690,7 +1690,7 @@
     "TR - Series": 4,
     "TR - Sports": 9,
     "TR - TRT Group": 19,
-    "TR - Unclassified": 39,
+    "TR - Unclassified": 40,
     "TT - Entertainment": 2,
     "TT - General": 2,
     "TT - Lifestyle": 1,
@@ -1774,7 +1774,7 @@
     "UK - Music": 11,
     "UK - News": 15,
     "UK - Nickelodeon Group": 2,
-    "UK - Religious": 15,
+    "UK - Religious": 16,
     "UK - Science": 1,
     "UK - Series": 6,
     "UK - Skydance EMEA Group": 1,
@@ -1986,9 +1986,9 @@
     "ZW - Religious": 1
   },
   "backup_preview_summary": {
-    "identities_tested": 6775,
-    "with_primary": 1133,
-    "with_two_backup_hosts": 10,
+    "identities_tested": 6781,
+    "with_primary": 1200,
+    "with_two_backup_hosts": 11,
     "core": {
       "IRIB1.ir": {
         "tested_variants": 2,
@@ -2122,20 +2122,20 @@
     "note": "Host diversity is not proof of independent origin or identical feed; preview only."
   },
   "quality_preview_summary": {
-    "feeds": 6775,
-    "with_options": 1182,
-    "with_three_distinct_host_options": 11,
+    "feeds": 6781,
+    "with_options": 1248,
+    "with_three_distinct_host_options": 12,
     "independent_origins_verified": false,
     "publication_approved": false
   },
   "media_recency_summary": {
-    "checked_at": "2026-12-27T00:15:07.883651+00:00",
+    "checked_at": "2026-12-27T01:22:32.506295+00:00",
     "feeds": 0,
     "recent_candidates": 0,
     "reserved_selected": 0,
     "playback_verified": false
   },
-  "trigger": "workflow_dispatch",
-  "run_id": "52027781209",
-  "checked_at": "2026-12-26T23:55:50.102913+00:00"
+  "trigger": "schedule",
+  "run_id": "52034807216",
+  "checked_at": "2026-12-27T00:59:59.112826+00:00"
 }
