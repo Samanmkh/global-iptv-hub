@@ -1299,16 +1299,26 @@
       },
       "status": "unconfirmed",
       "checked_at": "2026-12-26T22:26:08.463445+00:00"
+    },
+    "ia:den-rickmorty-s01-e02-05": {
+      "query": {
+        "show": "blind reaction rick and morty",
+        "year": 2026,
+        "season": 1,
+        "episode": 2
+      },
+      "status": "unconfirmed",
+      "checked_at": "2026-12-27T01:25:09.452592+00:00"
     }
   },
   "last_report": {
-    "eligible": 130,
-    "cooldown": 124,
-    "due": 6,
-    "attempted": 6,
+    "eligible": 131,
+    "cooldown": 130,
+    "due": 1,
+    "attempted": 1,
     "remaining_due": 0,
     "matched": 0,
-    "unconfirmed": 130,
+    "unconfirmed": 131,
     "errors": 0
   }
 }
