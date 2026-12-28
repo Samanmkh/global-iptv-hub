@@ -1,80 +1,80 @@
 {
   "eligible": 14249,
-  "tested_this_run": 100,
-  "successful_this_run": 54,
+  "tested_this_run": 200,
+  "successful_this_run": 100,
   "new_this_run": 0,
-  "retries_this_run": 100,
+  "retries_this_run": 200,
   "unseen_remaining": 1866,
   "historical_tested": 12867,
-  "historical_ever_successful": 7965,
+  "historical_ever_successful": 7968,
   "queue_by_priority": {
     "P0": {
       "eligible": 308,
       "unseen": 0,
-      "due": 63,
-      "deferred": 245,
-      "selected": 23,
-      "host_blocked": 0
+      "due": 40,
+      "deferred": 268,
+      "selected": 39,
+      "host_blocked": 1
     },
     "P1": {
       "eligible": 504,
       "unseen": 0,
-      "due": 301,
-      "deferred": 203,
-      "selected": 25,
+      "due": 277,
+      "deferred": 227,
+      "selected": 13,
       "host_blocked": 0
     },
     "P2": {
-      "eligible": 3532,
-      "unseen": 834,
-      "due": 2434,
-      "deferred": 264,
-      "selected": 11,
-      "host_blocked": 861
+      "eligible": 3538,
+      "unseen": 838,
+      "due": 2431,
+      "deferred": 269,
+      "selected": 29,
+      "host_blocked": 869
     },
     "P3": {
-      "eligible": 9905,
-      "unseen": 1032,
-      "due": 7716,
-      "deferred": 1157,
-      "selected": 41,
-      "host_blocked": 1144
+      "eligible": 9899,
+      "unseen": 1028,
+      "due": 7700,
+      "deferred": 1171,
+      "selected": 119,
+      "host_blocked": 1141
     }
   },
   "source_candidate_priorities": {
     "P0": 308,
     "P1": 498,
-    "P2": 3532,
-    "P3": 9905
+    "P2": 3538,
+    "P3": 9899
   },
-  "successful_rechecks": 56,
+  "successful_rechecks": 103,
   "by_priority": {
     "P0": {
-      "tested": 23,
-      "passed": 17
+      "tested": 39,
+      "passed": 38
     },
     "P1": {
-      "tested": 25,
-      "passed": 0
+      "tested": 13,
+      "passed": 1
     },
     "P2": {
-      "tested": 11,
-      "passed": 8
+      "tested": 29,
+      "passed": 0
     },
     "P3": {
-      "tested": 41,
-      "passed": 29
+      "tested": 119,
+      "passed": 61
     }
   },
   "failures": {
-    "timeout": 7,
-    "metadata_failed": 27,
-    "missing_av_stream": 11,
-    "decode_failed": 1
+    "metadata_failed": 60,
+    "timeout": 21,
+    "missing_av_stream": 12,
+    "decode_failed": 7
   },
   "probe_lg_comparison": {
-    "decoded_av_with_h264_buffering_warning": 4,
-    "lg_played_at_previous_test": 3,
+    "decoded_av_with_h264_buffering_warning": 20,
+    "lg_played_at_previous_test": 8,
     "lg_played_but_strict_failed": 0,
     "lg_no_playback_at_previous_test": 0
   },
@@ -85,11 +85,11 @@
   "playlist_selected": 0,
   "live_review_stages": {
     "technical_test_only_candidates": 14249,
-    "technical_test_only_this_run": 100,
-    "technical_test_only_passed": 54,
-    "technical_review_count": 7795,
+    "technical_test_only_this_run": 200,
+    "technical_test_only_passed": 100,
+    "technical_review_count": 7798,
     "publication_withheld": false,
-    "automatic_selected": 7795,
+    "automatic_selected": 7798,
     "manual_selected": 97
   },
   "iran_stability": {
@@ -98,7 +98,7 @@
     "iran_passed": 4,
     "iran_paired_targets_tested": 0,
     "diagnostics": {
-      "both_passed": 4
+      "unpaced_only_realtime_rate": 4
     }
   },
   "core_identity_coverage": {
@@ -632,7 +632,7 @@
     "EN - Lifestyle": 56,
     "EN - Movies": 176,
     "EN - Music": 182,
-    "EN - News": 195,
+    "EN - News": 196,
     "EN - Religious": 209,
     "EN - Science": 8,
     "EN - Series": 210,
@@ -1218,7 +1218,7 @@
     "MX - News": 10,
     "MX - RYTA Group": 1,
     "MX - Religious": 4,
-    "MX - Series": 2,
+    "MX - Series": 3,
     "MX - Sky Sports Group": 1,
     "MX - Sports": 9,
     "MX - TV Azteca Internacional Group": 3,
@@ -1768,7 +1768,7 @@
     "US - CBS Sports Group": 2,
     "US - CNBC Group": 1,
     "US - CW Group": 1,
-    "US - Cable News Network Group": 5,
+    "US - Cable News Network Group": 6,
     "US - Cartoon Network Group": 18,
     "US - Comedy": 67,
     "US - Cooking": 20,
@@ -1805,7 +1805,7 @@
     "US - NBC Group": 5,
     "US - National Geographic Group": 3,
     "US - National Iranian Congress Group": 1,
-    "US - News": 102,
+    "US - News": 103,
     "US - News12 Group": 5,
     "US - Nickelodeon Group": 8,
     "US - Orbit Media Group": 1,
@@ -1820,7 +1820,7 @@
     "US - STARZ Group": 3,
     "US - Science": 5,
     "US - Scripps Networks Group": 10,
-    "US - Series": 224,
+    "US - Series": 223,
     "US - Spanish Independent Group": 1,
     "US - Sports": 105,
     "US - Telemundo Group": 1,
@@ -1947,8 +1947,8 @@
     "ZW - Religious": 1
   },
   "backup_preview_summary": {
-    "identities_tested": 6772,
-    "with_primary": 1109,
+    "identities_tested": 6773,
+    "with_primary": 1154,
     "with_two_backup_hosts": 10,
     "core": {
       "Tamasha.ir": {
@@ -2081,20 +2081,20 @@
     "note": "Host diversity is not proof of independent origin or identical feed; preview only."
   },
   "quality_preview_summary": {
-    "feeds": 6772,
-    "with_options": 1118,
+    "feeds": 6773,
+    "with_options": 1162,
     "with_three_distinct_host_options": 10,
     "independent_origins_verified": false,
     "publication_approved": false
   },
   "media_recency_summary": {
-    "checked_at": "2026-12-28T22:14:44.443498+00:00",
+    "checked_at": "2026-12-28T23:52:13.077315+00:00",
     "feeds": 0,
     "recent_candidates": 0,
     "reserved_selected": 0,
     "playback_verified": false
   },
-  "trigger": "workflow_dispatch",
-  "run_id": "52393545849",
-  "checked_at": "2026-12-28T21:56:16.176555+00:00"
+  "trigger": "schedule",
+  "run_id": "52408266654",
+  "checked_at": "2026-12-28T23:28:24.672495+00:00"
 }
