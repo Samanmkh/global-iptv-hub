@@ -1,6 +1,6 @@
 # Football on TV
 
-Fixture snapshot 2026-12-28 15:42 Istanbul
+Fixture snapshot 2026-12-28 16:42 Istanbul
 
 Click a listing for evidence. Times follow the fixture feed. Leads and provider listings are provisional. Folder labels identify candidates only. Access, commentary and actual match playback are unverified. A dash means no reviewed mapping.
 
@@ -27,6 +27,7 @@ Timezone Football status: stale. Fresh ESPN broadcast leads: 0. Unspecified mean
 | 30 Dec 23:15 | Premier League | Aston Villa FC – Liverpool FC | — | — |
 | 30 Dec 23:15 | Premier League | Ipswich Town FC – Chelsea FC | — | — |
 | 30 Dec 23:15 | Primeira Liga | GD Estoril Praia – FC Alverca | — | — |
+| 31 Dec 16:10 | Saudi Pro League | Al-Ettifaq – Al-Fayha | — | — |
 
 ## Finished
 
