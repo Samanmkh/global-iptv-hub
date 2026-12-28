@@ -658,7 +658,7 @@
         "episode": 3
       },
       "status": "unconfirmed",
-      "checked_at": "2026-12-21T13:13:06.856229+00:00"
+      "checked_at": "2026-12-28T19:10:02.558607+00:00"
     },
     "ia:apsutn-CrunchTime_Season_12_Episode_1_-_February_11th_2026-20260211": {
       "query": {
@@ -668,7 +668,7 @@
         "episode": 1
       },
       "status": "unconfirmed",
-      "checked_at": "2026-12-21T13:13:06.856229+00:00"
+      "checked_at": "2026-12-28T19:10:02.558607+00:00"
     },
     "ia:MYLMS112": {
       "query": {
@@ -678,7 +678,7 @@
         "episode": 12
       },
       "status": "unconfirmed",
-      "checked_at": "2026-12-21T16:15:26.113920+00:00"
+      "checked_at": "2026-12-28T19:10:02.558607+00:00"
     },
     "ia:LADMB102": {
       "query": {
@@ -1759,16 +1759,36 @@
       },
       "status": "unconfirmed",
       "checked_at": "2026-12-28T13:10:49.834335+00:00"
+    },
+    "ia:apptvnc-Elkstone_333_Season_1_Episode_2_Thrift_Store_Therapy": {
+      "query": {
+        "show": "elkstone 333",
+        "year": 2026,
+        "season": 1,
+        "episode": 2
+      },
+      "status": "unconfirmed",
+      "checked_at": "2026-12-28T19:10:02.558607+00:00"
+    },
+    "ia:blues-clues-david-season-2-episode-10-nurture-with-blue": {
+      "query": {
+        "show": "blue s clues david",
+        "year": 2026,
+        "season": 2,
+        "episode": 10
+      },
+      "status": "unconfirmed",
+      "checked_at": "2026-12-28T19:10:02.558607+00:00"
     }
   },
   "last_report": {
-    "eligible": 176,
-    "cooldown": 169,
-    "due": 7,
-    "attempted": 7,
+    "eligible": 178,
+    "cooldown": 173,
+    "due": 5,
+    "attempted": 5,
     "remaining_due": 0,
     "matched": 0,
-    "unconfirmed": 176,
+    "unconfirmed": 178,
     "errors": 0
   }
 }
