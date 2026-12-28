@@ -5335,8 +5335,6 @@ https://vglivessai.akamaized.net/sg/v1/master/611d79b11b77e2f571934fd80ca1413453
 https://vglivessai.akamaized.net/sg/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/05ceedc9-7ebd-4417-ba99-654f805a6b9a/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="2eb3c7244a4875ed73c2533585d1e4acb79d67e6985687af7f4eb66ef038faab" group-title="India - News",TV9 Bangla [2eb3c724]
 https://streams.tangotv.in/TV9BANGLA/ORIGIN/index.m3u8
-#EXTINF:-1 tvg-type="live" tvg-id="aba1843ad98b0f7e6005d43f5e5b6073ada0800f161e7e5dfa5628477a719871" group-title="India - News",TV9 Bangla [aba1843a]
-https://mumbai-edge.smartplaytv.in/Tv9Bangla/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="bbabfede69d44a1dcbb2ff0231f1fc02df4f05cdf7f17864f3b6422236e23ab2" group-title="India - News",TV9 Bangla [bbabfede]
 https://amg01106-amg01106c1-amgplt0747.playout.now3.amagi.tv/amg01106c1/hls.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="bf4531710785ca2d1d305aed3a78e58a14897c476075a57550885cc21e35e572" group-title="India - News",TV9 Bangla [bf453171]
@@ -5829,11 +5827,11 @@ https://live-aburayhan1109.telewebion.ir/ek/tv4/live/576p/index.m3u8
 https://ncdn.telewebion.ir/tv4/live/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="159629f7d5b8c362a1c3c1399a8fbc807daf8131f99dfb9867ff36b8c51907b2" group-title="Iran - IRIB",IRIB Mostanad [159629f7]
 https://ncdn.telewebion.ir/mostanad/live/playlist.m3u8
-#EXTINF:-1 tvg-type="live" tvg-id="ed72b47342f7dde11a49f6e8bc74609b8e24d3d1ba4bba6e340b2ef1b62e9d5f" group-title="Iran - IRIB" x-iptv-recheck="true",IRIB Mostanad [ed72b473]
+#EXTINF:-1 tvg-type="live" tvg-id="ed72b47342f7dde11a49f6e8bc74609b8e24d3d1ba4bba6e340b2ef1b62e9d5f" group-title="Iran - IRIB",IRIB Mostanad [ed72b473]
 https://live-aburayhan1104.telewebion.ir/ek/mostanad/live/1080p/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="0faa8e1c2c19b4e69dfa8a7f2801d10db1bd2dcf460d76ec1e49523743c6966d" group-title="Iran - IRIB",IRIB Omid [0faa8e1c]
 https://live-aburayhan1111.telewebion.ir/ek/omid/live/1080p/index.m3u8
-#EXTINF:-1 tvg-type="live" tvg-id="a2431ad181731c21cff72374181cb2a16241d9bdb8e09735e445429cc0a9445c" group-title="Iran - IRIB",IRIB Omid [a2431ad1]
+#EXTINF:-1 tvg-type="live" tvg-id="a2431ad181731c21cff72374181cb2a16241d9bdb8e09735e445429cc0a9445c" group-title="Iran - IRIB" x-iptv-recheck="true",IRIB Omid [a2431ad1]
 https://ncdn.telewebion.ir/omid/live/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="3d12341b29bd35314d60184bb66495df4494782da7a83d84b9cded8f6d89df1b" group-title="Iran - IRIB",IRIB UHD [3d12341b]
 https://live-aburayhan1104.telewebion.ir/ek/faratar/live/2160p/index.m3u8
@@ -5967,7 +5965,7 @@ https://live-aburayhan1109.telewebion.ir/ek/sport2/live/108050p/index.m3u8
 https://live-aburayhan1101.telewebion.ir/ek/sport3/live/108050p/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="863c952a3a5c30efad292288c24f9f80310a91f40b2dbb28e07144ba6d7b18b7" group-title="Iran - IRIB" x-iptv-recheck="true",Varzesh TV [863c952a]
 https://ncdn.telewebion.ir/varzesh/live/playlist.m3u8
-#EXTINF:-1 tvg-type="live" tvg-id="86f6a6e130208e2db1f9bdc43d0119b5f308ac4d68cd51169b6e062bd10fd203" group-title="Iran - IRIB",Varzesh TV [86f6a6e1]
+#EXTINF:-1 tvg-type="live" tvg-id="86f6a6e130208e2db1f9bdc43d0119b5f308ac4d68cd51169b6e062bd10fd203" group-title="Iran - IRIB" x-iptv-recheck="true",Varzesh TV [86f6a6e1]
 https://live-aburayhan1108.telewebion.ir/ek/varzesh/live/108050p/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="16f20f8d939b75154d2351fb7c172f8b0d91fd55c58af1ef4d5125da557f180b" group-title="Iran - IRIB",West Azerbaijan TV [16f20f8d]
 https://ncdn.telewebion.ir/azarbayjangharbi/live/playlist.m3u8
@@ -10347,6 +10345,8 @@ https://mumt07.tangotv.in/zHjX9OFlONLYBHARAT/index.m3u8
 https://vs20.live.opencaster.com/panche_3c70d368/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="18ed3b681707dbbc23632a94dd877185d4879546f336bdea64cb73415bd2749f" group-title="Test - Recheck",PBS [18ed3b68]
 https://pbs.lls.cdn.pbs.org/pst/index.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="7c519bb5d395561a097ee136a4698138e1382b496197732a06b9ca54ddf940f2" group-title="Test - Recheck",People Are Awesome [7c519bb5]
+https://mumbai-edge.smartplaytv.in/PeopleAreAwesome/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="164d6c3997dbea62c347b340e8ee629295f68482962ae424696abe74d4c24577" group-title="Test - Recheck",Peppers TV [164d6c39]
 https://mumt07.tangotv.in/zHjX9OFlPEPPERS/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="672e19e08899842e09ee4c0beb0c507eb9343459b55f440a92c7dd67137937bb" group-title="Test - Recheck",Periyar Vision [672e19e0]
@@ -10621,6 +10621,8 @@ https://stmv8.samcast.com.br/raimundoanselmolimamororo1908/raimundoanselmolimamo
 https://tv.tvsb.bg/112.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="a77748aca4e0bc78069bd434d5e63115b7b5f8e666984ce7bf59c3a44c4a1a75" group-title="Test - Recheck",TV30 India [a77748ac]
 https://stream.tv30bharat.com/hls/shree/bhattji.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="aba1843ad98b0f7e6005d43f5e5b6073ada0800f161e7e5dfa5628477a719871" group-title="Test - Recheck",TV9 Bangla [aba1843a]
+https://mumbai-edge.smartplaytv.in/Tv9Bangla/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="1e2cceac2728bc5b910064111961fb36d4ce75519e59907d14fe64818c3a82e4" group-title="Test - Recheck",TVS Select Network [1e2cceac]
 https://rpn.bozztv.com/gusa/gusa-tvsselect/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="0d52f77a82a3738f8f96dc69799edb553dd1b973274a71f977d7eb899e5326d9" group-title="Test - Recheck",TVS Travel Network [0d52f77a]
@@ -13499,8 +13501,6 @@ https://jukin-peopleareawesome-2-nl.samsung.wurl.tv/playlist.m3u8
 https://3ab76e42.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWV1X1Blb3BsZUFyZUF3ZXNvbWVfSExT/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="6dac5699961237f3b03d3a61eb5f65df7e996fc43c0217450e0d7555285c78b4" group-title="United States - Entertainment",People Are Awesome [6dac5699]
 https://jukin-peopleareawesome-2-ca.samsung.wurl.tv/playlist.m3u8
-#EXTINF:-1 tvg-type="live" tvg-id="7c519bb5d395561a097ee136a4698138e1382b496197732a06b9ca54ddf940f2" group-title="United States - Entertainment",People Are Awesome [7c519bb5]
-https://mumbai-edge.smartplaytv.in/PeopleAreAwesome/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="a866783ad5acc667735a4856be960cb8ab758ff3265a446bc6a9a8bfa0391d0f" group-title="United States - Entertainment",People Are Awesome [a866783a]
 https://jukin-peopleareawesome-2-in.samsung.wurl.tv/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="aa5448adcd5380f4049dafe9299ea747177a9f537b2e782abdfeea0a8013f83c" group-title="United States - Entertainment",People Are Awesome [aa5448ad]
