@@ -5575,8 +5575,6 @@ https://surau-tv-rtmp-surautv.ltjafv.easypanel.host/hls/surautv.m3u8
 https://5bf7b725107e5.streamlock.net/tv9/tv9/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="038b0afad3113f51a3918163fcbac277aede9def86d4e6c9acd57a5a6e20bb90" group-title="Indonesia - General",TV Mu [038b0afa]
 https://e.siar.us/live/tvmu.m3u8
-#EXTINF:-1 tvg-type="live" tvg-id="bb231dcb61424cafbf7e7f2d7660b9b7969ad873931376ab1688de5b8c0a6714" group-title="Indonesia - General",TV Tabalong [bb231dcb]
-https://5bf7b725107e5.streamlock.net/tvtabalong/tvtabalong/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="0d3f44dd7441778c6d10742cf6930dd78fd9a75cbf1e351b6694f86935da7648" group-title="Indonesia - General",tvOne [0d3f44dd]
 https://op-group1-densxvisionhd-1.dens.tv/h/h40/01.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="0282cc7f53a6c96ad50cfa432d4ab13dcaf3aaf02ecebd6e46173118e6918efa" group-title="Indonesia - General",U Channel [0282cc7f]
@@ -5823,11 +5821,11 @@ https://ip2stream.iranpress.com/hls/ip2.m3u8
 https://ncdn.telewebion.ir/tv1/live/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="77a2ffe1149148068f20364b3137fe78b64aaa1bb1b2125228d7197f009ed7a0" group-title="Iran - IRIB",IRIB 1 [77a2ffe1]
 https://live-aburayhan1108.telewebion.ir/ek/tv1/live/1080p/index.m3u8
-#EXTINF:-1 tvg-type="live" tvg-id="14c430259ea8d38637b00df127d596105960a4c7f6374c2b092718bef3f415e3" group-title="Iran - IRIB" x-iptv-recheck="true",IRIB 2 [14c43025]
+#EXTINF:-1 tvg-type="live" tvg-id="14c430259ea8d38637b00df127d596105960a4c7f6374c2b092718bef3f415e3" group-title="Iran - IRIB",IRIB 2 [14c43025]
 https://ncdn.telewebion.ir/tv2/live/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="982cd92133be6caa68a21921384f7ab69788954ab34d5f254b7403bae0b7a1cc" group-title="Iran - IRIB",IRIB 2 [982cd921]
 https://live-aburayhan1111.telewebion.ir/ek/tv2/live/1080p/index.m3u8
-#EXTINF:-1 tvg-type="live" tvg-id="0239fbdd8cb5eb8af01d0a88785e78c570757929966eeb913643925d7100234a" group-title="Iran - IRIB" x-iptv-recheck="true",IRIB 3 [0239fbdd]
+#EXTINF:-1 tvg-type="live" tvg-id="0239fbdd8cb5eb8af01d0a88785e78c570757929966eeb913643925d7100234a" group-title="Iran - IRIB",IRIB 3 [0239fbdd]
 https://ncdn.telewebion.ir/tv3/live/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="b44099cc383d1ce530fa74c1e6f1c0af4561581c4984aa10c6cf8b20c527bdca" group-title="Iran - IRIB" x-iptv-recheck="true",IRIB 3 [b44099cc]
 https://live-aburayhan1112.telewebion.ir/ek/tv3/live/108050p/index.m3u8
@@ -7841,6 +7839,8 @@ https://video03.logicahost.com.br/rfptv/rfptv/playlist.m3u8
 https://github.com/thomraider12/canaistvpt/raw/main/m3u8s/cnnpt.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="d3b38a3f9ddd96043afd10a46fc5da34b9c989986ffc788b3de6278abf9fb241" group-title="Portugal - News",CNN Portugal [d3b38a3f]
 https://github.com/LITUATUI/M3UPT/raw/main/M3U/CNN_Portugal.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="bb03ceeed436b17d8224682f0c76602c0bd695358bc519873485aa25f1ef881f" group-title="Portugal - Series",TVI Ficcao [bb03ceee]
+https://raw.githubusercontent.com/thomraider12/canaistvpt/main/m3u8s/tvificcao.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="8b186a708d17bd99d370972e30d5c99b88b8a0cd46a2a3d6722ce72f5ddeee8d" group-title="Portugal - Sports",FUEL TV [8b186a70]
 https://amg01074-fueltv-amg01074c1-stirr-us-4214.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="9b31f8475457c227a0609dacd90641a37cff82948299af988a96d23e9c408af8" group-title="Portugal - Sports",FUEL TV [9b31f847]
@@ -9627,8 +9627,6 @@ https://vidartv2.todostreaming.es/live/radiovida-emisiontvhd.m3u8
 https://d2glyu450vvghm.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-21u4g5cjglv02/sm.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="79679ac5e369145868205e81d895b4bd8f9153a76d990495596cb643402c88e5" group-title="Spain - Music",Tito TV [79679ac5]
 https://cloud.tvomix.com/TITOTV/index.m3u8
-#EXTINF:-1 tvg-type="live" tvg-id="bb0780b4f3a04403642c5b74e8214749698b0b4ef53aae30dd9b1ed477d46cf1" group-title="Spain - Music",TVOMIX [bb0780b4]
-https://cloud.tvomix.com/TVOMIX/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="09fd798b80b7ed4f74d65cfd3ee125a9ab54ce64f6eb99bbc43782cdc45c10c7" group-title="Spain - News",24 Horas [09fd798b]
 https://ztnr.rtve.es/ztnr/1694255.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="9b7e677983e70cc6148fe22053b02f391ddd558113cfe0f7beb3affd72e9e6e1" group-title="Spain - News",24 Horas [9b7e6779]
@@ -10635,12 +10633,16 @@ https://shift03.isp.bg/RodinaTV/index.m3u8
 https://janus-tv-ply.senado.cl/playlist/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="3e56d39bfafe54979e7d2f3cd4871a0cc23af0cef3cfc4b7f2521154861f189e" group-title="Test - Recheck",TV Show Fortaleza [3e56d39b]
 https://stmv8.samcast.com.br/raimundoanselmolimamororo1908/raimundoanselmolimamororo1908/playlist.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="bb231dcb61424cafbf7e7f2d7660b9b7969ad873931376ab1688de5b8c0a6714" group-title="Test - Recheck",TV Tabalong [bb231dcb]
+https://5bf7b725107e5.streamlock.net/tvtabalong/tvtabalong/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="974bd80bc3e658b8834f5c4152d88b1068974fe30243e0f2d8174078dd4db9b6" group-title="Test - Recheck",TV1 [974bd80b]
 https://netstreaming.eu/tv1.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="a77748aca4e0bc78069bd434d5e63115b7b5f8e666984ce7bf59c3a44c4a1a75" group-title="Test - Recheck",TV30 India [a77748ac]
 https://stream.tv30bharat.com/hls/shree/bhattji.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="aba1843ad98b0f7e6005d43f5e5b6073ada0800f161e7e5dfa5628477a719871" group-title="Test - Recheck",TV9 Bangla [aba1843a]
 https://mumbai-edge.smartplaytv.in/Tv9Bangla/index.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="bb0780b4f3a04403642c5b74e8214749698b0b4ef53aae30dd9b1ed477d46cf1" group-title="Test - Recheck",TVOMIX [bb0780b4]
+https://cloud.tvomix.com/TVOMIX/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="1e2cceac2728bc5b910064111961fb36d4ce75519e59907d14fe64818c3a82e4" group-title="Test - Recheck",TVS Select Network [1e2cceac]
 https://rpn.bozztv.com/gusa/gusa-tvsselect/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="0d52f77a82a3738f8f96dc69799edb553dd1b973274a71f977d7eb899e5326d9" group-title="Test - Recheck",TVS Travel Network [0d52f77a]
