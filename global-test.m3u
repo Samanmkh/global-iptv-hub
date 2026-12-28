@@ -697,6 +697,8 @@ https://transcoder1.bitcare.eu/streaming/rimextv/rmtv.m3u8
 https://streamer103.neterra.tv/travel/live.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="5d6e945d36a144c4278fc961e147c280699ee5adc06a5b6247aae0bd67a8094b" group-title="Bulgaria - General",TV 1 [5d6e945d]
 https://tv1.cloudcdn.bg/temp/livestream.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="47e6d33dcacc074fd37098d05c56ff4a1f85ad3b0e9ba34976c8896cc59b92bc" group-title="Bulgaria - General",TV Spravedliva Bulgariya [47e6d33d]
+https://tv.tvsb.bg/112.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="6927f314672c795a5d6afbc549125cf7ba3f36c3a4bf90d8fe0038b9c906ea3b" group-title="Bulgaria - General",TV Zagora [6927f314]
 https://zagoratv.ddns.net/tvzagora.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="8aefc8eb801c61f3fe40ec6beaabbb1af86aaaee9be1518ba0c9e66300eb3637" group-title="Bulgaria - Movies",Movie Star [8aefc8eb]
@@ -4309,6 +4311,8 @@ https://mumt04.tangotv.in/m18aqlK4PUBLICMUSIC/index.m3u8
 https://stream.ottlive.co.in/punjabihits/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="4e24b65dc63ebd839dc6cea52d5a118b905469f232e6bc9e19d99b0d0cf1853d" group-title="India - Music",Punjabi Hits [4e24b65d]
 https://legitpro.co.in/punjabihits/punjabihits/index.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="b2174203455f548a1fe5f3c4e29814c67bace5901910aa8573daeb35260d1e6d" group-title="India - Music",Punjabi Hits [b2174203]
+https://livingindiaottlive.akamaized.net/punjabihits/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="b8ba0ba3b7489bbfef49e024d52d3e2170167e01f2a1037563ae17ca31e495ca" group-title="India - Music",Punjabi Hits [b8ba0ba3]
 https://livingindia.ottlive.co.in/punjabihits/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="a3212195046a89068bebdc35f3f50e6da8781ab13d616f83dde2f3d00a2fab7c" group-title="India - Music",Punjabi Music HD [a3212195]
@@ -6065,13 +6069,13 @@ https://hls.irannrtv.live/hls/stream.m3u8
 https://iranefardalive.com/stream/live.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="eac88cb42efd0a501d88e480263b6cccd75fec32e0f80370db3d6b4d4098efc7" group-title="Iran - Other",IraneFarda TV [eac88cb4]
 https://hls.iranfarda.live/hls/stream.m3u8
-#EXTINF:-1 tvg-type="live" tvg-id="3955c7c63d105cf9762ab8313fa2ec7c01087ed1ec9d0bfe7a83fee9925ac202" group-title="Iran - Other" x-iptv-recheck="true",Kalemeh TV [3955c7c6]
+#EXTINF:-1 tvg-type="live" tvg-id="3955c7c63d105cf9762ab8313fa2ec7c01087ed1ec9d0bfe7a83fee9925ac202" group-title="Iran - Other",Kalemeh TV [3955c7c6]
 https://klmhls.wns.live/hls/stream.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="9f6d30f18f2e17148629987ff0c1d41f7f97afe1cec29dc9ac147a5a43fbcba9" group-title="Iran - Other",Kalemeh TV [9f6d30f1]
 https://player.kalemeh.tv/live/ngrp:kalemeh_all/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="ad5f1a0db3290557689e5a2738092125ebfa40fda903b38d909c6867826b83a2" group-title="Iran - Other",Kanal Jadid [ad5f1a0d]
 https://kjhls.wns.live/hls/stream.m3u8
-#EXTINF:-1 tvg-type="live" tvg-id="ff5393d0ceb8cd4ec501c100302785a4c8855d8da1781b0ae53ae3b5076d81cf" group-title="Iran - Other" x-iptv-recheck="true",Khalij TV [ff5393d0]
+#EXTINF:-1 tvg-type="live" tvg-id="ff5393d0ceb8cd4ec501c100302785a4c8855d8da1781b0ae53ae3b5076d81cf" group-title="Iran - Other",Khalij TV [ff5393d0]
 https://khalijhls.wns.live/hls/stream.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="53acd125b87b871d73707365da0e658f6b636575ed769404e94e637dd2abb6c2" group-title="Iran - Other" x-iptv-recheck="true",LoveWorld Persia [53acd125]
 https://cdn3.wowza.com/5/aVJETlF0UFdmYTFu/LWPP/ngrp:persia.stream_all/playlist.m3u8
@@ -10623,8 +10627,6 @@ https://shift03.isp.bg/RodinaTV/index.m3u8
 https://janus-tv-ply.senado.cl/playlist/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="3e56d39bfafe54979e7d2f3cd4871a0cc23af0cef3cfc4b7f2521154861f189e" group-title="Test - Recheck",TV Show Fortaleza [3e56d39b]
 https://stmv8.samcast.com.br/raimundoanselmolimamororo1908/raimundoanselmolimamororo1908/playlist.m3u8
-#EXTINF:-1 tvg-type="live" tvg-id="47e6d33dcacc074fd37098d05c56ff4a1f85ad3b0e9ba34976c8896cc59b92bc" group-title="Test - Recheck",TV Spravedliva Bulgariya [47e6d33d]
-https://tv.tvsb.bg/112.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="a77748aca4e0bc78069bd434d5e63115b7b5f8e666984ce7bf59c3a44c4a1a75" group-title="Test - Recheck",TV30 India [a77748ac]
 https://stream.tv30bharat.com/hls/shree/bhattji.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="aba1843ad98b0f7e6005d43f5e5b6073ada0800f161e7e5dfa5628477a719871" group-title="Test - Recheck",TV9 Bangla [aba1843a]
@@ -14611,6 +14613,8 @@ https://the-pet-collective-international-dk.samsung.wurl.tv/playlist.m3u8
 https://tgn.bozztv.com/watc57/watc57-2/watc57-2/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="804a0b5cd45be35184d3bfc1b899cb6b171a12113bc896e29119ce919147fece" group-title="United States - General",The Weather Channel [804a0b5c]
 https://a-cdn.klowdtv.com/live2/theweatherchannel_720p/playlist.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="b73d414509841d2a15e6321106e9c5d85c60ef94875eb3bb81d8bcff7fa38aaf" group-title="United States - General",The Weather Channel [b73d4145]
+https://twcprod-live.twc-tv.com/v1/manifest/b4d4d63a49309cc5140171fb2e92485c31be1e9e/DSP_6228e4760505741a116f1ba2_twcprod-live/6bf09ce5-366b-463c-b67e-c4b799f73c3f/4.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="da17761f4da2c2b2b367a9ee5e64b4f744394bd845a4ccd29c6295de2fb3f526" group-title="United States - General",theDove TV [da17761f]
 https://thedovetv.bozztv.com/thedovetv/thedovetv/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="9a9a8019eb4b90cea849bd7b1ec10194419b70c2fe88d823f223cfea1af18c91" group-title="United States - General",Timeless TV [9a9a8019]
@@ -15201,6 +15205,8 @@ https://2-fss-2.streamhoster.com/pl_118/204972-1954106-1/playlist.m3u8
 https://amg01438-amg01438c12-vizio-us-10904.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="653916db2506f37d62a4cdc40a2fcb98ecca9fb0266d100c37810322ca290ba0" group-title="United States - Series",48 Hours [653916db]
 https://dai.google.com/linear/hls/event/JUr94WL2QAiVpGNHY5n5dA/master.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="b73dba97bdba9262a40a1f9452e11cc1ed0afc35473bb90a35b64c4e1c59fcde" group-title="United States - Series",Adult Swim Your Pretty Face Is Going To Hell [b73dba97]
+https://adultswim-vodlive.cdn.turner.com/live/ypf/stream.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="98175dc0aada49ea4f9aeec6c16076e9dd26bff717b381db5a1eff1f15d721d8" group-title="United States - Series",All Reality by WE tv [98175dc0]
 https://amc-absolutereality-1-us.vizio.wurl.tv/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="a40b1898773a08ace7c9aca437260a6f580d926dd158a3b4b6db438c31214e85" group-title="United States - Series",All Reality by WE tv [a40b1898]
