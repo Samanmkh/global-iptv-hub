@@ -1,6 +1,6 @@
 # Football on TV
 
-Fixture snapshot 2026-12-28 02:42 Istanbul
+Fixture snapshot 2026-12-28 03:42 Istanbul
 
 Click a listing for evidence. Times follow the fixture feed. Leads and provider listings are provisional. Folder labels identify candidates only. Access, commentary and actual match playback are unverified. A dash means no reviewed mapping.
 
@@ -10,6 +10,10 @@ Timezone Football status: stale. Fresh ESPN broadcast leads: 0. Unspecified mean
 
 | Istanbul | Competition | Fixture | Territory and broadcaster | Playlist candidates |
 |---|---|---|---|---|
+| 27 Dec 17:00 | Premier League | Coventry City FC – Chelsea FC | — | — |
+| 27 Dec 18:30 | Primeira Liga | CD Santa Clara – CF Estrela da Amadora | — | — |
+| 27 Dec 19:30 | Premier League | Manchester United FC – Nottingham Forest FC | — | — |
+| 27 Dec 22:00 | Premier League | Crystal Palace FC – Arsenal FC | — | — |
 | 28 Dec 21:00 | Primeira Liga | CS Marítimo – Sporting Clube de Braga | — | — |
 | 28 Dec 21:45 | Primeira Liga | Gil Vicente FC – FC Arouca | — | — |
 | 28 Dec 23:45 | Primeira Liga | FC Porto – CD Nacional | — | — |
@@ -19,20 +23,16 @@ Timezone Football status: stale. Fresh ESPN broadcast leads: 0. Unspecified mean
 | 29 Dec 22:30 | Premier League | Tottenham Hotspur FC – Brighton &amp; Hove Albion FC | — | — |
 | 29 Dec 23:15 | Premier League | Everton FC – Manchester City FC | — | — |
 | 29 Dec 23:45 | Primeira Liga | Sport Lisboa e Benfica – Sporting Clube de Portugal | — | — |
+| 30 Dec 22:30 | Premier League | Fulham FC – Arsenal FC | — | — |
+| 30 Dec 22:30 | Premier League | Coventry City FC – Brentford FC | — | — |
+| 30 Dec 22:30 | Premier League | Newcastle United FC – Nottingham Forest FC | — | — |
+| 30 Dec 22:30 | Premier League | Manchester United FC – Sunderland AFC | — | — |
+| 30 Dec 22:30 | Premier League | Crystal Palace FC – AFC Bournemouth | — | — |
+| 30 Dec 23:15 | Premier League | Aston Villa FC – Liverpool FC | — | — |
+| 30 Dec 23:15 | Premier League | Ipswich Town FC – Chelsea FC | — | — |
+| 30 Dec 23:15 | Primeira Liga | GD Estoril Praia – FC Alverca | — | — |
 
 ## Finished
 
 | Istanbul | Competition | Fixture | Territory and broadcaster | Playlist candidates |
 |---|---|---|---|---|
-| 26 Dec 15:30 | Premier League | Aston Villa FC – Leeds United FC | — | — |
-| 26 Dec 18:00 | Premier League | Everton FC – Sunderland AFC | — | — |
-| 26 Dec 18:00 | Premier League | Fulham FC – Brighton &amp; Hove Albion FC | — | — |
-| 26 Dec 18:00 | Premier League | Tottenham Hotspur FC – AFC Bournemouth | — | — |
-| 26 Dec 18:00 | Premier League | Ipswich Town FC – Brentford FC | — | — |
-| 26 Dec 20:30 | Premier League | Hull City AFC – Liverpool FC | — | — |
-| 26 Dec 23:00 | Premier League | Newcastle United FC – Manchester City FC | — | — |
-| 27 Dec 17:00 | Premier League | Coventry City FC – Chelsea FC | — | — |
-| 27 Dec 18:30 | Primeira Liga | CD Santa Clara – CF Estrela da Amadora | — | — |
-| 27 Dec 19:00 | AFC Champions League Elite | Al Nassr – Al Wasl | — | — |
-| 27 Dec 19:30 | Premier League | Manchester United FC – Nottingham Forest FC | — | — |
-| 27 Dec 22:00 | Premier League | Crystal Palace FC – Arsenal FC | — | — |
