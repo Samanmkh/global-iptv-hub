@@ -618,7 +618,7 @@
         "episode": 11
       },
       "status": "unconfirmed",
-      "checked_at": "2026-12-21T06:16:37.515699+00:00"
+      "checked_at": "2026-12-28T07:10:31.335571+00:00"
     },
     "ia:LADMB104": {
       "query": {
@@ -628,7 +628,7 @@
         "episode": 4
       },
       "status": "unconfirmed",
-      "checked_at": "2026-12-21T07:09:32.341498+00:00"
+      "checked_at": "2026-12-28T07:10:31.335571+00:00"
     },
     "ia:LADMB2-111": {
       "query": {
@@ -638,7 +638,7 @@
         "episode": 11
       },
       "status": "unconfirmed",
-      "checked_at": "2026-12-21T07:09:32.341498+00:00"
+      "checked_at": "2026-12-28T07:10:31.335571+00:00"
     },
     "ia:LADMB3-111": {
       "query": {
@@ -648,7 +648,7 @@
         "episode": 11
       },
       "status": "unconfirmed",
-      "checked_at": "2026-12-21T07:09:32.341498+00:00"
+      "checked_at": "2026-12-28T07:10:31.335571+00:00"
     },
     "ia:apptvnc-Buenos_Dias_Boone_Season_9_Episode_3": {
       "query": {
@@ -1529,16 +1529,76 @@
       },
       "status": "unconfirmed",
       "checked_at": "2026-12-28T01:10:08.534088+00:00"
+    },
+    "ia:LADMB108": {
+      "query": {
+        "show": "las aventuras del mario bros",
+        "year": 2026,
+        "season": 1,
+        "episode": 8
+      },
+      "status": "unconfirmed",
+      "checked_at": "2026-12-28T07:10:31.335571+00:00"
+    },
+    "ia:MYLMS103": {
+      "query": {
+        "show": "mario and the manta rays",
+        "year": 2026,
+        "season": 1,
+        "episode": 3
+      },
+      "status": "unconfirmed",
+      "checked_at": "2026-12-28T07:10:31.335571+00:00"
+    },
+    "ia:MYLMS105": {
+      "query": {
+        "show": "mario and the manta rays",
+        "year": 2026,
+        "season": 1,
+        "episode": 5
+      },
+      "status": "unconfirmed",
+      "checked_at": "2026-12-28T07:10:31.335571+00:00"
+    },
+    "ia:MYLMS111": {
+      "query": {
+        "show": "mario and the manta rays",
+        "year": 2026,
+        "season": 1,
+        "episode": 11
+      },
+      "status": "unconfirmed",
+      "checked_at": "2026-12-28T07:10:31.335571+00:00"
+    },
+    "ia:MYLMS203": {
+      "query": {
+        "show": "mario and the manta rays",
+        "year": 2026,
+        "season": 2,
+        "episode": 3
+      },
+      "status": "unconfirmed",
+      "checked_at": "2026-12-28T07:10:31.335571+00:00"
+    },
+    "ia:ectv40pa-Flight_Zone_Season_2_Episode_12-xfjr106g1_Y": {
+      "query": {
+        "show": "flight zone",
+        "year": 2026,
+        "season": 2,
+        "episode": 12
+      },
+      "status": "unconfirmed",
+      "checked_at": "2026-12-28T07:10:31.335571+00:00"
     }
   },
   "last_report": {
-    "eligible": 153,
-    "cooldown": 145,
-    "due": 8,
-    "attempted": 8,
-    "remaining_due": 0,
+    "eligible": 163,
+    "cooldown": 149,
+    "due": 14,
+    "attempted": 10,
+    "remaining_due": 4,
     "matched": 0,
-    "unconfirmed": 153,
+    "unconfirmed": 159,
     "errors": 0
   }
 }
