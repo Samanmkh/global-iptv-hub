@@ -357,8 +357,6 @@ https://tv.daabaaru.bj/hls/live.m3u8
 https://stream.digitalchannel.bj/live/ds_64de185c18c9d786a760f01e0e592348.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="26e05239c4c75efa397c5ed3169a14512d34428bd69f9c045e1fa1ed52c957cb" group-title="Benin - General",Eden TV [26e05239]
 https://rtmp.edentv.bj/hls/stream.m3u8
-#EXTINF:-1 tvg-type="live" tvg-id="c40d48f9ec9baac08e67fb09c78bf2aacc6f04f756a0567a85a79f61339f5238" group-title="Benin - General",TVC Benin [c40d48f9]
-https://live.tvcbenin.com/direct/729c37a1d3319ee21991227b1f84c687.sdp/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="f824eef8f7f67ad35d3995e0277f111fa28a40c7717f199f71f36b3388a57bd5" group-title="Benin - News",Benin Web TV [f824eef8]
 https://stream.beninwebtv.bj/2/live/stream.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="8044cf43bc04994c7633754b0e13c4cd18c928137aaee7b3d2bb2dede5129403" group-title="Benin - News",ICONE TV [8044cf43]
@@ -403,8 +401,6 @@ https://mist89.homestreamiptv.com/hls/interactivotv/index.m3u8
 https://tv3.bitstreaming.net/hls/ptv-bolivia.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="51918ff889c2f360bd9a2b6a2824bc0a363f4d46c4abc1a5fe686704ed72560d" group-title="Bolivia - General",Radio Centro [51918ff8]
 https://streamlov.alsolnet.com/grupocentrobo/live/playlist.m3u8
-#EXTINF:-1 tvg-type="live" tvg-id="c3347a02a41b686b9e4938389110c5eaed1b364a95b93a3c4dbdcfbd1e7bb856" group-title="Bolivia - General",Radio TV Mega [c3347a02]
-https://183.giatvcdn.com/ssh101/ssh101/radiotvmega26/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="f92de92abc6f960930ed4305af7765fa2a402c30589b1e5201b1a3e1cea393b2" group-title="Bolivia - General",Red TV Shop [f92de92a]
 https://master.tucableip.com/redtvshop/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="8d665162f7aab0c33b51ac4da7679da36dec32e2f6b3a78fa892e582df8ec52a" group-title="Bolivia - General",Red Uno [8d665162]
@@ -5691,7 +5687,7 @@ https://hls.oxir.live/hls/stream.m3u8
 https://uni01rtmp.tulix.tv/kensecure/pjtv.stream/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="fe84cccd4dfde6ededd398a6a7be5216dac2b392d635926d959692df54bfed9f" group-title="Iran - All",Persiana China [fe84cccd]
 https://chinahls.persiana.live/hls/stream.m3u8
-#EXTINF:-1 tvg-type="live" tvg-id="9b02a1c5e573eb8eeda6be5b7bd33fdf16fd6d00275edc0b973be7e978759aa6" group-title="Iran - All" x-iptv-recheck="true",Persiana Cinema [9b02a1c5]
+#EXTINF:-1 tvg-type="live" tvg-id="9b02a1c5e573eb8eeda6be5b7bd33fdf16fd6d00275edc0b973be7e978759aa6" group-title="Iran - All",Persiana Cinema [9b02a1c5]
 https://cinehls.persiana.live/hls/stream.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="9e8718bf5fd2724f3fa731c6d08216b8638945a7905114edad99f732c24394ff" group-title="Iran - All",Persiana Comedy [9e8718bf]
 https://comedyhls.persiana.live/hls/stream.m3u8
@@ -5781,7 +5777,7 @@ https://live-aburayhan1109.telewebion.ir/ek/dena/live/576p/index.m3u8
 https://ncdn.telewebion.ir/eshragh/live/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="fce01e62389f5ded4e8a2f450b9f63ecfb576f546ce09373df5b265352fa7e2d" group-title="Iran - IRIB" x-iptv-recheck="true",Eshragh Network [fce01e62]
 https://live-aburayhan1112.telewebion.ir/ek/eshragh/live/1080p/index.m3u8
-#EXTINF:-1 tvg-type="live" tvg-id="bcc8ed90c02111f4cefc4352c7ae6e67515160da846fff1ba466e89b09eab9e5" group-title="Iran - IRIB",Fars TV [bcc8ed90]
+#EXTINF:-1 tvg-type="live" tvg-id="bcc8ed90c02111f4cefc4352c7ae6e67515160da846fff1ba466e89b09eab9e5" group-title="Iran - IRIB" x-iptv-recheck="true",Fars TV [bcc8ed90]
 https://ncdn.telewebion.ir/fars/live/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="f176cd3427a29979d50d133f5197b23235487cedbd43834f440b6ee74c9af822" group-title="Iran - IRIB",Fars TV [f176cd34]
 https://live-aburayhan1111.telewebion.ir/ek/fars/live/1080p/index.m3u8
@@ -5815,7 +5811,7 @@ https://live.presstv.co.uk/hls/ifilmen_4_482/index.m3u8
 https://live.presstv.co.uk/hls/ifilmfa.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="aa0d99e4a2f55c10501126e926ddd21fb9785c29a491fd1ec5d45c5146f899b8" group-title="Iran - IRIB",iFilm Persian [aa0d99e4]
 https://live.presstv.co.uk/hls/ifilmfa_4_482/index.m3u8
-#EXTINF:-1 tvg-type="live" tvg-id="b2769cbab725cb18a3a81fd506cefe7a6307e3250effb035f2ecec8bcbbcceac" group-title="Iran - IRIB",iFilm Persian [b2769cba]
+#EXTINF:-1 tvg-type="live" tvg-id="b2769cbab725cb18a3a81fd506cefe7a6307e3250effb035f2ecec8bcbbcceac" group-title="Iran - IRIB" x-iptv-recheck="true",iFilm Persian [b2769cba]
 https://ncdn.telewebion.ir/ifilm/live/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="c3f8a0725bade9437062cefdd363763615714f2eef196d9debf259370848b9e4" group-title="Iran - IRIB",iFilm Persian [c3f8a072]
 https://live-aburayhan1113.telewebion.ir/ek/ifilm/live/1080p/index.m3u8
@@ -6083,7 +6079,7 @@ https://khalijhls.wns.live/hls/stream.m3u8
 https://cdn3.wowza.com/5/aVJETlF0UFdmYTFu/LWPP/ngrp:persia.stream_all/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="f06ede4d9d3f00653f281d755ce85411d9e2f10c08a15a37ae45dbcef3fb8d06" group-title="Iran - Other" x-iptv-recheck="true",Marjaeyat TV Persian [f06ede4d]
 https://livefa.marjaeyattv.com/mtv_fa/playlist.m3u8
-#EXTINF:-1 tvg-type="live" tvg-id="7acbd13e1e082edce087ee2266067fb3c7ccc80e07c10e3cd94b966cd759d3d3" group-title="Iran - Other" x-iptv-recheck="true",Mihan TV [7acbd13e]
+#EXTINF:-1 tvg-type="live" tvg-id="7acbd13e1e082edce087ee2266067fb3c7ccc80e07c10e3cd94b966cd759d3d3" group-title="Iran - Other",Mihan TV [7acbd13e]
 https://iptv.mihantv.com/mihantv/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="8026cd5991a023b980bc42de60abc2cd556f550bfd58764d4c04f82b3b34bf65" group-title="Iran - Other",Mohabat TV [8026cd59]
 https://5ad386ff92705.streamlock.net/live_transcodermh/ngrp:mohabat.stream_all/playlist.m3u8
@@ -6207,8 +6203,6 @@ https://live.imamhossaintv.com/live/ih4.m3u8
 https://viewmedia7219.bozztv.com/wmedia/viewmedia100/web_040/Stream/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="ca4fa51bc7a1ba6bd67ba13a7093271c81e0d0bcff97642d38fec5a45e7383ed" group-title="Iraq - General",Kurd Channel [ca4fa51b]
 https://kurdchhls.wns.live/hls/stream.m3u8
-#EXTINF:-1 tvg-type="live" tvg-id="c29c43856f2cf72a9e7be309a9aafb1f3df2ce5039a6965e86be562e383e5854" group-title="Iraq - General",MahdawiounTV [c29c4385]
-https://live.mahdawioun.tv/stream/mahdawioun/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="cc9d3f4c37f57859eb27b0e58bdedb2f07296a05253300572a08ea6b9e0b7d82" group-title="Iraq - General",Manu Chat [cc9d3f4c]
 https://vmi747311.contaboserver.net/hls/livetv.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="f75ee9ff04cc92ed0170d5230b2c50d1acc4701be25c8345cd2b39e3fedf147d" group-title="Iraq - General",Marjaeyat TV Arabic [f75ee9ff]
@@ -7363,6 +7357,8 @@ https://partwota.cdn.mgmlcdn.com/omcultural/smil:omcultural.stream.smil/chunklis
 https://partwota.cdn.mgmlcdn.com/omlive/smil:omlive.stream.smil/chunklist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="7b35af214fbf7e817b9fef96891d2d3ee6863b7c38ff67fee92bbf8db83ad1b1" group-title="Pakistan - Entertainment",Falak TV [7b35af21]
 https://falak.rst.ae/index.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="e9cac573107ee2e0a0e6dc4ac6b294eaa75c2082ff51b71e356db00be7e3462d" group-title="Pakistan - Entertainment",Hum Sitaray [e9cac573]
+https://live.msnetworks.net/hum-sitaray/master.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="01942aba82beba1c6d093021aeda922e3768601167182be7ababac6f06121d44" group-title="Pakistan - Entertainment",Hum TV [01942aba]
 https://g4wlkwx8l23a-hls-live.5centscdn.com/HUM/271ddf829afeece44d8732757fba1a66.sdp/playlist_dvr.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="c87af3a707c0ebe221b7ee6a7a4dbf015502f0e7830d8c723b829b24e34b05a2" group-title="Pakistan - General",Discover Pakistan [c87af3a7]
@@ -7631,6 +7627,8 @@ https://live.obslivestream.com/uraniotv/index.m3u8
 https://live-evg8.tv360.bitel.com.pe/bitel/uranioyurimaguasSRT/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="2bb94d45986e3812e2568f3d8882145231607be1f9656604cc578f64ac33c0d1" group-title="Peru - General",Via Altomayo [2bb94d45]
 https://live.obslivestream.com/viaaltomayomux/index.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="c3f63d8d8abe28c712bf6ffebd06ac90610cb583a44759d17f5d2bc4375316fa" group-title="Peru - General",Vision Sur [c3f63d8d]
+https://live-evg8.tv360.bitel.com.pe/bitel/visionsur/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="5157e32f9575deb2c0256f6fdca103e01ef806d8bcbbb5eb58510d6918714470" group-title="Peru - General",Viva TV Yurimaguas [5157e32f]
 https://live.obslivestream.com/vivatv/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="f9fd984bccfbd034e2f7c041b62a19a9b273a4743a151d5359ddceedd01baca9" group-title="Peru - General",VR Canal 21 Nasca [f9fd984b]
@@ -10275,6 +10273,8 @@ https://re1.siar.us/madutv/hd720/playlist.m3u8
 https://mmn1.b-cdn.net/hls/MMN-HLS.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="1cc7806de79bd995ea5c66c877c07e7f5a3eccbf5430d6d17b9960637b9c3303" group-title="Test - Recheck",Mahaasin TV [1cc7806d]
 https://mahaasintv.livebox.co.in/mahaasintvhls/mahaasintv.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="c29c43856f2cf72a9e7be309a9aafb1f3df2ce5039a6965e86be562e383e5854" group-title="Test - Recheck",MahdawiounTV [c29c4385]
+https://live.mahdawioun.tv/stream/mahdawioun/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="3a7b5a87bf68d09df2b210e8b9756882dc90d052309c66320b100e8098dfcf5e" group-title="Test - Recheck",Mahua Play [3a7b5a87]
 https://cdn.ottlive.co.in/mahuaplay/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="bf7b9b7e13ceafa66b3003efa028094297d9697d556ee5737a67b64ed38e2b2c" group-title="Test - Recheck",Marga Marga TV [bf7b9b7e]
@@ -10447,6 +10447,8 @@ https://d85qrcmltdfp8.cloudfront.net/MAVTV_Select.m3u8
 https://vstream-cdn.ch/hls/radio3i.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="f538cadfe6c5450c1c7fc00cc8b383050337c14b7a06f33d527d31ca52451e09" group-title="Test - Recheck",Radio Moldova [f538cadf]
 https://radiolive.trm.md/hls_rma/actualitati.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="c3347a02a41b686b9e4938389110c5eaed1b364a95b93a3c4dbdcfbd1e7bb856" group-title="Test - Recheck",Radio TV Mega [c3347a02]
+https://183.giatvcdn.com/ssh101/ssh101/radiotvmega26/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="3b074472df402f9b0295421bc94dbc2014458275b8e5fe2883e38beeeeddb6b7" group-title="Test - Recheck",Rajdhani TV [3b074472]
 https://stream.shariarsuvo.com/hls5/rajdhanicable.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="a7ff9adeeec49e26c83e551682abf36b408cd683e6bfe71572307a43f453188b" group-title="Test - Recheck",Rally TV [a7ff9ade]
@@ -10679,6 +10681,8 @@ https://netstreaming.eu/tv1.m3u8
 https://stream.tv30bharat.com/hls/shree/bhattji.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="aba1843ad98b0f7e6005d43f5e5b6073ada0800f161e7e5dfa5628477a719871" group-title="Test - Recheck",TV9 Bangla [aba1843a]
 https://mumbai-edge.smartplaytv.in/Tv9Bangla/index.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="c40d48f9ec9baac08e67fb09c78bf2aacc6f04f756a0567a85a79f61339f5238" group-title="Test - Recheck",TVC Benin [c40d48f9]
+https://live.tvcbenin.com/direct/729c37a1d3319ee21991227b1f84c687.sdp/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="bb0780b4f3a04403642c5b74e8214749698b0b4ef53aae30dd9b1ed477d46cf1" group-title="Test - Recheck",TVOMIX [bb0780b4]
 https://cloud.tvomix.com/TVOMIX/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="1e2cceac2728bc5b910064111961fb36d4ce75519e59907d14fe64818c3a82e4" group-title="Test - Recheck",TVS Select Network [1e2cceac]
