@@ -2,7 +2,7 @@
   "version": 1,
   "source": "global-test.m3u",
   "method": "Exact normalized labels and explicit aliases; not playback or rights proof",
-  "entries": 7854,
+  "entries": 7860,
   "targets": [
     {
       "target": "OXIR",
@@ -473,11 +473,11 @@
         "untested": 0,
         "latest_passed": 2,
         "latest_failed": 0,
-        "attempts": 39,
-        "successes": 34,
+        "attempts": 40,
+        "successes": 35,
         "failure_reasons": {},
         "stable_latest_passed": 2,
-        "last_checked_at": "2026-12-28T17:57:51.883797+00:00",
+        "last_checked_at": "2026-12-29T01:56:37.367867+00:00",
         "stable_latest_tested": 2,
         "latest_failure_diagnostics": {
           "error_classes": {},
@@ -581,11 +581,11 @@
         "untested": 0,
         "latest_passed": 2,
         "latest_failed": 0,
-        "attempts": 37,
-        "successes": 36,
+        "attempts": 38,
+        "successes": 37,
         "failure_reasons": {},
         "stable_latest_passed": 2,
-        "last_checked_at": "2026-12-28T07:56:21.921556+00:00",
+        "last_checked_at": "2026-12-29T01:56:32.761462+00:00",
         "stable_latest_tested": 2,
         "latest_failure_diagnostics": {
           "error_classes": {},
@@ -2253,7 +2253,7 @@
       "inventory_labels": [
         "TOP Barca"
       ],
-      "inventory_stream_count": 12,
+      "inventory_stream_count": 9,
       "eligible_stream_count": 6,
       "eligible_history": {
         "tested": 6,
@@ -2420,13 +2420,13 @@
         "untested": 0,
         "latest_passed": 0,
         "latest_failed": 1,
-        "attempts": 16,
+        "attempts": 17,
         "successes": 2,
         "failure_reasons": {
           "metadata_failed": 1
         },
         "stable_latest_passed": 1,
-        "last_checked_at": "2026-12-28T17:57:52.969121+00:00",
+        "last_checked_at": "2026-12-29T01:57:22.390879+00:00",
         "stable_latest_tested": 1,
         "latest_failure_diagnostics": {
           "error_classes": {
@@ -3828,5 +3828,5 @@
   "matched_targets": 47,
   "history_note": "Historical exact-hash checks for currently eligible sources only; latest outcomes are not live playback or retry schedule proof. Diagnostic classes can overlap; missing evidence is not a clean decode.",
   "inventory_note": "Exact display label matches among resolved identities; eligibility is technical screening, not approval or playback.",
-  "checked_at": "2026-12-28T23:52:18.913133+00:00"
+  "checked_at": "2026-12-29T02:17:46.588696+00:00"
 }
