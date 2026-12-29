@@ -688,7 +688,7 @@
         "episode": 2
       },
       "status": "unconfirmed",
-      "checked_at": "2026-12-22T01:00:59.788064+00:00"
+      "checked_at": "2026-12-29T01:11:38.996062+00:00"
     },
     "ia:LADMB3-102": {
       "query": {
@@ -698,7 +698,7 @@
         "episode": 2
       },
       "status": "unconfirmed",
-      "checked_at": "2026-12-22T01:00:59.788064+00:00"
+      "checked_at": "2026-12-29T01:11:38.996062+00:00"
     },
     "ia:LADMB3-110": {
       "query": {
@@ -708,7 +708,7 @@
         "episode": 10
       },
       "status": "unconfirmed",
-      "checked_at": "2026-12-22T01:00:59.788064+00:00"
+      "checked_at": "2026-12-29T01:11:38.996062+00:00"
     },
     "ia:apptvnc-Religion_In_Life_Season_24_Episode_6_The_Quest_of_Immortality_in_Religion-Ox03calMYCw": {
       "query": {
@@ -718,7 +718,7 @@
         "episode": 6
       },
       "status": "unconfirmed",
-      "checked_at": "2026-12-22T01:00:59.788064+00:00"
+      "checked_at": "2026-12-29T01:11:38.996062+00:00"
     },
     "ia:apptvnc-Black_At_App_Season_7_Episode_3-WG95BVFODwI": {
       "query": {
@@ -1789,16 +1789,36 @@
       },
       "status": "unconfirmed",
       "checked_at": "2026-12-28T22:59:15.467109+00:00"
+    },
+    "ia:cittvny-The_University_News_Cycle_Season_12_Episode_1_SATIRE": {
+      "query": {
+        "show": "the university news cycle",
+        "year": 2026,
+        "season": 12,
+        "episode": 1
+      },
+      "status": "unconfirmed",
+      "checked_at": "2026-12-29T01:11:38.996062+00:00"
+    },
+    "ia:ectv40pa-ECTV_Tries_Season_9_Episode_2-7okb4dACve4": {
+      "query": {
+        "show": "ectv tries",
+        "year": 2026,
+        "season": 9,
+        "episode": 2
+      },
+      "status": "unconfirmed",
+      "checked_at": "2026-12-29T01:11:38.996062+00:00"
     }
   },
   "last_report": {
-    "eligible": 179,
-    "cooldown": 178,
-    "due": 1,
-    "attempted": 1,
+    "eligible": 181,
+    "cooldown": 175,
+    "due": 6,
+    "attempted": 6,
     "remaining_due": 0,
     "matched": 0,
-    "unconfirmed": 179,
+    "unconfirmed": 181,
     "errors": 0
   }
 }
