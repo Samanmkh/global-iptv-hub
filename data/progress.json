@@ -1,104 +1,105 @@
 {
-  "eligible": 14266,
+  "eligible": 14265,
   "tested_this_run": 100,
-  "successful_this_run": 63,
-  "new_this_run": 6,
-  "retries_this_run": 94,
-  "unseen_remaining": 1868,
-  "historical_tested": 12882,
-  "historical_ever_successful": 7979,
+  "successful_this_run": 42,
+  "new_this_run": 10,
+  "retries_this_run": 90,
+  "unseen_remaining": 1858,
+  "historical_tested": 12892,
+  "historical_ever_successful": 7980,
   "queue_by_priority": {
     "P0": {
       "eligible": 309,
       "unseen": 0,
-      "due": 37,
-      "deferred": 272,
+      "due": 44,
+      "deferred": 265,
       "selected": 21,
-      "host_blocked": 6
+      "host_blocked": 13
     },
     "P1": {
       "eligible": 508,
       "unseen": 0,
-      "due": 278,
-      "deferred": 230,
-      "selected": 21,
+      "due": 258,
+      "deferred": 250,
+      "selected": 0,
       "host_blocked": 0
     },
     "P2": {
       "eligible": 3540,
       "unseen": 838,
-      "due": 2452,
-      "deferred": 250,
-      "selected": 16,
+      "due": 2460,
+      "deferred": 242,
+      "selected": 14,
       "host_blocked": 869
     },
     "P3": {
-      "eligible": 9909,
-      "unseen": 1036,
-      "due": 7766,
-      "deferred": 1107,
-      "selected": 42,
-      "host_blocked": 1146
+      "eligible": 9908,
+      "unseen": 1030,
+      "due": 7820,
+      "deferred": 1058,
+      "selected": 65,
+      "host_blocked": 1137
     }
   },
   "source_candidate_priorities": {
     "P0": 309,
     "P1": 502,
     "P2": 3540,
-    "P3": 9909
+    "P3": 9908
   },
-  "successful_rechecks": 64,
+  "successful_rechecks": 44,
   "by_priority": {
     "P0": {
       "tested": 21,
-      "passed": 20
+      "passed": 17
     },
     "P1": {
-      "tested": 21,
-      "passed": 7
+      "tested": 0,
+      "passed": 0
     },
     "P2": {
-      "tested": 16,
-      "passed": 12
+      "tested": 14,
+      "passed": 3
     },
     "P3": {
-      "tested": 42,
-      "passed": 24
+      "tested": 65,
+      "passed": 22
     }
   },
   "failures": {
-    "timeout": 12,
-    "metadata_failed": 18,
-    "missing_av_stream": 4,
-    "decode_failed": 3
+    "timeout": 21,
+    "metadata_failed": 30,
+    "decode_failed": 2,
+    "missing_av_stream": 5
   },
   "probe_lg_comparison": {
-    "decoded_av_with_h264_buffering_warning": 12,
-    "lg_played_at_previous_test": 4,
+    "decoded_av_with_h264_buffering_warning": 8,
+    "lg_played_at_previous_test": 3,
     "lg_played_but_strict_failed": 0,
     "lg_no_playback_at_previous_test": 0
   },
   "source_documents": 27,
   "source_errors": 1,
-  "unique_url_hashes": 21649,
+  "unique_url_hashes": 21757,
   "published": false,
   "playlist_selected": 0,
   "live_review_stages": {
-    "technical_test_only_candidates": 14266,
+    "technical_test_only_candidates": 14265,
     "technical_test_only_this_run": 100,
-    "technical_test_only_passed": 63,
-    "technical_review_count": 7809,
+    "technical_test_only_passed": 42,
+    "technical_review_count": 7810,
     "publication_withheld": false,
-    "automatic_selected": 7809,
+    "automatic_selected": 7810,
     "manual_selected": 97
   },
   "iran_stability": {
     "iran_duration": 300,
     "iran_tested": 4,
-    "iran_passed": 4,
+    "iran_passed": 3,
     "iran_paired_targets_tested": 0,
     "diagnostics": {
-      "both_passed": 4
+      "unpaced_only_realtime_rate": 1,
+      "both_passed": 3
     }
   },
   "core_identity_coverage": {
@@ -1797,7 +1798,7 @@
     "US - IFC Group": 2,
     "US - Independent Group": 7,
     "US - Infomercials Group": 1,
-    "US - Kids": 103,
+    "US - Kids": 102,
     "US - LLBN Group": 9,
     "US - Lifestyle": 30,
     "US - Local Group": 1,
@@ -1810,7 +1811,7 @@
     "US - National Iranian Congress Group": 1,
     "US - News": 103,
     "US - News12 Group": 5,
-    "US - Nickelodeon Group": 8,
+    "US - Nickelodeon Group": 7,
     "US - Orbit Media Group": 1,
     "US - PBS Group": 9,
     "US - Paramount+ with SHOWTIME Group": 1,
@@ -1951,8 +1952,8 @@
     "ZW - Religious": 1
   },
   "backup_preview_summary": {
-    "identities_tested": 6786,
-    "with_primary": 1067,
+    "identities_tested": 6790,
+    "with_primary": 1063,
     "with_two_backup_hosts": 7,
     "core": {
       "Tamasha.ir": {
@@ -2085,20 +2086,20 @@
     "note": "Host diversity is not proof of independent origin or identical feed; preview only."
   },
   "quality_preview_summary": {
-    "feeds": 6786,
-    "with_options": 1079,
+    "feeds": 6790,
+    "with_options": 1076,
     "with_three_distinct_host_options": 8,
     "independent_origins_verified": false,
     "publication_approved": false
   },
   "media_recency_summary": {
-    "checked_at": "2026-12-29T04:15:10.536874+00:00",
+    "checked_at": "2026-12-29T06:15:28.473738+00:00",
     "feeds": 0,
     "recent_candidates": 0,
     "reserved_selected": 0,
     "playback_verified": false
   },
   "trigger": "workflow_dispatch",
-  "run_id": "52444482056",
-  "checked_at": "2026-12-29T03:56:23.006202+00:00"
+  "run_id": "52459966450",
+  "checked_at": "2026-12-29T05:56:28.542351+00:00"
 }

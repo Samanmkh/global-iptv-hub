@@ -2,7 +2,7 @@
   "version": 1,
   "source": "global-test.m3u",
   "method": "Exact normalized labels and explicit aliases; not playback or rights proof",
-  "entries": 7865,
+  "entries": 7866,
   "targets": [
     {
       "target": "OXIR",
@@ -265,11 +265,11 @@
         "untested": 0,
         "latest_passed": 1,
         "latest_failed": 0,
-        "attempts": 15,
-        "successes": 12,
+        "attempts": 16,
+        "successes": 13,
         "failure_reasons": {},
         "stable_latest_passed": 1,
-        "last_checked_at": "2026-12-28T03:02:25.492218+00:00",
+        "last_checked_at": "2026-12-29T05:57:19.372122+00:00",
         "stable_latest_tested": 1,
         "latest_failure_diagnostics": {
           "error_classes": {},
@@ -437,11 +437,11 @@
         "untested": 0,
         "latest_passed": 2,
         "latest_failed": 0,
-        "attempts": 37,
-        "successes": 33,
+        "attempts": 38,
+        "successes": 34,
         "failure_reasons": {},
         "stable_latest_passed": 2,
-        "last_checked_at": "2026-12-28T23:29:45.393089+00:00",
+        "last_checked_at": "2026-12-29T05:57:32.907439+00:00",
         "stable_latest_tested": 2,
         "latest_failure_diagnostics": {
           "error_classes": {},
@@ -638,7 +638,7 @@
         "MBC TV"
       ],
       "entries": 3,
-      "recheck_entries": 0,
+      "recheck_entries": 1,
       "inventory_labels": [
         "MBC TV"
       ],
@@ -647,30 +647,31 @@
       "eligible_history": {
         "tested": 4,
         "untested": 0,
-        "latest_passed": 3,
-        "latest_failed": 1,
-        "attempts": 5,
+        "latest_passed": 2,
+        "latest_failed": 2,
+        "attempts": 6,
         "successes": 3,
         "failure_reasons": {
-          "metadata_failed": 1
+          "metadata_failed": 2
         },
         "stable_latest_passed": 0,
-        "last_checked_at": "2026-12-22T18:24:13.219395+00:00",
+        "last_checked_at": "2026-12-29T05:59:52.433222+00:00",
         "stable_latest_tested": 0,
         "latest_failure_diagnostics": {
           "error_classes": {
-            "network": 1
+            "network": 1,
+            "other": 1
           },
           "decoded_av": {
-            "unknown": 1
+            "unknown": 2
           },
           "exit_status": {
-            "nonzero": 1
+            "nonzero": 2
           },
           "class_evidence_missing": 0,
           "error_details": {
             "network_io": 1,
-            "unclassified_line": 1
+            "unclassified_line": 2
           },
           "detail_evidence_missing": 0,
           "zero_exit_both_av_with_stderr": 0,
@@ -2253,7 +2254,7 @@
       "inventory_labels": [
         "TOP Barca"
       ],
-      "inventory_stream_count": 9,
+      "inventory_stream_count": 12,
       "eligible_stream_count": 6,
       "eligible_history": {
         "tested": 6,
@@ -3828,5 +3829,5 @@
   "matched_targets": 47,
   "history_note": "Historical exact-hash checks for currently eligible sources only; latest outcomes are not live playback or retry schedule proof. Diagnostic classes can overlap; missing evidence is not a clean decode.",
   "inventory_note": "Exact display label matches among resolved identities; eligibility is technical screening, not approval or playback.",
-  "checked_at": "2026-12-29T04:15:17.388425+00:00"
+  "checked_at": "2026-12-29T06:15:33.663338+00:00"
 }
