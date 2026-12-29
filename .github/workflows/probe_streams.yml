@@ -98,7 +98,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           python scripts/health_history_archive.py pack
-          git add -f data/channel_target_snapshot.json data/health.sqlite.gz data/progress.json global.m3u global-test.m3u global-stable-test.m3u
+          git add -f data/channel_target_snapshot.json data/progress.json global.m3u global-test.m3u global-stable-test.m3u
+          git add -A -f -- 'data/health.sqlite.gz*'
           if git ls-files --error-unmatch data/health.sqlite >/dev/null 2>&1; then
             git rm --cached -f data/health.sqlite
           fi
