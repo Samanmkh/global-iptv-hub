@@ -1,95 +1,95 @@
 {
-  "eligible": 14220,
+  "eligible": 14266,
   "tested_this_run": 100,
-  "successful_this_run": 54,
-  "new_this_run": 9,
-  "retries_this_run": 91,
-  "unseen_remaining": 1874,
-  "historical_tested": 12876,
-  "historical_ever_successful": 7977,
+  "successful_this_run": 63,
+  "new_this_run": 6,
+  "retries_this_run": 94,
+  "unseen_remaining": 1868,
+  "historical_tested": 12882,
+  "historical_ever_successful": 7979,
   "queue_by_priority": {
     "P0": {
       "eligible": 309,
       "unseen": 0,
-      "due": 20,
-      "deferred": 289,
-      "selected": 18,
-      "host_blocked": 2
+      "due": 37,
+      "deferred": 272,
+      "selected": 21,
+      "host_blocked": 6
     },
     "P1": {
       "eligible": 508,
-      "unseen": 4,
-      "due": 268,
-      "deferred": 236,
-      "selected": 8,
+      "unseen": 0,
+      "due": 278,
+      "deferred": 230,
+      "selected": 21,
       "host_blocked": 0
     },
     "P2": {
-      "eligible": 3529,
-      "unseen": 839,
-      "due": 2423,
-      "deferred": 267,
-      "selected": 10,
+      "eligible": 3540,
+      "unseen": 838,
+      "due": 2452,
+      "deferred": 250,
+      "selected": 16,
       "host_blocked": 869
     },
     "P3": {
-      "eligible": 9874,
-      "unseen": 1040,
-      "due": 7653,
-      "deferred": 1181,
-      "selected": 64,
-      "host_blocked": 1153
+      "eligible": 9909,
+      "unseen": 1036,
+      "due": 7766,
+      "deferred": 1107,
+      "selected": 42,
+      "host_blocked": 1146
     }
   },
   "source_candidate_priorities": {
     "P0": 309,
     "P1": 502,
-    "P2": 3529,
-    "P3": 9874
+    "P2": 3540,
+    "P3": 9909
   },
-  "successful_rechecks": 45,
+  "successful_rechecks": 64,
   "by_priority": {
     "P0": {
-      "tested": 18,
-      "passed": 13
+      "tested": 21,
+      "passed": 20
     },
     "P1": {
-      "tested": 8,
-      "passed": 4
+      "tested": 21,
+      "passed": 7
     },
     "P2": {
-      "tested": 10,
-      "passed": 10
+      "tested": 16,
+      "passed": 12
     },
     "P3": {
-      "tested": 64,
-      "passed": 27
+      "tested": 42,
+      "passed": 24
     }
   },
   "failures": {
-    "metadata_failed": 28,
-    "timeout": 10,
+    "timeout": 12,
+    "metadata_failed": 18,
     "missing_av_stream": 4,
-    "decode_failed": 4
+    "decode_failed": 3
   },
   "probe_lg_comparison": {
-    "decoded_av_with_h264_buffering_warning": 2,
-    "lg_played_at_previous_test": 0,
+    "decoded_av_with_h264_buffering_warning": 12,
+    "lg_played_at_previous_test": 4,
     "lg_played_but_strict_failed": 0,
     "lg_no_playback_at_previous_test": 0
   },
   "source_documents": 27,
   "source_errors": 1,
-  "unique_url_hashes": 21603,
+  "unique_url_hashes": 21649,
   "published": false,
   "playlist_selected": 0,
   "live_review_stages": {
-    "technical_test_only_candidates": 14220,
+    "technical_test_only_candidates": 14266,
     "technical_test_only_this_run": 100,
-    "technical_test_only_passed": 54,
-    "technical_review_count": 7804,
+    "technical_test_only_passed": 63,
+    "technical_review_count": 7809,
     "publication_withheld": false,
-    "automatic_selected": 7804,
+    "automatic_selected": 7809,
     "manual_selected": 97
   },
   "iran_stability": {
@@ -98,7 +98,7 @@
     "iran_passed": 4,
     "iran_paired_targets_tested": 0,
     "diagnostics": {
-      "unpaced_only_realtime_rate": 4
+      "both_passed": 4
     }
   },
   "core_identity_coverage": {
@@ -226,7 +226,7 @@
     "AU - Culture": 1,
     "AU - Education": 1,
     "AU - Entertainment": 4,
-    "AU - General": 9,
+    "AU - General": 10,
     "AU - Kids": 8,
     "AU - Lifestyle": 2,
     "AU - Movies": 2,
@@ -234,7 +234,7 @@
     "AU - Network 10 Group": 1,
     "AU - News": 4,
     "AU - Nickelodeon Group": 1,
-    "AU - Pluto TV Group": 3,
+    "AU - Pluto TV Group": 4,
     "AU - Religious": 5,
     "AU - SBS Television Group": 4,
     "AU - Series": 1,
@@ -549,7 +549,7 @@
     "DE - Documentary": 26,
     "DE - EWTN Group": 1,
     "DE - Education": 5,
-    "DE - Entertainment": 29,
+    "DE - Entertainment": 30,
     "DE - Folx Network Group": 5,
     "DE - General": 47,
     "DE - Kids": 18,
@@ -559,7 +559,7 @@
     "DE - News": 4,
     "DE - News 360 Group": 1,
     "DE - Nickelodeon Group": 3,
-    "DE - Pluto TV Group": 157,
+    "DE - Pluto TV Group": 158,
     "DE - RT Group": 1,
     "DE - Religious": 6,
     "DE - Series": 40,
@@ -623,11 +623,11 @@
     "EN - Comedy": 80,
     "EN - Cooking": 33,
     "EN - Culture": 43,
-    "EN - Documentary": 91,
+    "EN - Documentary": 92,
     "EN - Education": 70,
     "EN - Entertainment": 236,
     "EN - Football": 3,
-    "EN - General": 310,
+    "EN - General": 311,
     "EN - Kids": 142,
     "EN - Lifestyle": 56,
     "EN - Movies": 176,
@@ -1778,7 +1778,7 @@
     "US - Culture": 24,
     "US - Discovery Group": 11,
     "US - Disney Channels Group": 3,
-    "US - Documentary": 59,
+    "US - Documentary": 60,
     "US - ESPN Group": 9,
     "US - EWTN Group": 1,
     "US - Education": 48,
@@ -1951,9 +1951,9 @@
     "ZW - Religious": 1
   },
   "backup_preview_summary": {
-    "identities_tested": 6775,
-    "with_primary": 1077,
-    "with_two_backup_hosts": 10,
+    "identities_tested": 6786,
+    "with_primary": 1067,
+    "with_two_backup_hosts": 7,
     "core": {
       "Tamasha.ir": {
         "tested_variants": 2,
@@ -2085,20 +2085,20 @@
     "note": "Host diversity is not proof of independent origin or identical feed; preview only."
   },
   "quality_preview_summary": {
-    "feeds": 6775,
-    "with_options": 1087,
-    "with_three_distinct_host_options": 10,
+    "feeds": 6786,
+    "with_options": 1079,
+    "with_three_distinct_host_options": 8,
     "independent_origins_verified": false,
     "publication_approved": false
   },
   "media_recency_summary": {
-    "checked_at": "2026-12-29T02:17:39.161632+00:00",
+    "checked_at": "2026-12-29T04:15:10.536874+00:00",
     "feeds": 0,
     "recent_candidates": 0,
     "reserved_selected": 0,
     "playback_verified": false
   },
   "trigger": "workflow_dispatch",
-  "run_id": "52428742314",
-  "checked_at": "2026-12-29T01:56:17.641833+00:00"
+  "run_id": "52444482056",
+  "checked_at": "2026-12-29T03:56:23.006202+00:00"
 }
