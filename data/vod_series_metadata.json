@@ -748,7 +748,7 @@
         "episode": 2
       },
       "status": "unconfirmed",
-      "checked_at": "2026-12-22T19:10:11.757045+00:00"
+      "checked_at": "2026-12-29T19:10:48.969004+00:00"
     },
     "ia:apptvnc-Buenos_Dias_Boone_Season_9_Episode_1": {
       "query": {
@@ -758,7 +758,7 @@
         "episode": 1
       },
       "status": "unconfirmed",
-      "checked_at": "2026-12-22T19:10:11.757045+00:00"
+      "checked_at": "2026-12-29T19:10:48.969004+00:00"
     },
     "ia:cotwa-The_253_-_Season_01_Episode_03_October_2025": {
       "query": {
@@ -1859,16 +1859,76 @@
       },
       "status": "unconfirmed",
       "checked_at": "2026-12-29T13:10:59.861777+00:00"
+    },
+    "ia:LADMB2-103": {
+      "query": {
+        "show": "las aventuras del mario bros 2",
+        "year": 2026,
+        "season": 1,
+        "episode": 3
+      },
+      "status": "unconfirmed",
+      "checked_at": "2026-12-29T19:10:48.969004+00:00"
+    },
+    "ia:LADMB2-105": {
+      "query": {
+        "show": "las aventuras del mario bros 2",
+        "year": 2026,
+        "season": 1,
+        "episode": 5
+      },
+      "status": "unconfirmed",
+      "checked_at": "2026-12-29T19:10:48.969004+00:00"
+    },
+    "ia:MYLMS104": {
+      "query": {
+        "show": "mario and the manta rays",
+        "year": 2026,
+        "season": 1,
+        "episode": 4
+      },
+      "status": "unconfirmed",
+      "checked_at": "2026-12-29T19:10:48.969004+00:00"
+    },
+    "ia:MYLMS109": {
+      "query": {
+        "show": "mario and the manta rays",
+        "year": 2026,
+        "season": 1,
+        "episode": 9
+      },
+      "status": "unconfirmed",
+      "checked_at": "2026-12-29T19:10:48.969004+00:00"
+    },
+    "ia:MYLMS204": {
+      "query": {
+        "show": "mario and the manta rays",
+        "year": 2026,
+        "season": 2,
+        "episode": 4
+      },
+      "status": "unconfirmed",
+      "checked_at": "2026-12-29T19:10:48.969004+00:00"
+    },
+    "ia:apptvnc-Get_Bakin_Season_5_Episode_3_Crusted_Salmon_with_Parmesan_Broccoli_and_Hous-taf8GNc2IY0": {
+      "query": {
+        "show": "get bakin",
+        "year": 2026,
+        "season": 5,
+        "episode": 3
+      },
+      "status": "unconfirmed",
+      "checked_at": "2026-12-29T19:10:48.969004+00:00"
     }
   },
   "last_report": {
-    "eligible": 186,
+    "eligible": 192,
     "cooldown": 184,
-    "due": 2,
-    "attempted": 2,
+    "due": 8,
+    "attempted": 8,
     "remaining_due": 0,
     "matched": 0,
-    "unconfirmed": 186,
+    "unconfirmed": 192,
     "errors": 0
   }
 }
