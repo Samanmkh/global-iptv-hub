@@ -1,6 +1,6 @@
 # Football on TV
 
-Fixture snapshot 2026-12-29 14:42 Istanbul
+Fixture snapshot 2026-12-29 15:42 Istanbul
 
 Click a listing for evidence. Times follow the fixture feed. Leads and provider listings are provisional. Folder labels identify candidates only. Access, commentary and actual match playback are unverified. A dash means no reviewed mapping.
 
@@ -10,7 +10,7 @@ Timezone Football status: stale. Fresh ESPN broadcast leads: 0. Unspecified mean
 
 | Istanbul | Competition | Fixture | Territory and broadcaster | Playlist candidates |
 |---|---|---|---|---|
-| 29 Dec 15:00 | Iran Persian Gulf Pro League | Kheybar Khorramabad – Esteghlal | — | — |
+| 29 Dec 16:45 | Iran Persian Gulf Pro League | Mes Shahr-e Babak – Tractor | — | — |
 | 29 Dec 21:45 | Primeira Liga | Casa Pia AC – FC Famalicão | — | — |
 | 29 Dec 22:30 | Premier League | Hull City AFC – Leeds United FC | — | — |
 | 29 Dec 22:30 | Premier League | Tottenham Hotspur FC – Brighton &amp; Hove Albion FC | — | — |
