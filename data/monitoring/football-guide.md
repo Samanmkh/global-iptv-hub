@@ -1,6 +1,6 @@
 # Football on TV
 
-Fixture snapshot 2026-12-29 02:42 Istanbul
+Fixture snapshot 2026-12-29 03:42 Istanbul
 
 Click a listing for evidence. Times follow the fixture feed. Leads and provider listings are provisional. Folder labels identify candidates only. Access, commentary and actual match playback are unverified. A dash means no reviewed mapping.
 
@@ -30,10 +30,6 @@ Timezone Football status: stale. Fresh ESPN broadcast leads: 0. Unspecified mean
 
 | Istanbul | Competition | Fixture | Territory and broadcaster | Playlist candidates |
 |---|---|---|---|---|
-| 27 Dec 17:00 | Premier League | Coventry City FC – Chelsea FC | — | — |
-| 27 Dec 18:30 | Primeira Liga | CD Santa Clara – CF Estrela da Amadora | — | — |
-| 27 Dec 19:30 | Premier League | Manchester United FC – Nottingham Forest FC | — | — |
-| 27 Dec 22:00 | Premier League | Crystal Palace FC – Arsenal FC | — | — |
 | 28 Dec 21:00 | Primeira Liga | CS Marítimo – Sporting Clube de Braga | — | — |
 | 28 Dec 21:45 | Primeira Liga | Gil Vicente FC – FC Arouca | — | — |
 | 28 Dec 23:45 | Primeira Liga | FC Porto – CD Nacional | — | — |
