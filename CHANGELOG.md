@@ -1,5 +1,10 @@
 # Changelog
 
+## 29 December 2026 — Split oversized compressed health history into safe parts
+
+The latest Probe #299–#301 logs confirm the earlier 90 MiB guard—not probing or playlist generation—caused the failures: compressed SQLite archives measured 94,463,716 and 94,473,279 bytes. The original DB was retained as designed. Replaced the single gzip archive with lossless 80 MiB parts (`data/health.sqlite.gz.partNNN`), concatenated in sequence on restore. Legacy single-file archives remain supported. Packing verifies the combined gzip and restored SQLite integrity before replacing existing archive parts and removing the raw database. Workflow stages archive additions and obsolete archive deletions. No database history or channels are pruned. Added regression coverage for chunked round-trip, corruption and legacy restore. Local and CI verification pending.
+
+
 ## 20 December 2026 — Preserve Live health history without GitHub large-file failures
 
 The latest Probe #170 and #171 completed channel probing, report generation, playlist build and artifact upload; both failed only while persisting `data/health.sqlite` after it exceeded GitHub's 100 MB per-file limit (100.44 MB and 101.02 MB). Added a lossless gzip archive lifecycle: restore the SQLite database before tests/probing; checkpoint and VACUUM after probing; verify SQLite integrity; write and verify `data/health.sqlite.gz` under a 90 MiB safety ceiling; then remove the uncompressed worktree copy and stage the archive plus the one-time removal of the oversized tracked file. All historical check and stability rows are retained; no channel or history pruning is performed. If compression or verification fails, the original database remains intact and persistence stops safely. The workflow continues to upload its existing reports and publish playlists in the same order. Added archive round-trip, corrupt-archive and size-guard regression tests. Local archive tests: 3 passed. Main-branch workflow verification is pending merge and the next scheduled/manual Probe.
