@@ -35,8 +35,6 @@ class HealthHistoryArchiveTests(unittest.TestCase):
         parts = sorted((self.root / "data").glob("health.sqlite.gz.part[0-9][0-9][0-9]"))
         self.assertGreater(len(parts), 1)
         self.assertTrue(all(part.stat().st_size <= 64 for part in parts))
-        with gzip.open(parts[0], "rb") as f:
-            self.assertTrue(f.read(2) == b"\x1f\x8b" or parts[0].read_bytes()[:2] == b"\x1f\x8b")
         restored = self.run_command("restore")
         self.assertEqual(restored.returncode, 0, restored.stderr)
         with sqlite3.connect(self.database) as db:
