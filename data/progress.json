@@ -1,105 +1,104 @@
 {
-  "eligible": 14303,
-  "tested_this_run": 200,
-  "successful_this_run": 109,
+  "eligible": 14304,
+  "tested_this_run": 100,
+  "successful_this_run": 60,
   "new_this_run": 0,
-  "retries_this_run": 200,
+  "retries_this_run": 100,
   "unseen_remaining": 1847,
   "historical_tested": 12948,
-  "historical_ever_successful": 8042,
+  "historical_ever_successful": 8044,
   "queue_by_priority": {
     "P0": {
       "eligible": 309,
       "unseen": 0,
-      "due": 12,
-      "deferred": 297,
-      "selected": 5,
-      "host_blocked": 7
+      "due": 10,
+      "deferred": 299,
+      "selected": 8,
+      "host_blocked": 2
     },
     "P1": {
       "eligible": 510,
       "unseen": 0,
-      "due": 285,
-      "deferred": 225,
-      "selected": 11,
-      "host_blocked": 4
+      "due": 293,
+      "deferred": 217,
+      "selected": 17,
+      "host_blocked": 6
     },
     "P2": {
       "eligible": 3559,
       "unseen": 839,
-      "due": 2450,
-      "deferred": 270,
-      "selected": 15,
+      "due": 2448,
+      "deferred": 272,
+      "selected": 12,
       "host_blocked": 882
     },
     "P3": {
-      "eligible": 9925,
+      "eligible": 9926,
       "unseen": 1008,
-      "due": 7932,
-      "deferred": 985,
-      "selected": 169,
-      "host_blocked": 1140
+      "due": 7790,
+      "deferred": 1128,
+      "selected": 63,
+      "host_blocked": 1132
     }
   },
   "source_candidate_priorities": {
     "P0": 309,
     "P1": 504,
     "P2": 3559,
-    "P3": 9925
+    "P3": 9926
   },
-  "successful_rechecks": 96,
+  "successful_rechecks": 53,
   "by_priority": {
     "P0": {
-      "tested": 5,
-      "passed": 2
+      "tested": 8,
+      "passed": 5
     },
     "P1": {
-      "tested": 11,
-      "passed": 1
+      "tested": 17,
+      "passed": 0
     },
     "P2": {
-      "tested": 15,
-      "passed": 7
+      "tested": 12,
+      "passed": 12
     },
     "P3": {
-      "tested": 169,
-      "passed": 99
+      "tested": 63,
+      "passed": 43
     }
   },
   "failures": {
-    "decode_failed": 8,
-    "timeout": 13,
-    "metadata_failed": 56,
-    "missing_av_stream": 14
+    "metadata_failed": 25,
+    "timeout": 6,
+    "missing_av_stream": 8,
+    "decode_failed": 1
   },
   "probe_lg_comparison": {
-    "decoded_av_with_h264_buffering_warning": 5,
+    "decoded_av_with_h264_buffering_warning": 2,
     "lg_played_at_previous_test": 0,
     "lg_played_but_strict_failed": 0,
     "lg_no_playback_at_previous_test": 0
   },
   "source_documents": 27,
   "source_errors": 1,
-  "unique_url_hashes": 20447,
+  "unique_url_hashes": 20448,
   "published": false,
   "playlist_selected": 0,
   "live_review_stages": {
-    "technical_test_only_candidates": 14303,
-    "technical_test_only_this_run": 200,
-    "technical_test_only_passed": 109,
-    "technical_review_count": 7870,
+    "technical_test_only_candidates": 14304,
+    "technical_test_only_this_run": 100,
+    "technical_test_only_passed": 60,
+    "technical_review_count": 7872,
     "publication_withheld": false,
-    "automatic_selected": 7870,
+    "automatic_selected": 7872,
     "manual_selected": 97
   },
   "iran_stability": {
     "iran_duration": 300,
     "iran_tested": 4,
-    "iran_passed": 2,
+    "iran_passed": 4,
     "iran_paired_targets_tested": 0,
     "diagnostics": {
-      "both_failed": 1,
-      "unpaced_only_realtime_rate": 2,
+      "unpaced_only_realtime_rate": 3,
       "both_passed": 1
     }
   },
@@ -623,10 +622,10 @@
     "EN - Business": 26,
     "EN - Comedy": 80,
     "EN - Cooking": 33,
-    "EN - Culture": 43,
+    "EN - Culture": 42,
     "EN - Documentary": 95,
     "EN - Education": 70,
-    "EN - Entertainment": 248,
+    "EN - Entertainment": 249,
     "EN - Football": 3,
     "EN - General": 319,
     "EN - Kids": 144,
@@ -708,14 +707,15 @@
     "FI - Unclassified": 11,
     "FR - Africanews Group": 1,
     "FR - Animation": 2,
+    "FR - Azena Group Group": 1,
     "FR - Business": 1,
     "FR - CNews Group": 1,
     "FR - Comedy": 1,
     "FR - Cooking": 1,
-    "FR - Culture": 2,
+    "FR - Culture": 1,
     "FR - Documentary": 5,
     "FR - Education": 1,
-    "FR - Entertainment": 15,
+    "FR - Entertainment": 16,
     "FR - Euronews Group": 9,
     "FR - Eurosport Group": 2,
     "FR - General": 25,
@@ -1957,9 +1957,9 @@
     "ZW - Religious": 1
   },
   "backup_preview_summary": {
-    "identities_tested": 6820,
-    "with_primary": 1021,
-    "with_two_backup_hosts": 6,
+    "identities_tested": 6821,
+    "with_primary": 1040,
+    "with_two_backup_hosts": 5,
     "core": {
       "IRIBOmid.ir": {
         "tested_variants": 2,
@@ -2092,20 +2092,20 @@
     "note": "Host diversity is not proof of independent origin or identical feed; preview only."
   },
   "quality_preview_summary": {
-    "feeds": 6820,
-    "with_options": 1043,
-    "with_three_distinct_host_options": 7,
+    "feeds": 6821,
+    "with_options": 1060,
+    "with_three_distinct_host_options": 6,
     "independent_origins_verified": false,
     "publication_approved": false
   },
   "media_recency_summary": {
-    "checked_at": "2026-12-30T17:34:38.900167+00:00",
+    "checked_at": "2026-12-30T19:34:17.162934+00:00",
     "feeds": 0,
     "recent_candidates": 0,
     "reserved_selected": 0,
     "playback_verified": false
   },
-  "trigger": "schedule",
-  "run_id": "52799600662",
-  "checked_at": "2026-12-30T17:14:02.558378+00:00"
+  "trigger": "workflow_dispatch",
+  "run_id": "52820741639",
+  "checked_at": "2026-12-30T19:13:46.981720+00:00"
 }
