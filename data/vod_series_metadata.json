@@ -798,7 +798,7 @@
         "episode": 4
       },
       "status": "unconfirmed",
-      "checked_at": "2026-12-23T06:31:55.340430+00:00"
+      "checked_at": "2026-12-30T07:09:54.204535+00:00"
     },
     "ia:disneys-teachers-pet-season-1-episode-12-tallulahpalooza": {
       "query": {
@@ -808,7 +808,7 @@
         "episode": 12
       },
       "status": "unconfirmed",
-      "checked_at": "2026-12-23T06:31:55.340430+00:00"
+      "checked_at": "2026-12-30T07:09:54.204535+00:00"
     },
     "ia:DD_Season2_Episode19": {
       "query": {
@@ -1989,16 +1989,26 @@
       },
       "status": "unconfirmed",
       "checked_at": "2026-12-30T01:24:17.628246+00:00"
+    },
+    "ia:ghani-jones-season-4-episode-1-trust-early-viewers-btr-8.6-10-1": {
+      "query": {
+        "show": "ghani jones",
+        "year": 2026,
+        "season": 4,
+        "episode": 1
+      },
+      "status": "unconfirmed",
+      "checked_at": "2026-12-30T07:09:54.204535+00:00"
     }
   },
   "last_report": {
-    "eligible": 199,
-    "cooldown": 193,
-    "due": 6,
-    "attempted": 6,
+    "eligible": 200,
+    "cooldown": 197,
+    "due": 3,
+    "attempted": 3,
     "remaining_due": 0,
     "matched": 0,
-    "unconfirmed": 199,
+    "unconfirmed": 200,
     "errors": 0
   }
 }
