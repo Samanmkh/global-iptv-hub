@@ -431,6 +431,8 @@ https://edge.enhdtv.com/teleestrella/index.m3u8
 https://master.tucableip.com/tvlatina/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="5f49faadf7be196e57b70a0003f4f721a83f015e7c1a01bda52055cd0e2d6233" group-title="Bolivia - General",TVU Sucre [5f49faad]
 https://edge.enhdtv.com/8214/index.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="cd8474f1db5198c5ede838b56998baa7035292e766aa57489c46f6193bd7cb9b" group-title="Bolivia - General",Unitel [cd8474f1]
+https://edge.enhdtv.com/global/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="a0acdfa7f7e5c9abad46bd1574d836dda8792ded365857fc95cce65daaa4d03b" group-title="Bolivia - General",Univalle Television [a0acdfa7]
 https://master.tucableip.com/univalletv/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="e7804f0d1a1017770880b9db207b3c8657212d573e69dbae70e1fd993d64fc35" group-title="Bolivia - General",Vos TV [e7804f0d]
@@ -1119,6 +1121,8 @@ https://v4.tustreaming.cl/tevexinter/index.m3u8
 https://unlimited6-cl.dps.live/thema/thema.smil/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="e39f0e536a3e75c9aab711dc43135aee4c181c822db857f987ed8b9d43dd463d" group-title="Chile - General",Thema Television [e39f0e53]
 https://unlimited1-us.dps.live/thema/thema.smil/playlist.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="cd3a6eb1b42257a82213e56a3373f74ff80ebca3d909d8d428d10eb617bf779f" group-title="Chile - General",TNE [cd3a6eb1]
+https://v2.tustreaming.cl/tnetv/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="080a33a09838916bb0177209f000b93831f6d87132b38a47b936e1d8c080a5d9" group-title="Chile - General",Turismo Travel TV [080a33a0]
 https://stmv3.voxtvhd.com.br/turismotraveltv/turismotraveltv/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="7cc807fee35b812da7130dcc4ed3777883667c188dd900c64fbb30702c3477b7" group-title="Chile - General",TV Chile [7cc807fe]
@@ -5829,9 +5833,9 @@ https://live.presstv.co.uk/hls/ifilmar.m3u8
 https://live.presstv.co.uk/hls/ifilmen.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="65a0ccfcfb1e0ceff3ef226bc54c6da317eeedcc9a759a4518f964e5b83e6759" group-title="Iran - IRIB",iFilm English [65a0ccfc]
 https://live.presstv.co.uk/hls/ifilmen_4_482/index.m3u8
-#EXTINF:-1 tvg-type="live" tvg-id="6203301d6b568b1cc5a9d5694050faf515328a127f603bb3b95fe28122492b52" group-title="Iran - IRIB",iFilm Persian [6203301d]
+#EXTINF:-1 tvg-type="live" tvg-id="6203301d6b568b1cc5a9d5694050faf515328a127f603bb3b95fe28122492b52" group-title="Iran - IRIB" x-iptv-recheck="true",iFilm Persian [6203301d]
 https://live.presstv.co.uk/hls/ifilmfa.m3u8
-#EXTINF:-1 tvg-type="live" tvg-id="aa0d99e4a2f55c10501126e926ddd21fb9785c29a491fd1ec5d45c5146f899b8" group-title="Iran - IRIB",iFilm Persian [aa0d99e4]
+#EXTINF:-1 tvg-type="live" tvg-id="aa0d99e4a2f55c10501126e926ddd21fb9785c29a491fd1ec5d45c5146f899b8" group-title="Iran - IRIB" x-iptv-recheck="true",iFilm Persian [aa0d99e4]
 https://live.presstv.co.uk/hls/ifilmfa_4_482/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="b2769cbab725cb18a3a81fd506cefe7a6307e3250effb035f2ecec8bcbbcceac" group-title="Iran - IRIB" x-iptv-recheck="true",iFilm Persian [b2769cba]
 https://ncdn.telewebion.ir/ifilm/live/playlist.m3u8
@@ -6109,7 +6113,7 @@ https://5ad386ff92705.streamlock.net/live_transcodermh/ngrp:mohabat.stream_all/p
 https://mohabathls.wns.live/hls/stream.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="d425150ef861ea5757a50076905dbd5f1d608f386e60bc649b7d04f34e8b864b" group-title="Iran - Other",MTC [d425150e]
 https://mtchls.wns.live/hls/stream.m3u8
-#EXTINF:-1 tvg-type="live" tvg-id="9f8a65185d4aa47032aa4ea89628ec34cc5a723375e44f1623dce8e8048f5fd0" group-title="Iran - Other",National Iranian Congress TV [9f8a6518]
+#EXTINF:-1 tvg-type="live" tvg-id="9f8a65185d4aa47032aa4ea89628ec34cc5a723375e44f1623dce8e8048f5fd0" group-title="Iran - Other" x-iptv-recheck="true",National Iranian Congress TV [9f8a6518]
 https://tv.iraniancongress.com/stream/tv.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="08ae6d6a4ff512d93d8c32de0eebc0f4993443763ec42e02c38fe0547ea73648" group-title="Iran - Other",Navahang TV [08ae6d6a]
 https://hls.navahang.live/hls/stream.m3u8
@@ -7553,6 +7557,8 @@ https://live-evg10.tv360.bitel.com.pe/bitel/canal25ayacucho/playlist.m3u8
 https://live.obslivestream.com/canal8/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="5b4deb73b88d04c6870322ad42a7205796084deec86e9ce5d3fdc229a6680bf9" group-title="Peru - General",CANAL M Television [5b4deb73]
 https://live-evg10.tv360.bitel.com.pe/bitel/anqaratv/playlist.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="ce1d15e498b44ee936159ea792958962fb55f483a511929d54eb70aabd52717a" group-title="Peru - General",Canal Mas TV [ce1d15e4]
+https://live-evg11.tv360.bitel.com.pe/bitel/mastvSRT/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="00b81d2541308010fce57e88ebfa2cebabf934976455d5abd8b18b461e59c7df" group-title="Peru - General",Casma TV [00b81d25]
 https://micanal.ovh/livestreams/349.MH2YEGDCHBVR.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="602414f6bcd1f1e5c0c5b53be40240053c69dd84858361845bc49e264ab70f72" group-title="Peru - General",Casma TV [602414f6]
