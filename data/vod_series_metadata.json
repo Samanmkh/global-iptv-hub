@@ -888,7 +888,7 @@
         "episode": 1
       },
       "status": "unconfirmed",
-      "checked_at": "2026-12-23T19:09:45.832091+00:00"
+      "checked_at": "2026-12-30T19:10:43.653475+00:00"
     },
     "ia:ectv40pa-ECTV_Playz_Season_4_Episode_5": {
       "query": {
@@ -898,7 +898,7 @@
         "episode": 5
       },
       "status": "unconfirmed",
-      "checked_at": "2026-12-23T19:09:45.832091+00:00"
+      "checked_at": "2026-12-30T19:10:43.653475+00:00"
     },
     "ia:ectv40pa-ECTV_Playz_Season_4_Episode_6": {
       "query": {
@@ -908,7 +908,7 @@
         "episode": 6
       },
       "status": "unconfirmed",
-      "checked_at": "2026-12-23T19:09:45.832091+00:00"
+      "checked_at": "2026-12-30T19:10:43.653475+00:00"
     },
     "ia:ectv40pa-ECTV_Playz_Season_4_Episode_7": {
       "query": {
@@ -918,7 +918,7 @@
         "episode": 7
       },
       "status": "unconfirmed",
-      "checked_at": "2026-12-23T19:09:45.832091+00:00"
+      "checked_at": "2026-12-30T19:10:43.653475+00:00"
     },
     "ia:ectv40pa-ECTV_Playz_Season_5_Episode_10-bGEvKHGKri0": {
       "query": {
@@ -928,7 +928,7 @@
         "episode": 10
       },
       "status": "unconfirmed",
-      "checked_at": "2026-12-23T19:09:45.832091+00:00"
+      "checked_at": "2026-12-30T19:10:43.653475+00:00"
     },
     "ia:ectv40pa-ECTV_Playz_Season_5_Episode_9-L23DrdK0oIA": {
       "query": {
@@ -938,7 +938,7 @@
         "episode": 9
       },
       "status": "unconfirmed",
-      "checked_at": "2026-12-23T19:09:45.832091+00:00"
+      "checked_at": "2026-12-30T19:10:43.653475+00:00"
     },
     "ia:ectv40pa-Flight_Zone_Season_2_Episode_10-7ak1Y6RsPhI": {
       "query": {
@@ -1999,16 +1999,26 @@
       },
       "status": "unconfirmed",
       "checked_at": "2026-12-30T07:09:54.204535+00:00"
+    },
+    "ia:hanazuki-moonful-of-treasures-season-2-episode-1-surprise-surprise": {
+      "query": {
+        "show": "hanazuki full of treasures",
+        "year": 2026,
+        "season": 2,
+        "episode": 1
+      },
+      "status": "unconfirmed",
+      "checked_at": "2026-12-30T19:10:43.653475+00:00"
     }
   },
   "last_report": {
-    "eligible": 200,
-    "cooldown": 193,
+    "eligible": 201,
+    "cooldown": 194,
     "due": 7,
     "attempted": 7,
     "remaining_due": 0,
     "matched": 0,
-    "unconfirmed": 200,
+    "unconfirmed": 201,
     "errors": 0
   }
 }

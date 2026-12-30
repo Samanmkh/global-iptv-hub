@@ -175186,7 +175186,7 @@
       "id": "ia:gunblade-adventures-season-one-episode-three-the-past_202511",
       "title": "GunBlade Adventures - Season One, Episode Three - \"The Past\"",
       "source": "https://archive.org/details/gunblade-adventures-season-one-episode-three-the-past_202511",
-      "kind": "independent_movie_candidate",
+      "kind": "web_series_candidate",
       "approved": false,
       "year": 2025,
       "language": "eng",
@@ -193030,7 +193030,7 @@
       "id": "ia:lamp-the-movie-that-shouldnt-exist-a-dracula-film",
       "title": "Lamp the Movie (That Really Shouldn't Exist); *A Dracula Film",
       "source": "https://archive.org/details/lamp-the-movie-that-shouldnt-exist-a-dracula-film",
-      "kind": "long_movie_candidate",
+      "kind": "fiction_movie_candidate",
       "approved": false,
       "year": 2021,
       "language": "eng",
@@ -295201,7 +295201,7 @@
       ]
     }
   },
-  "last_success": "2026-12-30T13:09:37.650263+00:00",
+  "last_success": "2026-12-30T19:10:06.524684+00:00",
   "last_new": 0,
   "last_seen": 0,
   "pages": {
@@ -295212,17 +295212,17 @@
     "open_movie_candidate": 11,
     "open_animation_candidate": 11,
     "open_series_candidate": 9,
-    "year_v2:movie_candidate": 6,
-    "year_v2:series_candidate": 4,
+    "year_v2:movie_candidate": 7,
+    "year_v2:series_candidate": 5,
     "year_v2:documentary_candidate": 1,
     "year_v2:animation_candidate": 36,
     "year_v2:open_series_candidate": 1,
     "year_v2:open_movie_candidate": 6,
     "year_v2:open_animation_candidate": 2,
-    "year_v2:independent_movie_candidate": 1,
+    "year_v2:independent_movie_candidate": 2,
     "year_v2:long_documentary_candidate": 4,
-    "year_v2:web_series_candidate": 8,
-    "year_v2:long_movie_candidate": 11,
+    "year_v2:web_series_candidate": 9,
+    "year_v2:long_movie_candidate": 1,
     "year_v2:long_series_candidate": 101,
     "year_v2:fiction_movie_candidate": 1,
     "year_v2:continuing_series_candidate": 1
@@ -295249,19 +295249,19 @@
       "backfill_returned": 33
     },
     "independent_movie_candidate": {
-      "backfill_page": 5,
+      "backfill_page": 1,
       "requests_ok": 2,
-      "seen": 123,
+      "seen": 90,
       "errors": [],
       "recent_total": 436,
       "recent_returned": 100,
       "backfill_total": 436,
-      "backfill_returned": 36
+      "backfill_returned": 100
     },
     "web_series_candidate": {
-      "backfill_page": 7,
+      "backfill_page": 8,
       "requests_ok": 2,
-      "seen": 79,
+      "seen": 76,
       "errors": [],
       "recent_total": 1530,
       "recent_returned": 100,
@@ -295269,32 +295269,32 @@
       "backfill_returned": 100
     },
     "long_movie_candidate": {
-      "backfill_page": 10,
+      "backfill_page": 11,
       "requests_ok": 2,
-      "seen": 165,
+      "seen": 109,
       "errors": [],
       "recent_total": 1013,
       "recent_returned": 100,
       "backfill_total": 1013,
-      "backfill_returned": 100
+      "backfill_returned": 13
     },
     "long_series_candidate": {
       "backfill_page": 101,
       "requests_ok": 1,
-      "seen": 96,
+      "seen": 99,
       "errors": [
         {
           "mode": "backfill",
           "type": "HTTPError"
         }
       ],
-      "recent_total": 73444,
+      "recent_total": 73450,
       "recent_returned": 100
     },
     "movie_candidate": {
-      "backfill_page": 5,
+      "backfill_page": 6,
       "requests_ok": 2,
-      "seen": 200,
+      "seen": 198,
       "errors": [],
       "recent_total": 696,
       "recent_returned": 100,
@@ -295302,9 +295302,9 @@
       "backfill_returned": 100
     },
     "series_candidate": {
-      "backfill_page": 3,
+      "backfill_page": 4,
       "requests_ok": 2,
-      "seen": 191,
+      "seen": 189,
       "errors": [],
       "recent_total": 825,
       "recent_returned": 100,
