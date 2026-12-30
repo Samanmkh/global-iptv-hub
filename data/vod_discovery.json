@@ -193030,7 +193030,7 @@
       "id": "ia:lamp-the-movie-that-shouldnt-exist-a-dracula-film",
       "title": "Lamp the Movie (That Really Shouldn't Exist); *A Dracula Film",
       "source": "https://archive.org/details/lamp-the-movie-that-shouldnt-exist-a-dracula-film",
-      "kind": "fiction_movie_candidate",
+      "kind": "long_movie_candidate",
       "approved": false,
       "year": 2021,
       "language": "eng",
@@ -230697,7 +230697,7 @@
       "id": "ia:TV_Film_Focus_16_-_Francis_Heid_-_Associate_Producer_The_Hunter",
       "title": "TV & Film Focus #16 - Francis Heid - Associate Producer, \"The Hunter\"",
       "source": "https://archive.org/details/TV_Film_Focus_16_-_Francis_Heid_-_Associate_Producer_The_Hunter",
-      "kind": "independent_movie_candidate",
+      "kind": "long_movie_candidate",
       "approved": false,
       "year": 2020,
       "language": "English",
@@ -272222,7 +272222,7 @@
       "id": "ia:cowboy-mov",
       "title": "COWBOY.MOV",
       "source": "https://archive.org/details/cowboy-mov",
-      "kind": "long_movie_candidate",
+      "kind": "fiction_movie_candidate",
       "approved": false,
       "year": 2021,
       "language": "eng",
@@ -295201,8 +295201,8 @@
       ]
     }
   },
-  "last_success": "2026-12-30T07:14:00.161731+00:00",
-  "last_new": 42,
+  "last_success": "2026-12-30T13:09:37.650263+00:00",
+  "last_new": 0,
   "last_seen": 0,
   "pages": {
     "movie_candidate": 22,
@@ -295212,17 +295212,17 @@
     "open_movie_candidate": 11,
     "open_animation_candidate": 11,
     "open_series_candidate": 9,
-    "year_v2:movie_candidate": 5,
-    "year_v2:series_candidate": 3,
+    "year_v2:movie_candidate": 6,
+    "year_v2:series_candidate": 4,
     "year_v2:documentary_candidate": 1,
     "year_v2:animation_candidate": 36,
     "year_v2:open_series_candidate": 1,
     "year_v2:open_movie_candidate": 6,
     "year_v2:open_animation_candidate": 2,
-    "year_v2:independent_movie_candidate": 5,
+    "year_v2:independent_movie_candidate": 1,
     "year_v2:long_documentary_candidate": 4,
-    "year_v2:web_series_candidate": 7,
-    "year_v2:long_movie_candidate": 10,
+    "year_v2:web_series_candidate": 8,
+    "year_v2:long_movie_candidate": 11,
     "year_v2:long_series_candidate": 101,
     "year_v2:fiction_movie_candidate": 1,
     "year_v2:continuing_series_candidate": 1
@@ -295249,19 +295249,19 @@
       "backfill_returned": 33
     },
     "independent_movie_candidate": {
-      "backfill_page": 4,
+      "backfill_page": 5,
       "requests_ok": 2,
-      "seen": 179,
+      "seen": 123,
       "errors": [],
       "recent_total": 436,
       "recent_returned": 100,
       "backfill_total": 436,
-      "backfill_returned": 100
+      "backfill_returned": 36
     },
     "web_series_candidate": {
-      "backfill_page": 6,
+      "backfill_page": 7,
       "requests_ok": 2,
-      "seen": 84,
+      "seen": 79,
       "errors": [],
       "recent_total": 1530,
       "recent_returned": 100,
@@ -295269,9 +295269,9 @@
       "backfill_returned": 100
     },
     "long_movie_candidate": {
-      "backfill_page": 9,
+      "backfill_page": 10,
       "requests_ok": 2,
-      "seen": 176,
+      "seen": 165,
       "errors": [],
       "recent_total": 1013,
       "recent_returned": 100,
@@ -295279,17 +295279,20 @@
       "backfill_returned": 100
     },
     "long_series_candidate": {
-      "backfill_page": 100,
-      "requests_ok": 2,
-      "seen": 183,
-      "errors": [],
-      "recent_total": 73429,
-      "recent_returned": 100,
-      "backfill_total": 73429,
-      "backfill_returned": 100
+      "backfill_page": 101,
+      "requests_ok": 1,
+      "seen": 96,
+      "errors": [
+        {
+          "mode": "backfill",
+          "type": "HTTPError"
+        }
+      ],
+      "recent_total": 73444,
+      "recent_returned": 100
     },
     "movie_candidate": {
-      "backfill_page": 4,
+      "backfill_page": 5,
       "requests_ok": 2,
       "seen": 200,
       "errors": [],
@@ -295299,9 +295302,9 @@
       "backfill_returned": 100
     },
     "series_candidate": {
-      "backfill_page": 2,
+      "backfill_page": 3,
       "requests_ok": 2,
-      "seen": 190,
+      "seen": 191,
       "errors": [],
       "recent_total": 825,
       "recent_returned": 100,
@@ -295309,5 +295312,5 @@
       "backfill_returned": 100
     }
   },
-  "partial": false
+  "partial": true
 }
