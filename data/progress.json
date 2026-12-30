@@ -1,105 +1,106 @@
 {
-  "eligible": 14286,
-  "tested_this_run": 100,
-  "successful_this_run": 53,
-  "new_this_run": 0,
-  "retries_this_run": 100,
-  "unseen_remaining": 1847,
-  "historical_tested": 12929,
-  "historical_ever_successful": 8012,
+  "eligible": 14299,
+  "tested_this_run": 200,
+  "successful_this_run": 99,
+  "new_this_run": 8,
+  "retries_this_run": 192,
+  "unseen_remaining": 1851,
+  "historical_tested": 12937,
+  "historical_ever_successful": 8016,
   "queue_by_priority": {
     "P0": {
       "eligible": 309,
       "unseen": 0,
-      "due": 118,
-      "deferred": 191,
-      "selected": 22,
-      "host_blocked": 10
+      "due": 97,
+      "deferred": 212,
+      "selected": 41,
+      "host_blocked": 12
     },
     "P1": {
       "eligible": 510,
       "unseen": 0,
-      "due": 266,
-      "deferred": 244,
-      "selected": 5,
-      "host_blocked": 4
+      "due": 277,
+      "deferred": 233,
+      "selected": 16,
+      "host_blocked": 5
     },
     "P2": {
-      "eligible": 3554,
-      "unseen": 839,
-      "due": 2474,
-      "deferred": 241,
-      "selected": 5,
+      "eligible": 3558,
+      "unseen": 843,
+      "due": 2470,
+      "deferred": 245,
+      "selected": 33,
       "host_blocked": 876
     },
     "P3": {
-      "eligible": 9913,
-      "unseen": 1008,
-      "due": 8038,
-      "deferred": 867,
-      "selected": 68,
-      "host_blocked": 1132
+      "eligible": 9922,
+      "unseen": 1016,
+      "due": 7998,
+      "deferred": 908,
+      "selected": 110,
+      "host_blocked": 1144
     }
   },
   "source_candidate_priorities": {
     "P0": 309,
     "P1": 504,
-    "P2": 3554,
-    "P3": 9913
+    "P2": 3558,
+    "P3": 9922
   },
-  "successful_rechecks": 50,
+  "successful_rechecks": 93,
   "by_priority": {
     "P0": {
-      "tested": 22,
-      "passed": 20
+      "tested": 41,
+      "passed": 40
     },
     "P1": {
-      "tested": 5,
+      "tested": 16,
       "passed": 0
     },
     "P2": {
-      "tested": 5,
-      "passed": 1
+      "tested": 33,
+      "passed": 2
     },
     "P3": {
-      "tested": 68,
-      "passed": 32
+      "tested": 110,
+      "passed": 57
     }
   },
   "failures": {
-    "metadata_failed": 22,
-    "timeout": 12,
-    "missing_av_stream": 11,
-    "decode_failed": 2
+    "metadata_failed": 56,
+    "timeout": 22,
+    "missing_av_stream": 20,
+    "decode_failed": 3
   },
   "probe_lg_comparison": {
-    "decoded_av_with_h264_buffering_warning": 10,
-    "lg_played_at_previous_test": 2,
+    "decoded_av_with_h264_buffering_warning": 11,
+    "lg_played_at_previous_test": 3,
     "lg_played_but_strict_failed": 0,
     "lg_no_playback_at_previous_test": 0
   },
   "source_documents": 27,
   "source_errors": 1,
-  "unique_url_hashes": 20321,
+  "unique_url_hashes": 20346,
   "published": false,
   "playlist_selected": 0,
   "live_review_stages": {
-    "technical_test_only_candidates": 14286,
-    "technical_test_only_this_run": 100,
-    "technical_test_only_passed": 53,
-    "technical_review_count": 7840,
+    "technical_test_only_candidates": 14299,
+    "technical_test_only_this_run": 200,
+    "technical_test_only_passed": 99,
+    "technical_review_count": 7844,
     "publication_withheld": false,
-    "automatic_selected": 7840,
+    "automatic_selected": 7844,
     "manual_selected": 97
   },
   "iran_stability": {
     "iran_duration": 300,
     "iran_tested": 4,
     "iran_passed": 2,
-    "iran_paired_targets_tested": 0,
+    "iran_paired_targets_tested": 1,
     "diagnostics": {
-      "both_passed": 2,
-      "both_failed": 2
+      "both_passed": 1,
+      "unpaced_only_realtime_rate": 2,
+      "both_failed": 1
     }
   },
   "core_identity_coverage": {
@@ -219,7 +220,7 @@
     "AT - Sports": 3,
     "AT - Travel": 1,
     "AT - Unclassified": 9,
-    "AU - ABC Group": 3,
+    "AU - ABC Group": 4,
     "AU - ABC Television Group": 2,
     "AU - Animation": 1,
     "AU - Business": 1,
@@ -227,7 +228,7 @@
     "AU - Culture": 1,
     "AU - Education": 1,
     "AU - Entertainment": 4,
-    "AU - General": 10,
+    "AU - General": 11,
     "AU - Kids": 8,
     "AU - Lifestyle": 2,
     "AU - Movies": 2,
@@ -626,18 +627,18 @@
     "EN - Education": 70,
     "EN - Entertainment": 244,
     "EN - Football": 3,
-    "EN - General": 312,
+    "EN - General": 314,
     "EN - Kids": 142,
     "EN - Lifestyle": 56,
-    "EN - Movies": 177,
-    "EN - Music": 183,
-    "EN - News": 196,
+    "EN - Movies": 178,
+    "EN - Music": 184,
+    "EN - News": 199,
     "EN - Religious": 217,
     "EN - Science": 8,
-    "EN - Series": 210,
-    "EN - Sports": 151,
+    "EN - Series": 211,
+    "EN - Sports": 153,
     "EN - Travel": 31,
-    "EN - Unclassified": 369,
+    "EN - Unclassified": 370,
     "EN - Weather": 9,
     "ER - General": 1,
     "ES - 3Cat Group": 8,
@@ -863,7 +864,8 @@
     "IE - General": 1,
     "IE - Kids": 1,
     "IE - News": 1,
-    "IE - Sports": 1,
+    "IE - Premier Sports Group": 1,
+    "IE - Sports": 2,
     "IE - TG4 Group": 1,
     "IE - Unclassified": 13,
     "IE - Virgin Media Television Group": 4,
@@ -996,7 +998,7 @@
     "IT - Kids": 11,
     "IT - Lifestyle": 4,
     "IT - Movies": 10,
-    "IT - Music": 14,
+    "IT - Music": 15,
     "IT - News": 18,
     "IT - Nickelodeon Group": 2,
     "IT - Parole di Vita Group": 1,
@@ -1325,13 +1327,14 @@
     "PE - Unclassified": 26,
     "PG - General": 1,
     "PH - General": 2,
-    "PH - News": 2,
+    "PH - Music": 1,
+    "PH - News": 3,
     "PH - Premier Sports Group": 2,
     "PH - Religious": 4,
     "PH - Sports": 3,
     "PH - Travel": 1,
     "PH - Unclassified": 1,
-    "PK - ARY Digital Network Group": 2,
+    "PK - ARY Digital Network Group": 3,
     "PK - Animation": 1,
     "PK - Apna Channel Group": 1,
     "PK - Cartoon Network Group": 1,
@@ -1339,18 +1342,18 @@
     "PK - Culture": 1,
     "PK - Education": 1,
     "PK - Entertainment": 9,
-    "PK - General": 6,
+    "PK - General": 7,
     "PK - Geo Television Group": 1,
     "PK - Kids": 3,
-    "PK - Movies": 1,
+    "PK - Movies": 2,
     "PK - Music": 4,
-    "PK - News": 20,
+    "PK - News": 26,
     "PK - PTV Sports Network Group": 1,
-    "PK - Pakistan Television Corporation Group": 1,
+    "PK - Pakistan Television Corporation Group": 2,
     "PK - Religious": 10,
     "PK - Sports": 6,
     "PK - Travel": 1,
-    "PK - Unclassified": 7,
+    "PK - Unclassified": 8,
     "PL - A+E Networks EMEA Group": 1,
     "PL - Animation": 1,
     "PL - Automotive": 1,
@@ -1744,9 +1747,10 @@
     "UK - Nickelodeon Group": 2,
     "UK - Religious": 24,
     "UK - Science": 1,
-    "UK - Series": 6,
+    "UK - Series": 7,
+    "UK - Sky Sports Group": 1,
     "UK - Skydance EMEA Group": 1,
-    "UK - Sports": 9,
+    "UK - Sports": 10,
     "UK - Travel": 1,
     "UK - Unclassified": 53,
     "UK - Viasat World Group": 1,
@@ -1791,10 +1795,10 @@
     "US - Football": 1,
     "US - Fox Sports Group": 2,
     "US - GEM Group": 1,
-    "US - General": 165,
+    "US - General": 166,
     "US - HBO Group": 3,
     "US - IFC Group": 2,
-    "US - Independent Group": 7,
+    "US - Independent Group": 8,
     "US - Infomercials Group": 1,
     "US - Kids": 103,
     "US - LLBN Group": 9,
@@ -1807,7 +1811,7 @@
     "US - NBC Group": 5,
     "US - National Geographic Group": 3,
     "US - National Iranian Congress Group": 1,
-    "US - News": 103,
+    "US - News": 104,
     "US - News12 Group": 5,
     "US - Nickelodeon Group": 8,
     "US - Orbit Media Group": 1,
@@ -1883,7 +1887,7 @@
     "VN - VTVcab Group": 4,
     "VN - Vinh Long TV Group": 5,
     "WORLD - Football": 4,
-    "WORLD - Sports": 422,
+    "WORLD - Sports": 424,
     "WORLD - Sports - A21 Network": 1,
     "WORLD - Sports - Antena Group": 1,
     "WORLD - Sports - Antena TV Group": 1,
@@ -1908,11 +1912,11 @@
     "WORLD - Sports - PTV Sports Network": 1,
     "WORLD - Sports - Persiana": 1,
     "WORLD - Sports - Pluto TV": 24,
-    "WORLD - Sports - Premier Sports": 2,
+    "WORLD - Sports - Premier Sports": 3,
     "WORLD - Sports - Prime": 1,
     "WORLD - Sports - RTVS": 1,
     "WORLD - Sports - Seven Network/Foxtel": 1,
-    "WORLD - Sports - Sky Sports": 7,
+    "WORLD - Sports - Sky Sports": 8,
     "WORLD - Sports - Sport TV": 1,
     "WORLD - Sports - Sportitalia": 4,
     "WORLD - Sports - Sports": 1,
@@ -1948,8 +1952,8 @@
     "ZW - Religious": 1
   },
   "backup_preview_summary": {
-    "identities_tested": 6806,
-    "with_primary": 1019,
+    "identities_tested": 6812,
+    "with_primary": 1050,
     "with_two_backup_hosts": 3,
     "core": {
       "Tamasha.ir": {
@@ -2008,11 +2012,9 @@
       "IRIB2.ir": {
         "tested_variants": 2,
         "latest_success_variants": 2,
-        "distinct_success_hosts": 2,
-        "primary_candidate": "discovered-982cd92133be6caa68a21921384f7ab69788954ab34d5f254b7403bae0b7a1cc",
-        "backup_candidates": [
-          "discovered-14c430259ea8d38637b00df127d596105960a4c7f6374c2b092718bef3f415e3"
-        ]
+        "distinct_success_hosts": 1,
+        "primary_candidate": "discovered-14c430259ea8d38637b00df127d596105960a4c7f6374c2b092718bef3f415e3",
+        "backup_candidates": []
       },
       "IranInternational.uk": {
         "tested_variants": 4,
@@ -2081,20 +2083,20 @@
     "note": "Host diversity is not proof of independent origin or identical feed; preview only."
   },
   "quality_preview_summary": {
-    "feeds": 6806,
-    "with_options": 1037,
+    "feeds": 6812,
+    "with_options": 1067,
     "with_three_distinct_host_options": 4,
     "independent_origins_verified": false,
     "publication_approved": false
   },
   "media_recency_summary": {
-    "checked_at": "2026-12-30T00:10:08.620358+00:00",
+    "checked_at": "2026-12-30T01:18:51.855306+00:00",
     "feeds": 0,
     "recent_candidates": 0,
     "reserved_selected": 0,
     "playback_verified": false
   },
-  "trigger": "workflow_dispatch",
-  "run_id": "52640765934",
-  "checked_at": "2026-12-29T23:55:56.612944+00:00"
+  "trigger": "schedule",
+  "run_id": "52649579063",
+  "checked_at": "2026-12-30T00:54:59.640983+00:00"
 }
