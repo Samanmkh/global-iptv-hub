@@ -2761,8 +2761,6 @@ https://59d39900ebfb8.streamlock.net/top102/top102/playlist.m3u8
 https://59d39900ebfb8.streamlock.net/top107/top107/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="d9b0ce3a42945ae25d7cea7c7d606ae45a08dcc420a60aa94f6339e9aea5d032" group-title="Honduras - Music",Radio Ideal [d9b0ce3a]
 https://www.idealfm104-7.com/hls/0/stream.m3u8
-#EXTINF:-1 tvg-type="live" tvg-id="da5cdd4e357b67748cfc1b228523b94a271bbf9c009b180d14ac6d067ebb4543" group-title="Honduras - News",Buendia TV [da5cdd4e]
-https://novacasthd.com/hls/buendiamundo/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="a905700c4812d3e8fa794b2c90a554ededf58a8a54b018c4f0126a5351588dc0" group-title="Honduras - News",HCH [a905700c]
 https://streaming.onnethn.com/HCH/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="6fcf02cf0ec5b41ceaa459fa9c9346a064cdaa010e048edc7ad23733142e5ece" group-title="Honduras - News",ICN Digital [6fcf02cf]
@@ -5829,7 +5827,7 @@ https://live-aburayhan1112.telewebion.ir/ek/hamoon/live/576p/index.m3u8
 https://ncdn.telewebion.ir/hamoon/live/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="bf6f80bacf74f01107de279200f0787e4817f7d2dccbc6cc15f52ad6fc185808" group-title="Iran - IRIB",Hispan TV [bf6f80ba]
 https://live.presstv.co.uk/hls/hispantv.m3u8
-#EXTINF:-1 tvg-type="live" tvg-id="998e9a3e5bda3cd5d2014b4542ca73543c56690dfa8d0f69f3f0c45cd9d70097" group-title="Iran - IRIB",iFilm 2 [998e9a3e]
+#EXTINF:-1 tvg-type="live" tvg-id="998e9a3e5bda3cd5d2014b4542ca73543c56690dfa8d0f69f3f0c45cd9d70097" group-title="Iran - IRIB" x-iptv-recheck="true",iFilm 2 [998e9a3e]
 https://live.presstv.co.uk/hls/ifilm2_4_482/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="dd2bee3bc4bb2abf07122631a16983d933c411845f09838bb07b3d783e84b5e4" group-title="Iran - IRIB",iFilm 2 [dd2bee3b]
 https://live.presstv.co.uk/hls/ifilm2.m3u8
@@ -7051,6 +7049,8 @@ https://v0.trm.md/static/streaming-playlists/hls/d5fafab0-9c37-4746-9e7a-b2d6c04
 https://moldovatv.ro/live-tv/live.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="ea80789d1acbc785efdeee2650df087ae268e0379485e3b11eb9a164dd5f094c" group-title="Moldova - General",Privesc.Eu TV [ea80789d]
 https://cachestar.privesc.eu/liniar/moldova/playlist.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="c46858f418a12c61c038c0951a611010fb38c9e17db2f8ad3c2190ece298ff0b" group-title="Moldova - General",TVR Moldova [c46858f4]
+https://tvr-moldova.lg.mncdn.com/tvrmoldova/smil:tvrmoldova.smil/chunklist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="f712ff36007572b36d2da19b02381a6f2866d991c7abf637753cb8d2ba0dc84e" group-title="Moldova - General",TVR Moldova [f712ff36]
 https://tvr-moldova.lg.mncdn.com/tvrmoldova/smil:tvrmoldova.smil/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="22b7617e81a84db1bfc1f9adc542b97ccfad48cb8c79f68fcf5b33d3438c4109" group-title="Moldova - General",Vocea Basarabiei TV [22b7617e]
@@ -9147,8 +9147,6 @@ https://586a9edea75f1.streamlock.net/caribbeanhot7tv/ch7-1.stream/playlist.m3u8
 https://stream.dbstvstlucia.com/hls/dbstv_main.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="b634c0121dc47e899f81d32a8ba4ce7bbb8c9bed7250e5ad0af919cab026cf3e" group-title="Saudi Arabia - Documentary",Asharq Discovery [b634c012]
 https://svs.itworkscdn.net/asharqdiscoverylive/asharqd.smil/playlist_dvr.m3u8
-#EXTINF:-1 tvg-type="live" tvg-id="da7c9cddade6b297af8462d34a853da560f3fa8c8b7d82e2d153bc17f2580bb5" group-title="Saudi Arabia - Documentary",Asharq Documentary [da7c9cdd]
-https://svs.itworkscdn.net/asharqdocumentarylive/asharqdocumentary.smil/playlist_dvr.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="75dc5803baaf496cd93cac2ae7d7ed27d4fa5ad1e0e1bf0d2a1f911bd20245ec" group-title="Saudi Arabia - General",3.16 Channel [75dc5803]
 https://316hls.wns.live/hls/stream.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="5662f5a11b62c6870bfa03e0b53c7080c0e4297c82623c8210aa4c08963d63ba" group-title="Saudi Arabia - General",Al Riyadh Radio [5662f5a1]
@@ -9983,6 +9981,8 @@ https://stream1.antenaplay.ro/as/AS.ro/chunklist.m3u8
 https://59nyqg8elwap-hls-live.5centscdn.com/APTV/85c20905211659d143febd7c32592ee0.sdp/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="35c4c869af1ea7abc748cd0895f6056983be22542136f582eb91da5c91fbaf90" group-title="Test - Recheck",Arputhar Yesu TV [35c4c869]
 https://account33.livebox.co.in/jesushelpshls/live.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="da7c9cddade6b297af8462d34a853da560f3fa8c8b7d82e2d153bc17f2580bb5" group-title="Test - Recheck",Asharq Documentary [da7c9cdd]
+https://svs.itworkscdn.net/asharqdocumentarylive/asharqdocumentary.smil/playlist_dvr.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="bcb0e09a6b49768d22a50c00805c320df5e3c09035eebbda1dcaa775be6d8b71" group-title="Test - Recheck",Asharq Radio [bcb0e09a]
 https://svs.itworkscdn.net/asharqradiovlive/asharqradiov/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="c520a21c468200f60e08338efd3ecf6ff76909cd0968257a967cffc74661d546" group-title="Test - Recheck",Atlantis Radio TV [c520a21c]
@@ -10045,6 +10045,8 @@ https://mumt07.tangotv.in/zHjX9OFlBSTV/index.m3u8
 https://panel.btb.j00r.us/memfs/928cfb64-fed7-4c27-9937-f5ad72d9d73c.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="216c7de68355b3a3a6f8e544b8abeca9f4eba1772c047b116e51c3054e0df78d" group-title="Test - Recheck",BTV News [216c7de6]
 https://live.krongkhmernews.com.kh/livebayontv/btvhd.stream/playlist.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="da5cdd4e357b67748cfc1b228523b94a271bbf9c009b180d14ac6d067ebb4543" group-title="Test - Recheck",Buendia TV [da5cdd4e]
+https://novacasthd.com/hls/buendiamundo/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="157138d0e60f620de5943d25f00eb6240a735d53edfd751b50cce378505045c5" group-title="Test - Recheck",BUTV10 [157138d0]
 https://cdnapisec.kaltura.com/p/2184561/sp/218456100/playManifest/entryId/1_68qxw4eu/format/applehttp/a.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="1d2a2819ba4f0f6c055aa31426da1af3117b37abb01433cf3c6ce89ed7994ec0" group-title="Test - Recheck",Canal Calima TV [1d2a2819]
@@ -10765,8 +10767,6 @@ https://mumbai-edge.smartplaytv.in/Tv9Bangla/index.m3u8
 https://live.tvcbenin.com/direct/729c37a1d3319ee21991227b1f84c687.sdp/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="bb0780b4f3a04403642c5b74e8214749698b0b4ef53aae30dd9b1ed477d46cf1" group-title="Test - Recheck",TVOMIX [bb0780b4]
 https://cloud.tvomix.com/TVOMIX/index.m3u8
-#EXTINF:-1 tvg-type="live" tvg-id="c46858f418a12c61c038c0951a611010fb38c9e17db2f8ad3c2190ece298ff0b" group-title="Test - Recheck",TVR Moldova [c46858f4]
-https://tvr-moldova.lg.mncdn.com/tvrmoldova/smil:tvrmoldova.smil/chunklist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="1e2cceac2728bc5b910064111961fb36d4ce75519e59907d14fe64818c3a82e4" group-title="Test - Recheck",TVS Select Network [1e2cceac]
 https://rpn.bozztv.com/gusa/gusa-tvsselect/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="0d52f77a82a3738f8f96dc69799edb553dd1b973274a71f977d7eb899e5326d9" group-title="Test - Recheck",TVS Travel Network [0d52f77a]
