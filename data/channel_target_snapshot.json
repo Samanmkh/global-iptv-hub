@@ -229,11 +229,11 @@
         "untested": 0,
         "latest_passed": 2,
         "latest_failed": 0,
-        "attempts": 35,
-        "successes": 29,
+        "attempts": 36,
+        "successes": 30,
         "failure_reasons": {},
         "stable_latest_passed": 2,
-        "last_checked_at": "2026-12-30T08:20:56.746412+00:00",
+        "last_checked_at": "2026-12-30T11:57:13.587392+00:00",
         "stable_latest_tested": 2,
         "latest_failure_diagnostics": {
           "error_classes": {},
@@ -301,11 +301,11 @@
         "untested": 0,
         "latest_passed": 1,
         "latest_failed": 0,
-        "attempts": 19,
-        "successes": 19,
+        "attempts": 20,
+        "successes": 20,
         "failure_reasons": {},
         "stable_latest_passed": 1,
-        "last_checked_at": "2026-12-29T11:56:52.789321+00:00",
+        "last_checked_at": "2026-12-30T11:57:48.641550+00:00",
         "stable_latest_tested": 1,
         "latest_failure_diagnostics": {
           "error_classes": {},
@@ -2154,13 +2154,13 @@
         "untested": 0,
         "latest_passed": 0,
         "latest_failed": 1,
-        "attempts": 17,
+        "attempts": 18,
         "successes": 2,
         "failure_reasons": {
           "metadata_failed": 1
         },
         "stable_latest_passed": 1,
-        "last_checked_at": "2026-12-30T04:05:38.856242+00:00",
+        "last_checked_at": "2026-12-30T11:58:13.813775+00:00",
         "stable_latest_tested": 1,
         "latest_failure_diagnostics": {
           "error_classes": {
@@ -2433,13 +2433,13 @@
         "untested": 0,
         "latest_passed": 1,
         "latest_failed": 1,
-        "attempts": 21,
+        "attempts": 22,
         "successes": 3,
         "failure_reasons": {
           "metadata_failed": 1
         },
         "stable_latest_passed": 1,
-        "last_checked_at": "2026-12-30T04:05:27.003217+00:00",
+        "last_checked_at": "2026-12-30T11:57:53.528253+00:00",
         "stable_latest_tested": 1,
         "latest_failure_diagnostics": {
           "error_classes": {
@@ -3843,5 +3843,5 @@
   "matched_targets": 47,
   "history_note": "Historical exact-hash checks for currently eligible sources only; latest outcomes are not live playback or retry schedule proof. Diagnostic classes can overlap; missing evidence is not a clean decode.",
   "inventory_note": "Exact display label matches among resolved identities; eligibility is technical screening, not approval or playback.",
-  "checked_at": "2026-12-30T10:12:13.352619+00:00"
+  "checked_at": "2026-12-30T12:18:09.424777+00:00"
 }
