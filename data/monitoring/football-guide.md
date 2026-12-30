@@ -1,6 +1,6 @@
 # Football on TV
 
-Fixture snapshot 2026-12-30 02:42 Istanbul
+Fixture snapshot 2026-12-30 03:37 Istanbul
 
 Click a listing for evidence. Times follow the fixture feed. Leads and provider listings are provisional. Folder labels identify candidates only. Access, commentary and actual match playback are unverified. A dash means no reviewed mapping.
 
@@ -18,15 +18,15 @@ Timezone Football status: stale. Fresh ESPN broadcast leads: 0. Unspecified mean
 | 30 Dec 23:15 | Premier League | Aston Villa FC – Liverpool FC | — | — |
 | 30 Dec 23:15 | Premier League | Ipswich Town FC – Chelsea FC | — | — |
 | 30 Dec 23:15 | Primeira Liga | GD Estoril Praia – FC Alverca | — | — |
-| 31 Dec 16:10 | Saudi Pro League | Al-Ettifaq – Al-Fayha | — | — |
+| 31 Dec 16:10 | Saudi Pro League | Al Ettifaq – Al Fayha | — | — |
+| 31 Dec 18:10 | Saudi Pro League | Al Kholood – Al Hazem | — | — |
+| 31 Dec 20:00 | Saudi Pro League | Al Ittihad – Al Taawoun | — | — |
+| 01 Jan 23:00 | Premier League | Leeds United FC – Everton FC | — | — |
 
 ## Finished
 
 | Istanbul | Competition | Fixture | Territory and broadcaster | Playlist candidates |
 |---|---|---|---|---|
-| 28 Dec 21:00 | Primeira Liga | CS Marítimo – Sporting Clube de Braga | — | — |
-| 28 Dec 21:45 | Primeira Liga | Gil Vicente FC – FC Arouca | — | — |
-| 28 Dec 23:45 | Primeira Liga | FC Porto – CD Nacional | — | — |
 | 29 Dec 21:45 | Primeira Liga | Casa Pia AC – FC Famalicão | — | — |
 | 29 Dec 22:30 | Premier League | Hull City AFC – Leeds United FC | — | — |
 | 29 Dec 22:30 | Premier League | Tottenham Hotspur FC – Brighton &amp; Hove Albion FC | — | — |
