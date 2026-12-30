@@ -243,8 +243,6 @@ https://live.presstv.co.uk/hls/ifilmar.m3u8
 https://live.presstv.co.uk/hls/ifilmen.m3u8
 #EXTINF:-1 tvg-id="65a0ccfcfb1e0ceff3ef226bc54c6da317eeedcc9a759a4518f964e5b83e6759" group-title="Iran - IRIB",iFilm English [65a0ccfc]
 https://live.presstv.co.uk/hls/ifilmen_4_482/index.m3u8
-#EXTINF:-1 tvg-id="b2769cbab725cb18a3a81fd506cefe7a6307e3250effb035f2ecec8bcbbcceac" group-title="Iran - IRIB",iFilm Persian [b2769cba]
-https://ncdn.telewebion.ir/ifilm/live/playlist.m3u8
 #EXTINF:-1 tvg-id="c3f8a0725bade9437062cefdd363763615714f2eef196d9debf259370848b9e4" group-title="Iran - IRIB",iFilm Persian [c3f8a072]
 https://live-aburayhan1113.telewebion.ir/ek/ifilm/live/1080p/index.m3u8
 #EXTINF:-1 tvg-id="6ba3af160458a6cbc4105cc91bab3a98f7a18237314eb20e295bd7d544d4357b" group-title="Iran - IRIB",Ilam TV [6ba3af16]
@@ -327,12 +325,16 @@ https://ncdn.telewebion.ir/mahabad/live/playlist.m3u8
 https://live-aburayhan1109.telewebion.ir/ek/mahabad/live/576p/index.m3u8
 #EXTINF:-1 tvg-id="3504b54e6127729cdf40e022a9cd98bdbec7fcea5ca8676a73b3f150ff7ebf52" group-title="Iran - IRIB",Namayesh TV [3504b54e]
 https://live-aburayhan1105.telewebion.ir/ek/namayesh/live/1080p/index.m3u8
+#EXTINF:-1 tvg-id="aec85307465be0ee6a3173ec71b27a5289da14fa27bda3462ddb8e8a7b6927f2" group-title="Iran - IRIB",Namayesh TV [aec85307]
+https://ncdn.telewebion.ir/namayesh/live/playlist.m3u8
 #EXTINF:-1 tvg-id="08da52bf1b694986086ba061c6ee9b3edef742b174a937312210cd51504b335b" group-title="Iran - IRIB",Nasim [08da52bf]
 https://ncdn.telewebion.ir/nasim/live/playlist.m3u8
 #EXTINF:-1 tvg-id="1d2b84d4ce31363fb839618a6554e848303206b712a57aebfcac35db3cbe73e7" group-title="Iran - IRIB",Noor TV [1d2b84d4]
 https://ncdn.telewebion.ir/noor/live/playlist.m3u8
 #EXTINF:-1 tvg-id="8a2c91b0b7fd3d045b29396a4116728ee5d966d6feff6924a032a35aaae9fb89" group-title="Iran - IRIB",Ofogh TV [8a2c91b0]
 https://live-aburayhan1106.telewebion.ir/ek/ofogh/live/1080p/index.m3u8
+#EXTINF:-1 tvg-id="f9da1cb67f644af0de8097a6b50414cfe17f38d6676caff461c239c4f188ea93" group-title="Iran - IRIB",Ofogh TV [f9da1cb6]
+https://ncdn.telewebion.ir/ofogh/live/playlist.m3u8
 #EXTINF:-1 tvg-id="e1567ff41cfd2ec4e872e383508d1640497a7c3ec250365e788d5e070c2f3192" group-title="Iran - IRIB",Pooya TV [e1567ff4]
 https://live-aburayhan1112.telewebion.ir/ek/pooya/live/1080p/index.m3u8
 #EXTINF:-1 tvg-id="3918213910df45fe2b2ef298c60137d487e37d42fe4d791027e293095eb298ce" group-title="Iran - IRIB",Press TV [39182139]
@@ -631,8 +633,6 @@ https://stream.globalradio.lu/lgr/index.m3u8
 https://dm5q5evajzvnz.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-svz5xbnmxjdsz/93a2b497-526d-4838-8e13-a059766eecb5/0.m3u8
 #EXTINF:-1 tvg-id="043f4763fe017c764a9e7220f812e600b989a2113c222de2a90c807e494e4d64" group-title="Malta - General",Med.TV [043f4763]
 https://med-tv-it.fast.rakuten.tv/v1/master/0547f18649bd788bec7b67b746e47670f558b6b2/production-hls-aes128-medtv-1-restreaming/bitok/eyJzdGlkIjoiMGUzYjU2OWQtYTY3NC00ZDQxLThmZmMtNjA2NWU5YzMwNTViIiwibWt0IjoiaXQiLCJjaCI6IjUiLCJwdGYiOjV9/hls/main.m3u8
-#EXTINF:-1 tvg-id="28e291149d312897b9534fd72d5ffba5f13482d0f9fb08d9dbd8032d56c6b868" group-title="Mexico - General",Nayarit Comunica [28e29114]
-https://live.iplanay.gob.mx/hls/nayarittv.m3u8
 #EXTINF:-1 tvg-id="630ca5fc2bf4dca427865d4ae821bf8e24c3c9a7499b00376eea5a30a1311de9" group-title="Mexico - General",Unison TV [630ca5fc]
 https://stream.unison.mx/hls/unisontvatem.m3u8
 #EXTINF:-1 tvg-id="15db0f534f6415456a70487179420fe4dc65002584630b7161d6db39ae2ae9d6" group-title="Mexico - Sports",ITV Deportes [15db0f53]
@@ -707,8 +707,6 @@ https://stream1.antenaplay.ro/promo/nba-meci/playlist.m3u8
 https://tvr-sport.lg.mncdn.com/tvrsport/smil:tvrsport.smil/playlist.m3u8
 #EXTINF:-1 tvg-id="3b163a60f83c9eedf91c0b2ebf784233fca326a1b366c29a0ce4c5073b66ef05" group-title="Romania - Sports",TVR Sport [3b163a60]
 https://hls01ns.antenaplay.ro/hls/tvr-sport-hd/index.m3u8
-#EXTINF:-1 tvg-id="2870c88ddff797ff47aa5a7c13695d03bf8cb003852741ea7d242990c1060f2c" group-title="Russia - General",Moy mir [2870c88d]
-https://moymir.ru/hls/onair.m3u8
 #EXTINF:-1 tvg-id="079b156cfd98b5ea5a593db564af7ffd7e2ef05fc8e73fb75743799149aae942" group-title="Russia - News",RT [079b156c]
 https://wisewatchoott.wiseplayout.com/RT/master.m3u8
 #EXTINF:-1 tvg-id="a96622b2a3ed12edd46c7842a72cba77372ebca95d146b20edcacb493ff98f33" group-title="Russia - Sports",MMA-TV.com [a96622b2]
@@ -751,6 +749,8 @@ https://canalcoin.garjim.es/hls/directo.m3u8
 https://elche7tv.gestec-video.com/hls/canal2.m3u8
 #EXTINF:-1 tvg-id="0608c68d7cb219f0bcc9e2292b951eaaecb937f9fc1129bdf2bb213576f526ce" group-title="Spain - General",Huelva TV [0608c68d]
 https://directo.huelvatv.com/memfs/fea7d645-d064-45ca-ae1e-31e4fdde255c.m3u8
+#EXTINF:-1 tvg-id="e180bb4f86db074a2b8094d5c87a4feec53190fea0726967d79ba523ba9f1a68" group-title="Spain - General",Imas TV Ciudad Real [e180bb4f]
+https://secure3.todostreaming.es/live/imastv-livestream.m3u8
 #EXTINF:-1 tvg-id="fb3a9ef405238f2779b68c3d3579ca9f98a51ff9ea69c5e01ffebc5bf74e6719" group-title="Spain - General",Intercomarcal TV Alicante [fb3a9ef4]
 https://streamingtvi.gestec-video.com/hls/tvixa.m3u8
 #EXTINF:-1 tvg-id="b0227ebb3b9cda0d9eaa6f846b3e2ed496f88914b38da040e5f69ecccf56a8c0" group-title="Spain - General",La 8 Mediterraneo [b0227ebb]
