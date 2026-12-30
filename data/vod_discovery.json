@@ -295201,7 +295201,7 @@
       ]
     }
   },
-  "last_success": "2026-12-30T19:10:06.524684+00:00",
+  "last_success": "2026-12-30T19:54:38.095678+00:00",
   "last_new": 0,
   "last_seen": 0,
   "pages": {
@@ -295212,17 +295212,17 @@
     "open_movie_candidate": 11,
     "open_animation_candidate": 11,
     "open_series_candidate": 9,
-    "year_v2:movie_candidate": 7,
-    "year_v2:series_candidate": 5,
+    "year_v2:movie_candidate": 1,
+    "year_v2:series_candidate": 6,
     "year_v2:documentary_candidate": 1,
     "year_v2:animation_candidate": 36,
     "year_v2:open_series_candidate": 1,
     "year_v2:open_movie_candidate": 6,
     "year_v2:open_animation_candidate": 2,
-    "year_v2:independent_movie_candidate": 2,
+    "year_v2:independent_movie_candidate": 3,
     "year_v2:long_documentary_candidate": 4,
-    "year_v2:web_series_candidate": 9,
-    "year_v2:long_movie_candidate": 1,
+    "year_v2:web_series_candidate": 10,
+    "year_v2:long_movie_candidate": 2,
     "year_v2:long_series_candidate": 101,
     "year_v2:fiction_movie_candidate": 1,
     "year_v2:continuing_series_candidate": 1
@@ -295249,9 +295249,9 @@
       "backfill_returned": 33
     },
     "independent_movie_candidate": {
-      "backfill_page": 1,
+      "backfill_page": 2,
       "requests_ok": 2,
-      "seen": 90,
+      "seen": 176,
       "errors": [],
       "recent_total": 436,
       "recent_returned": 100,
@@ -295259,9 +295259,9 @@
       "backfill_returned": 100
     },
     "web_series_candidate": {
-      "backfill_page": 8,
+      "backfill_page": 9,
       "requests_ok": 2,
-      "seen": 76,
+      "seen": 78,
       "errors": [],
       "recent_total": 1530,
       "recent_returned": 100,
@@ -295269,19 +295269,19 @@
       "backfill_returned": 100
     },
     "long_movie_candidate": {
-      "backfill_page": 11,
+      "backfill_page": 1,
       "requests_ok": 2,
-      "seen": 109,
+      "seen": 97,
       "errors": [],
       "recent_total": 1013,
       "recent_returned": 100,
       "backfill_total": 1013,
-      "backfill_returned": 13
+      "backfill_returned": 100
     },
     "long_series_candidate": {
       "backfill_page": 101,
       "requests_ok": 1,
-      "seen": 99,
+      "seen": 93,
       "errors": [
         {
           "mode": "backfill",
@@ -295292,19 +295292,19 @@
       "recent_returned": 100
     },
     "movie_candidate": {
-      "backfill_page": 6,
+      "backfill_page": 7,
       "requests_ok": 2,
-      "seen": 198,
+      "seen": 190,
       "errors": [],
       "recent_total": 696,
       "recent_returned": 100,
       "backfill_total": 696,
-      "backfill_returned": 100
+      "backfill_returned": 96
     },
     "series_candidate": {
-      "backfill_page": 4,
+      "backfill_page": 5,
       "requests_ok": 2,
-      "seen": 189,
+      "seen": 187,
       "errors": [],
       "recent_total": 825,
       "recent_returned": 100,
