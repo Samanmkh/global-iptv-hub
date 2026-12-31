@@ -1,44 +1,44 @@
 {
   "eligible": 14283,
-  "tested_this_run": 200,
-  "successful_this_run": 118,
-  "new_this_run": 3,
-  "retries_this_run": 197,
+  "tested_this_run": 100,
+  "successful_this_run": 59,
+  "new_this_run": 0,
+  "retries_this_run": 100,
   "unseen_remaining": 1847,
   "historical_tested": 12951,
-  "historical_ever_successful": 8048,
+  "historical_ever_successful": 8050,
   "queue_by_priority": {
     "P0": {
       "eligible": 309,
       "unseen": 0,
-      "due": 22,
-      "deferred": 287,
-      "selected": 22,
+      "due": 14,
+      "deferred": 295,
+      "selected": 14,
       "host_blocked": 0
     },
     "P1": {
       "eligible": 508,
       "unseen": 0,
-      "due": 297,
-      "deferred": 211,
-      "selected": 26,
-      "host_blocked": 4
+      "due": 283,
+      "deferred": 225,
+      "selected": 14,
+      "host_blocked": 3
     },
     "P2": {
       "eligible": 3570,
       "unseen": 846,
-      "due": 2436,
-      "deferred": 288,
-      "selected": 19,
+      "due": 2441,
+      "deferred": 283,
+      "selected": 2,
       "host_blocked": 892
     },
     "P3": {
       "eligible": 9896,
-      "unseen": 1004,
-      "due": 7771,
-      "deferred": 1121,
-      "selected": 133,
-      "host_blocked": 1127
+      "unseen": 1001,
+      "due": 7692,
+      "deferred": 1203,
+      "selected": 70,
+      "host_blocked": 1126
     }
   },
   "source_candidate_priorities": {
@@ -47,34 +47,34 @@
     "P2": 3570,
     "P3": 9896
   },
-  "successful_rechecks": 116,
+  "successful_rechecks": 59,
   "by_priority": {
     "P0": {
-      "tested": 22,
-      "passed": 17
+      "tested": 14,
+      "passed": 14
     },
     "P1": {
-      "tested": 26,
+      "tested": 14,
       "passed": 1
     },
     "P2": {
-      "tested": 19,
-      "passed": 17
+      "tested": 2,
+      "passed": 0
     },
     "P3": {
-      "tested": 133,
-      "passed": 83
+      "tested": 70,
+      "passed": 44
     }
   },
   "failures": {
-    "timeout": 15,
-    "metadata_failed": 50,
-    "missing_av_stream": 13,
-    "decode_failed": 4
+    "metadata_failed": 24,
+    "timeout": 8,
+    "missing_av_stream": 7,
+    "decode_failed": 2
   },
   "probe_lg_comparison": {
-    "decoded_av_with_h264_buffering_warning": 5,
-    "lg_played_at_previous_test": 1,
+    "decoded_av_with_h264_buffering_warning": 6,
+    "lg_played_at_previous_test": 2,
     "lg_played_but_strict_failed": 0,
     "lg_no_playback_at_previous_test": 0
   },
@@ -85,21 +85,21 @@
   "playlist_selected": 0,
   "live_review_stages": {
     "technical_test_only_candidates": 14283,
-    "technical_test_only_this_run": 200,
-    "technical_test_only_passed": 118,
-    "technical_review_count": 7864,
+    "technical_test_only_this_run": 100,
+    "technical_test_only_passed": 59,
+    "technical_review_count": 7866,
     "publication_withheld": false,
-    "automatic_selected": 7864,
+    "automatic_selected": 7866,
     "manual_selected": 97
   },
   "iran_stability": {
     "iran_duration": 300,
     "iran_tested": 4,
-    "iran_passed": 4,
-    "iran_paired_targets_tested": 1,
+    "iran_passed": 3,
+    "iran_paired_targets_tested": 0,
     "diagnostics": {
-      "both_passed": 3,
-      "unpaced_only_realtime_rate": 1
+      "unpaced_only_realtime_rate": 3,
+      "both_passed": 1
     }
   },
   "core_identity_coverage": {
@@ -1955,8 +1955,8 @@
   },
   "backup_preview_summary": {
     "identities_tested": 6815,
-    "with_primary": 1095,
-    "with_two_backup_hosts": 6,
+    "with_primary": 1075,
+    "with_two_backup_hosts": 5,
     "core": {
       "IRIBOmid.ir": {
         "tested_variants": 2,
@@ -2090,19 +2090,19 @@
   },
   "quality_preview_summary": {
     "feeds": 6815,
-    "with_options": 1120,
-    "with_three_distinct_host_options": 7,
+    "with_options": 1100,
+    "with_three_distinct_host_options": 6,
     "independent_origins_verified": false,
     "publication_approved": false
   },
   "media_recency_summary": {
-    "checked_at": "2026-12-30T23:15:02.569976+00:00",
+    "checked_at": "2026-12-31T00:16:37.182151+00:00",
     "feeds": 0,
     "recent_candidates": 0,
     "reserved_selected": 0,
     "playback_verified": false
   },
-  "trigger": "schedule",
-  "run_id": "52856501783",
-  "checked_at": "2026-12-30T22:52:34.539054+00:00"
+  "trigger": "workflow_dispatch",
+  "run_id": "52865765467",
+  "checked_at": "2026-12-30T23:56:30.259522+00:00"
 }
