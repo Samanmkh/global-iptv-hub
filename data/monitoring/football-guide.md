@@ -1,6 +1,6 @@
 # Football on TV
 
-Fixture snapshot 2026-12-31 01:04 Istanbul
+Fixture snapshot 2026-12-31 02:16 Istanbul
 
 Click a listing for evidence. Times follow the fixture feed. Leads and provider listings are provisional. Folder labels identify candidates only. Access, commentary and actual match playback are unverified. A dash means no reviewed mapping.
 
@@ -10,12 +10,7 @@ Timezone Football status: stale. Fresh ESPN broadcast leads: 0. Unspecified mean
 
 | Istanbul | Competition | Fixture | Territory and broadcaster | Playlist candidates |
 |---|---|---|---|---|
-| 30 Dec 23:15 | Premier League | Aston Villa FC – Liverpool FC | — | — |
-| 30 Dec 23:15 | Premier League | Ipswich Town FC – Chelsea FC | — | — |
-| 30 Dec 23:15 | Primeira Liga | GD Estoril Praia – FC Alverca | — | — |
-| 31 Dec 16:10 | Saudi Pro League | Al Ettifaq – Al Fayha | — | — |
-| 31 Dec 18:10 | Saudi Pro League | Al Kholood – Al Hazem | — | — |
-| 31 Dec 20:00 | Saudi Pro League | Al Ittihad – Al Taawoun | — | — |
+| 31 Dec 16:10 | Saudi Pro League | Al-Ettifaq – Al-Fayha | — | — |
 | 01 Jan 23:00 | Premier League | Leeds United FC – Everton FC | — | — |
 
 ## Finished
@@ -32,3 +27,6 @@ Timezone Football status: stale. Fresh ESPN broadcast leads: 0. Unspecified mean
 | 30 Dec 22:30 | Premier League | Newcastle United FC – Nottingham Forest FC | — | — |
 | 30 Dec 22:30 | Premier League | Manchester United FC – Sunderland AFC | — | — |
 | 30 Dec 22:30 | Premier League | Crystal Palace FC – AFC Bournemouth | — | — |
+| 30 Dec 23:15 | Premier League | Aston Villa FC – Liverpool FC | — | — |
+| 30 Dec 23:15 | Premier League | Ipswich Town FC – Chelsea FC | — | — |
+| 30 Dec 23:15 | Primeira Liga | GD Estoril Praia – FC Alverca | — | — |
