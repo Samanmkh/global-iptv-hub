@@ -175186,7 +175186,7 @@
       "id": "ia:gunblade-adventures-season-one-episode-three-the-past_202511",
       "title": "GunBlade Adventures - Season One, Episode Three - \"The Past\"",
       "source": "https://archive.org/details/gunblade-adventures-season-one-episode-three-the-past_202511",
-      "kind": "web_series_candidate",
+      "kind": "independent_movie_candidate",
       "approved": false,
       "year": 2025,
       "language": "eng",
@@ -218152,7 +218152,7 @@
       "id": "ia:lmctvpny-Community_Conversations_MHS_Grad_Filmmaker_A_Most_Atrocious_Thing",
       "title": "Community Conversations MHS Grad Filmmaker \"A Most Atrocious Thing\"",
       "source": "https://archive.org/details/lmctvpny-Community_Conversations_MHS_Grad_Filmmaker_A_Most_Atrocious_Thing",
-      "kind": "long_movie_candidate",
+      "kind": "fiction_movie_candidate",
       "approved": false,
       "year": 2023,
       "language": "English",
@@ -218165,7 +218165,7 @@
       "id": "ia:window-seat-full-movie-july-23",
       "title": "Window Seat (2023) - The First Fully AI Feature Film In the History of Cinema",
       "source": "https://archive.org/details/window-seat-full-movie-july-23",
-      "kind": "long_movie_candidate",
+      "kind": "fiction_movie_candidate",
       "approved": false,
       "year": 2023,
       "language": "eng",
@@ -218179,7 +218179,7 @@
       "id": "ia:detour-to-route-80-2026-1",
       "title": "Detour To Route 80 2026 1",
       "source": "https://archive.org/details/detour-to-route-80-2026-1",
-      "kind": "fiction_movie_candidate",
+      "kind": "long_movie_candidate",
       "approved": false,
       "year": 2022,
       "language": "eng",
@@ -295201,7 +295201,7 @@
       ]
     }
   },
-  "last_success": "2026-12-31T07:18:32.224155+00:00",
+  "last_success": "2026-12-31T13:11:57.954108+00:00",
   "last_new": 0,
   "last_seen": 0,
   "pages": {
@@ -295212,17 +295212,17 @@
     "open_movie_candidate": 11,
     "open_animation_candidate": 11,
     "open_series_candidate": 9,
-    "year_v2:movie_candidate": 4,
-    "year_v2:series_candidate": 9,
+    "year_v2:movie_candidate": 5,
+    "year_v2:series_candidate": 1,
     "year_v2:documentary_candidate": 1,
     "year_v2:animation_candidate": 36,
     "year_v2:open_series_candidate": 1,
     "year_v2:open_movie_candidate": 6,
     "year_v2:open_animation_candidate": 2,
-    "year_v2:independent_movie_candidate": 1,
+    "year_v2:independent_movie_candidate": 2,
     "year_v2:long_documentary_candidate": 4,
-    "year_v2:web_series_candidate": 13,
-    "year_v2:long_movie_candidate": 5,
+    "year_v2:web_series_candidate": 14,
+    "year_v2:long_movie_candidate": 6,
     "year_v2:long_series_candidate": 101,
     "year_v2:fiction_movie_candidate": 1,
     "year_v2:continuing_series_candidate": 1
@@ -295249,19 +295249,19 @@
       "backfill_returned": 33
     },
     "independent_movie_candidate": {
-      "backfill_page": 5,
+      "backfill_page": 1,
       "requests_ok": 2,
-      "seen": 124,
+      "seen": 90,
       "errors": [],
       "recent_total": 436,
       "recent_returned": 100,
       "backfill_total": 436,
-      "backfill_returned": 36
+      "backfill_returned": 100
     },
     "web_series_candidate": {
-      "backfill_page": 12,
+      "backfill_page": 13,
       "requests_ok": 2,
-      "seen": 83,
+      "seen": 88,
       "errors": [],
       "recent_total": 1530,
       "recent_returned": 100,
@@ -295269,9 +295269,9 @@
       "backfill_returned": 100
     },
     "long_movie_candidate": {
-      "backfill_page": 4,
+      "backfill_page": 5,
       "requests_ok": 2,
-      "seen": 161,
+      "seen": 165,
       "errors": [],
       "recent_total": 1013,
       "recent_returned": 100,
@@ -295281,18 +295281,18 @@
     "long_series_candidate": {
       "backfill_page": 101,
       "requests_ok": 1,
-      "seen": 93,
+      "seen": 99,
       "errors": [
         {
           "mode": "backfill",
           "type": "HTTPError"
         }
       ],
-      "recent_total": 73467,
+      "recent_total": 73476,
       "recent_returned": 100
     },
     "movie_candidate": {
-      "backfill_page": 3,
+      "backfill_page": 4,
       "requests_ok": 2,
       "seen": 200,
       "errors": [],
@@ -295302,14 +295302,14 @@
       "backfill_returned": 100
     },
     "series_candidate": {
-      "backfill_page": 8,
+      "backfill_page": 9,
       "requests_ok": 2,
-      "seen": 191,
+      "seen": 119,
       "errors": [],
       "recent_total": 825,
       "recent_returned": 100,
       "backfill_total": 825,
-      "backfill_returned": 100
+      "backfill_returned": 25
     }
   },
   "partial": true
