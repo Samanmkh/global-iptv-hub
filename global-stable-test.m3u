@@ -65,8 +65,6 @@ https://a-cdn.klowdtv.com/live2/fntsy_720p/playlist.m3u8
 https://d3uyzhwvmemdyf.cloudfront.net/v1/master/9d062541f2ff39b5c0f48b743c6411d25f62fc25/HardKnocks-PLEX/121.m3u8
 #EXTINF:-1 tvg-id="61aaba474f62c3c63b8aad37c06bf038b3cb389fcf6630a929c768b5a7165122" group-title="Caribbean Netherlands - General",Energia TV [61aaba47]
 https://sincerecloud.stream/loadbalancer/public/actMdyoE.m3u8
-#EXTINF:-1 tvg-id="fd581de913d049017a2f737776a49637ef0504b1bfe59854fcbb8d9f30a1736e" group-title="Chile - General",San Nicolas TV [fd581de9]
-https://v4.tustreaming.cl/sannicolastv/index.m3u8
 #EXTINF:-1 tvg-id="7cc807fee35b812da7130dcc4ed3777883667c188dd900c64fbb30702c3477b7" group-title="Chile - General",TV Chile [7cc807fe]
 https://streaming.onnethn.com/TV_CHILE/index.m3u8
 #EXTINF:-1 tvg-id="8ea173475bf34a7aba9570fd188864dfa9144c01934c177523b91c44c0871063" group-title="Chile - Music",Radio Edelweiss [8ea17347]
@@ -259,8 +257,12 @@ https://ip2stream.iranpress.com/hls/ip2.m3u8
 https://ncdn.telewebion.ir/tv1/live/playlist.m3u8
 #EXTINF:-1 tvg-id="77a2ffe1149148068f20364b3137fe78b64aaa1bb1b2125228d7197f009ed7a0" group-title="Iran - IRIB",IRIB 1 [77a2ffe1]
 https://live-aburayhan1108.telewebion.ir/ek/tv1/live/1080p/index.m3u8
+#EXTINF:-1 tvg-id="14c430259ea8d38637b00df127d596105960a4c7f6374c2b092718bef3f415e3" group-title="Iran - IRIB",IRIB 2 [14c43025]
+https://ncdn.telewebion.ir/tv2/live/playlist.m3u8
 #EXTINF:-1 tvg-id="982cd92133be6caa68a21921384f7ab69788954ab34d5f254b7403bae0b7a1cc" group-title="Iran - IRIB",IRIB 2 [982cd921]
 https://live-aburayhan1111.telewebion.ir/ek/tv2/live/1080p/index.m3u8
+#EXTINF:-1 tvg-id="0239fbdd8cb5eb8af01d0a88785e78c570757929966eeb913643925d7100234a" group-title="Iran - IRIB",IRIB 3 [0239fbdd]
+https://ncdn.telewebion.ir/tv3/live/playlist.m3u8
 #EXTINF:-1 tvg-id="b44099cc383d1ce530fa74c1e6f1c0af4561581c4984aa10c6cf8b20c527bdca" group-title="Iran - IRIB",IRIB 3 [b44099cc]
 https://live-aburayhan1112.telewebion.ir/ek/tv3/live/108050p/index.m3u8
 #EXTINF:-1 tvg-id="0cc74b0b9140ad8106607c9b2084c9584a369444e13e62ee59f9f069c3e4a798" group-title="Iran - IRIB",IRIB 4 [0cc74b0b]
@@ -1005,8 +1007,6 @@ https://streams2.sofast.tv/sofastplayout/4c727f82-d2ec-4a07-870c-49a6f22ee6f9_0_
 https://api.v3.invintus.com/StreamURI/persis/2147483647/KTOO360TV.stream/media.m3u8
 #EXTINF:-1 tvg-id="0f19531e43c2850d6a280f0a92cb26bc143f92d08c537488d26fe9e95a9ea03a" group-title="United States - General",LLBN His Word [0f19531e]
 https://brightstar-hisword-pull-secure.akamaized.net/brightstarhisword/stream.m3u8
-#EXTINF:-1 tvg-id="fdc9afc676bcfb59366f3c32ec063481347f311b7eef41bfbc38c9f623e83587" group-title="United States - General",Ministerio La Voz De Un Remanente TV [fdc9afc6]
-https://vs20.live.opencaster.com/remanente_5925b089/index.m3u8
 #EXTINF:-1 tvg-id="12b42ea06fd73f043f54d84188456e0ac655b69bc44063fa2a17f394afbef4f6" group-title="United States - General",Olelo 49 [12b42ea0]
 https://cdn3.wowza.com/5/V2Y2VmhqMEFDTUkx/olelo/G0125_009/playlist.m3u8
 #EXTINF:-1 tvg-id="0c95a7718b2d229be7c82a7981775ff4f802d1fee36134fbb90690084d16d14f" group-title="United States - General",Olelo 53 [0c95a771]
