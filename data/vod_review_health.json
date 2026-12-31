@@ -15305,20 +15305,77 @@
           "classes": []
         }
       ]
+    },
+    "d660583af3f6b72cdd2c19d8ca4f85ef218a823a37b08e50997c58d2dbebebc8": {
+      "candidate": {
+        "id": "d660583af3f6b72cdd2c19d8ca4f85ef218a823a37b08e50997c58d2dbebebc8",
+        "archive_id": "ia:the-drama_202607",
+        "title": "The Drama",
+        "kind": "movie",
+        "url": "https://archive.org/download/the-drama_202607/The%20Drama.mp4",
+        "year": 2026,
+        "feature_hint": true,
+        "duration_hint": 6328.66,
+        "source": "https://archive.org/details/the-drama_202607",
+        "approved": false,
+        "episode_hint": null,
+        "metadata_match_hint": "tt33071426"
+      },
+      "checked_at": "2026-12-31T07:20:05.595805+00:00",
+      "success": true,
+      "start_ok": true,
+      "midpoint_ok": true,
+      "end_ok": true,
+      "duration": 6328.661,
+      "width": 1920,
+      "height": 1040,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "checks": [
+        {
+          "position": 0,
+          "video_frames": 120,
+          "audio_frames": 235,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        },
+        {
+          "position": 3164,
+          "video_frames": 119,
+          "audio_frames": 235,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        },
+        {
+          "position": 6318,
+          "video_frames": 120,
+          "audio_frames": 235,
+          "exit_code": 0,
+          "error_lines": 0,
+          "signatures": [],
+          "classes": []
+        }
+      ]
     }
   },
   "last_report": {
-    "tested": 0,
-    "passed": 0,
-    "total": 347,
+    "tested": 1,
+    "passed": 1,
+    "total": 348,
     "identity_rechecks": 0,
     "series_review": 0,
     "published": 0,
-    "feature_hints": 0,
-    "feature_passes": 0,
+    "feature_hints": 1,
+    "feature_passes": 1,
     "episode_passes": 0,
-    "movie_review": 0,
-    "metadata_matched_movies": 0,
-    "review_years": []
+    "movie_review": 1,
+    "metadata_matched_movies": 1,
+    "review_years": [
+      2026
+    ]
   }
 }

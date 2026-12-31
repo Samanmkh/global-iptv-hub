@@ -2061,16 +2061,36 @@
       },
       "status": "matched",
       "checked_at": "2026-12-31T01:10:13.166565+00:00"
+    },
+    "ia:i-dream-of-jeannie-season-5-episode-10-uncle-a-go-go": {
+      "query": {
+        "show": "i dream of jeannie",
+        "year": 2026,
+        "season": 5,
+        "episode": 10
+      },
+      "status": "unconfirmed",
+      "checked_at": "2026-12-31T07:19:06.487148+00:00"
+    },
+    "ia:i-dream-of-jeannie-season-5-episode-8-i-ll-see-you-in-c-u-b-a": {
+      "query": {
+        "show": "i dream of jeannie",
+        "year": 2026,
+        "season": 5,
+        "episode": 8
+      },
+      "status": "unconfirmed",
+      "checked_at": "2026-12-31T07:19:06.487148+00:00"
     }
   },
   "last_report": {
-    "eligible": 205,
-    "cooldown": 201,
-    "due": 4,
-    "attempted": 4,
+    "eligible": 207,
+    "cooldown": 205,
+    "due": 2,
+    "attempted": 2,
     "remaining_due": 0,
     "matched": 1,
-    "unconfirmed": 204,
+    "unconfirmed": 206,
     "errors": 0
   }
 }

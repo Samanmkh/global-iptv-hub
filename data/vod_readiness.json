@@ -1,12 +1,12 @@
 {
-  "checked_at": "2026-12-31T07:11:32.462192+00:00",
-  "metadata_confirmed": 132,
+  "checked_at": "2026-12-31T07:20:08.792669+00:00",
+  "metadata_confirmed": 136,
   "episode_metadata_matches": 1,
   "technical_review": {
     "stale": 244,
     "outside_scope": 102,
-    "fresh_technical_pass": 1,
-    "fresh_technical_pass_without_publication_approval": 1
+    "fresh_technical_pass": 2,
+    "fresh_technical_pass_without_publication_approval": 2
   },
   "selected_movies": 0,
   "selected_episodes": 0,
@@ -801,6 +801,30 @@
       "title": "Pressure",
       "year": 2026,
       "rating": 7.3,
+      "status": "authorized_source_required"
+    },
+    "tt33100314": {
+      "title": "Remarkably Bright Creatures",
+      "year": 2026,
+      "rating": 7.6,
+      "status": "authorized_source_required"
+    },
+    "tt33071426": {
+      "title": "The Drama",
+      "year": 2026,
+      "rating": 7.1,
+      "status": "authorized_source_required"
+    },
+    "tt32558705": {
+      "title": "The Hunger Games: Sunrise on the Reaping",
+      "year": 2026,
+      "rating": 7.3,
+      "status": "authorized_source_required"
+    },
+    "tt32914933": {
+      "title": "The Legend of Van Dorn",
+      "year": 2026,
+      "rating": 8.3,
       "status": "authorized_source_required"
     }
   },
