@@ -1,6 +1,6 @@
 # Football on TV
 
-Fixture snapshot 2026-12-31 02:16 Istanbul
+Fixture snapshot 2026-12-31 03:42 Istanbul
 
 Click a listing for evidence. Times follow the fixture feed. Leads and provider listings are provisional. Folder labels identify candidates only. Access, commentary and actual match playback are unverified. A dash means no reviewed mapping.
 
@@ -10,18 +10,40 @@ Timezone Football status: stale. Fresh ESPN broadcast leads: 0. Unspecified mean
 
 | Istanbul | Competition | Fixture | Territory and broadcaster | Playlist candidates |
 |---|---|---|---|---|
-| 31 Dec 16:10 | Saudi Pro League | Al-Ettifaq – Al-Fayha | — | — |
+| 31 Dec 16:10 | Saudi Pro League | Al Ettifaq – Al Fayha | — | — |
+| 31 Dec 18:10 | Saudi Pro League | Al Kholood – Al Hazem | — | — |
+| 31 Dec 20:00 | Saudi Pro League | Al Ittihad – Al Taawoun | — | — |
+| 01 Jan 15:50 | Saudi Pro League | Abha – Al Fateh | — | — |
+| 01 Jan 17:00 | Saudi Pro League | Neom SC – Al Ahli | — | — |
+| 01 Jan 19:30 | Saudi Pro League | Al Nassr – Al Hilal | — | — |
 | 01 Jan 23:00 | Premier League | Leeds United FC – Everton FC | — | — |
+| 02 Jan 14:30 | Serie A | Cagliari Calcio – Genoa CFC | — | — |
+| 02 Jan 15:30 | Premier League | Brighton &amp; Hove Albion FC – Manchester United FC | — | — |
+| 02 Jan 16:00 | La Liga | Rayo Vallecano de Madrid – Club Atlético de Madrid | — | — |
+| 02 Jan 17:00 | Serie A | Torino FC – Venezia FC | — | — |
+| 02 Jan 17:00 | Serie A | ACF Fiorentina – SS Lazio | — | — |
+| 02 Jan 18:00 | Premier League | Brentford FC – Crystal Palace FC | — | — |
+| 02 Jan 18:00 | Premier League | Arsenal FC – Ipswich Town FC | — | — |
+| 02 Jan 18:00 | Premier League | Sunderland AFC – Hull City AFC | — | — |
+| 02 Jan 18:00 | Premier League | Liverpool FC – Coventry City FC | — | — |
+| 02 Jan 18:00 | Premier League | Nottingham Forest FC – Fulham FC | — | — |
+| 02 Jan 18:15 | La Liga | Levante UD – Valencia CF | — | — |
+| 02 Jan 19:00 | Ligue 1 | Stade Brestois 29 – Olympique de Marseille | — | — |
+| 02 Jan 20:00 | Serie A | AS Roma – Frosinone Calcio | — | — |
+| 02 Jan 20:30 | Premier League | AFC Bournemouth – Aston Villa FC | — | — |
+| 02 Jan 20:30 | La Liga | Real Sociedad de Fútbol – CA Osasuna | — | — |
+| 02 Jan 22:45 | Serie A | AC Monza – AC Milan | — | — |
+| 02 Jan 23:00 | Ligue 1 | ES Troyes AC – Stade Rennais FC 1901 | — | — |
+| 02 Jan 23:00 | Ligue 1 | Toulouse FC – Angers SCO | — | — |
+| 02 Jan 23:00 | Ligue 1 | AS Monaco FC – OGC Nice | — | — |
+| 02 Jan 23:00 | Ligue 1 | FC Lorient – AJ Auxerre | — | — |
+| 02 Jan 23:00 | La Liga | RCD Espanyol de Barcelona – FC Barcelona | — | — |
+| 02 Jan 23:30 | Primeira Liga | Sporting Clube de Portugal – CD Santa Clara | — | — |
 
 ## Finished
 
 | Istanbul | Competition | Fixture | Territory and broadcaster | Playlist candidates |
 |---|---|---|---|---|
-| 29 Dec 21:45 | Primeira Liga | Casa Pia AC – FC Famalicão | — | — |
-| 29 Dec 22:30 | Premier League | Hull City AFC – Leeds United FC | — | — |
-| 29 Dec 22:30 | Premier League | Tottenham Hotspur FC – Brighton &amp; Hove Albion FC | — | — |
-| 29 Dec 23:15 | Premier League | Everton FC – Manchester City FC | — | — |
-| 29 Dec 23:45 | Primeira Liga | Sport Lisboa e Benfica – Sporting Clube de Portugal | — | — |
 | 30 Dec 22:30 | Premier League | Fulham FC – Arsenal FC | — | — |
 | 30 Dec 22:30 | Premier League | Coventry City FC – Brentford FC | — | — |
 | 30 Dec 22:30 | Premier League | Newcastle United FC – Nottingham Forest FC | — | — |
