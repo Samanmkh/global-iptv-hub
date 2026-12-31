@@ -175235,7 +175235,7 @@
       "id": "ia:untitled_ftheodoreelliott",
       "title": "untitled (2025) - Full Feature Film",
       "source": "https://archive.org/details/untitled_ftheodoreelliott",
-      "kind": "long_movie_candidate",
+      "kind": "independent_movie_candidate",
       "approved": false,
       "year": 2025,
       "language": "eng",
@@ -218179,7 +218179,7 @@
       "id": "ia:detour-to-route-80-2026-1",
       "title": "Detour To Route 80 2026 1",
       "source": "https://archive.org/details/detour-to-route-80-2026-1",
-      "kind": "long_movie_candidate",
+      "kind": "fiction_movie_candidate",
       "approved": false,
       "year": 2022,
       "language": "eng",
@@ -218193,7 +218193,7 @@
       "id": "ia:youtube-fy23ZZCsjbQ",
       "title": "High-energy Super Cute, Who Will Refuse A Baby With Super Powers",
       "source": "https://archive.org/details/youtube-fy23ZZCsjbQ",
-      "kind": "fiction_movie_candidate",
+      "kind": "long_movie_candidate",
       "approved": false,
       "year": 2022,
       "language": null,
@@ -220287,7 +220287,7 @@
       "id": "ia:wanted-for-nothing-part-3",
       "title": "Wanted For Nothing – Part 3 (Full Movie)",
       "source": "https://archive.org/details/wanted-for-nothing-part-3",
-      "kind": "long_movie_candidate",
+      "kind": "independent_movie_candidate",
       "approved": false,
       "year": 2025,
       "language": null,
@@ -220432,7 +220432,7 @@
       "id": "ia:ambient-1-13-skies-after-james-benning",
       "title": "16 Skies (After James Benning) - Full Feature Film",
       "source": "https://archive.org/details/ambient-1-13-skies-after-james-benning",
-      "kind": "long_movie_candidate",
+      "kind": "independent_movie_candidate",
       "approved": false,
       "year": 2025,
       "language": null,
@@ -228588,7 +228588,7 @@
       "id": "ia:the-calling-bells-1080p",
       "title": "The Calling Bells - 2022 - Full Feature Film (1080p)",
       "source": "https://archive.org/details/the-calling-bells-1080p",
-      "kind": "independent_movie_candidate",
+      "kind": "long_movie_candidate",
       "approved": false,
       "year": 2022,
       "language": null,
@@ -295201,7 +295201,7 @@
       ]
     }
   },
-  "last_success": "2026-12-31T13:11:57.954108+00:00",
+  "last_success": "2026-12-31T19:12:11.747617+00:00",
   "last_new": 0,
   "last_seen": 0,
   "pages": {
@@ -295212,17 +295212,17 @@
     "open_movie_candidate": 11,
     "open_animation_candidate": 11,
     "open_series_candidate": 9,
-    "year_v2:movie_candidate": 5,
-    "year_v2:series_candidate": 1,
+    "year_v2:movie_candidate": 6,
+    "year_v2:series_candidate": 2,
     "year_v2:documentary_candidate": 1,
     "year_v2:animation_candidate": 36,
     "year_v2:open_series_candidate": 1,
     "year_v2:open_movie_candidate": 6,
     "year_v2:open_animation_candidate": 2,
-    "year_v2:independent_movie_candidate": 2,
+    "year_v2:independent_movie_candidate": 3,
     "year_v2:long_documentary_candidate": 4,
-    "year_v2:web_series_candidate": 14,
-    "year_v2:long_movie_candidate": 6,
+    "year_v2:web_series_candidate": 15,
+    "year_v2:long_movie_candidate": 7,
     "year_v2:long_series_candidate": 101,
     "year_v2:fiction_movie_candidate": 1,
     "year_v2:continuing_series_candidate": 1
@@ -295249,9 +295249,9 @@
       "backfill_returned": 33
     },
     "independent_movie_candidate": {
-      "backfill_page": 1,
+      "backfill_page": 2,
       "requests_ok": 2,
-      "seen": 90,
+      "seen": 176,
       "errors": [],
       "recent_total": 436,
       "recent_returned": 100,
@@ -295259,9 +295259,9 @@
       "backfill_returned": 100
     },
     "web_series_candidate": {
-      "backfill_page": 13,
+      "backfill_page": 14,
       "requests_ok": 2,
-      "seen": 88,
+      "seen": 93,
       "errors": [],
       "recent_total": 1530,
       "recent_returned": 100,
@@ -295269,9 +295269,9 @@
       "backfill_returned": 100
     },
     "long_movie_candidate": {
-      "backfill_page": 5,
+      "backfill_page": 6,
       "requests_ok": 2,
-      "seen": 165,
+      "seen": 169,
       "errors": [],
       "recent_total": 1013,
       "recent_returned": 100,
@@ -295281,18 +295281,18 @@
     "long_series_candidate": {
       "backfill_page": 101,
       "requests_ok": 1,
-      "seen": 99,
+      "seen": 94,
       "errors": [
         {
           "mode": "backfill",
           "type": "HTTPError"
         }
       ],
-      "recent_total": 73476,
+      "recent_total": 73481,
       "recent_returned": 100
     },
     "movie_candidate": {
-      "backfill_page": 4,
+      "backfill_page": 5,
       "requests_ok": 2,
       "seen": 200,
       "errors": [],
@@ -295302,14 +295302,14 @@
       "backfill_returned": 100
     },
     "series_candidate": {
-      "backfill_page": 9,
+      "backfill_page": 1,
       "requests_ok": 2,
-      "seen": 119,
+      "seen": 94,
       "errors": [],
       "recent_total": 825,
       "recent_returned": 100,
       "backfill_total": 825,
-      "backfill_returned": 25
+      "backfill_returned": 100
     }
   },
   "partial": true
