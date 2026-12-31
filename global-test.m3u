@@ -5617,8 +5617,6 @@ https://5bf7b725107e5.streamlock.net/mqtv/mqtv/playlist.m3u8
 https://nusantaratv.siar.us/nusantaratv/live/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="056f91aee4c5b6735c1208a11f6b3b515fb1bd8fb10ce420eeb41542437badd7" group-title="Indonesia - General",Puja TV Aceh [056f91ae]
 https://pujatv.siar.us/live/pujatv.m3u8
-#EXTINF:-1 tvg-type="live" tvg-id="fa32a1e892ddf16183d3b983d608d54a29ff28d514dcbeb258e10dc9aa8ef758" group-title="Indonesia - General",RCTV [fa32a1e8]
-https://v10.siar.us/rctv/live/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="1173fb083fa6a517549bfc1e39876b2c1e394ae9aa0a8b6ad387587213321848" group-title="Indonesia - General",Salam TV [1173fb08]
 https://live.salamtelevisi.com/hls/0/stream.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="5e7609479408a83e39d5ac9f6f76c42d8b84f70469778dc0abb39b9987a1bdc8" group-title="Indonesia - General",Salira TV [5e760947]
@@ -6235,7 +6233,7 @@ https://live-aburayhan1104.telewebion.ir/na/velayat/live/720p/index.m3u8
 https://nl.livekadeh.com/hls2/velayattv.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="b657b0b155e52f3bbf7d33222456ae602a09d571512dd4295eab7570a8ef3b14" group-title="Iran - Other",VoA TV Persian [b657b0b1]
 https://voaphls.wns.live/hls/stream.m3u8
-#EXTINF:-1 tvg-type="live" tvg-id="66956c674585af3d92d76bb91833122fee2162af32ce5a90d673673b9966de7c" group-title="Iran - Other" x-iptv-recheck="true",WiseHumanTv [66956c67]
+#EXTINF:-1 tvg-type="live" tvg-id="66956c674585af3d92d76bb91833122fee2162af32ce5a90d673673b9966de7c" group-title="Iran - Other",WiseHumanTv [66956c67]
 https://avr.host247.net/live/WiseHumanTv/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="6ec7b49000704612906d47b7104c6213a59f86df72aacfc5ac4e7d1e43fd0335" group-title="Iran - Other",Zed TV [6ec7b490]
 https://zedhls.wns.live/hls/stream.m3u8
@@ -6869,6 +6867,8 @@ https://edge.fastpublish.me/live/index.m3u8
 https://live.paltodaytv.com/paltv/live/playlist_sfm4s.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="cb2f8f852270c86bb73c9ba8a0fc073a31de9bcef7d169630a7dbeaae698e34a" group-title="Lebanon - News",Red TV Lebanon [cb2f8f85]
 https://live.kwikmotion.com/redtvlive/redtv.smil/playlist.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="fa6c9b041cc168b7f688f223f2e58dea162ccbc016f4f1b8a3c5aada35783700" group-title="Lebanon - News",UNews [fa6c9b04]
+https://cdn.catiacast.video/abr/9436b5ab3c1171ab04a59af11951292f/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="659e23d114cd55ce4db55892d949ee6e28735f041d803cecfd08e333ac7d5e8c" group-title="Lebanon - News",Voice of Lebanon [659e23d1]
 https://svs.itworkscdn.net/vdltvlive/vdltv.smil/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="d2032d1d2aad1f12da2de980db8772c3037dce351eac6ee0927bbbc6648a75b7" group-title="Libya - General",Tanasuh TV [d2032d1d]
@@ -10591,6 +10591,8 @@ https://183.giatvcdn.com/ssh101/ssh101/radiotvmega26/playlist.m3u8
 https://stream.shariarsuvo.com/hls5/rajdhanicable.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="a7ff9adeeec49e26c83e551682abf36b408cd683e6bfe71572307a43f453188b" group-title="Test - Recheck",Rally TV [a7ff9ade]
 https://jmp2.uk/plu-696e024a7e92438c27a425a8.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="fa32a1e892ddf16183d3b983d608d54a29ff28d514dcbeb258e10dc9aa8ef758" group-title="Test - Recheck",RCTV [fa32a1e8]
+https://v10.siar.us/rctv/live/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="2c79838c7e9d0f13c66685c25bf964887fd070ce9aef3a6b1b6ae1b37b714c72" group-title="Test - Recheck",Realitatea Sportiva [2c79838c]
 https://stream.realitatea.net/realitatea/sportiva_md/ts:playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="984bb6cde63c54056ea5634676c3fb5cd4f9dec1fdbba7b36efb4fc7bd2a742c" group-title="Test - Recheck",Red America TV [984bb6cd]
