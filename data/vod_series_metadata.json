@@ -948,7 +948,7 @@
         "episode": 10
       },
       "status": "unconfirmed",
-      "checked_at": "2026-12-23T23:31:08.326384+00:00"
+      "checked_at": "2026-12-31T01:10:13.166565+00:00"
     },
     "ia:ectv40pa-Flight_Zone_Season_2_Episode_10-k9UPL2-RX2E": {
       "query": {
@@ -958,7 +958,7 @@
         "episode": 10
       },
       "status": "unconfirmed",
-      "checked_at": "2026-12-23T23:31:08.326384+00:00"
+      "checked_at": "2026-12-31T01:10:13.166565+00:00"
     },
     "ia:ectv40pa-Flightzone_Season_2_Episode_7-EabewgYJ1bM": {
       "query": {
@@ -968,7 +968,7 @@
         "episode": 7
       },
       "status": "unconfirmed",
-      "checked_at": "2026-12-23T23:31:08.326384+00:00"
+      "checked_at": "2026-12-31T01:10:13.166565+00:00"
     },
     "ia:LADMB112": {
       "query": {
@@ -2009,16 +2009,68 @@
       },
       "status": "unconfirmed",
       "checked_at": "2026-12-30T19:10:43.653475+00:00"
+    },
+    "ia:hctvmn-The_Bridge_-_Season_2_Episode_2_-_Snow_Week_Special": {
+      "query": {
+        "show": "the bridge",
+        "year": 2026,
+        "season": 2,
+        "episode": 2
+      },
+      "status": "unconfirmed",
+      "checked_at": "2026-12-31T01:10:13.166565+00:00"
+    },
+    "ia:hctvmn-The_Bridge_-_Season_2_Episode_3_-_Snow_Week_Special": {
+      "query": {
+        "show": "the bridge",
+        "year": 2026,
+        "season": 2,
+        "episode": 3
+      },
+      "status": "unconfirmed",
+      "checked_at": "2026-12-31T01:10:13.166565+00:00"
+    },
+    "ia:hctvmn-The_Bridge_Season_2_Episode_1_-_Welcome_Back": {
+      "query": {
+        "show": "the bridge",
+        "year": 2026,
+        "season": 2,
+        "episode": 1
+      },
+      "status": "unconfirmed",
+      "checked_at": "2026-12-31T01:10:13.166565+00:00"
+    },
+    "ia:heartland-season-20-episode-3-2026-amy-fleming-faces-a-new-challenge": {
+      "show": "heartland",
+      "year": 2026,
+      "season": 20,
+      "episode": 3,
+      "series_id": "tt1094229",
+      "series_title": "Heartland",
+      "episode_id": "tt48498822",
+      "episode_title": "In the Driver's Seat",
+      "airdate": "2026-12-03",
+      "genre": "Drama, Family",
+      "genre_reference": "https://www.imdb.com/title/tt1094229/",
+      "identity_reference": "https://www.imdb.com/title/tt48498822/",
+      "query": {
+        "show": "heartland",
+        "year": 2026,
+        "season": 20,
+        "episode": 3
+      },
+      "status": "matched",
+      "checked_at": "2026-12-31T01:10:13.166565+00:00"
     }
   },
   "last_report": {
-    "eligible": 201,
-    "cooldown": 201,
-    "due": 0,
-    "attempted": 0,
+    "eligible": 205,
+    "cooldown": 198,
+    "due": 7,
+    "attempted": 7,
     "remaining_due": 0,
-    "matched": 0,
-    "unconfirmed": 201,
+    "matched": 1,
+    "unconfirmed": 204,
     "errors": 0
   }
 }
