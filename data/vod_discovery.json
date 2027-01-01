@@ -175186,7 +175186,7 @@
       "id": "ia:gunblade-adventures-season-one-episode-three-the-past_202511",
       "title": "GunBlade Adventures - Season One, Episode Three - \"The Past\"",
       "source": "https://archive.org/details/gunblade-adventures-season-one-episode-three-the-past_202511",
-      "kind": "web_series_candidate",
+      "kind": "independent_movie_candidate",
       "approved": false,
       "year": 2025,
       "language": "eng",
@@ -175248,7 +175248,7 @@
       "id": "ia:gunblade-adventures-season-one-episode-four-true-revengance",
       "title": "GunBlade Adventures - Season One, Episode Four - \"True Revengance\"",
       "source": "https://archive.org/details/gunblade-adventures-season-one-episode-four-true-revengance",
-      "kind": "web_series_candidate",
+      "kind": "independent_movie_candidate",
       "approved": false,
       "year": 2025,
       "language": "eng",
@@ -193030,7 +193030,7 @@
       "id": "ia:lamp-the-movie-that-shouldnt-exist-a-dracula-film",
       "title": "Lamp the Movie (That Really Shouldn't Exist); *A Dracula Film",
       "source": "https://archive.org/details/lamp-the-movie-that-shouldnt-exist-a-dracula-film",
-      "kind": "long_movie_candidate",
+      "kind": "fiction_movie_candidate",
       "approved": false,
       "year": 2021,
       "language": "eng",
@@ -220625,7 +220625,7 @@
       "id": "ia:little-black-submarines-complete-feature-film",
       "title": "Little Black Submarines (2024) Complete Feature Film",
       "source": "https://archive.org/details/little-black-submarines-complete-feature-film",
-      "kind": "long_movie_candidate",
+      "kind": "independent_movie_candidate",
       "approved": false,
       "year": 2024,
       "language": null,
@@ -295213,7 +295213,7 @@
       ]
     }
   },
-  "last_success": "2027-01-01T07:45:15.781235+00:00",
+  "last_success": "2027-01-01T13:12:42.852598+00:00",
   "last_new": 0,
   "last_seen": 0,
   "pages": {
@@ -295224,17 +295224,17 @@
     "open_movie_candidate": 11,
     "open_animation_candidate": 11,
     "open_series_candidate": 9,
-    "year_v2:movie_candidate": 3,
-    "year_v2:series_candidate": 6,
+    "year_v2:movie_candidate": 4,
+    "year_v2:series_candidate": 7,
     "year_v2:documentary_candidate": 1,
     "year_v2:animation_candidate": 36,
     "year_v2:open_series_candidate": 1,
     "year_v2:open_movie_candidate": 6,
     "year_v2:open_animation_candidate": 2,
-    "year_v2:independent_movie_candidate": 2,
+    "year_v2:independent_movie_candidate": 3,
     "year_v2:long_documentary_candidate": 4,
-    "year_v2:web_series_candidate": 3,
-    "year_v2:long_movie_candidate": 11,
+    "year_v2:web_series_candidate": 4,
+    "year_v2:long_movie_candidate": 1,
     "year_v2:long_series_candidate": 101,
     "year_v2:fiction_movie_candidate": 1,
     "year_v2:continuing_series_candidate": 1
@@ -295261,9 +295261,9 @@
       "backfill_returned": 33
     },
     "independent_movie_candidate": {
-      "backfill_page": 1,
+      "backfill_page": 2,
       "requests_ok": 2,
-      "seen": 90,
+      "seen": 177,
       "errors": [],
       "recent_total": 436,
       "recent_returned": 100,
@@ -295271,9 +295271,9 @@
       "backfill_returned": 100
     },
     "web_series_candidate": {
-      "backfill_page": 2,
+      "backfill_page": 3,
       "requests_ok": 2,
-      "seen": 123,
+      "seen": 106,
       "errors": [],
       "recent_total": 1530,
       "recent_returned": 100,
@@ -295281,30 +295281,30 @@
       "backfill_returned": 100
     },
     "long_movie_candidate": {
-      "backfill_page": 10,
+      "backfill_page": 11,
       "requests_ok": 2,
-      "seen": 164,
+      "seen": 111,
       "errors": [],
       "recent_total": 1014,
       "recent_returned": 100,
       "backfill_total": 1014,
-      "backfill_returned": 100
+      "backfill_returned": 14
     },
     "long_series_candidate": {
       "backfill_page": 101,
       "requests_ok": 1,
-      "seen": 95,
+      "seen": 93,
       "errors": [
         {
           "mode": "backfill",
           "type": "HTTPError"
         }
       ],
-      "recent_total": 73506,
+      "recent_total": 73523,
       "recent_returned": 100
     },
     "movie_candidate": {
-      "backfill_page": 2,
+      "backfill_page": 3,
       "requests_ok": 2,
       "seen": 200,
       "errors": [],
@@ -295314,9 +295314,9 @@
       "backfill_returned": 100
     },
     "series_candidate": {
-      "backfill_page": 5,
+      "backfill_page": 6,
       "requests_ok": 2,
-      "seen": 187,
+      "seen": 192,
       "errors": [],
       "recent_total": 825,
       "recent_returned": 100,
