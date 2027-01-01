@@ -1,6 +1,6 @@
 # Football on TV
 
-Fixture snapshot 2027-01-01 17:42 Istanbul
+Fixture snapshot 2027-01-01 18:42 Istanbul
 
 Click a listing for evidence. Times follow the fixture feed. Leads and provider listings are provisional. Folder labels identify candidates only. Access, commentary and actual match playback are unverified. A dash means no reviewed mapping.
 
@@ -10,7 +10,6 @@ Timezone Football status: stale. Fresh ESPN broadcast leads: 0. Unspecified mean
 
 | Istanbul | Competition | Fixture | Territory and broadcaster | Playlist candidates |
 |---|---|---|---|---|
-| 01 Jan 15:50 | Saudi Pro League | Abha – Al Fateh | — | — |
 | 01 Jan 17:00 | Saudi Pro League | Neom SC – Al Ahli | — | — |
 | 01 Jan 19:30 | Saudi Pro League | Al Nassr – Al Hilal | — | — |
 | 01 Jan 23:00 | Premier League | Leeds United FC – Everton FC | — | — |
@@ -62,3 +61,4 @@ Timezone Football status: stale. Fresh ESPN broadcast leads: 0. Unspecified mean
 
 | Istanbul | Competition | Fixture | Territory and broadcaster | Playlist candidates |
 |---|---|---|---|---|
+| 01 Jan 15:50 | Saudi Pro League | Abha – Al Fateh | — | — |
