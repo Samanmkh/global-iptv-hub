@@ -96,13 +96,13 @@
         "untested": 0,
         "latest_passed": 1,
         "latest_failed": 1,
-        "attempts": 30,
+        "attempts": 31,
         "successes": 16,
         "failure_reasons": {
           "metadata_failed": 1
         },
         "stable_latest_passed": 1,
-        "last_checked_at": "2027-01-01T07:57:32.027157+00:00",
+        "last_checked_at": "2027-01-01T09:59:22.977013+00:00",
         "stable_latest_tested": 1,
         "latest_failure_diagnostics": {
           "error_classes": {
@@ -229,11 +229,11 @@
         "untested": 0,
         "latest_passed": 2,
         "latest_failed": 0,
-        "attempts": 38,
-        "successes": 32,
+        "attempts": 39,
+        "successes": 33,
         "failure_reasons": {},
         "stable_latest_passed": 2,
-        "last_checked_at": "2026-12-31T13:24:35.881493+00:00",
+        "last_checked_at": "2027-01-01T09:58:08.902926+00:00",
         "stable_latest_tested": 2,
         "latest_failure_diagnostics": {
           "error_classes": {},
@@ -437,11 +437,11 @@
         "untested": 0,
         "latest_passed": 2,
         "latest_failed": 0,
-        "attempts": 43,
-        "successes": 38,
+        "attempts": 44,
+        "successes": 39,
         "failure_reasons": {},
         "stable_latest_passed": 2,
-        "last_checked_at": "2026-12-31T19:57:56.528412+00:00",
+        "last_checked_at": "2027-01-01T09:59:00.688058+00:00",
         "stable_latest_tested": 2,
         "latest_failure_diagnostics": {
           "error_classes": {},
@@ -509,11 +509,11 @@
         "untested": 0,
         "latest_passed": 2,
         "latest_failed": 0,
-        "attempts": 47,
-        "successes": 41,
+        "attempts": 48,
+        "successes": 42,
         "failure_reasons": {},
         "stable_latest_passed": 2,
-        "last_checked_at": "2027-01-01T05:59:34.894904+00:00",
+        "last_checked_at": "2027-01-01T09:58:08.903141+00:00",
         "stable_latest_tested": 2,
         "latest_failure_diagnostics": {
           "error_classes": {},
@@ -545,11 +545,11 @@
         "untested": 0,
         "latest_passed": 2,
         "latest_failed": 0,
-        "attempts": 59,
-        "successes": 30,
+        "attempts": 60,
+        "successes": 31,
         "failure_reasons": {},
         "stable_latest_passed": 2,
-        "last_checked_at": "2026-12-31T15:46:04.108258+00:00",
+        "last_checked_at": "2027-01-01T09:58:17.828886+00:00",
         "stable_latest_tested": 2,
         "latest_failure_diagnostics": {
           "error_classes": {},
@@ -581,11 +581,11 @@
         "untested": 0,
         "latest_passed": 2,
         "latest_failed": 0,
-        "attempts": 44,
-        "successes": 43,
+        "attempts": 45,
+        "successes": 44,
         "failure_reasons": {},
         "stable_latest_passed": 2,
-        "last_checked_at": "2027-01-01T02:25:54.944620+00:00",
+        "last_checked_at": "2027-01-01T09:58:32.920449+00:00",
         "stable_latest_tested": 2,
         "latest_failure_diagnostics": {
           "error_classes": {},
@@ -2140,13 +2140,13 @@
         "untested": 0,
         "latest_passed": 0,
         "latest_failed": 1,
-        "attempts": 23,
+        "attempts": 24,
         "successes": 2,
         "failure_reasons": {
           "metadata_failed": 1
         },
         "stable_latest_passed": 1,
-        "last_checked_at": "2027-01-01T01:57:02.394557+00:00",
+        "last_checked_at": "2027-01-01T09:59:34.519513+00:00",
         "stable_latest_tested": 1,
         "latest_failure_diagnostics": {
           "error_classes": {
@@ -2259,14 +2259,14 @@
         "untested": 0,
         "latest_passed": 1,
         "latest_failed": 5,
-        "attempts": 57,
+        "attempts": 58,
         "successes": 3,
         "failure_reasons": {
           "timeout": 3,
           "missing_av_stream": 2
         },
         "stable_latest_passed": 1,
-        "last_checked_at": "2026-12-31T23:58:06.983077+00:00",
+        "last_checked_at": "2027-01-01T09:59:34.518839+00:00",
         "stable_latest_tested": 1,
         "latest_failure_diagnostics": {
           "error_classes": {},
@@ -2455,11 +2455,11 @@
         "untested": 0,
         "latest_passed": 2,
         "latest_failed": 0,
-        "attempts": 6,
-        "successes": 6,
+        "attempts": 7,
+        "successes": 7,
         "failure_reasons": {},
         "stable_latest_passed": 2,
-        "last_checked_at": "2026-12-25T11:01:54.489885+00:00",
+        "last_checked_at": "2027-01-01T10:00:08.156351+00:00",
         "stable_latest_tested": 2,
         "latest_failure_diagnostics": {
           "error_classes": {},
@@ -3819,5 +3819,5 @@
   "matched_targets": 47,
   "history_note": "Historical exact-hash checks for currently eligible sources only; latest outcomes are not live playback or retry schedule proof. Diagnostic classes can overlap; missing evidence is not a clean decode.",
   "inventory_note": "Exact display label matches among resolved identities; eligibility is technical screening, not approval or playback.",
-  "checked_at": "2027-01-01T08:16:44.322747+00:00"
+  "checked_at": "2027-01-01T10:16:39.147404+00:00"
 }
