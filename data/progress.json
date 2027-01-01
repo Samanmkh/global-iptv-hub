@@ -1,92 +1,91 @@
 {
-  "eligible": 14301,
-  "tested_this_run": 200,
-  "successful_this_run": 138,
-  "new_this_run": 1,
-  "retries_this_run": 199,
+  "eligible": 14306,
+  "tested_this_run": 100,
+  "successful_this_run": 69,
+  "new_this_run": 5,
+  "retries_this_run": 95,
   "unseen_remaining": 1825,
-  "historical_tested": 12999,
+  "historical_tested": 13004,
   "historical_ever_successful": 8101,
   "queue_by_priority": {
     "P0": {
       "eligible": 308,
       "unseen": 0,
-      "due": 29,
-      "deferred": 279,
-      "selected": 26,
-      "host_blocked": 3
+      "due": 61,
+      "deferred": 247,
+      "selected": 24,
+      "host_blocked": 2
     },
     "P1": {
       "eligible": 508,
       "unseen": 0,
-      "due": 277,
-      "deferred": 231,
-      "selected": 12,
-      "host_blocked": 9
+      "due": 265,
+      "deferred": 243,
+      "selected": 5,
+      "host_blocked": 4
     },
     "P2": {
       "eligible": 3579,
-      "unseen": 849,
-      "due": 2114,
-      "deferred": 616,
-      "selected": 102,
+      "unseen": 848,
+      "due": 2046,
+      "deferred": 685,
+      "selected": 46,
       "host_blocked": 913
     },
     "P3": {
-      "eligible": 9906,
-      "unseen": 977,
-      "due": 8016,
-      "deferred": 913,
-      "selected": 60,
-      "host_blocked": 1132
+      "eligible": 9911,
+      "unseen": 982,
+      "due": 8072,
+      "deferred": 857,
+      "selected": 25,
+      "host_blocked": 1127
     }
   },
   "source_candidate_priorities": {
     "P0": 308,
     "P1": 502,
     "P2": 3579,
-    "P3": 9906
+    "P3": 9911
   },
-  "successful_rechecks": 136,
+  "successful_rechecks": 70,
   "by_priority": {
     "P0": {
-      "tested": 26,
-      "passed": 24
+      "tested": 24,
+      "passed": 19
     },
     "P1": {
-      "tested": 12,
-      "passed": 3
+      "tested": 5,
+      "passed": 0
     },
     "P2": {
-      "tested": 102,
-      "passed": 89
+      "tested": 46,
+      "passed": 42
     },
     "P3": {
-      "tested": 60,
-      "passed": 22
+      "tested": 25,
+      "passed": 8
     }
   },
   "failures": {
-    "metadata_failed": 36,
-    "timeout": 11,
-    "decode_failed": 4,
-    "missing_av_stream": 11
+    "timeout": 8,
+    "metadata_failed": 13,
+    "missing_av_stream": 10
   },
   "probe_lg_comparison": {
-    "decoded_av_with_h264_buffering_warning": 10,
+    "decoded_av_with_h264_buffering_warning": 13,
     "lg_played_at_previous_test": 5,
-    "lg_played_but_strict_failed": 1,
+    "lg_played_but_strict_failed": 0,
     "lg_no_playback_at_previous_test": 0
   },
   "source_documents": 27,
   "source_errors": 1,
-  "unique_url_hashes": 20419,
+  "unique_url_hashes": 20424,
   "published": false,
   "playlist_selected": 0,
   "live_review_stages": {
-    "technical_test_only_candidates": 14301,
-    "technical_test_only_this_run": 200,
-    "technical_test_only_passed": 138,
+    "technical_test_only_candidates": 14306,
+    "technical_test_only_this_run": 100,
+    "technical_test_only_passed": 69,
     "technical_review_count": 7916,
     "publication_withheld": false,
     "automatic_selected": 7916,
@@ -648,11 +647,12 @@
     "ES - CRTVG Group": 7,
     "ES - Canal33 Group": 1,
     "ES - Comedy": 1,
+    "ES - Cooking": 1,
     "ES - Culture": 5,
     "ES - Documentary": 4,
     "ES - EWTN Group": 1,
     "ES - Education": 1,
-    "ES - Entertainment": 13,
+    "ES - Entertainment": 16,
     "ES - General": 154,
     "ES - Kids": 8,
     "ES - Lifestyle": 4,
@@ -660,7 +660,7 @@
     "ES - Love TV Group": 1,
     "ES - Love The Planet Group": 1,
     "ES - Love Travel & Taste Group": 1,
-    "ES - Movies": 8,
+    "ES - Movies": 9,
     "ES - Music": 16,
     "ES - News": 24,
     "ES - News 360 Group": 1,
@@ -669,7 +669,7 @@
     "ES - Religious": 10,
     "ES - Series": 9,
     "ES - Sports": 7,
-    "ES - TVE Group": 18,
+    "ES - TVE Group": 23,
     "ES - Travel": 1,
     "ES - Unclassified": 13,
     "ES - Weather": 1,
@@ -1962,9 +1962,9 @@
     "ZW - Religious": 1
   },
   "backup_preview_summary": {
-    "identities_tested": 6824,
-    "with_primary": 1269,
-    "with_two_backup_hosts": 23,
+    "identities_tested": 6829,
+    "with_primary": 1247,
+    "with_two_backup_hosts": 26,
     "core": {
       "IRIBOmid.ir": {
         "tested_variants": 2,
@@ -2013,12 +2013,11 @@
       },
       "iFilmPersian.ir": {
         "tested_variants": 4,
-        "latest_success_variants": 4,
-        "distinct_success_hosts": 3,
+        "latest_success_variants": 3,
+        "distinct_success_hosts": 2,
         "primary_candidate": "discovered-c3f8a0725bade9437062cefdd363763615714f2eef196d9debf259370848b9e4",
         "backup_candidates": [
-          "discovered-aa0d99e4a2f55c10501126e926ddd21fb9785c29a491fd1ec5d45c5146f899b8",
-          "discovered-b2769cbab725cb18a3a81fd506cefe7a6307e3250effb035f2ecec8bcbbcceac"
+          "discovered-aa0d99e4a2f55c10501126e926ddd21fb9785c29a491fd1ec5d45c5146f899b8"
         ]
       },
       "IRIB3.ir": {
@@ -2106,20 +2105,20 @@
     "note": "Host diversity is not proof of independent origin or identical feed; preview only."
   },
   "quality_preview_summary": {
-    "feeds": 6824,
-    "with_options": 1329,
-    "with_three_distinct_host_options": 27,
+    "feeds": 6829,
+    "with_options": 1308,
+    "with_three_distinct_host_options": 29,
     "independent_origins_verified": false,
     "publication_approved": false
   },
   "media_recency_summary": {
-    "checked_at": "2027-01-01T11:55:50.832810+00:00",
+    "checked_at": "2027-01-01T14:15:45.893844+00:00",
     "feeds": 0,
     "recent_candidates": 0,
     "reserved_selected": 0,
     "playback_verified": false
   },
-  "trigger": "schedule",
-  "run_id": "53132581825",
-  "checked_at": "2027-01-01T11:36:01.961800+00:00"
+  "trigger": "workflow_dispatch",
+  "run_id": "53147910957",
+  "checked_at": "2027-01-01T13:57:33.134928+00:00"
 }
