@@ -218139,7 +218139,7 @@
       "id": "ia:aggro-dr1ft_202412",
       "title": "Aggro Dr1ft",
       "source": "https://archive.org/details/aggro-dr1ft_202412",
-      "kind": "fiction_movie_candidate",
+      "kind": "independent_movie_candidate",
       "approved": false,
       "year": 2023,
       "language": "eng",
@@ -218165,7 +218165,7 @@
       "id": "ia:window-seat-full-movie-july-23",
       "title": "Window Seat (2023) - The First Fully AI Feature Film In the History of Cinema",
       "source": "https://archive.org/details/window-seat-full-movie-july-23",
-      "kind": "fiction_movie_candidate",
+      "kind": "independent_movie_candidate",
       "approved": false,
       "year": 2023,
       "language": "eng",
@@ -218179,7 +218179,7 @@
       "id": "ia:detour-to-route-80-2026-1",
       "title": "Detour To Route 80 2026 1",
       "source": "https://archive.org/details/detour-to-route-80-2026-1",
-      "kind": "fiction_movie_candidate",
+      "kind": "independent_movie_candidate",
       "approved": false,
       "year": 2022,
       "language": "eng",
@@ -295211,10 +295211,46 @@
       "discovered_categories": [
         "long_series_candidate"
       ]
+    },
+    "ia:jonharchick-youtuberemix-6maixjwqoeg": {
+      "id": "ia:jonharchick-youtuberemix-6maixjwqoeg",
+      "title": "Next Week We Fix the Truck. Any Week Now #Shorts",
+      "source": "https://archive.org/details/jonharchick-youtuberemix-6maixjwqoeg",
+      "kind": "web_series_candidate",
+      "approved": false,
+      "year": 2026,
+      "language": null,
+      "discovered_categories": [
+        "web_series_candidate"
+      ]
+    },
+    "ia:wond-la-and-ronin-full-movie_20270101": {
+      "id": "ia:wond-la-and-ronin-full-movie_20270101",
+      "title": "Top 3 Full Movies",
+      "source": "https://archive.org/details/wond-la-and-ronin-full-movie_20270101",
+      "kind": "long_movie_candidate",
+      "approved": false,
+      "year": 2027,
+      "language": "eng",
+      "discovered_categories": [
+        "long_movie_candidate"
+      ]
+    },
+    "ia:alvin-loves-books-with-microsoft-anna-season-7-episode-1-the-day-abuelo-got-lost": {
+      "id": "ia:alvin-loves-books-with-microsoft-anna-season-7-episode-1-the-day-abuelo-got-lost",
+      "title": "Alvin Loves Books! With Microsoft Anna - Season 7, Episode 1 - The Day Abuelo Got Lost",
+      "source": "https://archive.org/details/alvin-loves-books-with-microsoft-anna-season-7-episode-1-the-day-abuelo-got-lost",
+      "kind": "long_series_candidate",
+      "approved": false,
+      "year": 2027,
+      "language": "eng",
+      "discovered_categories": [
+        "long_series_candidate"
+      ]
     }
   },
-  "last_success": "2027-01-01T13:12:42.852598+00:00",
-  "last_new": 0,
+  "last_success": "2027-01-01T19:09:39.351674+00:00",
+  "last_new": 3,
   "last_seen": 0,
   "pages": {
     "movie_candidate": 22,
@@ -295224,17 +295260,17 @@
     "open_movie_candidate": 11,
     "open_animation_candidate": 11,
     "open_series_candidate": 9,
-    "year_v2:movie_candidate": 4,
-    "year_v2:series_candidate": 7,
+    "year_v2:movie_candidate": 5,
+    "year_v2:series_candidate": 8,
     "year_v2:documentary_candidate": 1,
     "year_v2:animation_candidate": 36,
     "year_v2:open_series_candidate": 1,
     "year_v2:open_movie_candidate": 6,
     "year_v2:open_animation_candidate": 2,
-    "year_v2:independent_movie_candidate": 3,
+    "year_v2:independent_movie_candidate": 4,
     "year_v2:long_documentary_candidate": 4,
-    "year_v2:web_series_candidate": 4,
-    "year_v2:long_movie_candidate": 1,
+    "year_v2:web_series_candidate": 5,
+    "year_v2:long_movie_candidate": 2,
     "year_v2:long_series_candidate": 101,
     "year_v2:fiction_movie_candidate": 1,
     "year_v2:continuing_series_candidate": 1
@@ -295261,9 +295297,9 @@
       "backfill_returned": 33
     },
     "independent_movie_candidate": {
-      "backfill_page": 2,
+      "backfill_page": 3,
       "requests_ok": 2,
-      "seen": 177,
+      "seen": 167,
       "errors": [],
       "recent_total": 436,
       "recent_returned": 100,
@@ -295271,40 +295307,40 @@
       "backfill_returned": 100
     },
     "web_series_candidate": {
-      "backfill_page": 3,
+      "backfill_page": 4,
       "requests_ok": 2,
-      "seen": 106,
+      "seen": 93,
       "errors": [],
-      "recent_total": 1530,
+      "recent_total": 1531,
       "recent_returned": 100,
-      "backfill_total": 1530,
+      "backfill_total": 1531,
       "backfill_returned": 100
     },
     "long_movie_candidate": {
-      "backfill_page": 11,
+      "backfill_page": 1,
       "requests_ok": 2,
-      "seen": 111,
+      "seen": 97,
       "errors": [],
-      "recent_total": 1014,
+      "recent_total": 1015,
       "recent_returned": 100,
-      "backfill_total": 1014,
-      "backfill_returned": 14
+      "backfill_total": 1015,
+      "backfill_returned": 100
     },
     "long_series_candidate": {
       "backfill_page": 101,
       "requests_ok": 1,
-      "seen": 93,
+      "seen": 97,
       "errors": [
         {
           "mode": "backfill",
           "type": "HTTPError"
         }
       ],
-      "recent_total": 73523,
+      "recent_total": 73550,
       "recent_returned": 100
     },
     "movie_candidate": {
-      "backfill_page": 3,
+      "backfill_page": 4,
       "requests_ok": 2,
       "seen": 200,
       "errors": [],
@@ -295314,9 +295350,9 @@
       "backfill_returned": 100
     },
     "series_candidate": {
-      "backfill_page": 6,
+      "backfill_page": 7,
       "requests_ok": 2,
-      "seen": 192,
+      "seen": 194,
       "errors": [],
       "recent_total": 825,
       "recent_returned": 100,
