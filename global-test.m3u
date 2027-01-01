@@ -2141,7 +2141,7 @@ https://svs.itworkscdn.net/alwoustalive/alwoustatv.smil/playlist.m3u8
 https://r.eu.cdn-redge.media/livehls/oeu/mt/live/sport1/live.livx/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="d0471037c50cd2fdfbbaaf7a66e4a7e14f02db5876b50bfb4f7a357b719e29a1" group-title="Football",Sportitalia (main feed) [d0471037]
 https://sportsitalia-samsungitaly.amagi.tv/playlist.m3u8
-#EXTINF:-1 tvg-type="live" tvg-id="193d65e5f3e16f7228169d2bdc8784dc701d81545e35390491ac691bc4987b26" group-title="Football",Sportitalia Solocalcio [193d65e5]
+#EXTINF:-1 tvg-type="live" tvg-id="193d65e5f3e16f7228169d2bdc8784dc701d81545e35390491ac691bc4987b26" group-title="Football" x-iptv-recheck="true",Sportitalia Solocalcio [193d65e5]
 https://distribution.sportitalialive.it/sportitalia/sisolocalcio_abr/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="dcd29bc0e76e73b46bb38691834325f98f11eac48cef5a955c73ab937ae8ec04" group-title="Football",Sportitalia SoloCalcio [dcd29bc0]
 https://italiansport-solocalcio-samsung.amagi.tv/playlist.m3u8
@@ -7081,6 +7081,8 @@ https://streaming.onnethn.com/MULTIPREMIER/playlist.m3u8
 https://appletree-mytime-samsungmexico.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="41a4db208fd7347be78107605f4195ce947847280d16e8e91895a76249849cc8" group-title="Mexico - Movies",Popcorn Central [41a4db20]
 https://oly-ftvpc.otteravision.com/oly/ftvpc/ftvpc.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="05c7ca2f24a0236f4fffd72469dc77e5d5d5788d62335e8ee40aff8a2126d84a" group-title="Mexico - Music",Bandamax [05c7ca2f]
+https://streaming.onnethn.com/Bandamax/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="dca38236526a836dad03f89f7c5e57ae75b0a6155ce358c1e3faf3bb81534cf8" group-title="Mexico - Music",Lobo TV [dca38236]
 https://5ca3e84a76d30.streamlock.net/tvlobo/videotvlobo/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="52948bb34b8dc10ad7bf50e765ec1ae8341528cf5e430da01d73565faf6930a5" group-title="Mexico - News",ADN Noticias [52948bb3]
@@ -7479,8 +7481,6 @@ https://g4wlkwx8l23a-hls-live.5centscdn.com/HUM/271ddf829afeece44d8732757fba1a66
 https://livecdn.live247stream.com/discoverpakistan/web/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="3bdf0622c58101de65b36a983fa35deb1a876ddd5dc44be9adf14c7f73494565" group-title="Pakistan - General",Grace Network [3bdf0622]
 https://livecdn.live247stream.com/grace/tv/playlist.m3u8
-#EXTINF:-1 tvg-type="live" tvg-id="28d409651af5410ccfaab1cb652c477d2783bd37b0834ee4a19430ba9303b995" group-title="Pakistan - General",Isaac TV [28d40965]
-https://livecdn.live247stream.com/isaac/tv/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="7adeb263dd2adabb1f1415aeebe1e92ddd8e46adec583c7e61e3aa8e11221a60" group-title="Pakistan - General",Jeremiah TV [7adeb263]
 https://x.streamablecloud.com/stream/hls/jeremiahtv/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="9b1038c5534aa05231d04289eb7b861e4da92921787982da3757269ce167793e" group-title="Pakistan - General",Jeremiah TV [9b1038c5]
@@ -8463,6 +8463,8 @@ https://hls-eniseytv.cdnvideo.ru/eniseytv/stream1/playlist.m3u8
 https://infochh.trkeurasia.ru/hlsinfoch/infochhd.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="e3bddf55e2e4850c4e9c5da6751d529d6b728031a75f268821d9be2a87b165fd" group-title="Russia - General",Groznyj [e3bddf55]
 https://balancer.facecast.io/evacoder_hls_hi/UUMLQVAYVlZyH14GRENQVV0G/2/720-3.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="75c838bc6d5090475e774b48d82f6b4328134b9e45c5a78e902fa0e1c2bdbe71" group-title="Russia - General",Hope Channel Russia [75c838bc]
+https://tvhope.cdnvideo.ru/tvhope-pull/tvhope_1/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="27f722f9898a42047f2fe8fbcfaf1f420093dcd76203452cd755cf7e1460020a" group-title="Russia - General",Huzur TV [27f722f9]
 https://hls-mycdn08724960135.cdnvideo.ru/mycdn08724960135/stream1/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="a4ed15d4e97a60c2adc3f3040d1ed915f3c420117691fd40fb02ab04d46e3ad8" group-title="Russia - General",Ingushetia [a4ed15d4]
@@ -10325,8 +10327,6 @@ https://livefta.malimarcdn.com/ftaedge00/cvabroadcasting.stream/playlist.m3u8
 https://mumt07.tangotv.in/zHjX9OFlHNN24X7/index.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="bd41f46203b8c36ea176e69c572e04df5999ac5c4fb6903bf794641073b39bd0" group-title="Test - Recheck",Holy Quran Radio [bd41f462]
 https://m3u8-byte.alwaysdata.net/live/13.m3u8
-#EXTINF:-1 tvg-type="live" tvg-id="75c838bc6d5090475e774b48d82f6b4328134b9e45c5a78e902fa0e1c2bdbe71" group-title="Test - Recheck",Hope Channel Russia [75c838bc]
-https://tvhope.cdnvideo.ru/tvhope-pull/tvhope_1/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="75f7a0266d97672e1e4ef659c858080e8c2d3f7475db6631ec6d9e60bbcf08aa" group-title="Test - Recheck",Hope Channel Russia [75f7a026]
 https://live-tvhope.cdnvideo.ru/tvhope-pull/tvhope_1/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="0782b58514576a448ae3ff6f91a9d6c0161e35d0d3be31015bc34e68226ddc48" group-title="Test - Recheck",Horse TV [0782b585]
@@ -10357,6 +10357,8 @@ https://amg00861-amg00861c6-rlaxx-uk-3951.playouts.now.amagi.tv/playlist.m3u8
 https://amg00861-amg00861c6-stirr-us-8229.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="3e12c61794ba675f6cc10c0e8cb81ce60dd225e28763b9b357caea9d081bf413" group-title="Test - Recheck",Invasiva TV [3e12c617]
 https://tv-omega-nine.vercel.app/hls/live.m3u8
+#EXTINF:-1 tvg-type="live" tvg-id="28d409651af5410ccfaab1cb652c477d2783bd37b0834ee4a19430ba9303b995" group-title="Test - Recheck",Isaac TV [28d40965]
+https://livecdn.live247stream.com/isaac/tv/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="3a9f0a7d414b16a3c2610cd9074bce916e2b48872ac2d8c3d276cb45625c2069" group-title="Test - Recheck",Italian Fishing TV [3a9f0a7d]
 https://fms.premio.link/fishingtv/playlist.m3u8
 #EXTINF:-1 tvg-type="live" tvg-id="12c422350858301fa7e307d891bcc8d2cbfa2387c1c9023874bff2ff53c9135f" group-title="Test - Recheck",Jamaica Travel Channel [12c42235]
