@@ -2,7 +2,7 @@
   "version": 1,
   "source": "global-test.m3u",
   "method": "Exact normalized labels and explicit aliases; not playback or rights proof",
-  "entries": 7965,
+  "entries": 7970,
   "targets": [
     {
       "target": "OXIR",
@@ -2140,13 +2140,13 @@
         "untested": 0,
         "latest_passed": 0,
         "latest_failed": 1,
-        "attempts": 22,
+        "attempts": 23,
         "successes": 2,
         "failure_reasons": {
           "metadata_failed": 1
         },
         "stable_latest_passed": 1,
-        "last_checked_at": "2026-12-31T17:57:33.819278+00:00",
+        "last_checked_at": "2027-01-01T01:57:02.394557+00:00",
         "stable_latest_tested": 1,
         "latest_failure_diagnostics": {
           "error_classes": {
@@ -3488,7 +3488,7 @@
       "inventory_labels": [
         "Premier Sports"
       ],
-      "inventory_stream_count": 1,
+      "inventory_stream_count": 2,
       "eligible_stream_count": 1,
       "eligible_history": {
         "tested": 1,
@@ -3819,5 +3819,5 @@
   "matched_targets": 47,
   "history_note": "Historical exact-hash checks for currently eligible sources only; latest outcomes are not live playback or retry schedule proof. Diagnostic classes can overlap; missing evidence is not a clean decode.",
   "inventory_note": "Exact display label matches among resolved identities; eligibility is technical screening, not approval or playback.",
-  "checked_at": "2027-01-01T00:17:17.974063+00:00"
+  "checked_at": "2027-01-01T02:15:34.424786+00:00"
 }
