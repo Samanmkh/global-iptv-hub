@@ -1,9 +1,9 @@
 {
   "eligible": 14301,
-  "tested_this_run": 200,
-  "successful_this_run": 146,
+  "tested_this_run": 100,
+  "successful_this_run": 63,
   "new_this_run": 0,
-  "retries_this_run": 200,
+  "retries_this_run": 100,
   "unseen_remaining": 1825,
   "historical_tested": 12997,
   "historical_ever_successful": 8099,
@@ -11,33 +11,33 @@
     "P0": {
       "eligible": 309,
       "unseen": 0,
-      "due": 22,
-      "deferred": 287,
-      "selected": 22,
+      "due": 41,
+      "deferred": 268,
+      "selected": 21,
       "host_blocked": 0
     },
     "P1": {
       "eligible": 508,
       "unseen": 0,
-      "due": 283,
-      "deferred": 225,
-      "selected": 9,
-      "host_blocked": 10
+      "due": 274,
+      "deferred": 234,
+      "selected": 5,
+      "host_blocked": 5
     },
     "P2": {
       "eligible": 3578,
       "unseen": 848,
-      "due": 2361,
-      "deferred": 369,
-      "selected": 129,
-      "host_blocked": 916
+      "due": 2243,
+      "deferred": 487,
+      "selected": 52,
+      "host_blocked": 913
     },
     "P3": {
       "eligible": 9906,
       "unseen": 977,
-      "due": 7731,
-      "deferred": 1198,
-      "selected": 40,
+      "due": 7801,
+      "deferred": 1128,
+      "selected": 22,
       "host_blocked": 1122
     }
   },
@@ -47,34 +47,34 @@
     "P2": 3578,
     "P3": 9906
   },
-  "successful_rechecks": 142,
+  "successful_rechecks": 62,
   "by_priority": {
     "P0": {
-      "tested": 22,
+      "tested": 21,
       "passed": 20
     },
     "P1": {
-      "tested": 9,
-      "passed": 3
+      "tested": 5,
+      "passed": 0
     },
     "P2": {
-      "tested": 129,
-      "passed": 110
+      "tested": 52,
+      "passed": 37
     },
     "P3": {
-      "tested": 40,
-      "passed": 13
+      "tested": 22,
+      "passed": 6
     }
   },
   "failures": {
-    "timeout": 11,
-    "metadata_failed": 29,
-    "missing_av_stream": 10,
-    "decode_failed": 4
+    "timeout": 10,
+    "metadata_failed": 19,
+    "missing_av_stream": 6,
+    "decode_failed": 2
   },
   "probe_lg_comparison": {
-    "decoded_av_with_h264_buffering_warning": 6,
-    "lg_played_at_previous_test": 1,
+    "decoded_av_with_h264_buffering_warning": 9,
+    "lg_played_at_previous_test": 2,
     "lg_played_but_strict_failed": 0,
     "lg_no_playback_at_previous_test": 0
   },
@@ -85,8 +85,8 @@
   "playlist_selected": 0,
   "live_review_stages": {
     "technical_test_only_candidates": 14301,
-    "technical_test_only_this_run": 200,
-    "technical_test_only_passed": 146,
+    "technical_test_only_this_run": 100,
+    "technical_test_only_passed": 63,
     "technical_review_count": 7914,
     "publication_withheld": false,
     "automatic_selected": 7914,
@@ -95,11 +95,10 @@
   "iran_stability": {
     "iran_duration": 300,
     "iran_tested": 4,
-    "iran_passed": 3,
+    "iran_passed": 4,
     "iran_paired_targets_tested": 0,
     "diagnostics": {
-      "both_passed": 3,
-      "both_failed": 1
+      "unpaced_only_realtime_rate": 4
     }
   },
   "core_identity_coverage": {
@@ -1964,8 +1963,8 @@
   },
   "backup_preview_summary": {
     "identities_tested": 6823,
-    "with_primary": 1221,
-    "with_two_backup_hosts": 19,
+    "with_primary": 1246,
+    "with_two_backup_hosts": 20,
     "core": {
       "IRIBMostanad.ir": {
         "tested_variants": 2,
@@ -2108,19 +2107,19 @@
   },
   "quality_preview_summary": {
     "feeds": 6823,
-    "with_options": 1265,
-    "with_three_distinct_host_options": 21,
+    "with_options": 1290,
+    "with_three_distinct_host_options": 22,
     "independent_origins_verified": false,
     "publication_approved": false
   },
   "media_recency_summary": {
-    "checked_at": "2027-01-01T02:44:27.491052+00:00",
+    "checked_at": "2027-01-01T04:17:27.678940+00:00",
     "feeds": 0,
     "recent_candidates": 0,
     "reserved_selected": 0,
     "playback_verified": false
   },
-  "trigger": "schedule",
-  "run_id": "53072533901",
-  "checked_at": "2027-01-01T02:25:31.888484+00:00"
+  "trigger": "workflow_dispatch",
+  "run_id": "53084929769",
+  "checked_at": "2027-01-01T03:56:29.314390+00:00"
 }
