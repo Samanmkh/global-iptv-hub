@@ -208,7 +208,7 @@
         "episode": 8
       },
       "status": "unconfirmed",
-      "checked_at": "2026-12-25T19:01:10.015101+00:00"
+      "checked_at": "2027-01-01T20:29:50.886955+00:00"
     },
     "ia:mario-fluffy-s-2-e-4-desert-stranded-madness": {
       "query": {
@@ -218,7 +218,7 @@
         "episode": 4
       },
       "status": "unconfirmed",
-      "checked_at": "2026-12-25T19:01:10.015101+00:00"
+      "checked_at": "2027-01-01T20:29:50.886955+00:00"
     },
     "ia:MYLMS106": {
       "query": {
@@ -2471,16 +2471,46 @@
       },
       "status": "unconfirmed",
       "checked_at": "2027-01-01T19:10:14.511093+00:00"
+    },
+    "ia:knwtmo-Off_To_The_Races_New_Game_Plus_Season_2_Episode_4": {
+      "query": {
+        "show": "off to the races new game plus",
+        "year": 2026,
+        "season": 2,
+        "episode": 4
+      },
+      "status": "unconfirmed",
+      "checked_at": "2027-01-01T20:29:50.886955+00:00"
+    },
+    "ia:knwtmo-The_Grand_Finale_New_Game_Plus_Season_2_Episode_8": {
+      "query": {
+        "show": "the grand finale new game plus",
+        "year": 2026,
+        "season": 2,
+        "episode": 8
+      },
+      "status": "unconfirmed",
+      "checked_at": "2027-01-01T20:29:50.886955+00:00"
+    },
+    "ia:knwtmo-The_Ultimate_Survivor_New_Game_Plus_Season_2_Episode_3": {
+      "query": {
+        "show": "the ultimate survivor new game plus",
+        "year": 2026,
+        "season": 2,
+        "episode": 3
+      },
+      "status": "unconfirmed",
+      "checked_at": "2027-01-01T20:29:50.886955+00:00"
     }
   },
   "last_report": {
-    "eligible": 247,
-    "cooldown": 234,
-    "due": 13,
-    "attempted": 10,
-    "remaining_due": 3,
+    "eligible": 249,
+    "cooldown": 244,
+    "due": 5,
+    "attempted": 5,
+    "remaining_due": 0,
     "matched": 1,
-    "unconfirmed": 245,
+    "unconfirmed": 248,
     "errors": 0
   }
 }
