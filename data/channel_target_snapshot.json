@@ -142,11 +142,11 @@
         "untested": 0,
         "latest_passed": 1,
         "latest_failed": 0,
-        "attempts": 18,
-        "successes": 15,
+        "attempts": 19,
+        "successes": 16,
         "failure_reasons": {},
         "stable_latest_passed": 1,
-        "last_checked_at": "2026-12-31T17:56:53.085098+00:00",
+        "last_checked_at": "2027-01-01T19:57:25.795931+00:00",
         "stable_latest_tested": 1,
         "latest_failure_diagnostics": {
           "error_classes": {},
@@ -301,11 +301,11 @@
         "untested": 0,
         "latest_passed": 1,
         "latest_failed": 0,
-        "attempts": 21,
-        "successes": 21,
+        "attempts": 22,
+        "successes": 22,
         "failure_reasons": {},
         "stable_latest_passed": 1,
-        "last_checked_at": "2026-12-31T13:26:26.954226+00:00",
+        "last_checked_at": "2027-01-01T19:56:44.807885+00:00",
         "stable_latest_tested": 1,
         "latest_failure_diagnostics": {
           "error_classes": {},
@@ -975,14 +975,14 @@
         "untested": 0,
         "latest_passed": 11,
         "latest_failed": 4,
-        "attempts": 53,
+        "attempts": 54,
         "successes": 29,
         "failure_reasons": {
           "decode_failed": 3,
           "metadata_failed": 1
         },
         "stable_latest_passed": 0,
-        "last_checked_at": "2026-12-31T11:58:03.480779+00:00",
+        "last_checked_at": "2027-01-01T19:57:59.415775+00:00",
         "stable_latest_tested": 1,
         "latest_failure_diagnostics": {
           "error_classes": {
@@ -3831,5 +3831,5 @@
   "matched_targets": 47,
   "history_note": "Historical exact-hash checks for currently eligible sources only; latest outcomes are not live playback or retry schedule proof. Diagnostic classes can overlap; missing evidence is not a clean decode.",
   "inventory_note": "Exact display label matches among resolved identities; eligibility is technical screening, not approval or playback.",
-  "checked_at": "2027-01-01T18:14:31.844303+00:00"
+  "checked_at": "2027-01-01T20:14:56.490438+00:00"
 }
