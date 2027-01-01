@@ -2259,14 +2259,14 @@
         "untested": 0,
         "latest_passed": 1,
         "latest_failed": 5,
-        "attempts": 56,
+        "attempts": 57,
         "successes": 3,
         "failure_reasons": {
           "timeout": 3,
           "missing_av_stream": 2
         },
         "stable_latest_passed": 1,
-        "last_checked_at": "2026-12-30T22:54:41.655329+00:00",
+        "last_checked_at": "2026-12-31T23:58:06.983077+00:00",
         "stable_latest_tested": 1,
         "latest_failure_diagnostics": {
           "error_classes": {},
@@ -3819,5 +3819,5 @@
   "matched_targets": 47,
   "history_note": "Historical exact-hash checks for currently eligible sources only; latest outcomes are not live playback or retry schedule proof. Diagnostic classes can overlap; missing evidence is not a clean decode.",
   "inventory_note": "Exact display label matches among resolved identities; eligibility is technical screening, not approval or playback.",
-  "checked_at": "2026-12-31T22:16:19.477060+00:00"
+  "checked_at": "2027-01-01T00:17:17.974063+00:00"
 }
