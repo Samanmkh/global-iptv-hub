@@ -175248,7 +175248,7 @@
       "id": "ia:gunblade-adventures-season-one-episode-four-true-revengance",
       "title": "GunBlade Adventures - Season One, Episode Four - \"True Revengance\"",
       "source": "https://archive.org/details/gunblade-adventures-season-one-episode-four-true-revengance",
-      "kind": "independent_movie_candidate",
+      "kind": "web_series_candidate",
       "approved": false,
       "year": 2025,
       "language": "eng",
@@ -193030,7 +193030,7 @@
       "id": "ia:lamp-the-movie-that-shouldnt-exist-a-dracula-film",
       "title": "Lamp the Movie (That Really Shouldn't Exist); *A Dracula Film",
       "source": "https://archive.org/details/lamp-the-movie-that-shouldnt-exist-a-dracula-film",
-      "kind": "fiction_movie_candidate",
+      "kind": "long_movie_candidate",
       "approved": false,
       "year": 2021,
       "language": "eng",
@@ -230697,7 +230697,7 @@
       "id": "ia:TV_Film_Focus_16_-_Francis_Heid_-_Associate_Producer_The_Hunter",
       "title": "TV & Film Focus #16 - Francis Heid - Associate Producer, \"The Hunter\"",
       "source": "https://archive.org/details/TV_Film_Focus_16_-_Francis_Heid_-_Associate_Producer_The_Hunter",
-      "kind": "independent_movie_candidate",
+      "kind": "long_movie_candidate",
       "approved": false,
       "year": 2020,
       "language": "English",
@@ -272222,7 +272222,7 @@
       "id": "ia:cowboy-mov",
       "title": "COWBOY.MOV",
       "source": "https://archive.org/details/cowboy-mov",
-      "kind": "long_movie_candidate",
+      "kind": "fiction_movie_candidate",
       "approved": false,
       "year": 2021,
       "language": "eng",
@@ -295213,7 +295213,7 @@
       ]
     }
   },
-  "last_success": "2027-01-01T07:09:40.547138+00:00",
+  "last_success": "2027-01-01T07:45:15.781235+00:00",
   "last_new": 0,
   "last_seen": 0,
   "pages": {
@@ -295224,17 +295224,17 @@
     "open_movie_candidate": 11,
     "open_animation_candidate": 11,
     "open_series_candidate": 9,
-    "year_v2:movie_candidate": 2,
-    "year_v2:series_candidate": 5,
+    "year_v2:movie_candidate": 3,
+    "year_v2:series_candidate": 6,
     "year_v2:documentary_candidate": 1,
     "year_v2:animation_candidate": 36,
     "year_v2:open_series_candidate": 1,
     "year_v2:open_movie_candidate": 6,
     "year_v2:open_animation_candidate": 2,
-    "year_v2:independent_movie_candidate": 1,
+    "year_v2:independent_movie_candidate": 2,
     "year_v2:long_documentary_candidate": 4,
-    "year_v2:web_series_candidate": 2,
-    "year_v2:long_movie_candidate": 10,
+    "year_v2:web_series_candidate": 3,
+    "year_v2:long_movie_candidate": 11,
     "year_v2:long_series_candidate": 101,
     "year_v2:fiction_movie_candidate": 1,
     "year_v2:continuing_series_candidate": 1
@@ -295261,19 +295261,19 @@
       "backfill_returned": 33
     },
     "independent_movie_candidate": {
-      "backfill_page": 5,
+      "backfill_page": 1,
       "requests_ok": 2,
-      "seen": 124,
+      "seen": 90,
       "errors": [],
       "recent_total": 436,
       "recent_returned": 100,
       "backfill_total": 436,
-      "backfill_returned": 36
+      "backfill_returned": 100
     },
     "web_series_candidate": {
-      "backfill_page": 1,
+      "backfill_page": 2,
       "requests_ok": 2,
-      "seen": 56,
+      "seen": 123,
       "errors": [],
       "recent_total": 1530,
       "recent_returned": 100,
@@ -295281,9 +295281,9 @@
       "backfill_returned": 100
     },
     "long_movie_candidate": {
-      "backfill_page": 9,
+      "backfill_page": 10,
       "requests_ok": 2,
-      "seen": 176,
+      "seen": 164,
       "errors": [],
       "recent_total": 1014,
       "recent_returned": 100,
@@ -295293,20 +295293,20 @@
     "long_series_candidate": {
       "backfill_page": 101,
       "requests_ok": 1,
-      "seen": 99,
+      "seen": 95,
       "errors": [
         {
           "mode": "backfill",
           "type": "HTTPError"
         }
       ],
-      "recent_total": 73505,
+      "recent_total": 73506,
       "recent_returned": 100
     },
     "movie_candidate": {
-      "backfill_page": 1,
+      "backfill_page": 2,
       "requests_ok": 2,
-      "seen": 100,
+      "seen": 200,
       "errors": [],
       "recent_total": 695,
       "recent_returned": 100,
@@ -295314,9 +295314,9 @@
       "backfill_returned": 100
     },
     "series_candidate": {
-      "backfill_page": 4,
+      "backfill_page": 5,
       "requests_ok": 2,
-      "seen": 189,
+      "seen": 187,
       "errors": [],
       "recent_total": 825,
       "recent_returned": 100,
