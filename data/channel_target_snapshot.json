@@ -2,7 +2,7 @@
   "version": 1,
   "source": "global-test.m3u",
   "method": "Exact normalized labels and explicit aliases; not playback or rights proof",
-  "entries": 7961,
+  "entries": 7962,
   "targets": [
     {
       "target": "OXIR",
@@ -473,25 +473,30 @@
         "untested": 0,
         "latest_passed": 1,
         "latest_failed": 1,
-        "attempts": 48,
+        "attempts": 49,
         "successes": 40,
         "failure_reasons": {
-          "timeout": 1
+          "metadata_failed": 1
         },
         "stable_latest_passed": 2,
-        "last_checked_at": "2027-01-01T15:57:28.945818+00:00",
+        "last_checked_at": "2027-01-02T02:16:36.472828+00:00",
         "stable_latest_tested": 2,
         "latest_failure_diagnostics": {
-          "error_classes": {},
+          "error_classes": {
+            "network": 1
+          },
           "decoded_av": {
             "unknown": 1
           },
           "exit_status": {
-            "unknown": 1
+            "nonzero": 1
           },
-          "class_evidence_missing": 1,
-          "error_details": {},
-          "detail_evidence_missing": 1,
+          "class_evidence_missing": 0,
+          "error_details": {
+            "network_io": 1,
+            "unclassified_line": 1
+          },
+          "detail_evidence_missing": 0,
           "zero_exit_both_av_with_stderr": 0,
           "zero_exit_both_av_stderr_unknown": 0
         }
@@ -551,25 +556,30 @@
         "untested": 0,
         "latest_passed": 1,
         "latest_failed": 1,
-        "attempts": 61,
+        "attempts": 62,
         "successes": 31,
         "failure_reasons": {
-          "timeout": 1
+          "metadata_failed": 1
         },
         "stable_latest_passed": 2,
-        "last_checked_at": "2027-01-01T15:57:28.942139+00:00",
+        "last_checked_at": "2027-01-02T02:16:36.472792+00:00",
         "stable_latest_tested": 2,
         "latest_failure_diagnostics": {
-          "error_classes": {},
+          "error_classes": {
+            "network": 1
+          },
           "decoded_av": {
             "unknown": 1
           },
           "exit_status": {
-            "unknown": 1
+            "nonzero": 1
           },
-          "class_evidence_missing": 1,
-          "error_details": {},
-          "detail_evidence_missing": 1,
+          "class_evidence_missing": 0,
+          "error_details": {
+            "network_io": 1,
+            "unclassified_line": 1
+          },
+          "detail_evidence_missing": 0,
           "zero_exit_both_av_with_stderr": 0,
           "zero_exit_both_av_stderr_unknown": 0
         }
@@ -3833,5 +3843,5 @@
   "matched_targets": 47,
   "history_note": "Historical exact-hash checks for currently eligible sources only; latest outcomes are not live playback or retry schedule proof. Diagnostic classes can overlap; missing evidence is not a clean decode.",
   "inventory_note": "Exact display label matches among resolved identities; eligibility is technical screening, not approval or playback.",
-  "checked_at": "2027-01-02T02:12:28.793536+00:00"
+  "checked_at": "2027-01-02T02:31:31.133025+00:00"
 }
