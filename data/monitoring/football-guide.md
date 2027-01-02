@@ -1,6 +1,6 @@
 # Football on TV
 
-Fixture snapshot 2027-01-02 03:42 Istanbul
+Fixture snapshot 2027-01-02 04:42 Istanbul
 
 Click a listing for evidence. Times follow the fixture feed. Leads and provider listings are provisional. Folder labels identify candidates only. Access, commentary and actual match playback are unverified. A dash means no reviewed mapping.
 
@@ -10,7 +10,6 @@ Timezone Football status: stale. Fresh ESPN broadcast leads: 0. Unspecified mean
 
 | Istanbul | Competition | Fixture | Territory and broadcaster | Playlist candidates |
 |---|---|---|---|---|
-| 01 Jan 23:00 | Premier League | Leeds United FC – Everton FC | — | — |
 | 02 Jan 14:30 | Serie A | Cagliari Calcio – Genoa CFC | — | — |
 | 02 Jan 15:30 | Premier League | Brighton &amp; Hove Albion FC – Manchester United FC | — | — |
 | 02 Jan 16:00 | La Liga | Rayo Vallecano de Madrid – Club Atlético de Madrid | — | — |
@@ -61,3 +60,4 @@ Timezone Football status: stale. Fresh ESPN broadcast leads: 0. Unspecified mean
 
 | Istanbul | Competition | Fixture | Territory and broadcaster | Playlist candidates |
 |---|---|---|---|---|
+| 01 Jan 23:00 | Premier League | Leeds United FC – Everton FC | — | — |
