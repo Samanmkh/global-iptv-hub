@@ -175382,7 +175382,7 @@
       "id": "ia:two-distant-figures",
       "title": "Two Distant Figures, Walking, In A High Wind (2023) - Full Feature Film",
       "source": "https://archive.org/details/two-distant-figures",
-      "kind": "independent_movie_candidate",
+      "kind": "long_movie_candidate",
       "approved": false,
       "year": 2023,
       "language": "eng",
@@ -218126,7 +218126,7 @@
       "id": "ia:transpassing",
       "title": "Transpassing",
       "source": "https://archive.org/details/transpassing",
-      "kind": "long_movie_candidate",
+      "kind": "fiction_movie_candidate",
       "approved": false,
       "year": 2024,
       "language": "eng",
@@ -218152,7 +218152,7 @@
       "id": "ia:lmctvpny-Community_Conversations_MHS_Grad_Filmmaker_A_Most_Atrocious_Thing",
       "title": "Community Conversations MHS Grad Filmmaker \"A Most Atrocious Thing\"",
       "source": "https://archive.org/details/lmctvpny-Community_Conversations_MHS_Grad_Filmmaker_A_Most_Atrocious_Thing",
-      "kind": "fiction_movie_candidate",
+      "kind": "long_movie_candidate",
       "approved": false,
       "year": 2023,
       "language": "English",
@@ -218165,7 +218165,7 @@
       "id": "ia:window-seat-full-movie-july-23",
       "title": "Window Seat (2023) - The First Fully AI Feature Film In the History of Cinema",
       "source": "https://archive.org/details/window-seat-full-movie-july-23",
-      "kind": "fiction_movie_candidate",
+      "kind": "long_movie_candidate",
       "approved": false,
       "year": 2023,
       "language": "eng",
@@ -295295,10 +295295,58 @@
       "discovered_categories": [
         "long_series_candidate"
       ]
+    },
+    "ia:LADMBU101": {
+      "id": "ia:LADMBU101",
+      "title": "Las Aventuras del Mario Bros. U Season 1 Episode 1",
+      "source": "https://archive.org/details/LADMBU101",
+      "kind": "long_series_candidate",
+      "approved": false,
+      "year": 2027,
+      "language": "spa",
+      "discovered_categories": [
+        "long_series_candidate"
+      ]
+    },
+    "ia:agrione-durian-introduction-en": {
+      "id": "ia:agrione-durian-introduction-en",
+      "title": "Run a durian season inside Odoo: 10 steps, from the plot to the last cut | Agrione Durian, Odoo 19",
+      "source": "https://archive.org/details/agrione-durian-introduction-en",
+      "kind": "long_series_candidate",
+      "approved": false,
+      "year": 2027,
+      "language": "eng",
+      "discovered_categories": [
+        "long_series_candidate"
+      ]
+    },
+    "ia:thats-papa-smurfs-bed-o-papa-smurf-o-official-channel-o-full-episode": {
+      "id": "ia:thats-papa-smurfs-bed-o-papa-smurf-o-official-channel-o-full-episode",
+      "title": "That's Papa Smurfs Bed! • Papa Smurf • Official Channel • Full Episode",
+      "source": "https://archive.org/details/thats-papa-smurfs-bed-o-papa-smurf-o-official-channel-o-full-episode",
+      "kind": "long_series_candidate",
+      "approved": false,
+      "year": 2027,
+      "language": "eng",
+      "discovered_categories": [
+        "long_series_candidate"
+      ]
+    },
+    "ia:the-roast-game-fact-w-detective-bryan-mullins-the-fox-season-1-episode-12-idaho": {
+      "id": "ia:the-roast-game-fact-w-detective-bryan-mullins-the-fox-season-1-episode-12-idaho",
+      "title": "The Roast Game Fact W/ Detective Bryan Mullins The Fox, Season 1 - Episodes 11 to 20!",
+      "source": "https://archive.org/details/the-roast-game-fact-w-detective-bryan-mullins-the-fox-season-1-episode-12-idaho",
+      "kind": "long_series_candidate",
+      "approved": false,
+      "year": 2027,
+      "language": "eng",
+      "discovered_categories": [
+        "long_series_candidate"
+      ]
     }
   },
-  "last_success": "2027-01-02T01:10:32.412368+00:00",
-  "last_new": 2,
+  "last_success": "2027-01-02T07:03:43.647882+00:00",
+  "last_new": 4,
   "last_seen": 0,
   "pages": {
     "movie_candidate": 22,
@@ -295308,17 +295356,17 @@
     "open_movie_candidate": 11,
     "open_animation_candidate": 11,
     "open_series_candidate": 9,
-    "year_v2:movie_candidate": 7,
-    "year_v2:series_candidate": 1,
+    "year_v2:movie_candidate": 1,
+    "year_v2:series_candidate": 2,
     "year_v2:documentary_candidate": 1,
     "year_v2:animation_candidate": 36,
     "year_v2:open_series_candidate": 1,
     "year_v2:open_movie_candidate": 6,
     "year_v2:open_animation_candidate": 2,
-    "year_v2:independent_movie_candidate": 1,
+    "year_v2:independent_movie_candidate": 2,
     "year_v2:long_documentary_candidate": 4,
-    "year_v2:web_series_candidate": 7,
-    "year_v2:long_movie_candidate": 4,
+    "year_v2:web_series_candidate": 8,
+    "year_v2:long_movie_candidate": 5,
     "year_v2:long_series_candidate": 101,
     "year_v2:fiction_movie_candidate": 1,
     "year_v2:continuing_series_candidate": 1
@@ -295345,19 +295393,19 @@
       "backfill_returned": 33
     },
     "independent_movie_candidate": {
-      "backfill_page": 5,
+      "backfill_page": 1,
       "requests_ok": 2,
-      "seen": 124,
+      "seen": 90,
       "errors": [],
       "recent_total": 436,
       "recent_returned": 100,
       "backfill_total": 436,
-      "backfill_returned": 36
+      "backfill_returned": 100
     },
     "web_series_candidate": {
-      "backfill_page": 6,
+      "backfill_page": 7,
       "requests_ok": 2,
-      "seen": 84,
+      "seen": 80,
       "errors": [],
       "recent_total": 1531,
       "recent_returned": 100,
@@ -295365,9 +295413,9 @@
       "backfill_returned": 100
     },
     "long_movie_candidate": {
-      "backfill_page": 3,
+      "backfill_page": 4,
       "requests_ok": 2,
-      "seen": 169,
+      "seen": 161,
       "errors": [],
       "recent_total": 1016,
       "recent_returned": 100,
@@ -295377,35 +295425,35 @@
     "long_series_candidate": {
       "backfill_page": 101,
       "requests_ok": 1,
-      "seen": 94,
+      "seen": 98,
       "errors": [
         {
           "mode": "backfill",
           "type": "HTTPError"
         }
       ],
-      "recent_total": 73578,
+      "recent_total": 73587,
       "recent_returned": 100
     },
     "movie_candidate": {
-      "backfill_page": 6,
+      "backfill_page": 7,
       "requests_ok": 2,
-      "seen": 198,
+      "seen": 189,
       "errors": [],
       "recent_total": 695,
       "recent_returned": 100,
       "backfill_total": 695,
-      "backfill_returned": 100
+      "backfill_returned": 95
     },
     "series_candidate": {
-      "backfill_page": 9,
+      "backfill_page": 1,
       "requests_ok": 2,
-      "seen": 119,
+      "seen": 94,
       "errors": [],
       "recent_total": 825,
       "recent_returned": 100,
       "backfill_total": 825,
-      "backfill_returned": 25
+      "backfill_returned": 100
     }
   },
   "partial": true
