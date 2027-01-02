@@ -2,7 +2,7 @@
   "version": 1,
   "source": "global-test.m3u",
   "method": "Exact normalized labels and explicit aliases; not playback or rights proof",
-  "entries": 7953,
+  "entries": 7961,
   "targets": [
     {
       "target": "OXIR",
@@ -2152,13 +2152,13 @@
         "untested": 0,
         "latest_passed": 0,
         "latest_failed": 1,
-        "attempts": 25,
+        "attempts": 26,
         "successes": 2,
         "failure_reasons": {
           "metadata_failed": 1
         },
         "stable_latest_passed": 1,
-        "last_checked_at": "2027-01-01T17:57:57.480479+00:00",
+        "last_checked_at": "2027-01-02T01:57:35.775314+00:00",
         "stable_latest_tested": 1,
         "latest_failure_diagnostics": {
           "error_classes": {
@@ -3431,8 +3431,10 @@
       "matches": [],
       "entries": 0,
       "recheck_entries": 0,
-      "inventory_labels": [],
-      "inventory_stream_count": 0,
+      "inventory_labels": [
+        "Sky Sports Football"
+      ],
+      "inventory_stream_count": 1,
       "eligible_stream_count": 0,
       "eligible_history": {
         "tested": 0,
@@ -3831,5 +3833,5 @@
   "matched_targets": 47,
   "history_note": "Historical exact-hash checks for currently eligible sources only; latest outcomes are not live playback or retry schedule proof. Diagnostic classes can overlap; missing evidence is not a clean decode.",
   "inventory_note": "Exact display label matches among resolved identities; eligibility is technical screening, not approval or playback.",
-  "checked_at": "2027-01-02T00:16:02.978086+00:00"
+  "checked_at": "2027-01-02T02:12:28.793536+00:00"
 }
