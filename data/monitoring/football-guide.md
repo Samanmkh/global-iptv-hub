@@ -1,6 +1,6 @@
 # Football on TV
 
-Fixture snapshot 2027-01-02 02:35 Istanbul
+Fixture snapshot 2027-01-02 03:42 Istanbul
 
 Click a listing for evidence. Times follow the fixture feed. Leads and provider listings are provisional. Folder labels identify candidates only. Access, commentary and actual match playback are unverified. A dash means no reviewed mapping.
 
@@ -54,11 +54,10 @@ Timezone Football status: stale. Fresh ESPN broadcast leads: 0. Unspecified mean
 | 03 Jan 22:45 | Ligue 1 | Racing Club de Lens – Paris Saint-Germain FC | — | — |
 | 03 Jan 23:00 | La Liga | RC Celta de Vigo – RC Deportivo La Coruña | — | — |
 | 03 Jan 23:30 | Primeira Liga | Vitória SC – Rio Ave FC | — | — |
+| 04 Jan 23:00 | La Liga | Real Betis Balompié – Deportivo Alavés | — | — |
+| 04 Jan 23:15 | Primeira Liga | GD Estoril Praia – CS Marítimo | — | — |
 
 ## Finished
 
 | Istanbul | Competition | Fixture | Territory and broadcaster | Playlist candidates |
 |---|---|---|---|---|
-| 01 Jan 15:50 | Saudi Pro League | Abha – Al Fateh | — | — |
-| 01 Jan 17:00 | Saudi Pro League | Neom SC – Al Ahli | — | — |
-| 01 Jan 19:30 | Saudi Pro League | Al Nassr – Al Hilal | — | — |
